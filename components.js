@@ -17,7 +17,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   wrench:'specialist','scroll-text':'recipe','map-pin':'presence',search:'build','package-plus':'bonus-load',
   'flask-conical':'station-brew',hourglass:'station-age',store:'station-market',ship:'station-harbor',
   anchor:'wharf',hammer:'build',contract:'contract','age-3':'station-age-3','kontor-bruges':'kontor-bruges',
-  'kontor-london':'kontor-london','kontor-bergen':'kontor-bergen','kontor-novgorod':'kontor-novgorod',
+  'kontor-london':'kontor-london','kontor-bergen':'kontor-bergen','kontor-novgorod':'kontor-novgorod','kontor-riga':'kontor-riga',kontor:'kontor',
   'quality-1':'quality-1','quality-2':'quality-2','quality-3':'quality-3','quality-4':'quality-4',
   'quality-5':'quality-5','quality-6':'quality-6','die-q':'die-q',sail:'sail','age-1':'station-age-1','age-2':'station-age-2',
   'goods-1':'goods-1','goods-2':'goods-2','goods-3':'goods-3','brew-top':'station-brew-top',
@@ -31,332 +31,151 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
 const LU=(n,cls)=>ICON_ART[n]?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+ICON_ART[n]+'.png" alt="">':LUX(n,cls);
 const cost=(g,h)=>{let a=[];if(g)a.push('<span class="gc g">'+LU('wheat','g')+g+'</span>');if(h)a.push('<span class="gc h">'+LU('sprout','h')+h+'</span>');return a.join('');};
-const QI='beer', VP='star';  // quality icon (a beer = its quality/level) · victory-point icon
+const QI='beer', VP='star';  // quality icon (a beer = the age it can reach) · victory-point icon
+// every number and printed line comes from rules-data.js; this file only draws it
+const F=(typeof window!=='undefined'&&window.MBD)||(typeof MBD!=='undefined'?MBD:null);
 
-// THE CASK BONUSES — the eight-verb pool ⚙ printed on the cask tiles: the printed mix IS the stack a
-// Q2+ brew searches; Gruit is PINNED to Gain 2 grain (no search). Icons/texts mirror play.html CASK_ACT.
-const CASK_POOL=[   // the cask bonus fires once, as the cask boards a Ship or is carted
-  {k:'source',  ai:'grain',         act:'Gain 2 grain',             q:1},
-  {k:'age',     ai:'age-2',         act:'Age 2',                    q:2},
-  {k:'load',    ai:'package-plus',  act:'Load 1',                   q:2},
-  {k:'brew',    ai:'flask-conical', act:'Brew',                     q:2},
-  {k:'recipe',  ai:'scroll-text',   act:'Gain 1 recipe · its fee',  q:2},
-  {k:'hops',    ai:'hops',          act:'Gain 2 hops',              q:2},
-  {k:'build',   ai:'hammer',        act:'Build · its fee',          q:2},
-  {k:'post',    ai:'post',          act:'Post · a supply die',      q:2},
-];
-const poolFor=q=>CASK_POOL.filter(a=>q>=a.q);   // the printed mix per quality tier
-// cask supply — fixed global counts (COMPONENTS.md; the scarce high-Q exports are intentional). Gruit PINNED to Gain 2 grain; a Q2+ brew searches.
-// ready = maturation steps (Hopped & Broyhan 1 · Keut 2 · Mumme/Bock 3).
-const CASKS=[
-  {nm:'Gruit',   c:'#8a949c', q:1, g:1,h:0, n:16, ready:0, pin:CASK_POOL[0]},   // Ready at brew (die 1); every tile prints Gain 2 grain; the cart is its road
-  {nm:'Hopped',  c:'#c2922f', q:2, g:1,h:1, n:12, ready:1},
-  {nm:'Broyhan', c:'#b06a34', q:3, g:1,h:2, n:6,  ready:1, off:0},   // each export's six tiles = a 6-window over the 8-verb pool
-  {nm:'Keut',    c:'#9c5f2e', q:3, g:2,h:1, n:6,  ready:2, off:2},
-  {nm:'Mumme',   c:'#caa12a', q:4, g:1,h:3, n:6,  ready:3, off:4},
-  {nm:'Bock',    c:'#7c2128', q:5, g:2,h:3, n:6,  ready:3, off:6},
-];
-// Shared, destination-bound hulls in TWO sizes: Cog 2 berths (FREE) · Hulk 3 (1 G) ⚙; each
-// bound for a printed far Kontor or WILD (the first cask loaded names its port — the chit
-// seat). No Ship goes to Bruges. Fee 0 prints NO chip.
-const HULL={cog:{cap:2,fee:0},hulk:{cap:3,fee:1}};
-const SHIP_DISPLAY=3;   // face-up ship display ⚙
-const SHIP_DEST={London:{kc:'#b8860b'},Bergen:{kc:'#4a6b3a'},Novgorod:{kc:'#7c2128'},Wild:{kc:'#6f6253',wild:true}};
-const SHIP_DECK=[   // ⚙ 18 hulls — per far Kontor Cog ×3 · Hulk ×2; wild Cog ×2 · Hulk ×1 (play.html SHIP_DECK_MIX is the census)
-  ['cog','London'],['cog','London'],['cog','London'],['hulk','London'],['hulk','London'],
-  ['cog','Bergen'],['cog','Bergen'],['cog','Bergen'],['hulk','Bergen'],['hulk','Bergen'],
-  ['cog','Novgorod'],['cog','Novgorod'],['cog','Novgorod'],['hulk','Novgorod'],['hulk','Novgorod'],
-  ['cog','Wild'],['cog','Wild'],['hulk','Wild'],
-];
-// ---- THE PUBLIC WORKS (mirrors play.html BUILDINGS) ----
+// ---- how each beer looks: its colour and its trick's icon ----
+const BEER_LOOK={
+  gruit:{c:'#8a949c'},hopped:{c:'#c2922f'},broyhan:{c:'#b06a34',ai:'die-plus1'},keut:{c:'#9c5f2e',ai:'grain'},
+  gose:{c:'#a8873c',ai:'hops'},duckstein:{c:'#7d5a36',ai:'die-plus1'},zerbster:{c:'#5d6b3a',ai:'flask-conical'},
+  mumme:{c:'#caa12a',ai:'package-plus'},bock:{c:'#7c2128'},jopenbier:{c:'#3f2b22',ai:'crown'}};
+const STEP_NM={house:'house beer',town:'town beer',strong:'strong beer',master:'masterpiece'};
+// ---- the trade lines: the crest colour, the port painting on its Ships ----
+const LINE_LOOK={
+  london:{c:'#b8860b',art:'wharf-london.png'},bergen:{c:'#4a6b3a',art:'wharf-bergen.png'},
+  riga:{c:'#5b3a8e',art:'wharf-bruges.png'},   // PLACEHOLDER painting (no Riga yet) and PLACEHOLDER crest
+  novgorod:{c:'#7c2128',art:'wharf-novgorod.png'}};
+const lineC=l=>(LINE_LOOK[l]||{}).c||'#6f6253';
+// ---- the buildings: the painting and the icon of each side ----
+const TILE_LOOK={
+  hopyard:{art:'building-hopyard.png',A:'hops',B:'hops'},
+  chandlery:{art:'building-hopex.png',A:'hops',B:'hops'},
+  tavern:{art:'building-festkeller.png',A:'beer',B:'beer'},
+  weigh:{art:'building-weighhouse.png',A:'package-plus',B:'package-plus'},
+  pilothouse:{art:'building-missionq.png',A:'waves',B:'waves'},
+  shipyard:{art:'building-richberth.png',A:'sailboat',B:'sailboat'},
+  granary:{art:'building-granary.png',A:'grain',B:'grain'},
+  exchange:{art:'building-exchange.png',A:'coins',B:'coins'},
+  racking:{art:'building-racking.png',A:'swap-dice',B:'swap-dice'},
+  kiln:{art:'building-maltkiln.png',A:'flask-conical',B:'flask-conical'},
+  cold:{art:'private-coldstore.png',A:'die-plus1',B:'die-plus1'},
+  guild:{art:'building-hansediet.png',A:'coins',B:'scroll-text'}};
+const PRESTIGE_LOOK={
+  guildhall:{art:'private-guildhall.png',ic:'die-minus1'},counting:{art:'private-kaufhaus.png',ic:'hops'},
+  great:{art:'venture-age-l2.png',ic:'die-plus1'},overseas:{art:'building-ch_bergen.png',ic:'kontorhaus'},
+  quay:{art:'private-shipping.png',ic:'grain'}};
+const GOODS=[{ic:'wheat',nm:'Grain',c:'#9c7414',n:50},{ic:'sprout',nm:'Hops',c:'#5d7d34',n:40}];
 const DIE=n=>'<span class="diech">'+LU('dice-'+n)+'</span>';
-const BTGT={cask:{ic:'beer',lbl:'a cask docked here'},ship:{ic:'sailboat',lbl:'a Ship docked here'}};
-const BUILDINGS=[
-  // THE BRUGES ROAD — shared and PERMANENT: the cart's door, dealt to a random slot before the
-  // Works; the tide never takes it and nothing is built over it.
-  {k:'road',      nm:'Bruges Road',       verb:'transform', tgt:'cask', ic:'truck',        n:1, art:'building-ch_bruges.png', cond:'Work this station', effIc:'truck', eff:'Cart 1 → Bruges'},
-  // THE PUBLIC WORKS — the filler roster ⚙ (the roster pass comes after the core): shared,
-  // die-less, passive on their slot's traffic; the tide takes every one with its Ship.
-  {k:'maltkiln',  nm:'Malt Kiln',         verb:'transform', tgt:'cask', ic:'flame',        n:2, cond:'On load', effIc:'die-plus1',  eff:'the cask +1 (cap Q+1)'},
-  {k:'customs',   nm:'Customs House',     verb:'transform', tgt:'ship', ic:'scroll-text',  n:1, eff:'your count reads +1 here'},
-  {k:'ropewalk',  nm:'Ropewalk',          verb:'transform', tgt:'cask', ic:'cable',        n:1, art:'building-ropewalk.png', cond:'On load', effIc:'package-plus', eff:'+1 '+LU('beer')+' → other '+LU('sailboat')},
-  {k:'cooperage', nm:'Cooperage',         verb:'transform', tgt:'ship', ic:'package',      n:1, eff:'+1 berth'},
-  {k:'bonded',    nm:'Bonded Store',      verb:'transform', tgt:'cask', ic:'warehouse',    n:1, cond:'On load: '+LU('die-plus1'), eff:'On sail: pay '+cost(1,0)+': '+LU('post')+' its lane'},
-  {k:'victual',   nm:'Victualling Yard',  verb:'transform', tgt:'cask', ic:'boxes',        n:1, cond:'On load', eff:'the cask bonus fires ×2'},
-];
-// ---- THE SPECIALISTS (mirrors play.html IMP) — three shelf decks of six, earned at the hall: a carted cask
-// whose die meets the shelf's floor takes a card into that shelf's seat. The art: art/improve-<slug(nm)>.jpg
-// (a `slug:` row is a stand-in wearing another portrait — briefs in art/PROMPTS.md).
-const SHELVES=[{nm:'Journeyman',floor:2},{nm:'Master',floor:3},{nm:'Alderman',floor:4}];   // the hall's three shelves and their die floors ⚙
-const IMPROVE=[   // SPECIALISTS = PURPLE · eighteen singles ⚙ · one seat per shelf on the player board
-  // the Journeyman shelf — die 2
-  {ic:'wrench',      nm:'Braumeister',  shelf:0, act:'turn start: age 1 '+LU('beer')+' +1', c:'#5b3a8e', n:1},
-  {ic:'wrench',      nm:'Cellarman',    shelf:0, act:LU('flask-conical')+' Brew: your '+LU('dices')+' start +1', c:'#5b3a8e', n:1},
-  {ic:'truck',       nm:'Carter',       shelf:0, act:LU('truck')+' Cart 2 · the yard’s grain +1', c:'#5b3a8e', n:1},
-  {ic:'wheat',       nm:'Maltster',     shelf:0, act:LU('store')+' Market: Gain 3 grain', c:'#5b3a8e', n:1, slug:'grain-factor'},   // PLACEHOLDER portrait
-  {ic:'sprout',      nm:'Hop gardener', shelf:0, act:'the dividend pays you 2 '+LU('hops'), c:'#5b3a8e', n:1},
-  {ic:'hourglass',   nm:'Cooper',       shelf:0, act:LU('age-3')+' Cellar: Age 4', c:'#5b3a8e', n:1, slug:'shipwright'},   // PLACEHOLDER portrait
-  // the Master shelf — die 3
-  {ic:'package-plus',nm:'Stevedore',    shelf:1, act:LU('package-plus')+' Load: up to 2 '+LU('beer'), c:'#5b3a8e', n:1},
-  {ic:'compass',     nm:'Lodesman',     shelf:1, act:'your quality count reads +1', c:'#5b3a8e', n:1},
-  {ic:'sailboat',    nm:'Shipmaster',   shelf:1, act:LU('ship')+' Harbor: sail 1 '+LU('sailboat')+' with your '+LU('beer')+' unfull', c:'#5b3a8e', n:1},
-  {ic:'landmark',    nm:'Agent',        shelf:1, act:'a rival delivers at your '+LU('kontorhaus')+': that die +1 more', c:'#5b3a8e', n:1},
-  {ic:'sprout',      nm:'Hop merchant', shelf:1, act:LU('store')+' Market: Gain 3 '+LU('hops')+' instead of grain', c:'#5b3a8e', n:1, slug:'chandler'},   // PLACEHOLDER portrait
-  {ic:'flask-conical',nm:'Brewer’s mate',shelf:1, act:LU('flask-conical')+' Brewhouse: Brew a second vessel, at its cost', c:'#5b3a8e', n:1, slug:'brewer-s-mate'},
-  // the Alderman shelf — die 4
-  {ic:'crown',       nm:'Guildmaster',  shelf:2, act:'each present at the hall: '+LU('star-plus2','starmark'), c:'#5b3a8e', n:1},
-  {ic:'book-open',   nm:'Chronicler',   shelf:2, act:'deliver a '+LU('beer')+': '+LU('star-plus1','starmark'), c:'#5b3a8e', n:1},
-  {ic:'gavel',       nm:'Alderman',     shelf:2, act:'each present at the hall: take a '+LU('contract'), c:'#5b3a8e', n:1},
-  {ic:'building-2',  nm:'Burgher',      shelf:2, act:'your '+LU('hammer')+' builds and Flips cost '+cost(1,0)+' less', c:'#5b3a8e', n:1, slug:'innkeeper'},   // PLACEHOLDER portrait
-  {ic:'compass',     nm:'Navigator',    shelf:2, act:'your '+LU('post')+' may stand on ANY segment of a lane', c:'#5b3a8e', n:1, slug:'pilot'},   // PLACEHOLDER portrait
-  {ic:'beer',        nm:'Steward',      shelf:2, act:'a fourth vessel', c:'#5b3a8e', n:1, slug:'supercargo'},   // PLACEHOLDER portrait
-];
-const GOODS=[{ic:'wheat',nm:'Grain',c:'#9c7414',n:60},{ic:'sprout',nm:'Hops',c:'#5d7d34',n:40}];
-const KONTOR_C={bruges:'#274b5c',london:'#b8860b',bergen:'#4a6b3a',novgorod:'#7c2128'};
-// recipe cards are single-faced: the cost face; the card crosses the player board, left to right, as its beer joins the Flight.
-const STARTERS=[   // the starting recipes are CARDS — one each per player, dealt at setup
-  {nm:'Gruit', cc:'#8a949c', L:1, g:1,h:0, start:1},
-  {nm:'Hopped',cc:'#c2922f', L:2, g:1,h:1, start:1}];
-const RECIPES=[  // EXPORT recipe cards — buy = the printed fee ⚙ (paid at the yard's GOOD zone and by the bonus; the BEST zone and the Scriptorium waive it) · g/h = the BREW cost on the tucked edge
-  {nm:'Broyhan', cc:'#946d09', L:3, g:1,h:2, buy:{g:1},     reach:'Q3 · ready 1 — the fast export'},
-  {nm:'Keut',    cc:'#9c7209', L:3, g:2,h:1, buy:{g:1},     reach:'Q3 · ready 2'},
-  {nm:'Mumme',   cc:'#9a5526', L:4, g:1,h:3, buy:{g:2},     reach:'Q4 — needs a count of 4'},
-  {nm:'Bock',    cc:'#7c2128', L:5, g:2,h:3, buy:{g:3},     reach:'Q5 — needs a count of 5'},
-];
 
 //==================================================================
-// ART — piece face generators (the scrutinized tile/card/board art)
+// ART — piece face generators
 //==================================================================
-// BUILDING tile — icon + name + trigger + effect + cost in the family's foot colour; the art (art/building-<key>.png) behind a scrim.
-const PRIV_FOOT='rgba(31,86,122,.74)';const WORK_FOOT='rgba(97,63,32,.78)';   // PUBLIC WORKS brown (green is a player colour) · private buildings the owner-only blue · SPECIALISTS purple
-const BLD_FOOT='rgba(58,51,66,.7)';   // the neutral foot — dark purple-grey at 70% so the illustration bleeds through
-// the 2.5×1.32 tile anatomy: icon+name header · art window · the colour foot (the effect big, then the cost).
-const STD_ACT={source:{ai:'grain',t:'Gain 2 grain'},age:{ai:'age-2',t:'Age 2'},recipe:{ai:'scroll-text',t:'Gain 1 recipe'}};
-function buildingCard(d){const foot=(d.verb==='value'?PRIV_FOOT:WORK_FOOT);
-  // the Public Works print no start face and no fee chip (nobody builds or buys them)
-  const msChip='';
-  // a STANDARD verb prints the same icon chip the casks print — one action grammar across the kit;
-  // only the non-standard powers carry text (terse: the rulebook holds the full language)
-  const sa=d.act&&STD_ACT[d.act];
-  const lead=sa?LU(sa.ai):(d.effIc?LU(d.effIc):null);
-  const txt=sa?sa.t:d.eff;
-  // the trigger grammar, two-column foot: the BIG action icon is its own
-  // column (about two text lines tall); the trigger and the action stack beside it. No icon →
-  // the two lines stack full-width. Rules never ride a component.
-  let ft;
-  if(d.cond&&lead) ft='<div class="bt-foot btF2"><span class="ac">'+lead+'</span><span class="bt-2col"><span class="bt-cond">'+d.cond+'</span><span class="bt-etext">'+txt+'</span></span></div>';
-  else if(d.cond)  ft='<div class="bt-foot btFC"><span class="bt-cond">'+d.cond+'</span><span class="bt-eff">'+txt+'</span></div>';
-  else             ft='<div class="bt-foot"><span class="bt-eff'+(lead?' bt-act':'')+'">'+(lead?'<span class="ac">'+lead+'</span><span class="bt-etext">'+txt+'</span>':txt)+'</span></div>';
-  // the title prints BARE (no lucide crest); a staple tile carries its kontor CREST art left of the title
-  return '<div class="btile btW" style="--c:'+foot+'">'
-  +artLayer(d.art||('building-'+d.k+'.png'))
-  +'<div class="bt-top">'+(d.staple?'<span class="bt-crest">'+LU('kontor-'+d.staple)+'</span>':'')
-    +'<span class="bt-nm'+(d.nm.length>18?' long':'')+'">'+d.nm+'</span>'+msChip+'</div>'
-  +ft
-  +'</div>';}
-// ---- THE PRIVATE BUILDINGS — the wharf engine: a hand of 4 double-sided tiles per house,
-// four designs (tier 1 one face, tier 2 the FLIP); a tile stands on ANY VACANT slot and
-// fires ON VISIT — when its owner works the station that slot flanks; no die; PRINTED ★ (2 / 4).
-// The kit prints 4 designs × 4 house-ringed copies = 16 tiles, 2.5×1.32in.
-const VBIG=h=>'<span class="ac">'+h+'</span>';
-const VSEP=s=>'<span class="vsep">'+s+'</span>';
-const PRIVATES=[
-  {k:'A', station:'Market',    t1:{nm:'Granary',            ic:'wheat',         pts:2, art:'building-granary.png',   own:cost(1,0)+VSEP(':')+VBIG(LU('flask-conical')), txt:'Brew'},
-                               t2:{nm:'Kaufhaus',           ic:'store',         pts:4, art:'private-kaufhaus.png',  own:cost(1,0)+VSEP(':')+VBIG(LU('flask-conical'))+VSEP('·')+VBIG(LU('truck')), txt:'Brew · Cart 2'}},
-  {k:'B', station:'Brewhouse', t1:{nm:'Scriptorium',        ic:'scroll-text',   pts:2, art:'building-scriveners.png',own:VBIG(LU('scroll-text')), txt:'recipes: no fee'},
-                               t2:{nm:'Brewers’ Guildhall', ic:'flask-conical', pts:4, art:'private-guildhall.png',    own:VBIG(LU('scroll-text'))+VSEP('·')+VBIG(LU('flask-conical')), txt:'every recipe'}},
-  {k:'C', station:'Harbor',    t1:{nm:'Counting House',     ic:'goods-1',       pts:2, art:'venture-counting-l1.png',own:VBIG(LU('die-plus1')), txt:'a die at sea +1'},
-                               t2:{nm:'Shipping Office',    ic:'post',          pts:4, art:'private-shipping.png',  own:VBIG(LU('die-plus1'))+VSEP('·')+VBIG(LU('post')), txt:'a die at sea +1 · Post'}},
-  {k:'D', station:'Cellar',    t1:{nm:'Cold Store',         ic:'snowflake',     pts:2, art:'private-coldstore.png',     own:VBIG(LU('age-2'))},
-                               t2:{nm:'Lagering Cellar',    ic:'snowflake',     pts:4, art:'venture-die-l2.png',     own:VBIG(LU('age-2'))+VSEP('·')+VBIG(LU('die-plus1')), txt:'a Ready cask +1, cap Q+1'}},
-];
-function privateTile(d,tier,col){const f=tier===2?d.t2:d.t1;
-  const ring=col?';box-shadow:inset 0 0 0 .055in '+col:'';
-  const tcol='<span class="bt-tcol"><span class="bt-nm'+(f.nm.length>18?' long':'')+'">'+f.nm+'</span><span class="bt-trig">On visit</span></span>';
-  return '<div class="btile btW" style="--c:'+(col||PRIV_FOOT)+ring+'">'
-  +artLayer(f.art||('venture-'+({A:'brew',B:'brew',C:'points',D:'age'})[d.k]+'-l'+tier+'.png'))
-  +'<div class="bt-top vt-top">'+tcol
-    +'<span class="bt-ms" title="tier '+tier+' — '+(tier===2?'the Flip of tier 1':'from the hand')+'">T'+tier+'</span>'
-    +'<span class="bt-cost">'+cost(tier===2?3:2,0)+'</span></div>'
-  +'<div class="bt-foot vt2"><span class="vt-own" title="the line — fires when its owner works this station">'+(f.own||'')
-    +(f.txt?'<span class="vt-txt">'+f.txt+'</span>':'')+'</span>'
-    +'<span class="vt-pub vt-pts" title="the printed points — scored at the end while the tile stands">'+LU('star-'+f.pts,'starmark')+'</span></div>'
-  +'</div>';}
-// ---- THE KONTOR BUILDING TILES — each house's set of three, each usable once; placed in a
-// Kontor's slot and marked with a supply die (the delivery modifier); the line fires on each
-// delivery of its owner there. 1.32×1.32in, house-ringed.
-const KBUILDINGS=[
-  {k:'warehouse',  nm:'Warehouse',  ic:'warehouse',  line:VBIG(LU('compass'))+' count +1', txt:'a Ship bound here'},
-  {k:'kontorhaus', nm:'Kontorhaus', ic:'kontorhaus', line:VBIG(LU('hops'))+' +1', txt:'the dividend again on your delivery'},
-  {k:'guildhouse', nm:'Guildhouse', ic:'landmark',   line:VBIG(LU('die-plus1')), txt:'a die at sea +1 on your delivery'},
-];
-function kontorBuildingTile(d,col){const ring=col?';box-shadow:inset 0 0 0 .055in '+col:'';
-  return '<div class="btile btW kbt" style="--c:'+(col||PRIV_FOOT)+ring+';width:1.32in;height:1.32in">'
-  +artLayer(({warehouse:'venture-warehouse-l1.png',kontorhaus:'kontor-tile-kontorhaus.png',guildhouse:'kontor-tile-guildhouse.png'})[d.k])
-  +'<div class="bt-top"><span class="bt-nm'+(d.nm.length>10?' long':'')+'">'+d.nm+'</span></div>'
-  +'<div class="bt-foot btFC"><span class="bt-cond">'+d.txt+'</span><span class="bt-eff">'+d.line+'</span></div>'
-  +'<div class="kb-seat" title="the die seat — a supply die stands here at the slot’s printed face: the delivery modifier; +1 on any delivery here; its pips score at the end">'+LU('dices')+'</div>'
-  +'</div>';}
-// ---- the KONTOR CHIT — one per far Kontor; the first cask loaded onto a wild Ship sets it on the hull
-function kontorChit(k){return '<div class="kchit" style="--c:'+(KONTOR_C[k]||'#6f6253')+'" title="the Kontor chit — names a wild Ship\u2019s Kontor">'+LU('kontor-'+k)+'<span>'+k.charAt(0).toUpperCase()+k.slice(1)+'</span></div>';}
-
-// SPECIALIST tile — a 2×2in square: full-bleed OBJECT art (improve-<slug>.jpg) + scrim, the name and the effect on a
-// PURPLE foot; the card bg is the foot's purple so any html2canvas foot-edge hairline is purple-on-purple.
-const IMP_FOOT='#4a3a6e';   // the Specialist foot — purple
-function improveTile(d){const k=d.slug||slug(d.nm);const sh=SHELVES[d.shelf||0];
-  return '<div class="icard" style="--c:'+IMP_FOOT+'">'
-  +artLayer('improve-'+k+'.jpg')   // .jpg not .png — a flat-colour-field object shot compresses ~8x smaller as JPEG at no visible quality loss
-  +'<div class="ic-top"><span class="ic-shelf" title="the hall’s '+sh.nm+' shelf — a cask whose die reads '+sh.floor+'+ presents here">'+LU('dice-'+sh.floor)+'<b>'+sh.floor+'+</b><span>'+sh.nm+'</span></span></div>'
-  +'<div class="ic-foot"><span class="ic-nm">'+d.nm+'</span><span class="ic-act">'+d.act+'</span></div>'
-  +'</div>';}   // the shelf pill sits top-right (the deck sorts by it); the title at the FOOT, above the action; no fee pill — specialists are earned, never bought
-// the CASK TILE faces (act = the drawn cask bonus {ai,act}).
-// ---- the background ART slot ----
-// ART_ON=false paints a faint hatch instead of the image. Filenames: casks → art/cask-<beer>.png;
-// ships → art/ship-<hull>.png (cog/hulk). Prompts: art/PROMPTS.md.
+// ART_ON=false paints a faint hatch instead of the image. Prompts: art/PROMPTS.md.
 const ART_ON=true, ART_DIR='art/';
-// art rides an <img> (object-fit:cover) rather than a CSS background — html2canvas rasterizes an <img> at its
-// NATIVE source resolution (sharp PNG export), whereas a background-image is upscaled from the element's CSS size.
+// art rides an <img> (object-fit:cover) rather than a CSS background, so a PNG export rasterizes it sharp
 function artLayer(file){return ART_ON
   ? '<div class="artbg scrim"><img class="artbg-img" src="'+ART_DIR+file+'" alt=""></div>'
   : '<div class="artbg ph" data-art="'+ART_DIR+file+'"></div>';}
-// the CASK TILE (2.4×1in): the aging side (vessels) and the wharf side (slots and berths), which prints the die seat.
-function caskCardFront(d,act){   // the AGING side: Q·name (+special) · the maturation track · brew cost + the action preview
-  let c=cost(d.g,d.h);if(d.alt)c+='<span style="opacity:.85">/</span>'+cost(d.alt[0],d.alt[1]);
-  let track='<div class="ct-step start">'+LU('flask-conical')+'</div>';
-  for(let i=1;i<d.ready;i++)track+='<div class="ct-step">'+i+'</div>';
-  track+='<div class="ct-step rdy">'+LU('undo-2')+'</div>';   // Ready → flip the tile to its wharf side
-  return '<div class="ctile ctA" style="--c:'+d.c+'">'
-    +'<div class="ct-art"><img src="'+ART_DIR+'cask-'+d.nm.toLowerCase()+'.png" alt=""></div>'
-    +'<div class="ct-hd"><span class="ct-q">'+LU('quality-'+d.q)+'</span><span class="ct-nm">'+d.nm+'</span>'
-      +'<span class="ct-cost">'+c+'</span></div>'
-    +(d.tag?'<span class="ct-perk">'+d.tag.split('<br>').join(' ')+'</span>':'')
-    +'<div class="ct-bot">'+track+'</div>'
-    +'<div class="ct-act2" title="the load bonus — fires as the cask boards a Ship"><span class="ac">'+LU(act.ai)+'</span><span class="t">'+act.act+'</span></div>'
+const nmCls=nm=>'bt-nm'+(nm.length>18?' long':'');
+const stars=n=>'<span class="vt-pub vt-pts" title="printed points">'+LU('star-'+n,'starmark')+'</span>';
+
+// a BASIC BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone,
+// B joins its owner's cellar line. The foot is the trade line's colour; the crest names the line.
+function buildingTile(k,side,ring){const t=F.TILES[k],L=TILE_LOOK[k],A=side!=='B';
+  return '<div class="btile btW" style="--c:'+lineC(t.line)+(ring?';box-shadow:inset 0 0 0 .055in '+ring:'')+'">'+artLayer(L.art)
+  +'<div class="bt-top vt-top"><span class="bt-crest">'+LU('kontor-'+t.line)+'</span>'
+    +'<span class="bt-tcol"><span class="'+nmCls(t.nm)+'">'+t.nm+'</span><span class="bt-trig">'+(A?'Wharf':'Cellar line')+'</span></span>'
+    +(A?'<span class="bt-cost">'+cost(F.DIALS.wharfCost[0],F.DIALS.wharfCost[1])+'</span>':'')+'</div>'
+  +'<div class="bt-foot vt2"><span class="vt-own"><span class="ac">'+LU(A?L.A:L.B)+'</span><span class="vt-txt">'+(A?t.A:t.B)+'</span></span>'
+    +stars(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div></div>';}
+// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet, the power, the points
+const PREST_FOOT='#4a3a6e';
+function prestigeTile(k,ring){const t=F.PRESTIGE[k],L=PRESTIGE_LOOK[k];
+  return '<div class="btile btW" style="--c:'+PREST_FOOT+(ring?';box-shadow:inset 0 0 0 .055in '+ring:'')+'">'+artLayer(L.art)
+  +'<div class="bt-top vt-top"><span class="bt-crest">'+LU('crown')+'</span>'
+    +'<span class="bt-tcol"><span class="'+nmCls(t.nm)+'">'+t.nm+'</span><span class="bt-trig bt-goal">'+t.need+'</span></span></div>'
+  +'<div class="bt-foot vt2"><span class="vt-own"><span class="ac">'+LU(L.ic)+'</span><span class="vt-txt">'+t.power+'</span></span>'
+    +stars(F.DIALS.prestigePts)+'</div></div>';}
+// the starting building, printed on the player board: Age 2, the first step of every cellar line
+function ageTile(){return '<div class="btile btW agetile" style="--c:#2f3f2a">'+artLayer('scene-cellar.png')
+  +'<div class="bt-top"><span class="bt-nm">Age '+F.DIALS.startAge+'</span></div>'
+  +'<div class="ag-ic">'+LU('age-2')+'</div></div>';}
+// the GOOD printed on a wharf slot; a building raised there covers it
+function goodSeat(good){const g=good==='grain';
+  return '<div class="gseat">'+LU(g?'grain':'hops')+'<span class="gs-t"><b>'+(g?F.DIALS.grainSlot:F.DIALS.hopsSlot)+'</b>'
+    +(g?'':'<span class="gs-c">'+LU('sailboat')+' = '+LU('wheat','g')+'</span>')+'</span></div>';}
+
+// the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age it can reach,
+// the trick sits at the foot
+function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
+  return '<div class="ctile ctB" style="--c:'+L.c+'">'
+    +'<div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
+    +'<div class="ct-seat" data-die-seat title="set your die to this face when you brew">'+LU('dice-'+B.start)+'</div>'
+    +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2" title="ages up to '+B.max+'">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
+      +(B.tk?'<span class="ct-act2"><span class="ac">'+LU(L.ai)+'</span><span class="t">'+B.tk+'</span></span>':'')+'</div>'
   +'</div>';}
-function caskCardBack(d,act){const start=Math.max(1,d.q-(d.ready||0));
-  // the WHARF side: the START die FACE
-  // prints IN the seat (set your die to it at brew), the numbered quality mark rides beside the
-  // name (READY), and the load bonus sits at the FOOT. The start/ready text line is cut.
-  return '<div class="ctile ctB" style="--c:'+d.c+'">'
-    +'<div class="ct-art"><img src="'+ART_DIR+'cask-'+d.nm.toLowerCase()+'.png" alt=""></div>'
-    +'<div class="ct-seat" data-die-seat title="set your quality die to this face at brew — aging turns it up to '+d.q+' (Ready); at delivery it parks at the Kontor">'+LU('dice-'+start)+'</div>'
-    +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2" title="Ready at quality '+d.q+'">'+LU('quality-'+d.q)+'</span><span class="ct-nm2">'+d.nm+'</span></div>'
-      +'<span class="ct-act2"><span class="ac">'+LU(act.ai)+'</span><span class="t">'+act.act+'</span></span></div>'
-  +'</div>';}
-// the SHIP TILE — the port's wharf art (wharf-<dest>.png) under a kontor-colour wash; the identity head
-// (hull · fee · the Kontor or the wild seat) then one full-width 1in berth per cap; a cask tile seats on a berth.
-const ST_HOP='<span class="st-hop" title="the dividend — 1 hop as a cask boards">+1'+LU('hops')+'</span>';   // every berth prints it
-const SHIP_H=hull=>3;   // EVERY hull prints the SAME 2.5×3in tile (the Hulk footprint); the TOP berth is the trigger — covering it with the last cask IS the sail; below the berths the port art shows
-function shipCard(hull,destNm){const cap=HULL[hull].cap;const d=SHIP_DEST[destNm]||SHIP_DEST.Wild;
-  const fee=HULL[hull].fee;
-  let rows='<div class="st-trig">'
-    +'<div class="st-toprow"><span class="st-k">'+(d.wild?'<span class="st-chit" title="the chit seat — the first cask loaded names this Ship\'s Kontor and sets its chit here">'+LU('landmark')+' Wild</span>':destNm)+'</span>'
-      +'<span class="st-meta">'+(fee?'<span class="st-cost">'+cost(fee,0)+'</span>':'')+'</span></div>'
-    +'<div class="st-seat st-tseat" title="the trigger berth — the last cask loads here and the ship sails at once"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'+ST_HOP+'</div>'
-  +'</div>';
-  for(let i=cap-1;i>=1;i--)rows+='<div class="st-berth"><div class="st-seat"><span class="st-num">'+i+'</span><span class="st-ghost">'+LU(QI)+'</span>'+ST_HOP+'</div></div>';
+// a RECIPE CARD (1.85×2.55in): the step and the trick on top; the foot (the edge that shows when tucked) is the brew cost
+function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
+  return '<div class="card" style="--cc:'+L.c+'">'+artLayer('cask-'+b+'.png')
+  +'<div class="c-costpanel"><span class="clab">'+STEP_NM[B.step]+'</span>'+(B.tk?'<span class="ctrick">'+LU(L.ai)+'<span>'+B.tk+'</span></span>':'')+'</div>'
+  +'<div class="c-strip">'
+    +'<div class="c-row"><span class="c-rung">'+LU('quality-'+B.max)+'</span><span class="c-nm">'+B.nm+'</span></div>'
+    +'<div class="c-row"><span class="c-lbl">brew</span><span class="c-cost">'+cost(B.g,B.h)+'</span><span class="c-lbl">at</span><span class="c-start">'+LU('dice-'+B.start)+'</span></div>'
+  +'</div></div>';}
+
+// the SHIP TILE (2.5×3in): the port painting under the line's colour, the cargo it brings top right,
+// one 1in berth a cask; the top berth is the last to fill, and filling it sails the Ship
+const SHIP_H=()=>3;
+function shipTile(d){const c=lineC(d.line),cap=d.b;
+  const cg=d.ch?'':'<span class="st-cost">+'+cost(d.g,d.h)+'</span>';
+  let rows='<div class="st-trig"><div class="st-toprow"><span class="st-k">'+(d.line?LU('kontor-'+d.line)+' '+F.LINES[d.line].nm:LU('kontor')+' Any line')+'</span>'
+      +'<span class="st-meta">'+(d.ch?'<span class="st-cost">Charter</span>':cg)+'</span></div>'
+    +'<div class="st-seat st-tseat" title="the last berth: fill it and the Ship sails at once; its owner keeps the Ship and wins a building"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
+      +'<span class="st-hop">+'+LU('building-2')+' '+F.DIALS.fillPts+'★</span></div></div>';
+  for(let i=cap-1;i>=1;i--)rows+='<div class="st-berth"><div class="st-seat"><span class="st-num">'+i+'</span><span class="st-ghost">'+LU(QI)+'</span></div></div>';
   rows+='<div class="st-hold"></div>';
-  return '<div class="stile" style="--c:'+d.kc+';height:'+SHIP_H(hull)+'in">'
-    +artLayer(d.wild?'ship-back.png':('wharf-'+destNm.toLowerCase()+'.png'))+'<div class="st-wash"></div>'
-    +rows
-  +'</div>';}
-// the SHIP card rear — one shared graphic for every ship (a Hanseatic cog at sea); ships are single-faced/neutral
-// img-based art (not a CSS background) so the PNG export bakes it sharp — a CSS background gets upscaled from the
-// element's CSS size by html2canvas (blurry). No scrim: the ship-at-sea graphic carries no text overlay.
-function shipBack(hull){return '<div class="stile ship-back" style="background:#33445a;height:'+SHIP_H(hull||'cog')+'in">'
-  +'<div class="artbg"><img class="artbg-img" src="'+ART_DIR+'ship-back.png" alt=""></div></div>';}
+  return '<div class="stile" style="--c:'+c+';height:'+SHIP_H()+'in">'+artLayer(d.line&&!d.ch?LINE_LOOK[d.line].art:'ship-back.png')+'<div class="st-wash"></div>'+rows+'</div>';}
+// a Ship's back: the line and nothing else
+function shipBack(l){return '<div class="stile ship-back" style="--c:'+(l?lineC(l):'#33445a')+';height:'+SHIP_H()+'in">'
+  +'<div class="artbg"><img class="artbg-img" src="'+ART_DIR+'ship-back.png" alt=""></div>'
+  +(l?'<div class="st-wash"></div><div class="st-trig"><div class="st-toprow"><span class="st-k">'+LU('kontor-'+l)+' '+F.LINES[l].nm+'</span></div></div>':'')+'</div>';}
 function tok(d){const art={wheat:'grain',sprout:'hops'}[d.ic];   // the big .7in goods tokens carry the grain/hops art
   return '<div class="tok" style="--c:'+d.c+'">'+(art?'<img class="ai" src="art/icons/'+art+'.png" alt="">':LU(d.ic))+'</div>';}
 function disc(c,ic){return '<div class="disc" style="--c:'+c+'">'+LU(ic||'circle')+'</div>';}
-
 function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?'<span>'+d.nm+'</span>':'')+'</div>';}
+// a LINE TOKEN: whoever leads the line holds it
+function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'★</span></div>';}
+// a FEAST TILE: the points for serving a Jopenbier at 6
+function feastTile(n){return '<div class="ptdisc"><span class="pt-ic">'+LU('crown')+'</span><span class="pt-nm">Feast</span><b class="ft-n">'+n+'★</b></div>';}
+// the PILOT pawn
+function pilotTok(){return '<span class="pilotpawn">'+LU('waves')+'</span>';}
 
-
-// ---- PLAYER BOARD: the physical 9.7×3.85in board, ONE
-// generator for the print sheet AND the live app. Zones: crest+name · the ★ SCORE seat ·
-// the SUPPLY ledge (dice/grain/hops tally seats) · VESSEL 1-3 wells (2.4×1in — the cask
-// tile sits IN the well at true size) · the printed FLIGHT ladder (beers DELIVERED: 3/4/5 →
-// 3/6/10★) · the three SPECIALIST seats (2×2in), one per shelf of the hall · the personal
-// supply well. `live` (app only): {score,dice,grain,hops,v:[html×3],seats:[html×3],flight,supply}.
-const PBRD_W=9.7, PBRD_H=3.85;   // the board's native size, inches
+// ---- PLAYER BOARD: 9.7×3.85in, ONE generator for the print sheet AND the live app. The top row: name, score,
+// dice, grain and hops. The middle row: three cellar spaces (2.4×1in, a beer tile sits in each) and the spare dice.
+// The bottom row is the cellar line, left to right: Age 2, printed, then the three home sites with their costs.
+const PBRD_W=9.7, PBRD_H=3.85;
 function playerBoard(d,live){const L=live||{};
   const seatBox=(v)=>v!=null?'<b class="pbrd-num">'+v+'</b>':'<span class="pbrd-box"></span>';   // live: a bare number · print: the empty well stays
-  const vsl=(i)=>'<div class="pbrd-slot pbrd-vsl">'
-    +'<span class="sn">Vessel '+i+'</span>'
+  const vsl=(i)=>'<div class="pbrd-slot pbrd-vsl"><span class="sn">Cellar space '+i+'</span>'
     +((L.v&&L.v[i-1])||'<span class="si">'+LU('beer')+LU('dices')+'</span>')+'</div>';
-  const ssl=(i)=>'<div class="pbrd-slot pbrd-seat">'
-    +'<span class="sn">'+SHELVES[i-1].nm+' seat '+LU('dice-'+SHELVES[i-1].floor)+'</span>'
-    +((L.seats&&L.seats[i-1])||'<span class="si">'+LU('wrench')+'</span>')+'</div>';
-  const FL=[1,2,3,4,5],FP={1:0,2:0,3:3,4:6,5:10};
-  const flight='<div class="pbrd-flight"><div class="fl-t">'+LU('layers')+' The Flight — the recipe cards <b>on your right</b></div>'
-    +'<div class="fl-row">'+FL.map(n=>'<span class="fl-cell'+(L.flight!=null&&L.flight>=n?' on':'')+'"><b>'+n+'</b><span>'+FP[n]+'★</span></span>').join('')+'</div></div>';
+  const site=(i)=>{const c=F.DIALS.siteCost[i];
+    return '<div class="pbrd-slot pbrd-site'+(L.next===i?' next':'')+'"><span class="sn">Home site '+(i+1)+' <span class="sc">'+cost(c[0],c[1])+'</span></span>'
+    +((L.sites&&L.sites[i])||'<span class="si">'+LU('building-2')+'</span>')+'</div>';};
+  const arr='<span class="pbrd-arr">▸</span>';
   return '<div class="pbrd" style="--pc:'+(d.c||'#7c2128')+'">'
     +'<div class="pbrd-id">'
       +'<span class="pbrd-crest">'+LU('beer')+'</span>'
       +'<span class="pbrd-name">'+d.nm+'</span>'
       +'<span class="pbrd-score" title="the score">'+LU('star')+seatBox(L.score)+'</span>'
-      +'<span class="pbrd-supply"><span class="pbrd-sup" title="the personal supply \u2014 dice unspent">'+LU('dices')+seatBox(L.dice)+'</span>'
+      +'<span class="pbrd-supply"><span class="pbrd-sup" title="offices still to open">'+LU('kontorhaus')+seatBox(L.offices)+'</span>'
+        +'<span class="pbrd-sup" title="dice free to brew with">'+LU('dices')+seatBox(L.dice)+'</span>'
         +'<span class="pbrd-sup pbg" title="grain">'+LU('wheat')+seatBox(L.grain)+'</span>'
-        +'<span class="pbrd-sup pbh" title="hops">'+LU('sprout')+seatBox(L.hops)+'</span>'
-        +'<span class="pbrd-note">start Gruit+Hopped \u00b7 12 dice: 10 in the supply, 1 on the Gruit, 1 the starter post \u00b7 goods max 8 each</span></span>'
+        +'<span class="pbrd-sup pbh" title="hops">'+LU('sprout')+seatBox(L.hops)+'</span></span>'
     +'</div>'
-    +'<div class="pbrd-row">'+vsl(1)+vsl(2)+vsl(3)+flight+'</div>'
-    +'<div class="pbrd-row">'+ssl(1)+ssl(2)+ssl(3)
-      +'<div class="pbrd-supwell"><span class="sn">'+LU('dices')+' the personal supply \u2014 10 dice</span>'+(L.supply||'<span class="si">'+LU('dices')+LU('dices')+LU('dices')+'</span>')+'</div>'
-    +'</div>'
-  +'</div>';}
-
-function recipeCard(r){return '<div class="card" style="--cc:'+r.cc+'">'
-  +artLayer('cask-'+r.nm.toLowerCase()+'.png')
-  +'<div class="c-costpanel">'+(r.start
-    ? '<span class="clab">starting recipe</span>'
-    : '<span class="clab">fee</span><span class="cbig">'+(((r.buy||{}).g||(r.buy||{}).h)?cost(r.buy.g,r.buy.h):'free')+'</span>')+'</div>'
-  +'<div class="c-strip">'
-    +'<div class="c-row"><span class="c-rung">'+LU('quality-'+r.L)+'</span><span class="c-nm">'+r.nm+'</span></div>'
-    +'<div class="c-row"><span class="c-lbl">brew</span><span class="c-cost">'+cost(r.g,r.h)+'</span></div>'
-  +'</div>'
-  +'</div>';}
-
-// ---- THE POST TILES — a 1.1in disc per segment, printing ONE bonus action. Four dealt face up
-// at setup, one per segment; whoever stands a post there takes its action, once.
-const POST_TILES=[
-  {k:'source', ic:'grain',          nm:'Gain 2 grain', n:2},
-  {k:'hops',   ic:'sprout',         nm:'Gain 2 hops',  n:1},
-  {k:'age',    ic:'age-2',          nm:'Age 2',        n:1},
-  {k:'brew',   ic:'flask-conical',  nm:'Brew',         n:1},
-  {k:'recipe', ic:'scroll-text',    nm:'Gain 1 recipe',n:1},
-  {k:'load',   ic:'package-plus',   nm:'Load 1',       n:1},
-  {k:'cart',   ic:'truck',          nm:'Cart 1',       n:1},
-];
-function postTile(d){return '<div class="ptdisc"><span class="pt-ic">'+LU(d.ic)+'</span><span class="pt-nm">'+d.nm+'</span></div>';}
-
-// ---- THE CONTRACTS — 1.85×2.55in, single-faced: what · where · the ★. Two face up a player at
-// setup; a matching cask of theirs turns one face down as it lands.
-const CONTRACTS=[
-  {k:'c1', what:'Gruit',   ic:'beer', where:'the yard',          wic:'truck',    pts:3},
-  {k:'c2', what:'Hopped',  ic:'beer', where:'London',            wic:'kontor-london', pts:4},
-  {k:'c3', what:'Hopped',  ic:'beer', where:'the hall',          wic:'crown',    pts:4},
-  {k:'c4', what:'Broyhan', ic:'beer', where:'Bergen',            wic:'kontor-bergen', pts:5},
-  {k:'c5', what:'Keut',    ic:'beer', where:'any far Kontor',    wic:'landmark', pts:5},
-  {k:'c6', what:'Mumme',   ic:'beer', where:'Novgorod',          wic:'kontor-novgorod', pts:9},
-  {k:'c7', what:'Bock',    ic:'beer', where:'any far Kontor',    wic:'landmark', pts:9},
-  {k:'c8', what:'Q2+',     ic:'quality-2', where:'London',       wic:'kontor-london', pts:4},
-  {k:'c9', what:'Q3+',     ic:'quality-3', where:'Bergen',       wic:'kontor-bergen', pts:5},
-  {k:'c10',what:'Q4+',     ic:'quality-4', where:'Novgorod',     wic:'kontor-novgorod', pts:8},
-  {k:'c11',what:'Q2+',     ic:'quality-2', where:'the hall',     wic:'crown',    pts:4},
-  {k:'c12',what:'Q3+',     ic:'quality-3', where:'the hall',     wic:'crown',    pts:6},
-  {k:'c13',what:'Q4+',     ic:'quality-4', where:'any far Kontor',wic:'landmark',pts:7},
-  {k:'c14',what:'a cask',  ic:'beer', where:'two different far Kontore', wic:'landmark', pts:6},
-  {k:'c15',what:'a cask',  ic:'beer', where:'all three far Kontore',     wic:'landmark', pts:10},
-  {k:'c16',what:'a cask',  ic:'beer', where:'one by sea and one by road',wic:'sailboat', pts:5},
-];
-function contractCard(c){return '<div class="card ctrcard" style="--cc:#6b4a2a">'
-  +artLayer('kontor-bruges.png')
-  +'<div class="c-costpanel"><span class="clab">fulfilled</span><span class="cbig">'+LU('star-'+(c.pts>6?6:c.pts),'starmark')+'<b>'+c.pts+'</b></span></div>'
-  +'<div class="c-strip">'
-    +'<div class="c-row"><span class="c-rung">'+LU(c.ic)+'</span><span class="c-nm">'+c.what+'</span></div>'
-    +'<div class="c-row"><span class="c-lbl">to</span><span class="c-cost">'+LU(c.wic)+' '+c.where+'</span></div>'
-  +'</div>'
+    +'<div class="pbrd-row">'+vsl(1)+vsl(2)+vsl(3)
+      +'<div class="pbrd-supwell"><span class="sn">'+LU('dices')+' Your '+F.DIALS.dice+' dice</span>'+(L.supply||'<span class="si">'+LU('dices')+LU('dices')+LU('dices')+'</span>')+'</div></div>'
+    +'<div class="pbrd-row pbrd-line"><div class="pbrd-slot pbrd-age"><span class="sn">Cellar line '+arr+'</span>'+ageTile()+'</div>'+site(0)+site(1)+site(2)+'</div>'
   +'</div>';}
 
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -764,7 +583,33 @@ var HC_CSS4=''
 +'.kchit img.ai,.kchit .ic{width:.42in;height:.42in;margin-bottom:-.03in}.kchit span{font-variant:small-caps;font-weight:bold;font-size:.09in}'
 +'.stile .st-hop{position:absolute;right:.05in;bottom:.05in;display:inline-flex;align-items:center;gap:.01in;height:.2in;padding:0 .04in;border-radius:.04in;background:rgba(0,0,0,.5);font-size:.12in;font-weight:900}'
 +'.stile .st-hop img.ai,.stile .st-hop .ic{width:.15in;height:.15in}';
-if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5;
+var HC_CSS6=''
+/* the building tile's second line, the goal of a prestige building, the start face on a recipe */
++'.btile .bt-crest{margin-right:0}.btile .bt-goal{font-size:.115in;font-variant:normal;font-style:italic}'
++'.btile .vt-own .ac{flex:0 0 auto}.btile .bt-top .bt-cost{margin:0;align-self:flex-start}'
++'.card .c-costpanel .ctrick{display:inline-flex;align-items:center;gap:.04in;font-size:.115in;font-weight:600;line-height:1.1;max-width:1.4in;text-align:left}'
++'.card .c-costpanel .ctrick img.ai{width:.34in;height:.34in;flex:0 0 auto}'
++'.card .c-strip .c-start img.ai{width:.2in;height:.2in}'
+/* the good printed on a wharf slot: the dashed seat every empty place on the board wears */
++'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;border:2px dashed rgba(255,255,255,.72);border-radius:.09in;background:rgba(20,14,8,.34);color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85)}'
++'.gseat>img.ai{width:.86in;height:.86in;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}'
++'.gseat .gs-t{display:flex;flex-direction:column;align-items:center;line-height:1}.gseat .gs-t b{font-size:.5in}'
++'.gseat .gs-c{display:inline-flex;align-items:center;gap:.03in;font-size:.15in;font-weight:bold;margin-top:.04in}'
++'.gseat .gs-c img.ai{width:.24in;height:.24in}.gseat .gs-c .ic{width:.19in;height:.19in;color:#ffe08a}'
+/* the cellar line on the player board */
++'.pbrd-line{flex:1 1 auto;min-height:0}'
++'.pbrd-site{flex:1 1 0;min-width:0;border-style:dashed}.pbrd-site .sn{display:flex;align-items:center;justify-content:center;gap:.05in;font-size:.1in}'
++'.pbrd-site .sc{display:inline-flex;gap:.05in;font-size:.15in;font-weight:bold;opacity:1}.pbrd-site .sc .gc{display:inline-flex;align-items:center;gap:.015in}'
++'.pbrd-site .sc .g{color:#9c7414}.pbrd-site .sc .h{color:#5d7d34}.pbrd-site .sc .ic{width:.17in;height:.17in}'
++'.pbrd-site .sn{opacity:1;color:var(--ink2,#5b4a37)}.pbrd-site.next{border-style:solid;background:rgba(255,255,255,.62)}'
++'.pbrd-age{flex:0 0 1.42in}.pbrd-age .sn{font-size:.1in}.pbrd-age .btile{width:1.3in;height:1.32in}'
++'.agetile .ag-ic{position:absolute;left:0;right:0;top:.34in;display:flex;justify-content:center;z-index:2}.agetile .ag-ic img.ai{width:.86in;height:.86in;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}'
++'.pbrd-supply{gap:.16in}'
+/* the feast tile and the pilot */
++'.ptdisc .ft-n{font-size:.24in;line-height:1;color:#ffd76a}'
++'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
++'.pilotpawn img.ai{width:26px;height:26px}';
+if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
-window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,CASK_POOL,poolFor,CASKS,HULL,SHIP_DISPLAY,SHIP_DEST,SHIP_DECK,BTGT,BUILDINGS,PRIVATES,privateTile,KBUILDINGS,kontorBuildingTile,kontorChit,SHELVES,IMPROVE,GOODS,STARTERS,RECIPES,caskCardFront,caskCardBack,shipCard,shipBack,buildingCard,improveTile,tok,disc,wtok,recipeCard,POST_TILES,postTile,CONTRACTS,contractCard,playerBoard,PBRD_W,PBRD_H,KONTOR_C};
+window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,ageTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,feastTile,pilotTok,playerBoard,PBRD_W,PBRD_H};
 })();

@@ -1,0 +1,67 @@
+# v9.0: the decisions to review
+
+*Every choice made to finish a playable v9.0, so you can keep it, change it or strike it. Nothing here was hidden in the build: each line says where to change it. **You decided** lists what came from you, so it is clear what is not up for guessing.*
+
+## You decided
+
+- Brew only brews. The Cellar sits opposite and only runs your cellar line, which starts with Age 2.
+- Grain and hops pay for buildings as well as beer. Buildings score. There are basic and prestige ones.
+- The number of docked Ships sets the hop price.
+- Only a full Ship opens offices. Beer on a Ship that leaves part full gives a minor benefit.
+- Sailed Ships end the game. Leading a line gives a power and 3★. Each line has its own first town.
+- A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn.
+- You leaned toward: line value set by buildings on the Wharf, a first office as a recipe choice, less brewing, two-sided tiles, a timer for Ships, cargo, and the climb to Jopenbier.
+
+## Look at these first: I am least sure of them
+
+| # | Decision | Why | The other way | Where |
+|---|---|---|---|---|
+| 1 | One visit to Brew may brew 2 of the same beer | You asked for less brewing, and it was the only change that cut the trips | One beer a visit. **There is a switch on the setup screen**, so you can feel both | `brewTwo` |
+| 2 | A Wharf building pays 3★ at once, a home one 1★ | When home paid more, almost nobody built on the Wharf and lines stayed worthless | 1, 2, 3★ by home site | `wharfPts`, `homePts` |
+| 3 | The key to a far city is your prestige building | It is the hard-won one | Any building at home | `targets` in `engine.js` |
+| 4 | An office scores 1★ even with no building on its line | At nothing, players held back their beer and games ran a third longer | 0★ until someone builds | `officePts` |
+| 5 | A part-full Ship pays 2 grain a cask; the beer is gone | Minor, as you asked | A small benefit printed on each Ship | `failGrain` |
+
+## Rules I settled so the game is complete
+
+| # | Decision | Why |
+|---|---|---|
+| 6 | You pick the recipe as you load, and it waits under the cask | Picking it when the Ship sails would be a decision on a rival's turn |
+| 7 | Copies of each recipe: one fewer than the players, at least 2. If there is none to take, gain 2 grain | With 2 copies and 5 players someone could be shut out of town beers for good |
+| 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
+| 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
+| 10 | The feast is a Build action | Actions sit only on spaces and buildings |
+| 11 | The action always comes before the slot | One order to learn, and you can dock a Ship and load it in the same turn |
+| 12 | Using the Cellar moves the pilot: 1 step, or 2 with 2 players | Brewing or docking sent far more Ships off early |
+| 13 | A Ship docked on the pilot's own slot waits a full lap | So docking there is never pointless |
+| 14 | Ships to end the game 7 / 10 / 13 / 16, port 2 / 3 / 3 / 4, no 3-berth Ships with 2 players | From the pacing tests |
+| 15 | Starting buildings are dealt before the line stacks are made | With 5 players the leftovers were too few |
+| 16 | Six Ships a line, each line with its own mix of cargo | 24 Ships of four kinds do not divide evenly |
+| 17 | Buildings may cover every printed good | It cannot lock: cargo still pays and the pilot always frees the port |
+| 18 | No limit on goods buildings at home | The old limit existed because the line ran every time you brewed |
+| 19 | If two players reach 3 offices on one Ship, more offices leads, then the cask loaded first | A tie break that is visible on the Ship |
+| 20 | A free Gruit needs a free die and a free cellar space | Otherwise there is nothing to put it on |
+
+## Designs that are mine, all placeholders
+
+- The twelve basic buildings, the five prestige buildings, the ten beers' costs and tricks, and the four line powers.
+
+## Decisions in the app and the kit
+
+| # | Decision | Why |
+|---|---|---|
+| 21 | The old game is frozen at `archive/v8/` and still plays | You asked for it to be archived. The setup screen links to it |
+| 22 | Online tables stay on v8.2 for now | The online bridge drives the old engine's insides. An old table link opens the archived game |
+| 23 | Four AI players: Apprentice, Trader, Guildmaster, Cellarmaster. The last two are MCTS | Four clear steps are easier to choose between than five |
+| 24 | The MCTS players never peek at the Ship deck or the stacks | Same information as you |
+| 25 | Undo goes back to the start of your turn | |
+| 26 | Send to Studio works, but the score categories are new | v9 scores different things, so averages do not mix with v8.2 |
+| 27 | The Riga crest and its painting are stand-ins | Riga is new. The briefs are in `art/PROMPTS.md` |
+| 28 | The fifth player's colour is violet, the same as the Riga line | It is the fifth colour the game already had. One of the two should change |
+| 29 | The score ring and the Market & Stores board left the kit | Points come from pieces you can see, so nothing needs a running score |
+| 30 | The rulebook says "space" where the old one said "station" | It is the word you use |
+| 31 | The rulebook calls it about 15 turns each, 60 to 90 minutes | The turns are measured on computer players. The minutes are a guess |
+
+## What the computer players show
+
+*Clues, not verdicts: they do not play like people.* The figures are in `DESIGN.md` §10.

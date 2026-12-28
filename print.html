@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="art/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merchant Brewer of the Hanse — Print &amp; Play · v8.2 “The Simple Core”</title>
+<title>Merchant Brewer of the Hanse — Print &amp; Play</title>
 <style>
   :root{--ink:#2b2018;--ink2:#5b4a37;--parch:#f3e9d2;--parch2:#e9dcc0;--line:#333;--gold:#b8860b;
     --sea:#274b5c;--green:#4a6b3a;--red:#7c2128;--violet:#5b3a8e;--vp:#b8860b;}
@@ -140,6 +140,7 @@
   .aid.a3 .step{gap:.06in;margin-bottom:.05in}
   .aid.a3 .step .sn{width:.19in;height:.19in;font-size:.105in}
   .aid.a3 .ln{margin-bottom:.045in}
+  .aid .ln.ip{display:flex;gap:.05in;align-items:center}
   .aid.a3 .dstrip{gap:.015in;margin-bottom:.05in}
   .aid.a3 .dch b{font-size:.105in}
   .aid.a3 .dch .ds{font-size:.1in}
@@ -456,6 +457,16 @@
   .exp-thumb{box-shadow:0 2px 8px rgba(0,0,0,.25);overflow:hidden;background:#cdbfa0;border-radius:3px}
   .exp-dl{cursor:pointer;border:none;border-radius:5px;padding:4px 12px;background:var(--sea);color:#fff;font-family:inherit;font-size:.78rem}
   .exp-fn{font-size:.6rem;color:var(--ink2);font-family:ui-monospace,Menlo,monospace;text-align:center;word-break:break-all;line-height:1.2}
+  /* ====================== THE TRADE MAP and the printed goods ====================== */
+  .sb .tfield{flex:1;border:2px dashed rgba(39,75,92,.4);border-radius:.07in;background:rgba(255,255,255,.35)}
+  .sb .seg-h .ages{display:inline-flex;gap:.05in}.sb .seg-h .ages img.ai{width:.36in;height:.36in;margin:-.06in 0}
+  .sb .cityrow{display:flex;gap:.1in;padding:.07in .1in 0;flex:1}.sb .cityrow .tfield{border-color:var(--kc)}
+  .sb .tokseat{width:.75in;height:.75in;border:2px dashed var(--kc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.2in;color:var(--kc);flex:0 0 auto}
+  .sb .tokseat img.ai{width:.32in;height:.32in}.sb .cpow{padding:.03in .12in .07in;font-size:.12in;font-weight:bold;text-align:center}
+  .shtrack{position:absolute;display:flex;border:2.5px solid var(--gold);border-radius:.08in;overflow:hidden;background:rgba(243,233,210,.96)}
+  .shc{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid rgba(0,0,0,.18);font-weight:900;font-size:.24in;line-height:1;color:var(--ink2)}
+  .shc.end{background:rgba(184,134,11,.3);color:var(--red)}.shc i{display:inline-flex;align-items:center;gap:.02in;font-style:normal;font-size:.13in;margin-top:.03in}.shc i .ic{width:.13in;height:.13in}
+  .wslot.wgood{position:relative}.wturn{position:absolute;left:50%;top:50%;width:2.5in;height:1.32in;display:flex;align-items:center;justify-content:center}
 </style>
 <style id="dynpage"></style>
 </head>
@@ -463,12 +474,12 @@
 
 
 <div class="bar no-print" id="bar">
-  <h1>Merchant Brewer of the Hanse<span class="bsub">Print &amp; Play · v8.2 “The Simple Core”</span></h1>
+  <h1>Merchant Brewer of the Hanse<span class="bsub">Print &amp; Play</span></h1>
   <span id="hnav"><!-- the shared site nav (nav.js) — one roster for all four pages --></span>
   <select id="vsel" class="bsel" onchange="setView(this.value)" title="View">
     <option value="all">All sheets</option>
     <option value="boards">Boards</option>
-    <option value="tiles">Cask &amp; ship tiles (plotter)</option>
+    <option value="tiles">Beer &amp; Ship tiles (plotter)</option>
     <option value="bits">Building tiles &amp; tokens (plotter)</option>
     <option value="cards">Recipe cards / player aids</option>
     <option value="png">PNG Export</option>
@@ -476,31 +487,26 @@
   </select>
   <span class="seg"><button id="bfull" class="on" onclick="setMode('full')">Full</button><button id="bproof" onclick="setMode('proof')">Proof</button></span>
   <span class="seg"><button id="lart" class="on" onclick="setLayer('art')">Art</button><button id="lcut" onclick="setLayer('cut')">Cut</button><button id="lboth" onclick="setLayer('both')">Both</button></span>
-  <span class="seg"><button id="bovl" onclick="setOverlay()" title="Ghost sample components into the Market &amp; Stores board's slots (50% opacity, true size)">Overlay</button></span>
 </div>
 <div id="out"></div>
 
 <script src="vendor/lucide.min.js"></script>
 <script src="nav.js"></script>
+<script src="rules-data.js"></script>
 <script src="components.js"></script>
 <script src="vendor/html2canvas.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
 <script>
 //==================================================================
-// DATA — mirrors play.html (the canonical engine) & COMPONENTS.md
+// DATA — rules-data.js holds every number; components.js draws every face
 //==================================================================
-// The CARD COMPONENT LIBRARY (components.js) is the single source of the printed card faces —
-// data + generators + card CSS, shared with play.html (the app mirrors the kit).
-const {LU,LUX,cost,ART_ON,QI,VP,DIE,slug,artLayer,ART_DIR,CASK_POOL,poolFor,CASKS,HULL,SHIP_DISPLAY,SHIP_DEST,SHIP_DECK,BTGT,BUILDINGS,SHELVES,IMPROVE,GOODS,STARTERS,RECIPES,caskCardFront,caskCardBack,shipCard,shipBack,buildingCard,improveTile,tok,disc,wtok,recipeCard,playerBoard,PBRD_W,PBRD_H}=HC;   // the shared card library
-const {PRIVATES,privateTile,KBUILDINGS,kontorBuildingTile,kontorChit,KONTOR_C}=HC;   // the v8 faces
-const {POST_TILES,postTile,CONTRACTS,contractCard}=HC;   // the v8.2 faces: the post tiles and the contracts
-
-const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'}];
-// v8 Kontore — the sea board prints every panel (SEA_K below); the far three by key.
-const FAR_K=['london','bergen','novgorod'];
-const HALL_DEAL={A:3,B:4};   // ⚙ specialists dealt per shelf — side A (2p) · side B (3–4p)
-const MAX_ROUND=24;                  // round ceiling ⚙ — the v8 backstop (the DICE are the one clock)
-const PRES_DICS=12;                  // QUALITY DICE per colour ⚙ — 10 in the personal supply + the starter post + the warm Gruit's die; the same dice are casks, posts and Kontor building markers; the first EMPTY supply sets the final round
+const {LU,LUX,cost,ART_ON,slug,artLayer,ART_DIR,GOODS,STEP_NM,SHIP_H,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,lineToken,feastTile,pilotTok,lineC,playerBoard,PBRD_W,PBRD_H}=HC;   // the shared card library
+const {DIALS,LINES,TOWNS,AGES,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,LN,BN}=MBD;
+const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'},{nm:'Violet',c:'#5b3a8e'}];
+const NP=[2,3,4,5];
+const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8,charterTok:4};   // copies of each
+const LEARNED=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
+const slash=o=>NP.map(n=>o[n]).join(' / ');
 
 //==================================================================
 // GEOMETRY — one coordinate system (inches) drives the HTML layout,
@@ -513,26 +519,15 @@ const PG={w:11,h:8.5,y0:0.75,yMax:7.92};   // FULL letter paper (landscape); con
 // LARGE-FORMAT (22″-wide) plotter sheets — each TRIMMED to its own content height so we don't run blank media.
 // (render() emits a named @page + .lgNN rule per distinct height — see lgClass / the dynpage stylesheet.)
 const WHARF_GEO ={w:22,h:10.0,y0:0.45,yMax:9.7};   // the Wharf cross (8.84 native + bleed) on its own trimmed sheet
-const SEA_GEO   ={w:22,h:11.4,y0:0.45,yMax:11.1};   // the sea board (12.6×10.7 native) — side B front, side A back
+const SEA_GEO   ={w:22,h:9.4,y0:0.35,yMax:9.1};   // the trade map
 const TOK_GEO   ={w:22,h:6.0,  y0:0.45,yMax:5.75};   // the TOKENS sheet — goods + discs/cubes/markers, single-sided cut circles
-const SUPPLY_GEO={w:22,h:14.0, y0:0.45,yMax:13.7};   // the Market & Stores board's own sheet
-// The Market & Stores board is DESIGNED to its components: every display slot is cut to its family's native
-// size; the decks align in a stockroom column on the right; the score track wraps the edge as a 50-cell ring
-// (the mover is the .5in disc, which needs a ≥.6in cell).
-const SUPPLY_NW=17.45, SUPPLY_NH=13.2;   // Market & Stores native size — the displays column (the Ships and the hall's three shelves) + the CASKS & RECIPES column (two 2.4in piles abreast set the right column at 4.92in)
-const SUPPLY_MAIN_W=9.7;                 // the left (displays) column's width; the destinations column takes the rest
-const SCORE_CELLS=50;     // one lap = 0–49 (the start corner reads 0/50); a lap marker flips to 50–99 (winner ceilings ~90 in strong play)
-const SCORE_RING_T=0.8;   // ring thickness (native) → prints 0.64″ — a comfortable seat for the 0.5″ disc
 const REGS=[[0.15,0.15],[10.25,0.15],[0.15,7.75],[10.25,7.75]];  // registration-mark centres (letter; large sheets compute from geo)
 // NATIVE component sizes (in) — the design size each piece renders at; packRun scales the FOOTPRINT by SCALE and
 // the render wrapper scales the CONTENT to match.
-const SIZE={caskc:[2.4,1],shipc:[2.5,3],shiph:[2.5,3],bld:[2.5,1.32],imp:[2,2],tok:[0.95,0.95],disc:[0.65,0.65],wtok:[1,1],card:[1.85,2.55]};   // native footprints: EVERY hull cuts the SAME 2.5×3 tile (the hold below the berths is art) TILES 2.4×1 · buildings/Ventures/demands 2.5×1.32 · ALL-BERTH carrier ships
-const CUTR={tok:0.35,disc:0.25,wtok:0.4};
-SIZE.kbt=[1.32,1.32];SIZE.chit=[0.95,0.95];CUTR.chit=0.375;   // v8 — the Kontor building tiles · the Kontor chits (cut circles inside the bleed disc)
+const SIZE={caskc:[2.4,1],shipc:[2.5,3],bld:[2.5,1.32],tok:[0.95,0.95],chit:[0.95,0.95],pd:[1.2,1.2],card:[1.85,2.55]};
+const CUTR={tok:0.35,chit:0.375,pd:0.55};   // round pieces: the cut radius
 
 let MODE='full', VIEW='all', LAYER='art';
-let OVERLAY=false;   // proofing aid: ghost sample components (50% opacity, native size) into the Market & Stores board's slots
-function setOverlay(){OVERLAY=!OVERLAY;const b=document.getElementById('bovl');if(b)b.classList.toggle('on',OVERLAY);render();}
 const cnt=n=>MODE==='proof'?1:n;
 function setMode(m){MODE=m;document.getElementById('bproof').classList.toggle('on',m==='proof');document.getElementById('bfull').classList.toggle('on',m==='full');render();}
 function setView(v){VIEW=v;const sel=document.getElementById('vsel');if(sel&&sel.value!==v)sel.value=v;render();}
@@ -545,112 +540,69 @@ function setLayer(l){LAYER=l;['art','cut','both'].forEach(x=>document.getElement
 // MIRRORED order, so a short-edge flip registers every front with its back even when the printer drifts.
 const AID_CHIP=(ic,nm,sub)=>'<span class="dch">'+LU(ic)+'<b>'+nm+'</b>'+(sub?'<span class="ds">'+sub+'</span>':'')+'</span>';
 const AID_ARR='<span class="darr">\u2192</span>';
-const AID_K=(ic,nm,min,prize,maj)=>'<tr><td class="kn">'+LU(ic)+nm+'</td><td>'+min+'</td><td>'+prize+'</td><td class="km">'+maj+'</td></tr>';
-const AID_K3=(ic,nm,prize,maj)=>'<tr><td class="kn">'+LU(ic)+nm+'</td><td>'+prize+'</td><td class="km">'+maj+'</td></tr>';
-const AID_ROW=(ic,nm,desc,cls)=>'<div class="lr"><span class="lic">'+LU(ic,cls||'ic')+'</span><span class="lx"><b>'+nm+'</b> \u2014 '+desc+'</span></div>';
 function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="ahd"><span class="abi">'+LU(ic)+'</span>'
   +'<div class="at">'+title+'</div><div class="as">Merchant Brewer of the Hanse</div></div>'
   +body+'</div>';}
 function aid3Panels(){
   // ONE COMPLETE AID PER PANEL: three identical aids — two cuts → three double-sided player aids.
-  // FRONT = the whole play face; BACK = End & Score + the icon legend (two columns). Fit-gated per panel.
-  const G=LU('wheat','gi'), H=LU('sprout','hi');
+  const G=LU('wheat','gi'), H=LU('sprout','hi'), c=(g,h)=>(g?g+G:'')+(h?' '+h+H:'');
+  const st=(n,t)=>'<div class="step"><span class="sn">'+n+'</span><span class="sx">'+t+'</span></div>', ln=t=>'<div class="ln">'+t+'</div>',ip=(i,t)=>'<div class="ln ip">'+i+'<span>'+t+'</span></div>';
+  const S=DIALS.siteCost,W=DIALS.wharfCost;
   const front=aid3('front','beer','Player Aid',
-     '<h5>'+LU('list-ordered')+'Your Turn — move · work the station</h5>'
-    +'<div class="step"><span class="sn">1</span><span class="sx"><b>Move</b> to an adjacent station (turn 1: anywhere) — never the diagonal</span></div>'
-    +'<div class="step"><span class="sn">2</span><span class="sx">Work it — its <b>printed action</b> (the Market prints two)</span></div>'
-    +'<div class="step"><span class="sn">3</span><span class="sx">+ each flanking slot: <b>Load 1</b> at a docked Ship · <b>Cart</b> at the <b>Bruges Road</b> · <b>your own private building</b> fires — any order, all optional except the Harbor’s <b>must</b></span></div>'
-    +'<h5>'+LU('store')+'The Stations — one action each</h5>'
-    +'<div class="ln">'+LU('store')+' <b>Market</b>: Gain 2 grain · <b>Build</b> — a '+LU('post')+' post · a '+LU('kontorhaus')+' Kontor building · a private tile (2'+G+') · the Flip (3'+G+')   '+LU('flask-conical')+' <b>Brewhouse</b>: Brew (Q2+ searches the stack)</div>'
-    +'<div class="ln">'+LU('ship')+' <b>Harbor</b>: <b>Commission</b> (a must · Cog free · Hulk 1'+G+') → the maiden load   '+LU('age-3')+' <b>Cellar</b>: Age 3, split freely   '+LU('truck')+' <b>The Bruges Road</b>: the slot where you <b>Cart</b></div>'
-    +'<h5>'+LU('dices')+'The Die</h5>'
-    +'<div class="dstrip">'
-      +AID_CHIP('flask-conical','Brew','start')+AID_ARR
-      +AID_CHIP('hourglass','Age','+1/step')+AID_ARR
-      +AID_CHIP('check','Ready','')+AID_ARR
-      +AID_CHIP('quality-2','Board','≤ count')+AID_ARR
-      +AID_CHIP('sail','Sail','full')+AID_ARR
-      +AID_CHIP('landmark','Deliver','2 dice')
-    +'</div>'
-    +'<div class="ln">· Load: the die meets the <b>Kontor’s floor</b> (London 2 · Bergen 3 · Novgorod 4) as it boards · Q <b>≤ your count</b> · the lane <b>open</b> · Gruit never boards</div>'
-    +'<h5>'+LU('post')+'The Sea — the quality count</h5>'
-    +'<div class="ln">· <b>Post</b>: a supply die at 1 on the lowest segment of the lane you do not hold · <b>+1 each Ship through</b></div>'
-    +'<div class="ln">· <b>Kontor building</b>: your tile + a die at the slot’s printed face (Novgorod 2) where <b>your posts run the whole lane</b> · +1 on <b>any</b> delivery there · your deliveries score <b>die + this die</b></div>'
-    +'<div class="ln"><span class="em">Count your dice at sea</span> = the quality you may deliver anywhere · every die at sea scores its pips at the end</div>'
-    +'<h5>'+LU('landmark')+'The Kontore — die floors 2 · 3 · 4</h5>'
-    +'<table class="kt"><tr><th>Kontor</th><th>Prize / cask</th><th>Pair</th></tr>'
-    +AID_K3('kontor-london','London','one Build, the fee waived','5/2')
-    +AID_K3('kontor-bergen','Bergen','Cart 1 — a cask to Bruges','5/2')
-    +AID_K3('kontor-novgorod','Novgorod','a die at sea +1','7/3')
-    +AID_K3('kontor-bruges','Bruges · cart','the yard’s zone prize · the hall: a Specialist','4/2 hall')
-    +'</table>'
-    +'<div class="ln">'+LU('truck')+' <b>the yard</b>: Best a recipe free <i>or</i> 2 grain · Good a recipe at fee <i>or</i> 1 grain · OK 1 grain · '+LU('crown')+' <b>the hall</b>: a cask whose die reads <b>2+ · 3+ · 4+</b> takes a Journeyman · Master · Alderman Specialist into that seat; the die stands on the shelf — pips at the end</div>'
-    +'<div class="dontf"><b>Don’t forget:</b> ① a <b>wild</b> Ship — the first cask loaded names its Kontor ② the <b>tide</b> takes the slot’s Public Work ③ a cask <b>bonus fires as it boards or is carted, and 1 hop comes ashore</b> ④ the cart needs your count too: Q ≤ your dice at sea</div>');
-  const back=aid3('back','book-open','End, Score &amp; Icons',
-     '<h5>'+LU('timer')+'End &amp; Score</h5>'
-    +'<div class="ln"><b>The first empty personal supply</b> sets the final round — finish it. Round '+MAX_ROUND+' backstops. Nothing sails at the end.</div>'
-    +'<div class="ln">· In play: <b>deliveries</b> — cask die + your building die · the Chronicler’s and Guildmaster’s ★</div>'
-    +'<div class="ln">· At the end: <b>pips</b> — every die of yours at sea, on a hall shelf, and aboard a docked Ship · <b>private buildings</b> 2★ / 4★ printed · <b>majorities</b> — each pair by parked dice (Bruges by hall places; none there = no share; ties split) · <b>the Flight</b> — the recipe cards on your right, 3/4/5 → 3/6/10★ · the Alderman shelf’s end cards</div>'
-    +'<div class="ln">· Tiebreak: the quality count, then goods.</div>'
-    +'<div class="leg leg2">'
-    +'<h5>'+LU('dices')+'The Die</h5>'
-    +AID_ROW('check','Ready','the die reaches its quality')
-    +AID_ROW('die-q','Minimum','the die meets the Kontor’s floor: 2 · 3 · 4')
-    +AID_ROW('map-pin','Parked','a delivered die — the field, the majority')
-    +'<h5>'+LU('post')+'The Sea</h5>'
-    +AID_ROW('post','Post','your die on a segment · +1 per Ship through')
-    +AID_ROW('kontorhaus','Kontor building','your tile + die at the slot’s face (1 · 1 · 2) · +1 per delivery there')
-    +AID_ROW('die-plus1','+1 a die','a boarding cask at a Kiln or Bonded Store (cap Q+1) · a die of yours at sea (cap 6)')
-    +AID_ROW('crown','The hall','a carted cask’s die 2+ · 3+ · 4+ → a Specialist from that shelf; the die stands there')
-    +'<h5>'+LU('beer')+'Tiles</h5>'
-    +AID_ROW('quality-3','Cask','a brewed beer + its quality')
-    +AID_ROW('sailboat','Ship','Cog 2 free · Hulk 3 1G · wild — full = it sails')
-    +AID_ROW('building-2','Public Work','passive, free — sails away with its Ship')
-    +AID_ROW('hammer','Private building','yours alone · any vacant slot · on visit · tier 1 2★ · tier 2 4★')
-    +AID_ROW('kontorhaus','Kontor building','Warehouse count +1 there · Kontorhaus the dividend again · Guildhouse a die at sea +1')
-    +AID_ROW('wrench','Specialist','earned at the hall — one seat per shelf: 2+ · 3+ · 4+')
-    +AID_ROW('contract','Contract','two face up: what → where, for its ★ the moment a matching cask of yours lands')
-    +AID_ROW('post','Post tile','one a segment — standing a post there pays its printed action, once')
-    +AID_ROW('scroll-text','Recipe','permission to brew — its fee, in grain')
-    +AID_ROW('hops','Hops','earned: 1 per cask you board or cart · the Kontorhaus · the Gain 2 hops bonus')
-    +'<h5>'+LU('package-plus')+'The 8 Cask Bonuses</h5>'
-    +AID_ROW('grain','Gain 2 grain','grain, never hops')
-    +AID_ROW('age-2','Age 2','two aging steps')
-    +AID_ROW('package-plus','Load 1','any eligible Ship')
-    +AID_ROW('flask-conical','Brew','a full brew, at its cost')
-    +AID_ROW('scroll-text','Gain 1 recipe','at its fee')
-    +AID_ROW('hops','Gain 2 hops','two hops')
-    +AID_ROW('hammer','Build','any build you are eligible for')
-    +AID_ROW('post','Post','a die on the next segment of any lane')
-    +'<h5>'+LU('star')+'Scoring Marks</h5>'
-    +AID_ROW('trophy','Majority','the pair, by parked dice')
-    +AID_ROW('layers','The Flight','the recipe cards on your right')
-    +AID_ROW('timer','The Clock','the first empty supply')
-    +'</div>');
+     '<h5>'+LU('list-ordered')+'Your turn</h5>'
+    +st(1,'<b>Move</b> to another space')+st(2,'Do its <b>action</b>, or skip it')+st(3,'Use <b>one</b> of its two <b>slots</b>, or none')
+    +'<h5>'+LU('anchor')+'The four spaces</h5>'
+    +ip(LU('flask-conical'),'<b>Brew</b>: 1 beer, or 2 of the same')
+    +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship')
+    +ip(LU('hammer'),'<b>Build</b>: 1 building, or a feast')
+    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then the pilot steps ('+slash(DIALS.pilotSteps)+' for 2 / 3 / 4 / 5 players)')
+    +'<h5>'+LU('building-2')+'A slot gives one of these</h5>'
+    +ln('· the <b>good</b> printed there: '+DIALS.grainSlot+G+', or '+DIALS.hopsSlot+H+' at the hop price')
+    +ln('· the <b>building</b> there: its wharf side, whoever raised it')
+    +ln('· a <b>load</b>: 1 cask onto the Ship docked there')
+    +ln('<span class="em">Hop price</span> = Ships docked now, at least 1, at most 3'+G)
+    +'<h5>'+LU('sailboat')+'A cask’s way</h5>'
+    +'<div class="dstrip">'+AID_CHIP('flask-conical','Brew','')+AID_ARR+AID_CHIP('hourglass','Age','')+AID_ARR+AID_CHIP('package-plus','Load','pick the office')+AID_ARR+AID_CHIP('sail','Sail','full')+AID_ARR+AID_CHIP('kontorhaus','Office','opens')+'</div>'
+    +ln('· An office may go to a town where you have one, or the next town along')
+    +ln('· <b>First office in a town</b>: take a recipe as you load')
+    +ln('· <b>Fill the last berth</b>: keep the Ship ('+DIALS.fillPts+'★), win a building. House beer looks at 1, town at 2, strong at 3')
+    +ln('· <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
+    +'<h5>'+LU('hammer')+'Building</h5>'
+    +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s offices +1★ each')
+    +ip(LU('beer'),'<b>Home</b> '+S.map(x=>c(x[0],x[1])).join(' · ')+': '+DIALS.homePts+'★, runs at the Cellar')
+    +ip(LU('crown'),'<b>Prestige</b>, at your next home site’s cost: meet its goal. '+DIALS.prestigePts+'★, a power, the key to a far city')
+    +'<div class="dontf"><b>Don’t forget:</b> the action comes first, then the slot. No two the same on the wharf, or in one home.</div>');
+  const back=aid3('back','book-open','Lines and Score',
+     '<h5>'+LU('kontorhaus')+'The trade lines</h5>'
+    +'<table class="kt"><tr><th>Line</th><th>Lead it ('+DIALS.leadAt+' offices first)</th></tr>'
+    +LN.map(l=>'<tr><td class="kn">'+LU('kontor-'+l)+LINES[l].nm+'</td><td>'+LINES[l].power+'</td></tr>').join('')+'</table>'
+    +ln('Age for your 1st, 2nd, 3rd office: near '+AGES.near.join(' ')+' · middle '+AGES.middle.join(' ')+' · far city '+AGES.far[0]+', one each, counts as '+DIALS.farCounts)
+    +'<h5>'+LU('beer')+'The beers</h5>'
+    +'<table class="kt"><tr><th>Beer</th><th>Cost</th><th>Age</th><th>Trick</th></tr>'
+    +BN.map(b=>{const B=BEERS[b];return '<tr><td class="kn">'+B.nm+'</td><td>'+c(B.g,B.h)+'</td><td>'+B.start+'–'+B.max+'</td><td>'+(B.tk||'')+'</td></tr>';}).join('')+'</table>'
+    +ln('Broyhan’s trick fires as you brew it; the others as you load. Strong beers need a town beer brewed first, Jopenbier a strong one')
+    +'<h5>'+LU('star')+'End and score</h5>'
+    +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> (2 / 3 / 4 / 5 players): finish the round')
+    +ln('<b>Line value</b> = buildings of that line on the wharf')
+    +ln('Office '+DIALS.officePts+'★ + line value · far city '+DIALS.farPts+'★ + twice that')
+    +ln('Line token '+DIALS.leadPts+'★ · wharf building '+DIALS.wharfPts+'★ · home '+DIALS.homePts+'★ · prestige '+DIALS.prestigePts+'★ · Ship filled '+DIALS.fillPts+'★ · feast '+DIALS.feast.join(', ')+'★')
+    +ln('Tie: more offices, then more grain and hops'));
   return {front:[front,front,front],back:[back,back,back]};   // identical panels — any duplex flip registers
 }
-function pboard(p){return playerBoard({nm:p.nm,c:p.c});}   // the board is a SHARED component (components.js playerBoard) — the score seat · the vessels · the seats · the Flight · the supply well; the app seats live pieces in the same wells
+function pboard(p){return playerBoard({nm:p.nm,c:p.c});}   // the board is a SHARED component; the app seats live pieces in the same wells
 
-// ---- MAIN BOARD — the Wharf (the stations + 8-slot cross; the clocks & score ring live on Market & Stores) ----
-// Board-design principle: the board carries shapes & icons only — every slot prints at the SAME
-// native size as the component it seats (2.5in cask/ship cards in 2.5in grid cells; both ride the
-// one global SCALE) — the verbose station reference lives in the side column.
-// the station cell: its painted scene (art/scene-<key>.png) + the title + the action's
-// illustrated icon over a dark foot gradient, with the one-line caption of what happens there.
+// ---- THE WHARF — the four spaces and the eight slots on a cross-shaped board ----
+// every slot prints at the size of the building that will cover it; a Ship docks beside it, off the board's edge
 const STN_GRAD='<svg class="stn-grad" preserveAspectRatio="none" viewBox="0 0 1 1" aria-hidden="true">'
   +'<defs><linearGradient id="stngrad" x1="0" y1="1" x2="0" y2="0">'
   +'<stop offset="0" stop-color="#14100b" stop-opacity=".74"/><stop offset=".5" stop-color="#14100b" stop-opacity=".4"/>'
   +'<stop offset="1" stop-color="#14100b" stop-opacity="0"/></linearGradient></defs>'
   +'<rect width="1" height="1" fill="url(#stngrad)"/></svg>';   // one shared id — every cell uses the identical ramp
-function station(L,nm,scene,acts,sub,badge){
-  // the station face: the P/A pair top-left (PRIMARY big, ALT smaller), the name bottom-left;
-  // a badge top-right where the face carries a second fact (the Cellar's dividend)
-  return '<div class="stn '+L+'" style="grid-area:'+({A:'2/2',B:'2/3',C:'3/2',D:'3/3'})[L]+'">'
-  +'<img class="stn-scene" src="art/scene-'+scene+'.png" alt="">'+STN_GRAD
-  +'<span class="stn-pa">'+LU(acts[0])+LU(acts[1],'stn-alt-i')+'</span>'
-  +(badge?'<span class="stn-badge">'+badge+'</span>':'')
-  +'<div class="stn-nm">'+nm+'</div></div>';}   // the menu text stays retired — the P/A icons say it
+function space(k,L,at,ic){
+  return '<div class="stn '+L+'" style="grid-area:'+at+'">'
+  +'<img class="stn-scene" src="art/'+({brew:'scene-brewhouse.png',harbor:'scene-harbor.png',build:'building-workshop.png',cellar:'scene-cellar.png'})[k]+'" alt="">'+STN_GRAD
+  +'<span class="stn-pa">'+LU(ic)+'</span><div class="stn-nm">'+SPACE_NM[k]+'</div></div>';}
 // the WHARF is a CROSS board on its own (the cut follows the plus). 4×4 grid:
 // empty corners · 8 perimeter slots · the 4 stations in the centre 2×2.
 // a rounded-corner PLUS outline (objectBoundingBox 0–1) — used both as the cross board's clip-path and,
@@ -693,152 +645,41 @@ const CROSS_ART=(function(){const Wd=WHARF_W+2*CROSS_BLEED, halfArm=(CROSS_B-CRO
   return {a:(Wd/2-halfArm)/Wd, b:(Wd/2+halfArm)/Wd,
     r:{conv:(CROSS_R*WHARF_W+CROSS_BLEED)/Wd, conc:Math.max(.0005,(CROSS_R*WHARF_W-CROSS_BLEED)/Wd)}};})();
 function wharfCross(){
-  const slot='<div class="wslot">'+LU('building-2')+'</div>';   // the printed slot is the BUILDING footprint only — a docked Ship sits BESIDE the slot, hanging off the board's edge (never casks)
+  // clockwise from the top left; each good reads from its own edge of the board
+  const at=['1/2','1/3','2/4','3/4','4/3','4/2','3/1','2/1'],turn=[0,0,90,90,0,0,-90,-90];
+  const slot=(s,i)=>'<div class="wslot wgood" style="grid-area:'+at[i]+'"><div class="wturn" style="transform:translate(-50%,-50%) rotate('+turn[i]+'deg)">'+goodSeat(s.good)+'</div></div>';
   const clip='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="crossclip" clipPathUnits="objectBoundingBox"><path d="'+roundedPlusPath(CROSS_ART.a,CROSS_ART.b,CROSS_ART.r).d+'"/></clipPath></defs></svg>';
-  const wharf='<div class="wharf">'
-    +'<div></div>'+slot+slot+'<div></div>'
-    +slot
-    +station('A','Market','market',['grain','hammer'],'Gain 2 grain · Build')
-    +station('B','Brewhouse','brewhouse',['flask-conical'],'Brew')
-    +slot+slot
-    +station('C','Harbor','harbor',['ship'],'Commission — a must','+1'+LU('hops'))
-    +station('D','Cellar','cellar',['age-3'],'Age 3')
-    +slot
-    +'<div></div>'+slot+slot+'<div></div>'
-    +'</div>';
-  // padding grows by the bleed so the inner grid stays centered/put while the element (and its clipped art) extends outward
+  const wharf='<div class="wharf">'+SLOTS.map(slot).join('')
+    +space('brew','A','2/2','flask-conical')+space('harbor','C','2/3','ship')
+    +space('build','B','3/2','hammer')+space('cellar','D','3/3','age-2')+'</div>';
+  // padding grows by the bleed so the inner grid stays put while the clipped art extends outward
   return clip+'<div class="mboard cross" style="padding:'+(CROSS_PAD+CROSS_BLEED).toFixed(3)+'in">'+wharf+'</div>';
 }
-// the SCORE RING — one clockwise lap of 50 cells with a FIXED, elegant walk: 15 spaces along
-// the top and bottom, 10 down each side, so every CORNER delivers on a multiple of 5 — 0/50 (top-left, the
-// start), 15 (top-right), 25 (bottom-right), 40 (bottom-left) — and every 5th cell carries the alternate
-// band (count by fives). Passing 49 flips the disc's lap marker (+50 — the second lap).
-function scoreRingCells(NW,NH,T){
-  const uw=NW-2*T, uh=NH-2*T;
-  const nTop=14, nSide=9;                       // runs between the corner squares: 14+corner=15 · 9+corner=10
-  const wT=uw/nTop, hS=uh/nSide;
-  const cells=[];let i=0;
-  const C=(x,y)=>cells.push({i:i++,x,y,w:T,h:T,corner:true});
-  C(0,0);                                                                                   // 0 / 50 · START
-  for(let c=0;c<nTop;c++)cells.push({i:i++,x:T+c*wT,y:0,w:wT,h:T});                         // top: 1–14
-  C(NW-T,0);                                                                                // 15 · top-right
-  for(let c=0;c<nSide;c++)cells.push({i:i++,x:NW-T,y:T+c*hS,w:T,h:hS});                     // right: 16–24
-  C(NW-T,NH-T);                                                                             // 25 · bottom-right
-  for(let c=0;c<nTop;c++)cells.push({i:i++,x:NW-T-wT*(c+1),y:NH-T,w:wT,h:T});               // bottom: 26–39
-  C(0,NH-T);                                                                                // 40 · bottom-left
-  for(let c=0;c<nSide;c++)cells.push({i:i++,x:0,y:NH-T-hS*(c+1),w:T,h:hS});                 // left: 41–49
-  return cells;
-}
-function scoreRingHtml(NW,NH,T){
-  const cells=scoreRingCells(NW,NH,T);
-  const box=c=>{const cls=(c.i===0?' start':(c.i%5===0?' five':''));
-    return '<div class="ringcell'+cls+'" style="left:'+c.x.toFixed(3)+'in;top:'+c.y.toFixed(3)+'in;width:'+c.w.toFixed(3)+'in;height:'+c.h.toFixed(3)+'in">'
-      +(c.i===0?LU('flag')+'<span class="lap">0 / 50</span>':c.i)+'</div>';};
-  return '<div class="score-ring">'+cells.map(box).join('')+'</div>';
-}
-// the MARKET & STORES board — the town's market hall, designed to its components: the display shelves at
-// their families' native footprints; the score ring on the rim; the OVERLAY toggle ghosts a sample
-// component into every slot to proof the fit.
-// ---- THE SEA BOARD — Hamburg, the cart road, the four segments (E1 shared), the three far Kontor
-// panels and the Bruges panel, over the chart (art/seamap.png). Side A (2p) / side B (3–4p):
-// seats per segment 2/4 · building slots 1/2 · the yard zones · the hall's three shelves, 3/4 places each.
-// Every home for a die prints here: post seats per colour · building slots (the 1.32in tile) ·
-// the field · the yard track · the shelves' places. Data and seats only.
-const SEA_NW=12.6, SEA_NH=10.7;
-const SEA_SEG={
-  w1:{nm:'the Wadden Coast',code:'W1',x:1.35,y:.35,w:3.05,h:1.95},
-  w2:{nm:'the Dover Strait',code:'W2',x:4.55,y:.35,w:3.05,h:1.95},
-  e1:{nm:'the Skagerrak',  code:'E1',x:1.35,y:3.0, w:3.05,h:1.95},
-  e2:{nm:'the Sound',      code:'E2',x:4.55,y:4.3, w:3.05,h:1.95},
-};
-const SEA_K=[
-  {k:'london',  nm:'London',  kc:'#b8860b', tint:'#f7efda', branch:'W1 · W2', min:2, start:1, x:7.95,y:.35, w:4.35,h:3.15, prize:{ic:'hammer',t:'one Build, the fee waived'}, pair:[5,2]},
-  {k:'bergen',  nm:'Bergen',  kc:'#4a6b3a', tint:'#ecf1e8', branch:'E1',      min:3, start:1, x:7.95,y:3.7, w:4.35,h:3.15, prize:{ic:'truck',t:'Cart 1 — a cask to Bruges'}, pair:[5,2]},
-  {k:'novgorod',nm:'Novgorod',kc:'#7c2128', tint:'#f6e9ea', branch:'E1 · E2', min:4, start:2, x:7.95,y:7.05,w:4.35,h:3.3,  prize:{ic:'die-plus1',t:'a die at sea +1'},     pair:[7,3]},
-];
-const SEA_BR={x:.3,y:7.15,w:7.45,h:3.2};
-const SEA_HB={x:.3,y:.35,w:.85,h:6.6};
+
+// ---- THE TRADE MAP — four lines out of Hamburg, the office spaces, the line tokens' seats, the Ship track ----
+const SEA_NW=12.6, SEA_NH=8.7, ROW_H=1.72, ROW_P=1.82;
 const pos=o=>'left:'+o.x+'in;top:'+o.y+'in;width:'+o.w+'in;height:'+o.h+'in';
-function seaSeg(s,seats){
-  const cols=PLAYERS.slice(0,seats).map(pl=>'<span class="seat" style="--pc:'+pl.c+'" title="'+pl.nm+'’s post seat"></span>').join('');
-  return '<div class="seg" style="'+pos(s)+'"><div class="seg-h">'+LU('post')+'<b>'+s.nm+'</b><span class="code">'+s.code+'</span></div>'
-    +'<div class="seats">'+cols+'</div>'
-    +'<div class="seg-l">'+LU('sail')+LU('die-plus1','dlift')+'<span>each Ship through</span></div></div>';}
-function seaKontor(d,slots){
-  let sl='';for(let i=0;i<slots;i++)sl+='<span class="kslot" title="a building slot — one of your Kontor building tiles, marked with a supply die at the printed face">'+LU('kontorhaus')+LU('dice-'+(d.start||1),'kstart')+'</span>';
-  return '<div class="kp2" style="'+pos(d)+';--kc:'+d.kc+';--kt:'+d.tint+'">'
-    +'<div class="kp2-t">'+LU('kontor-'+d.k)+'<b>'+d.nm+'</b><span class="branch">'+d.branch+'</span><span class="min" title="the die floor — the cask’s die as it boards">'+LU('dice-'+(d.min||2))+'+</span></div>'
-    +'<div class="kslots">'+sl+'</div>'
-    +'<div class="kp2-r"><span class="prize">'+LU('gift')+LU(d.prize.ic)+'<span>'+d.prize.t+'</span></span><span class="pair">'+LU('trophy')+'<b>'+d.pair[0]+' / '+d.pair[1]+'</b></span></div>'
-    +'<div class="kfield"><span>the field — delivered dice park here</span></div></div>';}
-function seaBruges(side){
-  const z=side==='A'?[2,2,2]:[3,3,3];const shelfN=HALL_DEAL[side];
-  const ZONES=[{nm:'Best',p:LU('scroll-text')+'<i>fee waived</i> <b>or</b> 2'+LU('grain')},{nm:'Good',p:LU('scroll-text')+'<i>at its fee</i> <b>or</b> 1'+LU('grain')},{nm:'OK …',p:'1'+LU('grain')}];
-  let n=0,yt='';ZONES.forEach((zn,i)=>{let ps='';for(let j=0;j<z[i];j++){n++;ps+='<span class="yp">'+n+'</span>';}
-    yt+='<div class="yz z'+i+'"><div class="yz-h">'+zn.nm+'</div><div class="yps">'+ps+(i===2?'<span class="yp more">…</span>':'')+'</div><div class="yz-p">'+zn.p+'</div></div>';});
-  let sh='';SHELVES.forEach(s=>{let ps='';for(let j=0;j<shelfN;j++)ps+='<span class="hp">'+(j+1)+'</span>';
-    sh+='<div class="shrow"><span class="shl" title="the '+s.nm+' shelf — a carted cask whose die reads '+s.floor+'+ presents here: take a card into your '+s.nm+' seat, the die stands on the next place">'+LU('dice-'+s.floor)+'<b>'+s.floor+'+</b>'+s.nm+'</span><div class="hall">'+ps+'</div></div>';});
-  return '<div class="br" style="'+pos(SEA_BR)+'">'
-    +'<div class="br-t">'+LU('kontor-bruges')+'<b>Bruges</b><span class="sub">'+LU('truck')+' by cart only</span><span class="pair">'+LU('trophy')+'<b>4 / 2</b><i>by hall places</i></span></div>'
-    +'<div class="br-row"><div class="br-l">'+LU('truck')+'<b>the yard</b><i>Gruit’s door</i></div><div class="ytrack">'+yt+'</div></div>'
-    +'<div class="br-row"><div class="br-l">'+LU('crown')+'<b>the hall</b><i>the die meets the shelf</i></div><div class="shelves">'+sh+'</div></div>'
-    +'</div>';}
-function seaLanes(){
-  // the lanes as dashed sea-blue lines between the panels; the cart road in gold. Inches.
-  const L=(x1,y1,x2,y2,cls)=>'<path class="'+(cls||'lane')+'" d="M'+x1+' '+y1+' L'+x2+' '+y2+'"/>';
-  const C=(x1,y1,cx,cy,x2,y2,cls)=>'<path class="'+(cls||'lane')+'" d="M'+x1+' '+y1+' Q'+cx+' '+cy+' '+x2+' '+y2+'"/>';
-  const w1=SEA_SEG.w1,w2=SEA_SEG.w2,e1=SEA_SEG.e1,e2=SEA_SEG.e2,hb=SEA_HB;
-  const K={};SEA_K.forEach(d=>K[d.k]=d);
-  return '<svg class="sb-lanes" viewBox="0 0 '+SEA_NW+' '+SEA_NH+'" preserveAspectRatio="none">'
-    +L(hb.x+hb.w,w1.y+w1.h/2,w1.x,w1.y+w1.h/2)+L(w1.x+w1.w,w1.y+w1.h/2,w2.x,w2.y+w2.h/2)+C(w2.x+w2.w,w2.y+w2.h/2,7.8,w2.y+w2.h/2,K.london.x,K.london.y+K.london.h/2)
-    +L(hb.x+hb.w,e1.y+e1.h/2,e1.x,e1.y+e1.h/2)+C(e1.x+e1.w,e1.y+.6,6.6,e1.y+.6,K.bergen.x,K.bergen.y+K.bergen.h/2)
-    +C(e1.x+e1.w,e1.y+e1.h-.4,e2.x-.05,e1.y+e1.h-.4,e2.x+.3,e2.y)+C(e2.x+e2.w,e2.y+e2.h/2,7.8,e2.y+e2.h/2,K.novgorod.x,K.novgorod.y+K.novgorod.h/2)
-    +C(hb.x+hb.w/2,hb.y+hb.h,hb.x+hb.w/2,SEA_BR.y+.1,SEA_BR.x+1.2,SEA_BR.y+.55,'road')
-    +'</svg>';}
-function seaBoard(side){
-  const seats=side==='A'?2:4, slots=side==='A'?1:2;   // building slots: 1 on side A (2p) · 2 on side B (3–4p)
-  return '<div class="sb">'+(ART_ON?'<img class="sb-art" src="'+ART_DIR+'seamap.png" alt="">':'')+'<div class="sb-wash"></div>'
-    +seaLanes()
-    +'<div class="hb" style="'+pos(SEA_HB)+'"><span>'+LU('anchor')+' Hamburg · the Wharf</span></div>'
-    +Object.keys(SEA_SEG).map(k=>seaSeg(SEA_SEG[k],seats)).join('')
-    +SEA_K.map(d=>seaKontor(d,slots)).join('')
-    +seaBruges(side)
-    +'<div class="sb-side">the sea board · side '+side+' · '+(side==='A'?'2 players':'3–4 players')+'</div>'
-    +'</div>';}
-// ---- the MARKET & STORES board (v8): the Ship display (3) · the hall's three shelves of Specialists
-// (4 wells each; side A deals 3) · the cask stacks and the recipe stacks, ringed by the score ring.
-// Every slot is its family's true footprint.
-function supplyBoard(){
-  const dslot=(fam,ic,smp,lbl)=>'<div class="dslot '+fam+'">'+LU(ic)+(lbl?'<span class="rn">'+lbl+'</span>':'')
-    +(OVERLAY&&smp?'<div class="ovl">'+smp+'</div>':'')+'</div>';
-  const shelf=(lbl,ic,slots)=>'<div class="shelf-lbl">'+LU(ic)+lbl+'<span class="bag">'+LU('shopping-bag')+'</span></div>'
-    +'<div class="shelf">'+slots+'</div>';
-  const smpShip=[shipCard('cog','London'),shipCard('hulk','Bergen'),shipCard('cog','Wild')];
-  const smpImp=b=>IMPROVE.filter(d=>(d.shelf||0)===b).slice(0,4).map(d=>improveTile(d));
-  const market=shelf('Ships — the display of 3 · commission at the Harbor (Cog free · Hulk 1G) · then Post on its lane','sailboat',smpShip.map(s=>dslot('s','sailboat',s)).join(''))
-    +SHELVES.map((s,b)=>shelf('The '+s.nm+' shelf — die '+s.floor+'+ · deal '+HALL_DEAL.A+' (side A) · '+HALL_DEAL.B+' (side B) · a carted cask whose die reads '+s.floor+'+ takes one into your '+s.nm+' seat','crown',smpImp(b).map(x=>dslot('i','wrench',x)).join(''))).join('');
-  const note='<div class="mbox supply-note"><h4>'+LU('dices')+'The dice and the bits</h4><div class="b">The quality dice (12 per colour) stay by each player. Goods · the 3 Kontor chits · score discs: a general supply beside this board.</div></div>';
-  // THE CASKS & RECIPES column: the six stacks (Gruit · Hopped · the Q3 pair · the Q4 · the Q5 —
-  // the 3-of-4 deal leaves one export in the box, so the slots print the TIER) and the four
-  // export recipe stacks. Cask slots cut 2.4×1 · recipe slots 1.85×2.55 — true.
-  const ck=nm=>{const d=CASKS.find(c=>c.nm===nm);return d?caskCardBack(d,d.pin||poolFor(d.q)[0]):'';};
-  const rc=nm=>{const r=RECIPES.find(r=>r.nm===nm)||STARTERS.find(r=>r.nm===nm);return r?recipeCard(r):'';};
-  const brow=slots=>'<div class="brew-row">'+slots+'</div>';
-  const brew=brow(dslot('c','beer',ck('Gruit'),'Gruit')+dslot('c','beer',ck('Hopped'),'Hopped'))
-    +brow(dslot('c','quality-3',ck('Broyhan'),'a Q3 beer')+dslot('c','quality-3',ck('Keut'),'a Q3 beer'))
-    +brow(dslot('c','quality-4',ck('Mumme'),'the Q4 beer')+dslot('c','quality-5',ck('Bock'),'the Q5 beer'))
-    +brow(dslot('r','scroll-text',rc('Broyhan'),'recipes · Q3')+dslot('r','scroll-text',rc('Keut'),'recipes · Q3'))
-    +brow(dslot('r','scroll-text',rc('Mumme'),'recipes · Q4')+dslot('r','scroll-text',rc('Bock'),'recipes · Q5'))
-    +note;
-  const inner='<div class="mboard supply" style="position:absolute;left:'+SCORE_RING_T+'in;top:'+SCORE_RING_T+'in;'
-      +'width:'+(SUPPLY_NW-2*SCORE_RING_T).toFixed(3)+'in;height:'+(SUPPLY_NH-2*SCORE_RING_T).toFixed(3)+'in">'
-    +'<div class="mb-head"><h2>'+LU('store')+'Market &amp; Stores</h2><h2 class="spec-h">'+LU('beer')+'Casks &amp; Recipes</h2></div>'
-    +'<div class="sup-cols">'
-      +'<div class="sup-main">'+market+'</div>'
-      +'<div class="sup-cellar">'+brew+'</div>'
-    +'</div>'
-  +'</div>';
-  return '<div class="supply-outer">'+scoreRingHtml(SUPPLY_NW,SUPPLY_NH,SCORE_RING_T)+inner+'</div>';}
+const COLX=[1.25,4.95,8.65],COLW=[3.45,3.45,3.65];
+function mapTown(t,row,col){
+  return '<div class="seg" style="'+pos({x:COLX[col],y:.3+row*ROW_P,w:COLW[col],h:ROW_H})+'"><div class="seg-h">'+LU('kontorhaus')+'<b>'+TOWNS[t].nm+'</b><span class="code ages">'+AGES[TOWNS[t].kind].map(a=>LU('dice-'+a)).join('')+'</span></div>'
+    +'<div class="tfield"></div></div>';}
+function mapCity(l,row){const t=LINES[l].towns[LINES[l].towns.length-1];
+  return '<div class="kp2" style="'+pos({x:COLX[2],y:.3+row*ROW_P,w:COLW[2],h:ROW_H})+';--kc:'+lineC(l)+';--kt:#f7efda">'
+    +'<div class="kp2-t">'+LU('kontor-'+l)+'<b>'+TOWNS[t].nm+'</b><span class="min">'+LU('dice-'+AGES.far[0])+LU('crown')+'</span></div>'
+    +'<div class="cityrow"><span class="tokseat">'+DIALS.leadAt+LU('kontorhaus')+'</span><div class="tfield"></div></div>'
+    +'<div class="cpow">'+LINES[l].power+'</div></div>';}
+function tradeMap(){
+  const L=(x1,y1,x2,y2)=>'<path class="lane" d="M'+x1+' '+y1+' L'+x2+' '+y2+'"/>';
+  let lanes='',h='';
+  LN.forEach((l,r)=>{const T=LINES[l].towns,y=.3+r*ROW_P+ROW_H/2;h+=mapTown(T[0],r,0)+(T.length>2?mapTown(T[1],r,1):'')+mapCity(l,r);
+    lanes+=L(1,y,COLX[0],y)+(T.length>2?L(COLX[0]+COLW[0],y,COLX[1],y)+L(COLX[1]+COLW[1],y,COLX[2],y):L(COLX[0]+COLW[0],y,COLX[2],y));});
+  const N=Math.max(...NP.map(n=>DIALS.shipsEnd[n])),cw=12/(N+1);
+  let tr='';for(let i=0;i<=N;i++){const e=NP.filter(n=>DIALS.shipsEnd[n]===i);
+    tr+='<span class="shc'+(e.length?' end':'')+'" style="width:'+cw.toFixed(3)+'in">'+i+(e.length?'<i>'+LU('user-round')+e[0]+'</i>':'')+'</span>';}
+  return '<div class="sb" style="height:'+SEA_NH+'in">'+(ART_ON?'<img class="sb-art" src="'+ART_DIR+'seamap.png" alt="">':'')+'<div class="sb-wash"></div>'
+    +'<svg class="sb-lanes" viewBox="0 0 '+SEA_NW+' '+SEA_NH+'" preserveAspectRatio="none">'+lanes+'</svg>'
+    +'<div class="hb" style="'+pos({x:.3,y:.3,w:.7,h:3*ROW_P+ROW_H})+'"><span>'+LU('anchor')+' Hamburg</span></div>'+h
+    +'<div class="shtrack" style="'+pos({x:.3,y:7.68,w:12,h:.76})+'">'+tr+'</div></div>';}
 
 //==================================================================
 // PAGINATION — deterministic sheets of absolutely positioned items
@@ -964,25 +805,15 @@ function wharfBoardSheet(pages){
   pg.cutXform='matrix('+SCALE+',0,0,'+SCALE+','+(+(Ox*(1-SCALE)).toFixed(4))+','+(+(Oy*(1-SCALE)).toFixed(4))+')';
   return pg;
 }
-// THE SEA BOARD — double-sided: side B (3–4p) is the FRONT sheet, side A (2p) the BACK.
-// Both centre on the same trimmed 22-wide sheet, so the mounted board flips in register.
-function seaBoardSheets(pages){
+// THE TRADE MAP on its own trimmed 22-wide sheet
+function tradeMapSheet(pages){
   const G=SEA_GEO;const w=+(SEA_NW*SCALE).toFixed(4),h=+(SEA_NH*SCALE).toFixed(4);
   const x=+((G.w-w)/2).toFixed(3),y=+((G.h-h)/2).toFixed(3);
-  [['B','The sea board — side B (3–4 players): four post seats a segment · two building slots · the hall’s three shelves of 4 · the yard in zones of 3 (front — mount side A on the back)'],
-   ['A','The sea board — side A (2 players): two post seats a segment · one building slot · the hall’s three shelves of 3 · the yard in zones of 2 (back)']].forEach(([side,label])=>{
-    const pg=newPage(pages,'boards',label,G);
-    pg.items.push({x,y,w,h,nat:[SEA_NW,SEA_NH],html:seaBoard(side)});
-    pg.rrects=[{x,y,w,h,r:0.14}];});
+  const pg=newPage(pages,'boards','The trade map',G);
+  pg.items.push({x,y,w,h,nat:[SEA_NW,SEA_NH],html:tradeMap()});
+  pg.rrects=[{x,y,w,h,r:0.14}];
 }
-// the MARKET & STORES board on its own trimmed 22in sheet.
-function supplyBoardSheet(pages){
-  const G=SUPPLY_GEO;const pg=newPage(pages,'boards','Market & Stores board',G);
-  const w1=+(SUPPLY_NW*SCALE).toFixed(4),h1=+(SUPPLY_NH*SCALE).toFixed(4);
-  const x1=+((G.w-w1)/2).toFixed(3), y1=+((G.h-h1)/2).toFixed(3);
-  pg.items.push({x:x1,y:y1,w:w1,h:h1,nat:[SUPPLY_NW,SUPPLY_NH],html:supplyBoard()});
-  pg.rrects=[{x:x1,y:y1,w:w1,h:h1,r:0.14}];
-}
+const ptTok=(nm,n)=>'<div class="ptdisc"><span class="pt-ic">'+LU('building-2')+'</span><span class="pt-nm">'+nm+'</span><b class="ft-n">'+n+'★</b></div>';
 // the PLAYER AID tri-fold sheets: ONE full-bleed letter sheet each (front + mirrored back),
 // three panels per sheet, TWO printed cut lines at the thirds (paper-cutter grey — the
 // cards convention). Unscaled like the checklist: the sheet IS the component.
@@ -992,73 +823,31 @@ function aidTrifoldSheets(pages){
     list.forEach((html,i)=>pg.items.push({x:+(i*W+0.14).toFixed(3),y:0.3,w:+(W-0.28).toFixed(3),h:7.9,html}));
     pg.cuts.push([W,0.12,W,8.38],[+(2*W).toFixed(4),0.12,+(2*W).toFixed(4),8.38]);
     return pg;};
-  mk('Player aid — fronts ×3 (identical panels · two cuts at the lines → three complete aids per sheet · print twice for four players)',panels.front);
+  mk('Player aid — fronts ×3 (identical panels · two cuts at the lines → three complete aids per sheet · print the pair twice for four or five players)',panels.front);
   mk('Player aid — backs ×3 (identical panels — any duplex flip registers)',panels.back);
 }
 function buildPages(){
-  const pages=[],famPages={};
+  const pages=[],famPages={},rep=(n,f)=>Array.from({length:cnt(n)},(_,i)=>f(i));
   // --- BOARDS ---
-  wharfBoardSheet(pages);    // the Wharf (cross) — its own trimmed 22-wide sheet
-  seaBoardSheets(pages);     // the sea board — side B front, side A back
-  supplyBoardSheet(pages);   // the Market & Stores board — its own sheet
-  // --- TILES vs CARDS — split by HOW they print:
-  //   • TILES  → 22-wide PLOTTER sheets via packSpaced (casks · ships · Public Works · private
-  //              building tiles · Kontor building tiles · Specialists): a 3mm gap between pieces,
-  //              every piece cut on its own rounded-rect path (mount around chipboard, cut the sandwich once).
-  //   • CARDS  → LETTER (8.5×11) cardstock on a HOME duplex printer: recipes and the player aids.
-  //   • TOKENS → single-sided, their own trimmed 22-wide sheet: goods · the Kontor chits.
-  function mirrorBackPages(frontPages,meta,geo,label,section){let i=0;frontPages.forEach(fp=>{
-    const bp=newPage(pages,section||'tiles',label,geo);
-    fp.items.forEach(it=>{const f=meta[i++];const mx=+(geo.w-it.x-it.w).toFixed(4);
-      addRectCut(bp,mx,it.y,it.w,it.h);
-      if(f.rec)bp.items.push({x:mx,y:it.y,w:it.w,h:it.h,nat:it.nat,html:recipeCard(f.d,true)});});
-    (famPages['Card/tile backs']=famPages['Card/tile backs']||new Set()).add(pages.indexOf(bp));
-  });}
-  // --- CASK TILES → their own 22″ plotter sheet (single-faced) ---
-  // Gruit's sixteen all print Gain 2 grain (pinned); Hopped's twelve print the eight verbs, four
-  // twice; each export's six = a 6-window over the eight-verb pool (the per-beer offset) — the
-  // printed mix IS the stack a brew searches.
-  const caskItems=[];
-  CASKS.forEach(d=>{const pool=d.pin?[d.pin]:poolFor(d.q);
-    for(let i=0;i<cnt(d.n);i++){const act=pool[(i+(d.off||0))%pool.length];
-      caskItems.push({fam:'Cask tiles',html:caskCardBack(d,act)});}});
-  packSpaced(pages,'tiles','Cask tiles — single-faced (the die seat · printed start value · quality · the cask bonus) · 22″ plotter · 1.5mm bleed · cuts 3mm apart',[{kind:'caskc',items:caskItems}],famPages);
-  // --- SHIP TILES → their own sheet pair; the Cog and Hulk carriers pack as two runs ---
-  const cogs=[],hulks=[];
-  (MODE==='proof'?[['cog','London'],['hulk','Wild']]:SHIP_DECK).forEach(([hull,dest])=>{
-    (hull==='cog'?cogs:hulks).push({fam:'Ships',html:shipCard(hull,dest),back:shipBack(hull)});});
-  packSpaced(pages,'tiles','Ship tile fronts — the Ships (Cog 2 berths free · Hulk 3 berths 1G · per far Kontor Cog ×3 · Hulk ×2 · wild Cog ×2 · Hulk ×1 — deck 18, display 3) · 22″ plotter · 1.5mm bleed · double-sided',[{kind:'shipc',items:cogs},{kind:'shiph',items:hulks}],famPages);
-  // --- PUBLIC WORKS → single-faced ---
-  const bldItems=[];
-  BUILDINGS.forEach(d=>{for(let i=0;i<cnt(d.n);i++)bldItems.push({fam:'Public Works',html:buildingCard(d)});});
-  packSpaced(pages,'bits','The Bruges Road + the Public Works — single-faced, the shared family. The <b>Bruges Road</b> is dealt FIRST to a random slot and is permanent (the tide never takes it; nothing builds over it). Then deal <b>3</b> Public Works at every player count onto random slots of those left; the rest to the box, nothing refills — the tide takes each Work with the Ship at its slot · 22″ plotter · 1.5mm bleed',[{kind:'bld',items:bldItems}],famPages);
-  // --- THE POST TILES → 1.1in discs, one per segment at setup, four dealt from eight
-  {const pt=[];POST_TILES.forEach(d=>{for(let i=0;i<cnt(d.n);i++)pt.push(postTile(d));});
-   packRun(pages,'bits','Post tiles (single-sided · cut circles) — eight discs, one bonus action each; deal FOUR face up at setup, one per segment of the sea board. Whoever stands a post on that segment takes its action, once.','tok',pt,'Post tiles',famPages,TOK_GEO);}
-  // --- THE PRIVATE BUILDING TILES — the hand of four, one set per house colour: tier 1 FRONT,
-  // tier 2 on the BACK (the FLIP turns the standing tile over in place). 2.5×1.32in.
-  const privs=[];PLAYERS.slice(0,cnt(PLAYERS.length)).forEach(pl=>PRIVATES.forEach(d=>
-    privs.push({fam:'Private building tiles',html:privateTile(d,1,pl.c),back:privateTile(d,2,pl.c)})));
-  packSpaced(pages,'bits','Private building tiles — the hand of four, one set per house colour (tier 1 front / tier 2 back — the Flip turns it in place · printed ★ 2 / 4 · no die) · 22″ plotter · 1.5mm bleed · double-sided',[{kind:'bld',items:privs}],famPages);
-  // --- THE KONTOR BUILDING TILES — the set of three per house colour, single-faced, 1.32in square
-  const kbs=[];PLAYERS.slice(0,cnt(PLAYERS.length)).forEach(pl=>KBUILDINGS.forEach(d=>
-    kbs.push({fam:'Kontor building tiles',html:kontorBuildingTile(d,pl.c)})));
-  packSpaced(pages,'bits','Kontor building tiles — the set of three per house colour (Warehouse · Kontorhaus · Guildhouse; placed in a Kontor slot where your posts run the whole lane, marked with a supply die at the slot’s printed face — London 1 · Bergen 1 · Novgorod 2) · 22″ plotter · 1.5mm bleed · single-faced',[{kind:'kbt',items:kbs}],famPages);
-  // --- SPECIALISTS → single-faced 2in squares
-  const wimps=[];IMPROVE.forEach(d=>{for(let i=0;i<cnt(d.n);i++)wimps.push({fam:'Specialists',html:improveTile(d)});});
-  packSpaced(pages,'tiles','Specialist tiles — the eighteen singles, three shelf decks of six (Journeyman · Master · Alderman; each face prints its shelf and floor) · single-sided · 22″ plotter · 1.5mm bleed · cuts 3mm apart',[{kind:'imp',items:wimps}],famPages);
-  // --- TOKENS → their own single-sided trimmed sheet: goods · the Kontor chits ---
-  const TLBL_TOK='Tokens (single-sided · cut circles) — goods · the 3 Kontor chits. (The quality dice are real 12mm d6 — provide '+PRES_DICS+' per colour; score movers: 1 disc per colour, sourced.)';
-  const wtok=[];GOODS.forEach(d=>{for(let i=0;i<cnt(d.n);i++)wtok.push(tok(d));});
-  packRun(pages,'bits',TLBL_TOK,'tok',wtok,'Goods tokens',famPages,TOK_GEO);
-  packRun(pages,'bits',TLBL_TOK,'chit',FAR_K.map(k=>'<div class="invbleed chitbleed" style="--c:'+KONTOR_C[k]+'">'+kontorChit(k)+'</div>'),'Kontor chits',famPages,TOK_GEO);
-  // --- RECIPE CARDS (cardstock — do not mount) — single-faced: the cost face.
-  const recMeta=[];const sets=MODE==='proof'?1:PLAYERS.length;
-  for(let s=0;s<sets;s++)STARTERS.concat(RECIPES).forEach(r=>recMeta.push({fam:'Recipe cards',rec:true,d:r}));
-  packRun(pages,'cards','Recipe cards — single-faced (Gruit · Hopped · the four exports, 1 set per player)','card',recMeta.map(f=>recipeCard(f.d)),'Recipe cards',famPages);
-  // --- CONTRACT CARDS (cardstock) — sixteen, single-faced: what · where · the ★. Two face up a player.
-  packRun(pages,'cards','Contract cards — the sixteen, single-faced (what · where · its ★). Deal <b>2 face up to each player</b> at setup, after the exports; return and redraw any contract naming an undealt export. A matching cask of yours fulfils one as it lands: score the ★ at once and turn the card face down.','card',(MODE==='proof'?CONTRACTS.slice(0,4):CONTRACTS).map(c=>contractCard(c)),'Contract cards',famPages);
-  // PLAYER AID — a letter tri-fold: three identical double-sided panels per sheet
+  wharfBoardSheet(pages);
+  tradeMapSheet(pages);
+  // --- TILES: 22-wide plotter sheets, mounted on chipboard; CARDS: letter cardstock; TOKENS: a trimmed single-sided sheet
+  packSpaced(pages,'tiles','Beer tiles — single-faced (the start age in the die seat · the age it can reach · the trick)',
+    [{kind:'caskc',items:[].concat(...BN.map(b=>rep(PER.beer,()=>({fam:'Beer tiles',html:beerTile(b)}))))}],famPages);
+  const ships=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>rep(c[li],()=>ships.push({fam:'Ships',html:shipTile({line:l,b,g,h}),back:shipBack(l)}))));
+  ships.push({fam:'Ships',html:shipTile({b:DIALS.charterBerths,ch:1}),back:shipBack(null)});
+  packSpaced(pages,'tiles','Ship tile fronts — six a line, and the charter · double-sided',[{kind:'shipc',items:ships}],famPages);
+  packSpaced(pages,'bits','Basic building fronts — the wharf side; the home side on the back · double-sided',
+    [{kind:'bld',items:[].concat(...Object.keys(TILES).map(k=>rep(PER.building,()=>({fam:'Basic buildings',html:buildingTile(k,'A'),back:buildingTile(k,'B')}))))}],famPages);
+  packSpaced(pages,'bits','Prestige buildings — single-faced',[{kind:'bld',items:Object.keys(PRESTIGE).map(k=>({fam:'Prestige buildings',html:prestigeTile(k)}))}],famPages);
+  // --- TOKENS ---
+  const TL='Tokens (single-sided · cut circles) — goods · line tokens · points · feast tiles';
+  packRun(pages,'bits',TL,'tok',[].concat(...GOODS.map(d=>rep(d.n,()=>tok(d)))),'Goods tokens',famPages,TOK_GEO);
+  packRun(pages,'bits',TL,'chit',LN.map(l=>'<div class="invbleed chitbleed" style="--c:'+lineC(l)+'">'+lineToken(l)+'</div>'),'Line tokens',famPages,TOK_GEO);
+  packRun(pages,'bits',TL,'pd',rep(PER.wharfTok,()=>ptTok('Wharf',DIALS.wharfPts)).concat(rep(PER.charterTok,()=>ptTok('Charter',DIALS.fillPts))),'Point tokens',famPages,TOK_GEO);
+  packRun(pages,'bits',TL,'pd',DIALS.feast.map(n=>feastTile(n)),'Feast tiles',famPages,TOK_GEO);
+  // --- CARDS ---
+  packRun(pages,'cards','Recipe cards — single-faced','card',[].concat(...DIALS.startRecipes.map(b=>rep(PLAYERS.length,()=>recipeCard(b))),...LEARNED.map(b=>rep(PER.recipe,()=>recipeCard(b)))),'Recipe cards',famPages);
   aidTrifoldSheets(pages);
   pages.filter(p=>p.section==='cards').forEach(p=>p.papercut=true);
   // --- PLAYER BOARDS — two per sheet, a tight die-cut hugging the slot cluster ---
@@ -1079,58 +868,31 @@ function buildPages(){
 }
 
 //==================================================================
-// CHECKLIST — the manufacturing manifest (full-set counts, always)
+// CHECKLIST — the packing list (full-set counts, always)
 //==================================================================
 function pgRef(pages,famPages,fam){const s=famPages[fam];if(!s)return '—';
   return 'S'+[...s].map(i=>pages[i].no).sort((a,b)=>a-b).join(', S');}
 function checklist(pages,famPages){
-  const sumN=a=>a.reduce((s,b)=>s+b.n,0);
   const D='style="font-size:.085in;color:#5b4a37;font-weight:normal;line-height:1.26;margin-top:.005in"';
-  const R=(nm,detail,n)=>'<tr><td class="bx"></td><td><b>'+nm+'</b>'+(detail?'<div '+D+'>'+detail+'</div>':'')+'</td><td class="n">'+n+'</td></tr>';
+  const R=(nm,detail,n,fam)=>'<tr><td class="bx"></td><td><b>'+nm+'</b>'+(fam?' <span style="opacity:.6">'+pgRef(pages,famPages,fam)+'</span>':'')+(detail?'<div '+D+'>'+detail+'</div>':'')+'</td><td class="n">'+n+'</td></tr>';
   const T=title=>'<table><tr><th></th><th>'+title+'</th><th>qty</th></tr>';
-  // the manifest is a PACKING LIST, not a lesson — one short line each: what it is · WHERE IT LIVES on the table.
-  let h='<div class="check"><h2>What’s in the box — component manifest <span style="font-weight:normal;opacity:.6">(“Brewer &amp; Merchant” · test build)</span></h2>'
-    +'<p style="font-size:.1in;color:#5b4a37;margin:.02in 0 .06in">Counts are tuning placeholders ⚙. The rules live on the <b>player aid</b> and in the rulebook — this page only says what to make, how many, and where it sits on the table.</p>'
-    +'<div class="cols2">';
-  h+=T('Boards')
-    +R('Main board — the Wharf','The shared action area: 4 stations in a 2×2, ringed by 8 slots. Each station prints <b>one action</b> (Market <b>Gain 2 grain · Build</b> · Brewhouse <b>Brew</b> · Harbor <b>Commission</b>, a must, + the maiden load · Cellar <b>Age 3</b>). The slots seat the Bruges Road, a Public Work or a private building, and each offers its own action on a visit: a <b>Load</b> at a docked Ship, a <b>Cart</b> at the Road; a docked Ship stands beside the slot.','1')
-    +R('The sea board','Double-sided: <b>side A</b> for 2 players, <b>side B</b> for 3–4. Hamburg · the cart road · the four segments (E1 shared; a post seat per colour and a seat for the segment’s post tile) · the three far Kontor panels (building slots · the field · the prize · the pair) · the Bruges panel (the yard track · the hall’s three shelves, each with its die floor and its places). <b>Every die at sea stands on it all game.</b>','1')
-    +R('Market &amp; Stores board','The face-up displays (Ships 3 · the hall’s three shelves of Specialists, dealt 3 or 4 each · the cask stacks · the recipe stacks), ringed by the 50-cell score ring.','1')
-    +R('Player boards','3 vessels · 3 Specialist seats, one per shelf of the hall · the personal supply well · the Flight. <b>One in front of each player</b>; the hand of 4 private tiles and the set of 3 Kontor building tiles lie beside it.',PLAYERS.length)
-    +'</table>';
-  h+=T('Tiles (mount on chipboard, laser-cut)')
-    +R('Cask tiles','The beer itself, brewed never bought; face-up stacks on the Market &amp; Stores board — <b>a Q2+ brew searches its stack</b>; Gruit takes the top tile. '+CASKS.map(d=>d.nm+' ×'+d.n).join(' · ')+'.',sumN(CASKS))
-    +R('Ship tiles','Shared Ships, each bound for a printed Kontor or <b>wild</b>; the tile is its berths, each printing the dividend’s +1 hop, and <b>full = it sails at once</b>. <b>The two wild Cogs dock at setup</b> on two random slots. A shuffled deck → a display of 3. Cog ×11 (free) · Hulk ×7 (1G).',SHIP_DECK.length)
-    +R('The Bruges Road','The shared, <b>permanent</b> tile: dealt to a random slot before the Works. Work the station its slot flanks and you may <b>Cart</b> a Ready cask to Bruges. The tide never takes it; nothing is ever built over it.','1')
-    +R('Public Works','The shared brown family — the filler roster of 7: <b>deal 3 at every player count</b> onto random slots the Road left; the rest to the box; nothing refills. Passive on their slot’s traffic; <b>every tile sails away with the Ship at its slot</b> (the tide).',sumN(BUILDINGS)-1)
-    +R('Post tiles','Eight discs, one bonus action each. <b>Deal four face up at setup</b>, one per segment of the sea board; whoever stands a post there takes its action, once. Post and Build are never on one.',sumN(POST_TILES))
-    +R('Private building tiles','The hand of four designs — <b>tier 1 front / tier 2 back</b> (the Flip turns it in place). Built on <b>any vacant slot</b>, never over a Work; fires <b>on visit</b> at the station its slot flanks. Owner-only; prints its ★ (2 / 4); no die. One set per colour.',PRIVATES.length*PLAYERS.length)
-    +R('Kontor building tiles','The set of three — Warehouse · Kontorhaus · Guildhouse. Placed in a Kontor slot where your posts run the whole lane, <b>marked with a supply die at the slot’s printed face</b> (London 1 · Bergen 1 · Novgorod 2) (the delivery modifier). One set per colour.',KBUILDINGS.length*PLAYERS.length)
-    +R('Specialist tiles','The purple asymmetric powers — eighteen singles in <b>three shelf decks of six</b> (Journeyman · Master · Alderman; each face prints its shelf and floor). Each game deals 3 (side A) or 4 (side B) of each shelf face up onto the Market &amp; Stores board; the rest to the box. Earned at the hall by a carted cask whose die meets the shelf’s floor; one seat per shelf.',sumN(IMPROVE))
-    +'</table>';
-  h+=T('Cards (cardstock — do not mount)')
-    +R('Recipe cards','Single-faced — permission to brew. <b>One set of six per player</b>: held to the left of the player board; a card crosses to the right the first time a cask of its beer boards or is carted — the Flight (Gruit and Hopped start in hand; 3 of the 4 exports are dealt to the board each game).',6*PLAYERS.length)
-    +R('Contract cards','Sixteen, single-faced: <b>what</b> (a beer, or a quality floor) · <b>where</b> (a far Kontor, any far Kontor, the yard, the hall, or a spread) · its ★. <b>Two dealt face up to each player</b> at setup, after the exports — return and redraw any naming an undealt export. A matching cask of yours fulfils one as it lands: the ★ at once, the card face down.',CONTRACTS.length)
-    +R('Player aids','A letter sheet of <b>three identical aids</b> — two cuts → three double-sided aid panels. <b>One per player: print the sheet twice for four players.</b>',PLAYERS.length)
-    +'</table>';
-  h+=T('Tokens &amp; bits')
-    +R('Kontor chits','<b>One per far Kontor</b> — the first cask loaded onto a wild Ship sets the chit on the Ship.',FAR_K.length)
-    +R('Quality dice — 12 mm d6','<b>the component:</b> the cask, the post, the Kontor building marker and the clock in one. <b>12 per colour — 10 in the personal supply, 1 the starter post, 1 on the Ready Gruit in vessel 1.</b> (sourced)',PRES_DICS+' ea')
-    +R('Grain cubes','Currency and brew input. <b>A general supply.</b> (sourced)','60')
-    +R('Hops cubes','Currency and brew input. <b>A general supply.</b> (sourced)','40')
-    +R('Worker pawns','<b>One per player, on the Wharf’s stations</b> — the Move is the turn: adjacent station, then work it. (sourced)',PLAYERS.length)
-    +R('Score movers','<b>One disc per colour on the score ring</b> (flip or mark at +50). (sourced)','1 ea')
-    +R('First-player &amp; round markers','Turn order (fixed) · round '+MAX_ROUND+' backstop. (sourced)','2')
-    +'</table>';
-  h+=T('Tabled <span style="font-weight:normal;text-transform:none;opacity:.7">— not in this kit</span>')
-    +R('Specialty Beers · Jopenbier','The expansions ride the count (Gose Q2 · Zerbster Q3 · Duckstein Q2 · Jopenbier Q6); their toggles stay off in the test build.','—')
-    +R('The Trade Roads','The Overland expansion awaits its re-derivation.','—')
-    +'</table>';
-  h+='</div>';
-  h+='<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0">'
-    +'<b>Print &amp; cut.</b> Boards and tiles mount on chipboard and cut on the cut layer; cards print on cardstock. <b>Casks · ships · Public Works · private and Kontor building tiles · Specialists are tiles on 22″ plotter sheets</b>; ships and private tiles keep their backs (double-sided). The sea board is double-sided (side B front, side A back). Every piece cuts on its own rounded-rect path with a 1.5mm bleed; the tokens are cut circles.</p>';
-  h+='</div>';
-  return h;}
+  const P=PLAYERS.length,nS=LN.length*SHIPS.reduce((a,s)=>a+s[3][0],0);
+  return '<div class="check"><h2>What’s in the box</h2><div class="cols2">'
+  +T('Boards')+R('The Wharf','Four spaces and eight slots, a good printed in each',1)+R('The trade map','Four lines out of Hamburg, and the Ship track',1)
+    +R('Player boards','Three cellar spaces, Age 2 and three home sites',P)+'</table>'
+  +T('Tiles (chipboard)')+R('Beer tiles',BN.map(b=>BEERS[b].nm).join(' · ')+', '+PER.beer+' of each',BN.length*PER.beer,'Beer tiles')
+    +R('Ships','Six a line: '+SHIPS.map(s=>s[0]+' berths with '+(s[1]?s[1]+' grain':s[2]+' hops')).join(' · '),nS,'Ships')+R('The charter','Two berths, any line, no cargo',1)
+    +R('Basic buildings',Object.keys(TILES).map(k=>TILES[k].nm).join(' · ')+', '+PER.building+' of each. Wharf side and home side',Object.keys(TILES).length*PER.building,'Basic buildings')
+    +R('Prestige buildings',Object.keys(PRESTIGE).map(k=>PRESTIGE[k].nm).join(' · '),Object.keys(PRESTIGE).length,'Prestige buildings')+'</table>'
+  +T('Cards (cardstock)')+R('Recipes, house beers',DIALS.startRecipes.map(b=>BEERS[b].nm).join(' · ')+', one of each a player',P*DIALS.startRecipes.length,'Recipe cards')
+    +R('Recipes to learn',LEARNED.map(b=>BEERS[b].nm).join(' · ')+', '+PER.recipe+' of each',LEARNED.length*PER.recipe,'Recipe cards')
+    +R('Player aids','Three identical aids a sheet: print the sheet twice',P)+'</table>'
+  +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★',LN.length,'Line tokens')
+    +R('Wharf tokens',DIALS.wharfPts+'★, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Charter tokens',DIALS.fillPts+'★, for filling the charter',PER.charterTok,'Point tokens')
+    +R('Feast tiles',DIALS.feast.join(' · ')+'★',DIALS.feast.length,'Feast tiles')+'</table>'
+  +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Offices, wooden houses or cubes',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)
+    +R('Worker pawns','one a player',P)+R('The pilot','one pawn',1)+R('A marker','for the Ship track',1)+'</table></div>'
+  +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> Mount boards and tiles on chipboard and cut along the Cut layer. Print cards on cardstock. Double-sided tiles have a mirrored sheet of backs: glue it to the other face, then cut once. Print at 100%, never “fit to page”.</p></div>';}
 
 //==================================================================
 // OVERLAY SVG — registration marks (both layers) + cut lines (CUT)
@@ -1193,37 +955,19 @@ const SHEET_DPI=410; // ⚙ full-sheet PNG export resolution. 410 ≈ the source
                      // data loss; a 22×15 sheet → ~9020×6150px. Lower it (≈300) for smaller files if a browser struggles.
 let EXPORT=[];   // current export registry (index = onclick handle)
 function exportItems(){
-  const it=[];
-  it.push({type:'board',name:'wharf',side:'',w:WHARF_W+2*CROSS_BLEED,h:WHARF_W+2*CROSS_BLEED,scale:2,clip:'cross',html:wharfCross()});
-  it.push({type:'board',name:'sea-side-b',side:'',w:SEA_NW,h:SEA_NH,scale:2,html:seaBoard('B')});
-  it.push({type:'board',name:'sea-side-a',side:'',w:SEA_NW,h:SEA_NH,scale:2,html:seaBoard('A')});
-  // CASKS — single-faced; one asset per DISTINCT beer × bonus
-  CASKS.forEach(d=>{const pool=d.pin?[d.pin]:poolFor(d.q);
-    const seen=new Set();
-    for(let i=0;i<d.n;i++){const act=pool[(i+(d.off||0))%pool.length];if(seen.has(act.k))continue;seen.add(act.k);
-      it.push({type:'cask',name:slug(d.nm)+'-'+act.k,side:'front',w:2.5,h:1,html:caskCardBack(d,act)});}});
-  // SHIPS — one per distinct hull+destination + the shared back
-  const seen=new Set();
-  SHIP_DECK.forEach(([hull,dest])=>{const key=hull+'-'+slug(dest);if(seen.has(key))return;seen.add(key);
-    it.push({type:'ship',name:key,side:'front',w:2.5,h:3,html:shipCard(hull,dest)});
-    it.push({type:'ship',name:key,side:'back', w:2.5,h:3,html:shipBack(hull)});});
-  // PUBLIC WORKS — single-faced, the brown family
-  BUILDINGS.forEach(d=>it.push({type:'building',name:d.k,side:'front',w:2.5,h:1.32,html:buildingCard(d)}));
-  // PRIVATE BUILDING tiles — both tiers per station (neutral ring; the kit prints house-ringed sets)
-  PRIVATES.forEach(d=>{it.push({type:'private',name:slug(d.t1.nm),side:'tier1',w:2.5,h:1.32,html:privateTile(d,1,null)});
-    it.push({type:'private',name:slug(d.t2.nm),side:'tier2',w:2.5,h:1.32,html:privateTile(d,2,null)});});
-  // KONTOR BUILDING tiles
-  KBUILDINGS.forEach(d=>it.push({type:'kontor-tile',name:d.k,side:'',w:1.32,h:1.32,html:kontorBuildingTile(d,null)}));
-  // the Kontor chits
-  FAR_K.forEach(k=>it.push({type:'token',name:'chit-'+k,side:'',w:0.75,h:0.75,html:kontorChit(k)}));
-  IMPROVE.forEach(d=>it.push({type:'improvement',name:slug(d.nm),side:'front',w:2,h:2,html:improveTile(d)}));
-  STARTERS.concat(RECIPES).forEach(r=>{
-    it.push({type:'recipe',name:slug(r.nm),side:'front',w:1.85,h:2.55,html:recipeCard(r)});
-    it.push({type:'recipe',name:slug(r.nm),side:'back', w:1.85,h:2.55,html:recipeCard(r,true)});});
-  {const p3=aid3Panels();const W=+(11/3-0.28).toFixed(3);
-   it.push({type:'aid',name:'panel',side:'front',w:W,h:7.9,html:p3.front[0]});
-   it.push({type:'aid',name:'panel',side:'back', w:W,h:7.9,html:p3.back[0]});}
-  PLAYERS.forEach(p=>it.push({type:'board',name:'player-'+slug(p.nm),side:'',w:PBRD_W,h:PBRD_H,scale:3,html:pboard(p)}));
+  const it=[],B=(type,name,side,w,h,html,x)=>it.push(Object.assign({type,name,side,w,h,html},x||{}));
+  B('board','wharf','',WHARF_W+2*CROSS_BLEED,WHARF_W+2*CROSS_BLEED,wharfCross(),{scale:2,clip:'cross'});
+  B('board','trade-map','',SEA_NW,SEA_NH,tradeMap(),{scale:2});
+  BN.forEach(b=>B('beer',b,'',2.4,1,beerTile(b)));
+  LN.forEach(l=>{SHIPS.forEach(([b,g,h])=>B('ship',l+'-'+b+'-'+(g?'grain':'hops'),'front',2.5,3,shipTile({line:l,b,g,h})));B('ship',l,'back',2.5,3,shipBack(l));});
+  B('ship','charter','front',2.5,3,shipTile({b:DIALS.charterBerths,ch:1}));
+  Object.keys(TILES).forEach(k=>{B('building',slug(TILES[k].nm),'wharf',2.5,1.32,buildingTile(k,'A'));B('building',slug(TILES[k].nm),'home',2.5,1.32,buildingTile(k,'B'));});
+  Object.keys(PRESTIGE).forEach(k=>B('prestige',slug(PRESTIGE[k].nm),'',2.5,1.32,prestigeTile(k)));
+  LN.forEach(l=>B('token','line-'+l,'',.75,.75,lineToken(l)));DIALS.feast.forEach(n=>B('token','feast-'+n,'',1.1,1.1,feastTile(n)));
+  B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));B('token','charter','',1.1,1.1,ptTok('Charter',DIALS.fillPts));
+  BN.filter(b=>BEERS[b].step!=='master').forEach(b=>B('recipe',b,'',1.85,2.55,recipeCard(b)));
+  {const p3=aid3Panels(),W=+(11/3-0.28).toFixed(3);B('aid','panel','front',W,7.9,p3.front[0]);B('aid','panel','back',W,7.9,p3.back[0]);}
+  PLAYERS.forEach(p=>B('board','player-'+slug(p.nm),'',PBRD_W,PBRD_H,pboard(p),{scale:3}));
   return it;
 }
 const fname=it=>it.type+'-'+it.name+(it.side?'-'+it.side:'')+'.png';
