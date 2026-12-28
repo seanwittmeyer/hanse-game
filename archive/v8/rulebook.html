@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="art/favicon.png">
+<title>Merchant Brewer of the Hanse &mdash; Rulebook</title>
+<style>
+/* ============================================================================
+   MERCHANT BREWER OF THE HANSE — THE PRINTED RULEBOOK
+   US Letter PORTRAIT, 4 pages = 2 sheets, duplex (flip on the long edge).
+
+   This sheet teaches the game and settles the questions that come up at the
+   table. It does NOT repeat the player aid: the aid carries the icon legend,
+   the 8 load bonuses and the turn/scoring cheat-sheet. Rulebook + aid = the
+   complete rules.
+
+   Copy is governed by STYLE.md (rank 1): the locked term registry, and §7.
+   The rulebook is a snapshot (STYLE §4 rule 6): no version tags, no changelog.
+   ========================================================================= */
+
+:root{
+  --parch:#f3e9d2; --parch2:#e9dcc0; --ink:#2b2018; --ink2:#5b4a37;
+  --faint:#8a7a62; --line:#c8b48a; --rule:#a8916a;
+  --gold:#b8860b; --gold2:#d8a72a; --gold-t:#f7efda;
+  --sea:#274b5c;  --sea-t:#e9eff3;
+  --green:#4a6b3a; --green-t:#e6ecdf;
+  --red:#7c2128;  --red-t:#f6e9ea;
+  --violet:#5b3a8e; --violet-t:#ece6f4;
+  --grain:#d9b44a; --hops:#6b8e3d;
+}
+*{box-sizing:border-box}
+html{background:#6f665a}
+body{margin:0; color:var(--ink); background:#6f665a;
+  font-family:Georgia,'Iowan Old Style','Times New Roman',serif; font-size:8.75pt; line-height:1.335;
+  -webkit-font-smoothing:antialiased}
+
+/* ---- the sheet -------------------------------------------------------- */
+.sheet{width:8.5in; height:11in; background:#fff; margin:18px auto; padding:.40in .44in .30in;
+  box-shadow:0 4px 20px rgba(0,0,0,.4); position:relative; overflow:hidden;
+  display:flex; flex-direction:column}
+@media print{
+  @page{size:letter portrait; margin:0}
+  html,body{background:#fff}
+  .sheet{margin:0; box-shadow:none; break-after:page; page-break-after:always}
+  .sheet:last-of-type{break-after:auto; page-break-after:auto}
+  .no-print{display:none !important}
+}
+
+/* ---- topbar (screen only) --------------------------------------------- */
+.topbar{position:sticky; top:0; z-index:30; background:var(--ink); color:var(--parch);
+  padding:9px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.topbar h1{margin:0; font-size:.95rem; font-variant:small-caps; letter-spacing:.04em; font-weight:bold}
+.topbar .tb-sub{font-size:.78rem; opacity:.72}
+.topbar .pbtn{margin-left:auto; background:var(--gold); color:var(--ink); border:none; font:inherit;
+  font-size:.82rem; font-weight:bold; padding:6px 14px; border-radius:6px; cursor:pointer}
+.topbar .pbtn:hover{background:var(--gold2)}
+.topbar .pbtn:focus-visible{outline:2px solid #fff; outline-offset:2px}
+
+/* ---- icons & goods cubes ---------------------------------------------- */
+.ic{width:1em; height:1em; object-fit:contain; vertical-align:-.15em; display:inline-block}
+.ic.b{width:1.35em; height:1.35em; vertical-align:-.32em}
+.cube{display:inline-block; width:.62em; height:.62em; border-radius:.1em; vertical-align:.01em;
+  border:.5pt solid rgba(0,0,0,.4); margin:0 .06em}
+.cube.g{background:var(--grain)} .cube.h{background:var(--hops)}
+b .cube, strong .cube{margin-left:.08em}
+
+/* ---- page furniture ---------------------------------------------------- */
+.phead{display:flex; align-items:baseline; gap:.1in; border-bottom:2.2pt solid var(--gold);
+  padding-bottom:2.6pt; margin-bottom:7pt; flex:0 0 auto}
+.phead .pt{font-variant:small-caps; font-size:12.5pt; font-weight:bold; letter-spacing:.02em}
+.phead .pn{margin-left:auto; font-size:8pt; color:var(--faint); font-variant:small-caps; letter-spacing:.09em}
+.pbody{flex:1 1 auto; min-height:0}
+.pfoot{flex:0 0 auto; border-top:.7pt solid var(--line); margin-top:5pt; padding-top:3pt;
+  font-size:7.2pt; color:var(--faint); display:flex; justify-content:space-between; letter-spacing:.02em}
+
+/* ---- section heads ----------------------------------------------------- */
+h2.sec{font-variant:small-caps; font-size:9.9pt; font-weight:bold; margin:0 0 3pt;
+  letter-spacing:.02em; display:flex; align-items:center; gap:.06in;
+  border-bottom:1pt solid var(--rule); padding-bottom:2pt}
+h2.sec .num{display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:13.5pt; height:13.5pt; border-radius:50%; background:var(--ink); color:var(--parch);
+  font-size:7.4pt; font-variant:normal; font-weight:bold; letter-spacing:0}
+h3.sub{font-variant:small-caps; font-size:8.7pt; font-weight:bold; margin:5pt 0 1.8pt;
+  color:var(--ink2); letter-spacing:.03em}
+p{margin:0 0 3.4pt}
+.lead{color:var(--ink2)}
+b,strong{font-weight:bold}
+em{font-style:italic; color:var(--ink2)}
+
+/* ---- columns ----------------------------------------------------------- */
+.cols2{display:grid; grid-template-columns:1fr 1fr; gap:0 .26in}
+.cols3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 .2in}
+.stack{display:flex; flex-direction:column; gap:4pt}
+.block{break-inside:avoid; page-break-inside:avoid}
+
+/* ---- lists ------------------------------------------------------------- */
+ul.tight{margin:0 0 3.4pt; padding-left:10pt}
+ul.tight li{margin-bottom:1.4pt}
+ul.tight li::marker{color:var(--gold)}
+ol.steps{margin:0; padding:0; list-style:none; counter-reset:st; display:flex; flex-direction:column; gap:3.6pt}
+ol.steps > li{counter-increment:st; display:grid; grid-template-columns:15pt 1fr; gap:6pt; align-items:start}
+ol.steps > li::before{content:counter(st); display:flex; align-items:center; justify-content:center;
+  width:15pt; height:15pt; border-radius:50%; background:var(--gold); color:#fff;
+  font-weight:bold; font-size:7.95pt; margin-top:.4pt}
+ol.steps .sh{font-variant:small-caps; font-weight:bold; letter-spacing:.02em}
+
+/* ---- the hero band (page 1) -------------------------------------------- */
+.hero{background:linear-gradient(158deg,var(--red),#9c3b2e); color:var(--gold-t);
+  border-radius:.1in; padding:10pt 13pt; margin-bottom:7pt; border-bottom:3pt solid var(--gold)}
+.hero .ht{font-variant:small-caps; font-size:19pt; font-weight:bold; line-height:1.02; letter-spacing:.01em}
+.hero .hs{font-size:8.6pt; opacity:.9; margin-top:2pt; letter-spacing:.04em; font-variant:small-caps}
+.hero .hd{margin-top:5.5pt; padding-top:5.5pt; border-top:1pt solid rgba(255,255,255,.28);
+  display:flex; gap:14pt; font-size:7.85pt; flex-wrap:wrap}
+.hero .hd div{display:flex; align-items:center; gap:4pt}
+.hero .hd b{font-size:10.5pt}
+
+/* ---- the spine strip --------------------------------------------------- */
+.spine{display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; align-items:stretch;
+  gap:0; margin:0 0 8pt}
+.spine .sn{border:1.2pt solid var(--line); border-radius:.08in; padding:4.5pt 4pt; text-align:center;
+  background:var(--parch); display:flex; flex-direction:column; align-items:center; gap:2.5pt}
+.spine .sn .si{width:26pt; height:26pt}
+.spine .sn .sl{font-variant:small-caps; font-weight:bold; font-size:9pt; line-height:1}
+.spine .sn .sv{font-size:7.6pt; color:var(--ink2); line-height:1.2}
+.spine .ar{display:flex; align-items:center; justify-content:center; padding:0 3.5pt;
+  color:var(--gold); font-size:13pt; font-weight:bold}
+
+/* ---- panels ------------------------------------------------------------ */
+.panel{border:1pt solid var(--line); border-radius:.07in; padding:5pt 7pt; background:var(--parch)}
+.panel.plain{background:#fdfaf2}
+.panel > .pl{font-variant:small-caps; font-weight:bold; font-size:8.6pt; letter-spacing:.04em;
+  color:var(--ink2); margin-bottom:2.6pt; display:flex; align-items:center; gap:4pt}
+
+/* ---- the clarification note (the table-question callout) ---------------- */
+.note{border-left:2.4pt solid var(--sea); background:var(--sea-t); padding:3.4pt 6pt;
+  margin:3.6pt 0; font-size:7.95pt; line-height:1.3; border-radius:0 .05in .05in 0}
+.note .nl{font-variant:small-caps; font-weight:bold; letter-spacing:.05em; color:var(--sea);
+  margin-right:4pt}
+.note.warn{border-left-color:var(--red); background:var(--red-t)}
+.note.warn .nl{color:var(--red)}
+
+/* ---- tables ------------------------------------------------------------ */
+table{border-collapse:collapse; width:100%; font-size:7.95pt; margin:0 0 3pt}
+th,td{text-align:left; padding:2pt 3.5pt; border-bottom:.6pt solid var(--line); vertical-align:top}
+th{font-variant:small-caps; font-size:7.8pt; letter-spacing:.05em; color:var(--ink2);
+  border-bottom:1.1pt solid var(--rule); font-weight:bold}
+td.n,th.n{text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.beers td:first-child{font-weight:bold; white-space:nowrap}
+table.vt2{font-size:7.2pt; margin-top:1pt}
+table.vt2 td:first-child{white-space:nowrap}
+table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
+.vn{font-size:6.9pt; color:var(--ink2); font-style:italic}
+
+/* ---- the die filmstrip ------------------------------------------------- */
+.film{display:grid; grid-template-columns:repeat(5,1fr); gap:0; align-items:stretch; margin:2pt 0 5pt}
+.film .fr{border:1pt solid var(--line); border-right:none; padding:4pt 3.5pt; text-align:center;
+  background:#fdfaf2; display:flex; flex-direction:column; align-items:center; gap:2pt; position:relative}
+.film .fr:last-child{border-right:1pt solid var(--line)}
+.film .fr:first-child{border-radius:.07in 0 0 .07in}
+.film .fr:last-child{border-radius:0 .07in .07in 0}
+.film .fr.rdy{background:var(--green-t); border-color:var(--green)}
+.film .fr.end{background:var(--gold-t); border-color:var(--gold)}
+.film .fk{font-variant:small-caps; font-weight:bold; font-size:8pt; letter-spacing:.03em; line-height:1}
+.film .fd{width:23pt; height:23pt}
+.film .fx{font-size:7.3pt; color:var(--ink2); line-height:1.22}
+.film .fnum{font-weight:bold; font-size:7.95pt; font-variant-numeric:tabular-nums}
+
+/* ---- the wharf map ----------------------------------------------------- */
+.wharf{display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,auto);
+  gap:2.6pt; width:2.5in}
+.wharf .cell{border:1pt solid var(--line); border-radius:.045in; min-height:26pt;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1pt;
+  font-size:7pt; text-align:center; padding:2pt 1pt; background:#fdfaf2}
+.wharf .cell.st{background:var(--parch2); border-color:var(--rule); border-width:1.2pt}
+.wharf .cell.st .sl{font-variant:small-caps; font-weight:bold; font-size:7.6pt; line-height:1}
+.wharf .cell.st .sa{font-size:6.5pt; color:var(--ink2); line-height:1}
+.wharf .cell.slot{color:var(--faint); font-variant:small-caps; letter-spacing:.03em}
+.wharf .cell.void{border:none; background:none; min-height:0}
+.wharf .cell.on{background:var(--gold-t); border-color:var(--gold); border-width:1.5pt;
+  box-shadow:0 0 0 1pt rgba(184,134,11,.25)}
+.wharf .cell .wi{width:14pt; height:14pt}
+.wmap{display:flex; gap:.2in; align-items:flex-start}
+.wkey{flex:1; font-size:8.2pt}
+.wkey .kr{display:flex; gap:5pt; margin-bottom:3.5pt; align-items:baseline}
+.wkey .kc{flex:0 0 auto; width:11pt; height:11pt; border-radius:.03in; border:1pt solid var(--rule);
+  display:inline-block; margin-top:1pt}
+.wkey .kc.st{background:var(--parch2)} .wkey .kc.on{background:var(--gold-t); border-color:var(--gold)}
+.wkey .kc.sl{background:#fdfaf2}
+
+/* ---- the four Kontore -------------------------------------------------- */
+.kgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:5pt}
+.kp{border:1.4pt solid var(--kc); border-radius:.07in; overflow:hidden; background:var(--kt);
+  display:flex; flex-direction:column}
+.kp.bruges{--kc:var(--sea); --kt:var(--sea-t)}
+.kp.london{--kc:var(--gold); --kt:var(--gold-t)}
+.kp.bergen{--kc:var(--green); --kt:var(--green-t)}
+.kp.novgorod{--kc:var(--red); --kt:var(--red-t)}
+.kp .kh{background:var(--kc); color:#fff; padding:2.4pt 5pt; display:flex; align-items:center; gap:3.5pt;
+  font-variant:small-caps; font-weight:bold; font-size:8.8pt; letter-spacing:.02em}
+.kp .kh .ki{width:13pt; height:13pt; filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.kp .kb{padding:3pt 4.5pt 3.4pt; font-size:7.35pt; line-height:1.22; display:flex; flex-direction:column; gap:2.5pt; flex:1}
+.kp .kmin{font-weight:bold; color:var(--kc); font-size:8.6pt; display:flex; align-items:center; gap:3pt; white-space:nowrap}
+.kp .kmin .ic{width:11pt; height:11pt}
+.kp .kmin .klane{margin-left:auto; font-size:6.7pt; font-weight:bold; color:var(--ink2);
+  font-variant:small-caps; letter-spacing:.02em; display:flex; align-items:center; gap:1.5pt; flex-shrink:0}
+.kp .kmin .klane .ks{width:10pt; height:10pt; margin-left:1.5pt}
+.kp .kmin .klane .ks+.ks{margin-left:0}
+.kp .kpr{flex:1}
+.kp .kmaj{border-top:.7pt solid var(--kc); padding-top:2.5pt; font-variant-numeric:tabular-nums;
+  font-size:7.3pt; color:var(--ink2)}
+.kp .kmaj b{color:var(--kc); font-size:7.9pt}
+
+/* ---- the delivery duo (DELIVER / PRESENT) -------------------------------- */
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:0 .2in; margin:3pt 0}
+.duo .dp{border:1.3pt solid var(--dc); border-radius:.07in; background:#fdfaf2; padding:4pt 6pt;
+  font-size:7.95pt; line-height:1.3}
+.duo .dp.del{--dc:var(--gold)}
+.duo .dp.pre{--dc:var(--violet)}
+.duo .dp .dh{font-variant:small-caps; font-weight:bold; font-size:9.2pt; color:var(--dc);
+  letter-spacing:.03em; border-bottom:.8pt solid var(--dc); padding-bottom:1.5pt; margin-bottom:2.5pt}
+
+/* ---- scoring ledger ---------------------------------------------------- */
+.ledger{display:grid; grid-template-columns:auto 1fr auto; gap:1pt 5.5pt; font-size:7.7pt; align-items:baseline}
+.ledger .lg{grid-column:1/-1; font-variant:small-caps; font-weight:bold; font-size:7.85pt;
+  letter-spacing:.05em; color:var(--ink2); border-bottom:.7pt solid var(--line);
+  padding-bottom:1.5pt; margin:4pt 0 2pt}
+.ledger .lg:first-child{margin-top:0}
+.ledger .li{width:12pt; height:12pt}
+.ledger .lv{font-weight:bold; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--gold)}
+
+/* ---- the flight ladder ------------------------------------------------- */
+.flight{display:grid; grid-template-columns:repeat(6,1fr); gap:2.6pt; margin:3pt 0 4pt}
+.flight div{border:1pt solid var(--line); border-radius:.04in; text-align:center; padding:2pt 1pt;
+  background:#fdfaf2}
+.flight div span{display:block; font-size:7pt; color:var(--ink2); font-variant:small-caps; letter-spacing:.02em}
+.flight div b{font-size:10pt; font-variant-numeric:tabular-nums}
+.flight div.six{background:var(--gold-t); border-color:var(--gold); border-style:dashed}
+
+/* ---- expansion (dashed = opt in) --------------------------------------- */
+.expbox{border:1.6pt dashed var(--violet); border-radius:.08in; padding:5.5pt 8pt; background:#faf8fd}
+.expbox > .el{font-variant:small-caps; font-weight:bold; font-size:9.4pt; color:var(--violet);
+  letter-spacing:.03em; margin-bottom:3pt; display:flex; align-items:center; gap:4pt}
+.beercard{border:1pt solid var(--line); border-left:3pt solid var(--bc,var(--violet)); border-radius:.05in;
+  padding:3.5pt 5.5pt; background:#fff; font-size:7.6pt; line-height:1.26}
+.beercard .bn{font-variant:small-caps; font-weight:bold; font-size:9pt; display:flex;
+  align-items:baseline; gap:4pt; margin-bottom:1.5pt}
+.beercard .bn .bq{font-size:7.4pt; color:var(--ink2); font-variant:normal; letter-spacing:.02em;
+  margin-left:auto; font-variant-numeric:tabular-nums; white-space:nowrap}
+.beercard .bsig{color:var(--violet); font-weight:bold}
+
+/* ---- the worked example ------------------------------------------------ */
+.example{border:1.3pt solid var(--gold); border-radius:.08in; background:var(--gold-t); padding:5.5pt 8pt}
+.example > .exl{font-variant:small-caps; font-weight:bold; font-size:9.4pt; color:#7a5a06;
+  letter-spacing:.03em; margin-bottom:3.5pt; display:flex; align-items:center; gap:5pt}
+.exg{display:grid; grid-template-columns:1fr 1fr; gap:3pt .24in; font-size:7.85pt; line-height:1.3}
+.exs{padding-left:8pt; border-left:1.6pt solid rgba(184,134,11,.45)}
+.exs.done{border-left-color:var(--red); grid-column:1/-1; background:rgba(255,255,255,.5);
+  padding:3pt 6pt; border-radius:0 .04in .04in 0}
+.exs i{font-style:italic; color:var(--ink2)}
+
+/* ---- misc -------------------------------------------------------------- */
+.kbd{display:inline-block; background:var(--parch2); border:.6pt solid var(--line); border-radius:.03in;
+  padding:0 3pt; font-size:8pt; font-variant-numeric:tabular-nums; white-space:nowrap}
+.hr{border:none; border-top:.7pt solid var(--line); margin:5pt 0}
+.tag{display:inline-block; font-variant:small-caps; font-weight:bold; font-size:7.2pt;
+  letter-spacing:.05em; padding:.5pt 4pt; border-radius:.6em; background:var(--ink); color:var(--parch)}
+.tag.opt{background:var(--violet)}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <h1>Merchant Brewer of the Hanse</h1>
+  <span class="tb-sub">Rulebook &middot; 4 pages, 2 sheets, print double sided (flip on the long edge)</span>
+  <span id="hnav"></span>
+  <button class="pbtn" onclick="window.print()">Print</button>
+</div>
+
+
+<!-- ==================================================================== -->
+<!-- PAGE 1 — WHAT YOU ARE DOING, AND SETTING UP                          -->
+<!-- ==================================================================== -->
+<section class="sheet">
+  <div class="hero">
+    <div class="ht">Merchant Brewer of the Hanse</div>
+    <div class="hs">A merchant brewing house in Hamburg, about 1350</div>
+    <div class="hd">
+      <div><b>2&ndash;4</b> players</div>
+      <div><b>45&ndash;90</b> minutes</div>
+      <div><b>about 15</b> turns each</div>
+      <div>Brew the beer, stand your dice at sea, and deliver it where your buildings pay.</div>
+    </div>
+  </div>
+
+  <div class="pbody">
+
+  <div class="cols2" style="gap:0 .3in">
+    <div class="stack">
+
+      <div class="block">
+        <h2 class="sec"><span class="num">1</span>The Goal</h2>
+        <p>You run a brewing house at <b>the Wharf</b> of Hamburg. Every turn you gain grain and
+        hops, brew them into casks, age those casks, and send them to the <b>Kontore</b> of the
+        Hanseatic League: by cart to Bruges, by Ship to London, Bergen and Novgorod.</p>
+        <p>Beer you cannot carry is worth nothing, so you are a <b>merchant</b> too. Your dice at
+        sea, standing as <b>posts</b> on the shipping lanes and as <b>Kontor buildings</b>, decide
+        what you may deliver and what it pays. The player with the most ★ at the end wins.</p>
+        <div class="note">
+          <span class="nl">The heart</span>Twelve dice are your whole game. Each one becomes a
+          cask, a post or a building, and never comes back; <b>the first empty supply ends the
+          game</b>. <b>Count your dice at sea: that is the quality of beer you may deliver.</b>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2 class="sec"><span class="num">2</span>The Work, in Order</h2>
+        <div class="spine">
+          <div class="sn"><img class="si" src="art/icons/station-market.png" alt="">
+            <span class="sl">Gain goods</span><span class="sv">2 grain</span></div>
+          <div class="ar">&rsaquo;</div>
+          <div class="sn"><img class="si" src="art/icons/station-brew.png" alt="">
+            <span class="sl">Brew</span><span class="sv">a recipe becomes a cask</span></div>
+          <div class="ar">&rsaquo;</div>
+          <div class="sn"><img class="si" src="art/icons/station-age.png" alt="">
+            <span class="sl">Age</span><span class="sv">turn the die up</span></div>
+          <div class="ar">&rsaquo;</div>
+          <div class="sn"><img class="si" src="art/icons/station-harbor.png" alt="">
+            <span class="sl">Ship</span><span class="sv">load, sail, deliver</span></div>
+        </div>
+        <p class="lead">The stations sit in that order on the board, but you are never forced
+        around it; the merchant&rsquo;s work runs beside it at the Harbor.</p>
+      </div>
+
+      <div class="block">
+        <h2 class="sec"><span class="num">3</span>What You Own</h2>
+        <ul class="tight">
+          <li><b>12 quality dice</b> in your colour: <b>10 in your personal supply</b>, <b>1 on your Ready
+          Gruit</b> and <b>1 the starter post</b>. A die leaves the supply to become a cask, a post or
+          a Kontor building, and never comes back.</li>
+          <li>A hand of <b>4 private building tiles</b>, four designs, each with a stronger
+          second face (&sect;8).</li>
+          <li>A set of <b>3 Kontor building tiles</b>: Warehouse, Kontorhaus, Guildhouse (&sect;9).</li>
+          <li>A <b>player board</b>: 3 vessels for aging casks, 3 seats for Specialists (one per
+          shelf of the hall), and the space for your supply.</li>
+          <li><b>Recipe cards</b>, which are permission to brew a beer.</li>
+          <li><b>Goods</b>: grain <span class="cube g"></span> and hops <span class="cube h"></span>, the only currency (&sect;12).</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="stack">
+
+      <div class="block">
+        <h2 class="sec"><span class="num">4</span>Setup</h2>
+        <h3 class="sub">Each player takes</h3>
+        <ul class="tight">
+          <li><b>3 grain <span class="cube g"></span> and 3 hops <span class="cube h"></span></b>. Your storage cap is <b>8 of each good</b> for
+          the whole game.</li>
+          <li>The <b>Gruit</b> and <b>Hopped</b> recipe cards, to the <b>left of your board</b> (a card
+          crosses to the right as its beer joins your Flight, §10).</li>
+          <li><b>12 quality dice</b>: 10 in your personal supply; one set at 1 on a <b>Ready Gruit</b> in
+          your first vessel, the top Gruit tile beneath; and the starter post (below).</li>
+          <li>Your <b>4 private building tiles</b> as a hand, your <b>3 Kontor building tiles</b>,
+          and 1 score disc on space 0 of the score ring.</li>
+        </ul>
+
+        <h3 class="sub">The shared table</h3>
+        <ul class="tight">
+          <li>Lay out <b>the Wharf</b> and the <b>sea board</b>, side A for two players, side B
+          for three or four.</li>
+          <li><b>The Bruges Road</b> takes a <b>random slot</b> first. It is shared and
+          permanent: the tide never takes it and nothing is ever built over it (&sect;8, &sect;11).</li>
+          <li><b>Public Works:</b> shuffle the tiles and deal <b>3</b> onto random slots of those
+          left, at any player count. The rest go to the box. Nobody
+          builds one, and <b>nothing ever refills a slot</b> (&sect;8).</li>
+          <li><b>Post tiles:</b> shuffle the eight discs and deal <b>one face up on each of the
+          four segments</b> of the sea board; the rest go to the box. Standing a post on a segment
+          pays that tile&rsquo;s action, once, to whoever plants it (&sect;9).</li>
+          <li><b>Deal 3 of the 4 export beers</b> for this game, 4 recipe cards each. Return the
+          undealt export&rsquo;s cards and cask tiles to the box.</li>
+          <li><b>Contracts:</b> shuffle the 16 and deal <b>2 face up to each player</b>, above
+          their board; return and redraw any contract naming the undealt export. The rest go to
+          the box (&sect;11).</li>
+          <li>Stack the cask tiles in <b>face-up stacks, one per beer</b>. Every Brew of a Q2+
+          beer <b>searches</b> its stack and picks a tile; Gruit takes the top tile. An empty stack:
+          that beer cannot brew now.</li>
+          <li>Shuffle the <b>Ship deck</b> (per far Kontor 3 Cogs, 2 Hulks; wild 2 Cogs, 1 Hulk):
+          display of <b>3</b>. Shuffle each of the three <b>Specialist shelf decks</b> (Journeyman
+          &middot; Master &middot; Alderman) and deal <b>3</b> (side A) or <b>4</b> (side B) of each
+          face up onto its shelf of the Market &amp; Stores board; the rest go to the box, and
+          nothing refills a shelf. <b>The two wild Cogs dock at setup</b> on two random slots. Set out
+          the 3 <b>Kontor chits</b>.</li>
+          <li><b>The starter post:</b> in reverse turn order, each player stands their eleventh die
+          showing <b>1</b> in their own seat on the <b>first segment of either lane</b>, W1 or E1
+          &mdash; and takes that segment&rsquo;s post-tile action.</li>
+          <li>Workers start <b>off the board</b> &mdash; each player&rsquo;s first turn places
+          theirs on <b>any station</b> (&sect;6). Choose a first player, who stays first all game.</li>
+        </ul>
+        <div class="note">
+          <span class="nl">Why deal</span>3 of the 7 Public Works stand beside the Road, 4 of 8
+          post tiles are out and 3 of 4 exports are dealt, so no two wharves run the same economy.
+          Read what was drawn &mdash; and where the Road fell &mdash; before you plan.
+        </div>
+      </div>
+
+    </div>
+  </div>
+        <div class="block" style="margin-top:5pt">
+        <h2 class="sec"><span class="num">5</span>The Four Stations</h2>
+        <table>
+          <tr><th style="width:1.05in">Station</th><th>Its printed action &mdash; a visit works it, then its two slots (&sect;6)</th></tr>
+          <tr><td><img class="ic" src="art/icons/station-market.png" alt=""> <b>Market</b></td>
+            <td><b>Gain 2 grain</b> &mdash; and you may <b>Build</b>, one build you are eligible
+              for: a <b>post</b> (a supply die showing 1 on a segment, &sect;9) &middot; a
+              <b>Kontor building</b> where your posts run the whole branch (&sect;9) &middot; a
+              <b>private building</b> from your hand onto any vacant slot &middot; the
+              <b>Flip</b> of your standing tier 1, each at its printed fee (&sect;8).</td></tr>
+          <tr><td><img class="ic" src="art/icons/station-brew.png" alt=""> <b>Brewhouse</b></td>
+            <td><b>Brew.</b> Pay the brew cost of a recipe you hold, stand a supply die in an
+              open vessel at the beer&rsquo;s <b>printed start value</b>, and <b>search its stack
+              for the tile you want</b>.</td></tr>
+          <tr><td><img class="ic" src="art/icons/station-harbor.png" alt=""> <b>Harbor</b></td>
+            <td><b>Commission &mdash; you must, when you can</b> (a Ship you can pay, on display, and a
+              slot or an empty Ship for it; else it lapses). Take a Ship from the display at
+              its fee, <b>Cog free &middot; Hulk 1<span class="cube g"></span></b>, and dock it on a shipless slot or over
+              an empty docked Ship (back to the deck). Then you may <b>load 1 Ready cask onto it
+              at once</b> &mdash; the maiden load, a load in every respect.</td></tr>
+          <tr><td><img class="ic" src="art/icons/station-age.png" alt=""> <b>Cellar</b></td>
+            <td><b>Age 3.</b> Turn your aging dice up 3 steps in total, split freely.</td></tr>
+        </table>
+        <div class="note" style="margin-top:2pt; margin-bottom:0">
+          <span class="nl">At the table</span>Every cask tile carries a <b>bonus</b> that fires as
+          it boards or is carted; <b>every Q2+ Brew is a search</b>, so the bonus is your pick.
+        </div>
+      </div>
+  </div>
+
+  <div class="pfoot"><span>Merchant Brewer of the Hanse</span><span>The player aid carries the icon key, the cask bonuses and the turn summary.</span><span>1</span></div>
+</section>
+
+
+<!-- ==================================================================== -->
+<!-- PAGE 2 — THE TURN, THE DIE, A WORKED EXAMPLE                         -->
+<!-- ==================================================================== -->
+<section class="sheet">
+  <div class="phead"><span class="pt">A Turn</span><span class="pn">Move &middot; Work the station</span></div>
+
+  <div class="pbody stack">
+
+    <div class="block">
+      <h2 class="sec"><span class="num">6</span>Your Turn, Step by Step</h2>
+      <div class="cols2" style="gap:0 .28in">
+        <div>
+          <ol class="steps">
+            <li><span><span class="sh">Move</span> your worker to an <b>orthogonally adjacent
+              station</b>. Never diagonally, and never staying put &mdash; <b>the move is the
+              turn</b>. Sharing a station with rivals costs nothing.
+              <em>Your first turn instead places your worker on any station.</em></span></li>
+            <li><span><span class="sh">Work the station</span>. It offers its <b>one printed
+              action</b> (the Market prints two &mdash; Gain 2 grain and Build), then each of its
+              <b>two flanking slots</b>: a <b>load</b> of the Ship docked there, a <b>Cart</b> at
+              the <b>Bruges Road</b>, and <b>your own private building</b> standing on either.</span></li>
+            <li><span><span class="sh">Resolve them</span> in <b>any order</b>. Every action is
+              <b>optional</b> except the Harbor&rsquo;s commission, and each may be used <b>once</b>.</span></li>
+          </ol>
+          <div class="note">
+            <span class="nl">The slots are where casks leave</span>A flanking slot offers a
+            <b>load</b> of the Ship docked there &mdash; that is the only place a cask boards, so
+            where a rival docks a Ship decides where the quay is. The <b>Bruges Road</b> is where
+            you <b>Cart</b>. A <b>Public Work</b> fires passively on its slot&rsquo;s traffic. Your
+            <b>private building</b> fires for you alone when you work the station its slot
+            flanks; rivals get nothing from it (&sect;8).
+          </div>
+          <div class="note">
+            <span class="nl">Read it live</span>A Ship commissioned onto a flanking slot
+            <b>opens that slot&rsquo;s load this same visit</b>. A slot&rsquo;s load is used once.
+          </div>
+        </div>
+        <div>
+          <div class="wmap">
+            <div class="wharf">
+              <div class="cell void"></div>
+              <div class="cell slot on">s1</div>
+              <div class="cell slot">s2</div>
+              <div class="cell void"></div>
+
+              <div class="cell slot on">s8</div>
+              <div class="cell st on"><img class="wi" src="art/icons/station-market.png" alt="">
+                <span class="sl">Market</span><span class="sa">Gain 2 grain &middot; Build</span></div>
+              <div class="cell st"><img class="wi" src="art/icons/station-brew.png" alt="">
+                <span class="sl">Brewhouse</span><span class="sa">Brew</span></div>
+              <div class="cell slot">s3</div>
+
+              <div class="cell slot">s7</div>
+              <div class="cell st"><img class="wi" src="art/icons/station-harbor.png" alt="">
+                <span class="sl">Harbor</span><span class="sa">Commission</span></div>
+              <div class="cell st"><img class="wi" src="art/icons/station-age.png" alt="">
+                <span class="sl">Cellar</span><span class="sa">Age 3</span></div>
+              <div class="cell slot">s4</div>
+
+              <div class="cell void"></div>
+              <div class="cell slot">s6</div>
+              <div class="cell slot">s5</div>
+              <div class="cell void"></div>
+            </div>
+            <div class="wkey">
+              <div class="kr"><span class="kc on"></span><span>Your worker stands at the
+                <b>Market</b>: you work its printed action plus slots <b>s1</b> and
+                <b>s8</b>. Flanks: Market s1&middot;s8 &middot; Brewhouse s2&middot;s3 &middot;
+                Cellar s4&middot;s5 &middot; Harbor s6&middot;s7.</span></div>
+              <div class="kr"><span class="kc st"></span><span><b>Stations</b> print one action
+                each (the Market two). Never a menu.</span></div>
+              <div class="kr"><span class="kc sl"></span><span><b>Slots</b> hold up to 1 building
+                and 1 Ship &mdash; never casks. One is the <b>Bruges Road</b>, dealt at random and
+                there all game.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec"><span class="num">7</span>The Cask and Its Die</h2>
+      <p class="lead">One die does five jobs. It is the cask&rsquo;s age, its readiness, its
+      value, its presence, and a beat of the game clock. Follow one Bock through its life:</p>
+      <div class="film">
+        <div class="fr"><span class="fk">Brew</span><img class="fd" src="art/icons/die-2.png" alt="">
+          <span class="fx">Set the die to the beer&rsquo;s <b>printed start</b>. A Bock starts at <span class="fnum">2</span>.</span></div>
+        <div class="fr"><span class="fk">Age</span><img class="fd" src="art/icons/die-4.png" alt="">
+          <span class="fx">Each step turns it <b>+1</b>. Never past the beer&rsquo;s quality.</span></div>
+        <div class="fr rdy"><span class="fk">Ready</span><img class="fd" src="art/icons/die-5.png" alt="">
+          <span class="fx">Die reaches the <b>quality</b>, here <span class="fnum">5</span>. Now it can load.</span></div>
+        <div class="fr"><span class="fk">Board</span><img class="fd" src="art/icons/die-5.png" alt="">
+          <span class="fx">A Bock needs <b>five of your dice at sea</b>. A wharf building may turn it <b>+1</b>, to 6.</span></div>
+        <div class="fr end"><span class="fk">Deliver</span><img class="fd" src="art/icons/die-5.png" alt="">
+          <span class="fx">Score <b>the die + your building die</b> there (&sect;10). The die stays as presence.</span></div>
+      </div>
+
+      <div class="cols2" style="gap:0 .28in">
+        <div>
+          <div class="note warn">
+            <span class="nl">Dice never turn on their own</span>Aging only happens when something
+            ages it: the <b>Cellar</b>, an <b>Age 2</b> cask bonus, your Cold Store or Lagering
+            Cellar, or the Braumeister. A forgotten cask sits at its start value forever.
+          </div>
+          <div class="note">
+            <span class="nl">+1 at the wharf</span>Only wharf buildings turn a die <b>past its quality</b>:
+            the Malt Kiln, the Bonded Store, your Lagering Cellar. The cap is <b>quality + 1</b>,
+            so 6 is the highest face in the game.
+          </div>
+          <div class="note">
+            <span class="nl">The eight bonuses</span>Gain 2 grain &middot; Age 2 &middot; Load 1
+            &middot; Brew &middot; Gain 1 recipe at its fee &middot; Gain 2 hops &middot;
+            Build &middot; Post. A bonus fires once, as its cask <b>boards a Ship or is carted</b>.
+            Every Gruit tile prints <b>Gain 2 grain</b>, so Gruit is never searched.
+          </div>
+        </div>
+        <div>
+          <table class="beers">
+            <tr><th>Beer</th><th class="n">Q</th><th class="n">Steps</th><th class="n">Starts</th><th>Brew cost</th><th>Fee</th></tr>
+            <tr><td>Gruit</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td>1<span class="cube g"></span></td><td>starter</td></tr>
+            <tr><td>Hopped</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td>1<span class="cube g"></span>1<span class="cube h"></span></td><td>starter</td></tr>
+            <tr><td>Broyhan</td><td class="n">3</td><td class="n">1</td><td class="n">2</td><td>1<span class="cube g"></span>2<span class="cube h"></span></td><td>1<span class="cube g"></span></td></tr>
+            <tr><td>Keut</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td>2<span class="cube g"></span>1<span class="cube h"></span></td><td>1<span class="cube g"></span></td></tr>
+            <tr><td>Mumme</td><td class="n">4</td><td class="n">3</td><td class="n">1</td><td>1<span class="cube g"></span>3<span class="cube h"></span></td><td>2<span class="cube g"></span></td></tr>
+            <tr><td>Bock</td><td class="n">5</td><td class="n">3</td><td class="n">2</td><td>2<span class="cube g"></span>3<span class="cube h"></span></td><td>3<span class="cube g"></span></td></tr>
+          </table>
+          <p style="font-size:7.5pt; color:var(--ink2); margin:0">Gruit is <b>Ready the moment it is
+          brewed</b> and goes to Bruges by cart, never to sea. The <b>fee</b> column is what you
+          pay to gain that recipe, at the yard or on a cask tile; recipes are never bought at a
+          station. Your <b>quality count</b> must reach the beer&rsquo;s Q before you may deliver it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="example">
+        <div class="exl"><img class="ic b" src="art/icons/wharf.png" alt="">One turn, played out</div>
+        <div class="exg">
+          <div class="exs"><b>Move.</b> Your worker stands at the Cellar. You move to the
+            <b>Harbor</b>: its one action, and slots <b>s6</b> and <b>s7</b>.</div>
+          <div class="exs"><b>The Harbor.</b> A slot is free and a Cog is on display, so you
+            <b>must commission</b>. You take a <b>Cog bound for Bergen</b>, free, and dock it at
+            <b>s6</b>, over the Malt Kiln there &mdash; beside the station you are standing at, so
+            you can load it now and again next visit.</div>
+          <div class="exs"><b>The maiden load.</b> Your Hopped is Ready and Q2: your count of 2
+            admits it, E1 holds your starter post, and the Malt Kiln raises its die 2 to
+            Bergen&rsquo;s floor of 3. You load it onto the new Cog, free: its tile&rsquo;s
+            <b>Gain 2 grain</b> and the dividend&rsquo;s hop. <i>Your contract reads</i>
+            <b>Hopped &rarr; Bergen, 5&#9733;</b> <i>&mdash; it will fulfil as the cask lands.</i></div>
+          <div class="exs"><b>Next turn, the Market.</b> Your posts run the whole Bergen lane, so
+            the Market&rsquo;s <b>Build</b> may place your <b>Warehouse</b> in a Bergen slot, a supply
+            die on it showing 1. <i>Count 3; 4 for a Ship bound for Bergen. Seven dice left.</i></div>
+          <div class="exs done"><b>Later, the delivery.</b> A rival tops off the Cog with a Keut,
+            and it <b>sails at once</b>: every post on E1 turns +1, and the tide takes the
+            Malt Kiln at s6. Your Hopped delivers first: <b>die 3 + your building die 1 = 4★</b>,
+            the die parks in Bergen&rsquo;s field, your building die turns to 2, and you take
+            Bergen&rsquo;s prize, a <b>Cart</b>: a Ready cask of yours may go to Bruges by road
+            now, count permitting &mdash; and your contract turns face down for <b>5&#9733;</b>.
+            The rival&rsquo;s Keut delivers next and turns your building die to 3.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pfoot"><span>A Turn</span><span>One action a station, then its slots. The commission is the one you must take.</span><span>2</span></div>
+</section>
+
+
+<!-- ==================================================================== -->
+<!-- PAGE 3 — BUILDINGS, THE SEA, SHIPS                                    -->
+<!-- ==================================================================== -->
+<section class="sheet">
+  <div class="phead"><span class="pt">Buildings, the Sea and Ships</span><span class="pn">The wharf engine &middot; the dice at sea</span></div>
+
+  <div class="pbody stack">
+
+    <div class="block">
+      <h2 class="sec"><span class="num">8</span>The Slots and the Two Building Families</h2>
+      <div class="cols2" style="gap:0 .28in; font-size:8.3pt; grid-template-columns:1.15fr .85fr">
+        <div>
+          <h3 class="sub" style="margin-top:0">Public Works &mdash; brown, the wharf itself</h3>
+          <p><b>Nobody builds them; none lasts.</b> Setup deals 4 of them onto
+          random slots: die-less <b>furniture</b>, passive on their slot&rsquo;s traffic, whoever&rsquo;s it
+          is. <b>Malt Kiln</b> (&times;2): a loading die +1, cap Q + 1 &middot; <b>Customs House</b>: your
+          count reads +1 for the Ship docked here &middot; <b>Ropewalk</b>: a load here may also load 1
+          cask onto a <b>different</b> Ship, once &middot; <b>Cooperage</b>: +1 berth (it sails when that
+          berth is full too) &middot; <b>Bonded Store</b>: a loading die +1; at the sail, once the lane&rsquo;s
+          posts climb, each shipper may pay 1 G: Post on the lane &middot; <b>Victualling Yard</b>: the
+          cask bonus fires &times;2.</p>
+          <p><b>The tide.</b> A sailing Ship takes its slot&rsquo;s Public Work with it, boxed.
+          <b>Nothing refills</b>: the wharf strips into the ground your private buildings take.</p>
+          <table class="vt2" style="margin-top:4pt">
+            <tr><th>Design</th><th>Tier 1 &middot; on visit</th><th>Tier 2, the flip</th></tr>
+            <tr><td><b>Granary</b> <span class="vn">/ Kaufhaus</span></td>
+              <td>pay 1 G: <b>Brew</b>, a full brew</td>
+              <td>pay 1 G: <b>Brew</b>, <b>and</b> Cart 2</td></tr>
+            <tr><td><b>Scriptorium</b> <span class="vn">/ Brewers&rsquo; Guildhall</span></td>
+              <td>recipes cost you <b>no fee</b>, at every door</td>
+              <td>flipped: take <b>every dealt recipe</b> you lack, free; <b>and</b> <b>Brew</b> on visit</td></tr>
+            <tr><td><b>Cold Store</b> <span class="vn">/ Lagering Cellar</span></td>
+              <td><b>Age 2</b></td>
+              <td><b>Age 2</b> <b>and</b> a Ready cask of yours <b>+1</b>, cap Q + 1</td></tr>
+            <tr><td><b>Counting House</b> <span class="vn">/ Shipping Office</span></td>
+              <td>a die of yours at sea <b>+1</b>, cap 6</td>
+              <td>a die at sea <b>+1</b> <b>and Post once more</b></td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 class="sub" style="margin-top:0">Private buildings &mdash; your colour ring, the family you build</h3>
+          <p>Your hand of <b>4 tiles</b>, four designs: a <b>tier 1</b> face, its <b>tier 2</b>
+          behind. A tile stands on <b>any vacant slot you choose</b> and fires <b>on visit</b>:
+          each time <b>you</b> work the station that slot flanks &mdash; the slot picks the station,
+          not the tile&rsquo;s name. Rivals never use it, the tide never takes it, two of yours may
+          flank one station. Each prints its ★, scored while it stands: <b>2 on tier 1, 4 on tier 2</b>.
+          Three doors, one verb, <b>Build</b>: the Market, a Build bonus, London&rsquo;s prize
+          (there, a Build of any kind: a post, a Kontor building, a private tile or Flip, the fee waived).</p>
+          <ul class="tight">
+            <li><b>Place a tier 1</b> onto a <b>vacant</b> slot (2<span class="cube g"></span>) &mdash; no building
+            on it; a docked Ship above is fine; no die stands on it. <b>Never onto a Public Work</b>, never onto a
+            rival&rsquo;s tile: a full wharf has no ground until the tide clears a slot.</li>
+            <li><b>Flip</b> your standing tier 1 over in place to its tier 2 (3<span class="cube g"></span>). It
+            needs the tier 1 and nothing else; every tier 2 contains its tier 1.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec"><span class="num">9</span>The Sea &mdash; Posts, the Chain and the Count</h2>
+      <div class="cols2" style="gap:0 .28in">
+        <div>
+          <p>Two lanes leave Hamburg as a tree of <b>segments</b>: <b>W1 the Wadden Coast</b> then
+          <b>W2 the Dover Strait</b> to London; <b>E1 the Skagerrak</b> to Bergen, and on through
+          <b>E2 the Sound</b> to Novgorod. Every segment prints <b>one post seat per colour</b>,
+          so posts never block: every player may hold every segment.</p>
+          <p><b>A post</b> is a die of yours showing 1 in your seat on a segment. It costs an
+          action and the die, never goods &mdash; the Market&rsquo;s <b>Build</b>, a <b>Post</b>
+          cask bonus, the Bonded Store, the Shipping Office or London&rsquo;s prize. Your posts
+          <b>grow from Hamburg</b>: a new post always
+          takes the lowest segment of its lane you do not yet hold. <b>Each time any Ship sails
+          through a segment, every post there turns +1</b>, cap 6.</p>
+          <p><b>As your post stands, take that segment&rsquo;s post tile action</b> &mdash; the
+          disc dealt there at setup (Gain 2 grain &middot; Gain 2 hops &middot; Age 2 &middot; Brew
+          &middot; Gain 1 recipe &middot; Load 1 &middot; Cart 1). Every player who plants a post
+          on that segment takes it, once.</p>
+          <p><b>A lane is open</b> once every segment of it holds <b>anyone&rsquo;s</b> post, and
+          an open lane is open to every player&rsquo;s Ships.</p>
+        </div>
+        <div>
+          <p><b>A Kontor building</b> is one of your three tiles set in a slot at a far Kontor
+          marked with a supply die at the slot&rsquo;s printed face (London 1 &middot; Bergen 1 &middot;
+          Novgorod 2), built only where <b>your own post stands on every segment of that
+          Kontor&rsquo;s lane</b>; one slot at 2 players, two at 3–4, one builder each; one per player
+          per Kontor. <b>The die is your delivery modifier</b>: your deliveries there score cask die +
+          this die, and it turns <b>+1 on each delivery there</b>, or when a face spends a +1 on it, cap 6.</p>
+          <p>The tile&rsquo;s line: <b>Warehouse</b> &mdash; your count reads +1 for a Ship bound here &middot;
+          <b>Kontorhaus</b> &mdash; the dividend pays again, 1 more hop, on each delivery of yours here &middot; <b>Guildhouse</b>
+          &mdash; one die of yours at sea <b>+1</b>, cap 6, on each delivery of yours here.</p>
+          <div class="panel plain" style="margin-top:3pt">
+            <div class="pl"><img class="ic" src="art/icons/quality-die.png" alt="">The quality count</div>
+            <div style="font-size:7.9pt; line-height:1.3"><b>Count your dice standing at sea</b>, posts
+            and building dice, the starter included: <b>the quality of beer you may deliver anywhere.</b>
+            The Customs House, the Lodesman and your Warehouse there read +1.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec"><span class="num">10</span>Ships, Loading and Delivery</h2>
+      <div class="cols2" style="gap:0 .28in">
+        <div>
+          <p>Ships are <b>shared</b>, taken from a display of 3, each bound for a printed Kontor
+          or <b>wild</b>: <b>Cog, 2 berths, free &middot; Hulk, 3 berths, 1<span class="cube g"></span></b>. Nobody
+          owns a Ship; anyone may load any docked Ship. No Ship goes to Bruges.</p>
+          <h3 class="sub">To load</h3>
+          <p>Take <b>1 Ready cask</b> whose <b>die, as it boards, meets the Kontor&rsquo;s printed
+          floor</b> &mdash; London 2, Bergen 3, Novgorod 4 (a Kiln or Bonded Store raises it
+          first) &mdash; whose <b>Q is at most your quality count</b>, and
+          whose Ship&rsquo;s lane is <b>open</b>. Gruit never boards. Boarding pays <b>1 hop</b>, the
+          dividend. The first cask of a beer to board or be carted moves its <b>recipe card to the right
+          of your board</b>: your Flight (&sect;14). A <b>wild Ship</b> is named by the <b>first cask
+          loaded</b> (a Kontor whose floor the die meets): its chit goes on the Ship.</p>
+          <h3 class="sub">To sail</h3>
+          <p>A Ship <b>sails the moment it is full</b> (the Shipmaster excepted): topping off a shared
+          Ship sails <b>everyone&rsquo;s</b> cargo on your clock. Its slot&rsquo;s Public Work departs with it
+          &middot; <b>every post on its lane turns +1</b>, cap 6 &middot; a Bonded Store there then offers its
+          post (&sect;8) &middot; each cask <b>delivers in boarding order</b> &middot; the Ship returns to the deck.</p>
+        </div>
+        <div>
+          <h3 class="sub">The delivery</h3>
+          <ol class="steps" style="gap:3pt; margin-bottom:3pt">
+            <li><span>Score <b>the cask die + your building die there</b>; no building, the die
+              alone. Nothing else.</span></li>
+            <li><span><b>Park the die</b> in the Kontor&rsquo;s field, tile under it: it never scores again.</span></li>
+            <li><span><b>Every building die there turns +1</b>, cap 6. Yours fires its tile&rsquo;s line.</span></li>
+            <li><span>Take the Kontor&rsquo;s <b>prize</b>.</span></li>
+          </ol>
+          <div class="kgrid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="kp london">
+              <div class="kh"><img class="ki" src="art/icons/kontor-london.png" alt="">London</div>
+              <div class="kb"><div class="kmin">die 2+<span class="klane">W1 &middot; W2 <img class="ks" src="art/icons/kontorhaus.png" alt="building"><img class="ks" src="art/icons/die-1.png" alt="starts 1"></span></div>
+                <div class="kpr"><b>Any Build</b>, fee waived (&sect;8).</div>
+                <div class="kmaj">Majority <b>5 / 2</b></div></div>
+            </div>
+            <div class="kp bergen">
+              <div class="kh"><img class="ki" src="art/icons/kontor-bergen.png" alt="">Bergen</div>
+              <div class="kb"><div class="kmin">die 3+<span class="klane">E1 <img class="ks" src="art/icons/kontorhaus.png" alt="building"><img class="ks" src="art/icons/die-1.png" alt="starts 1"></span></div>
+                <div class="kpr"><b>Cart 1</b> &mdash; a cask to Bruges (&sect;11).</div>
+                <div class="kmaj">Majority <b>5 / 2</b></div></div>
+            </div>
+            <div class="kp novgorod">
+              <div class="kh"><img class="ki" src="art/icons/kontor-novgorod.png" alt="">Novgorod</div>
+              <div class="kb"><div class="kmin">die 4+<span class="klane">E1 &middot; E2 <img class="ks" src="art/icons/kontorhaus.png" alt="building"><img class="ks" src="art/icons/die-2.png" alt="starts 2"></span></div>
+                <div class="kpr">one die of yours at sea <b>+1</b>, cap 6.</div>
+                <div class="kmaj">Majority <b>7 / 3</b></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="pfoot"><span>Buildings, the Sea and Ships</span><span>The tide takes the furniture. Your buildings keep the ground.</span><span>3</span></div>
+</section>
+
+
+<!-- ==================================================================== -->
+<!-- PAGE 4 — BRUGES, SPECIALISTS, ENDING, SCORING                        -->
+<!-- ==================================================================== -->
+<section class="sheet">
+  <div class="phead"><span class="pt">Bruges, the Guild and the Score</span><span class="pn">The yard &middot; the hall &middot; the end</span></div>
+
+  <div class="pbody stack">
+
+    <div class="block">
+      <h2 class="sec"><span class="num">11</span>Bruges &mdash; the Cart, the Yard and the Hall</h2>
+      <p>Bruges is reached by <b>cart only</b>: the <b>Bruges Road</b> &mdash; the shared, permanent tile on its slot, worked from the station it flanks &mdash; and Bergen&rsquo;s prize and a post tile send one Ready cask
+      by road (two with a Kaufhaus or the Carter; they do not stack), count permitting (a Gruit needs 1). No Ship, no lane. <b>The
+      cask&rsquo;s bonus fires as it is carted, and the dividend pays 1 hop.</b> It resolves at once at one of two doors:</p>
+      <div class="duo" style="font-size:7.7pt; grid-template-columns:1fr 1fr">
+        <div class="dp del">
+          <div class="dh">A &middot; The yard &mdash; grain and recipes</div>
+          Any beer, and <b>Gruit&rsquo;s only door</b>. Park the die on the yard track&rsquo;s
+          <b>next open place</b>, tile under it, and take the zone&rsquo;s prize. <b>Best</b>
+          (places 1&ndash;3): a recipe from the display, <b>its fee waived</b>, or 2 grain.
+          <b>Good</b> (4&ndash;6): a recipe at its fee, or 1 grain. <b>OK</b> (7 and beyond): 1
+          grain. On side A: Best 1&ndash;2, Good 3&ndash;4, OK 5 and beyond. A yard die is presence
+          only; it carries no majority weight.
+        </div>
+        <div class="dp pre">
+          <div class="dh">B &middot; The hall &mdash; the guild of brewmasters</div>
+          Three shelves of Specialists: <b>Journeyman (die 2) &middot; Master (die 3) &middot;
+          Alderman (die 4)</b>. A cask <b>presents</b> at a shelf <b>whose floor its die meets</b>,
+          if <b>your seat for that shelf is open</b> and <b>a card still lies there</b>: take one
+          of the shelf&rsquo;s cards into that seat (&sect;12), and stand the cask&rsquo;s die on
+          the shelf&rsquo;s <b>next open place</b>, tile under it. It scores nothing now: <b>the die
+          scores its pips at the end</b>, like a die at sea, and it is your presence at Bruges.
+          No prize, no recipe. Gruit never. No card left, or your seat there filled: the yard.
+        </div>
+      </div>
+      <p style="margin:3pt 0 0; font-size:7.9pt">The hall&rsquo;s places are Bruges&rsquo; majority:
+      <b>4 / 2</b> to the two players with the most dice there; the yard&rsquo;s places are not.
+      The cart is the only road to both, and it needs your count like a load does.</p>
+
+      <div class="note" style="margin-top:4pt">
+        <span class="nl">Contracts</span><b>Two contracts stand face up above your board</b> from
+        setup. Each prints <b>what</b> &mdash; a beer by name, or a quality floor read on the
+        beer&rsquo;s printed quality &mdash; and <b>where</b>: a far Kontor, any far Kontor, the
+        yard, the hall, or a spread (two different far Kontore &middot; all three &middot; one by
+        sea and one by road). <b>A cask of yours that delivers, lands at the yard or presents at
+        the hall fulfils a contract it matches: score its ★ at once and turn the card face
+        down.</b> One cask fills one contract; where it matches two, it fills the higher. A
+        contract never expires and is never refilled; an unfulfilled one simply scores nothing.
+      </div>
+    </div>
+
+    <div class="cols2" style="gap:0 .28in">
+      <div class="stack">
+
+        <div class="block">
+          <h2 class="sec"><span class="num">12</span>Specialists, Goods and Storage</h2>
+          <p>Specialists are private purple tiles, each an asymmetric power. You have <b>3
+          seats, one per shelf of the hall</b>. They are <b>earned at the hall, never bought</b>
+          (&sect;11): a present takes one card from the shelf into that shelf&rsquo;s seat, and a
+          filled seat closes its shelf to you. Eighteen singles, six per shelf; each game deals 3
+          or 4 of each shelf.</p>
+          <p style="font-size:7.8pt"><b>Journeyman (die 2)</b> &mdash; <b>Braumeister</b>: turn start, age one cask +1 &middot;
+          <b>Cellarman</b>: your brews start +1, never past Ready &middot; <b>Carter</b>: your cart carries 2;
+          the yard&rsquo;s grain pays you +1 &middot; <b>Maltster</b>: the Market pays you 3 grain &middot;
+          <b>Hop gardener</b>: the dividend pays you 2 hops &middot; <b>Cooper</b>: the Cellar&rsquo;s Age 3 is Age 4 for you.<br>
+          <b>Master (die 3)</b> &mdash; <b>Stevedore</b>: each load, up to 2 casks &middot;
+          <b>Lodesman</b>: your count reads +1 &middot;
+          <b>Shipmaster</b>: at the Harbor, sail one docked Ship carrying your cask, unfull (a wild one: you name its Kontor) &middot;
+          <b>Agent</b>: a rival delivers where you hold a building, that die +1 more &middot;
+          <b>Hop merchant</b>: at the Market, gain 3 hops instead of 2 grain &middot;
+          <b>Brewer&rsquo;s mate</b>: your Brew at the Brewhouse may fill a second open vessel, at its cost.<br>
+          <b>Alderman (die 4)</b> &mdash; <b>Guildmaster</b>: each present, this one too, +2★ &middot;
+          <b>Chronicler</b>: each cask you deliver, at a far Kontor, the yard or the hall, +1★ &middot;
+          <b>Alderman</b>: each present of yours, this one too, take a contract &middot;
+          <b>Burgher</b>: your private buildings and Flips cost 1<span class="cube g"></span> less &middot;
+          <b>Navigator</b>: your posts may stand on any segment of a lane, not only the lowest &middot;
+          <b>Steward</b>: a fourth vessel.</p>
+          <p>Grain <span class="cube g"></span> and hops <span class="cube h"></span> are the only currency; every fee is grain. <b>Grain is taken</b>:
+          the Market, the cask tiles and the yard. <b>Hops are earned</b>: 1 as each cask of
+          yours boards or is carted (your Kontorhaus pays it again), and the <b>Gain 2 hops</b> bonus; only
+          the Hop merchant sells them. Your <b>storage cap is 8 of
+          each</b>; anything past a cap is lost.</p>
+        </div>
+
+        <div class="block">
+          <h2 class="sec"><span class="num">13</span>Ending the Game</h2>
+          <p><b>One clock: the first empty personal supply.</b> The moment a player spends their
+          last supply die, the <b>final round is set</b>. Finish the round so every player has
+          equal turns, then score.</p>
+          <div class="panel plain">
+            <div class="pl"><img class="ic" src="art/icons/quality-die.png" alt="">Where your twelve dice can be</div>
+            <div style="font-size:7.9pt; line-height:1.34">in the supply, in a vessel, riding a
+            berth, standing as a <b>post</b>, marking a <b>Kontor building</b>, or parked in a
+            field, on the yard track or on a hall place. Every one is public.</div>
+          </div>
+          <div class="note warn">
+            <span class="nl">Nothing sails at the end</span>A die still aboard a docked Ship
+            scores <b>its pips only</b>. Brews in your vessels score <b>nothing</b>. Round
+            <b>24</b> backstops.
+          </div>
+          <div class="note">
+            <span class="nl">Tiebreak</span>Most ★ wins; then the <b>quality count</b>, then
+            <b>most goods</b>.
+          </div>
+        </div>
+
+      </div>
+      <div class="stack">
+
+        <div class="block">
+          <h2 class="sec"><span class="num">14</span>Scoring</h2>
+          <div class="ledger">
+            <div class="lg">Scored in play, as it happens</div>
+            <img class="li" src="art/icons/presence.png" alt="">
+            <div><b>Deliveries.</b> The cask die + your building die there.</div>
+            <div class="lv">two dice</div>
+            <img class="li" src="art/icons/specialist.png" alt="">
+            <div><b>Printed ★ lines</b> (the Chronicler, the Guildmaster).</div>
+            <div class="lv">printed</div>
+
+            <div class="lg">At the end of the game</div>
+            <img class="li" src="art/icons/post.png" alt="">
+            <div><b>Dice at sea and the hall.</b> Every post and Kontor building die of yours, and every die of yours on a hall place, 1★ per pip.
+            <b>Docked Ships:</b> every die of yours aboard, 1★ per pip.</div>
+            <div class="lv">pips</div>
+            <img class="li" src="art/icons/build.png" alt="">
+            <div><b>Private buildings.</b> Each standing tile&rsquo;s printed ★: 2 on tier 1,
+            4 on tier 2.</div>
+            <div class="lv">printed</div>
+            <img class="li" src="art/icons/kontor.png" alt="">
+            <div><b>Majorities.</b> Each far Kontor pays its pair to its two leaders by dice in the field; Bruges by
+            dice on hall places. None there, no share. Ties split the summed places; third pays nothing.</div>
+            <div class="lv">pair</div>
+            <img class="li" src="art/icons/recipe.png" alt="">
+            <div><b>The Flight.</b> The recipe cards to the right of your board &mdash; one per beer
+            that has boarded a Ship or been carted.</div><div class="lv">ladder</div>
+            <img class="li" src="art/icons/contract.png" alt="">
+            <div><b>Contracts.</b> Scored as they were fulfilled &mdash; the ★ of every card you
+            turned face down.</div><div class="lv">printed</div>
+          </div>
+          <div class="flight" style="margin-top:4pt">
+            <div><span>1 beer</span><b>0</b></div>
+            <div><span>2</span><b>0</b></div>
+            <div><span>3</span><b>3</b></div>
+            <div><span>4</span><b>6</b></div>
+            <div class="six"><span>5</span><b>10</b></div>
+          </div>
+          <p style="font-size:7.7pt; color:var(--ink2); margin:0">A beer counts the moment a cask of it
+          <b>boards a Ship or is carted</b>, not when it is brewed. Five is every beer in the game.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  <div class="pfoot"><span>Bruges, the Guild and the Score</span><span>Most ★ wins.</span><span>4</span></div>
+</section>
+
+<script src="nav.js"></script>
+<script>
+  if(window.HNAV) HNAV.mount('#hnav','rules');
+</script>
+</body>
+</html>

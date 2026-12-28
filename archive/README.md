@@ -1,7 +1,7 @@
 # Archive
 
 The root of the repo is always the **working directory for the live version**. This folder
-holds everything before v8.0 that is worth keeping at hand; older builds (v0.16.1 · v2.9.1 ·
+holds everything before the live version that is worth keeping at hand; older builds (v0.16.1 · v2.9.1 ·
 the v3 exploration), the v0–v4 records and studies, and every sim corpus are preserved in
 **git history**.
 
@@ -9,6 +9,7 @@ the v3 exploration), the v0–v4 records and studies, and every sim corpus are p
 |---|---|
 | `v5/` | The frozen, playable **v5.8 “Pay the Second”** build (`KEY hanse-v58`) — its pages, docs and its own `playtests/` battery. |
 | `v6/` | The frozen, playable **v6.5b “work the station”** build (`KEY hanse-v65b`), with `V6-PLAN.md`, the v6 program. |
+| `v8/` | The frozen, playable **v8.2b “The Simple Core”** build (`KEY hanse-v82b`), with its docs, its rulebook, its print kit and its `playtests/` battery. |
 | `records/DESIGN-HISTORY-pre-v8.md` | The design history before v8.0: the v5.7 architecture as it stood, the v0.1 → v7.0b change log, the parking lot, the pre-v8 open watches, the v5.3b glossary, and the charter's v5–v7 digest. |
 | `records/COMPONENTS-pre-v8.md` | The v5.8 component body with every kit delta through v7.0b. |
 | `records/STYLE-pre-v8.md` | The pre-v8 registry entries: the v5 noun and verb tables, the applied decisions, the v6 and v7 term families. |
