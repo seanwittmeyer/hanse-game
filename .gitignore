@@ -25,3 +25,4 @@ playtests/review/*.log
 # station-swap A/B run intermediates (final aggregate is committed as a sim-results file)
 playtests/swap/*.json
 playtests/swap/live.log
+__pycache__/
