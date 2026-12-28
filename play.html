@@ -556,8 +556,9 @@
   .pilotat{position:absolute;z-index:20;pointer-events:auto;display:flex}
   .tk-up .pilotat{top:-19px;left:50%;transform:translateX(-50%)}.tk-down .pilotat{bottom:-19px;left:50%;transform:translateX(-50%)}
   .tk-left .pilotat{left:-19px;top:50%;transform:translateY(-50%)}.tk-right .pilotat{right:-19px;top:50%;transform:translateY(-50%)}
-  .pilotn{position:absolute;right:6px;bottom:6px;z-index:18;display:inline-flex;align-items:center;gap:2px;background:rgba(43,32,25,.82);color:#f3e9d2;border:1px solid rgba(243,233,210,.45);border-radius:9px;padding:0 7px 0 4px;font-size:.8rem;font-weight:bold;line-height:1.5}
+  .pilotn{position:absolute;right:-9px;top:-9px;z-index:18;display:inline-flex;align-items:center;gap:2px;background:#2b2019;color:#f3e9d2;border:1px solid rgba(243,233,210,.45);border-radius:9px;padding:0 7px 0 4px;font-size:.8rem;font-weight:bold;line-height:1.5}
   .pilotn img.ai{width:18px;height:18px}
+  .since [style*="color"]{filter:brightness(2.1) saturate(.75)}
   .bhalf.stopgo,.ohalf.stopgo{border-radius:9px;z-index:9}
   .bhalf[data-tip],.ohalf[data-tip]{cursor:default}.bhalf.stopgo,.ohalf.stopgo{cursor:pointer}
   /* the trade map */
@@ -1270,7 +1271,7 @@ function renderBar(){
     case 'win':prompt=LU('building-2')+' <b>You filled the Ship.</b> Keep one building.';acts=[...new Set(t.opts)].map(k=>b(m=>m.t===k,LU('hammer')+' '+tnm(k),'go',tileTip(k))).join('')+btn('Show the tiles','UI.sel={};render()','ghost');break;
     case 'move':{prompt='<b>Move</b> to another space, then do its action.';
       if(UI.since.length){const R=UI.since.slice(-9),more=UI.since.length-R.length;
-        prompt='<span style="display:block;margin-bottom:3px;max-height:3.4em;overflow-y:auto">📜 <b>Since your last turn:</b> '+R.join(' · ')+(more>0?' · <span class="note">+'+more+' more in the log</span>':'')+'</span>'+prompt;}
+        prompt='<span class="since" style="display:block;margin-bottom:3px;max-height:3.4em;overflow-y:auto">📜 <b>Since your last turn:</b> '+R.join(' · ')+(more>0?' · <span class="note">+'+more+' more in the log</span>':'')+'</span>'+prompt;}
       acts=SPACES.map(c=>b(m=>m.to===c,LU(SPACE_IC[c])+' '+SPACE_NM[c],'primary',SPACE_TIP[c])).join('');break;}
     case 'act':
       if(p.at==='brew'){prompt='<b>Brew</b> — which beer?'+(S.brewTwo?' <span class="note">You may brew 2 of it.</span>':'');

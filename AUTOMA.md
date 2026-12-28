@@ -28,6 +28,10 @@ extra moves, and none sees the order of the Ship deck or of the building stacks.
 - **In the page it thinks in a worker** (`ai-worker.js`), so the table stays live. Where a page can't
   start a worker, such as a file opened from disk, the same search runs in short slices.
 
+**How strong it is.** With 2.5 seconds for every choice, a Cellarmaster won 6 of 7 games against two Traders,
+about 41 points to 27, and 1 of 1 against three. In the page its smaller choices get less time than that.
+A small sample: it says the search beats the Trader, not by how much. No person has played it yet.
+
 ## The harnesses
 
 - **`playtests/verify.js`** — the rule battery. Seconds, always.

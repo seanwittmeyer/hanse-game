@@ -58,5 +58,5 @@ Defects die before the sheet goes out: frames, letterbox bands, baked text (lore
 names), anachronisms (ship's wheel before 1700), off-family treatments — regenerate the slot,
 don't show it. On landing: exact filename, delete the PLACEHOLDER stand-in row in
 `components.js`, add the `ICON_ART` key, record the round in `archive/records/ICON-ROUNDS.md`,
-mark the queue entry in `art/PROMPTS.md`, run `node playtests/verify-v8.js` (no KEY bump for
+mark the queue entry in `art/PROMPTS.md`, run `node playtests/verify.js` (no KEY bump for
 art), publish to `main` the same turn.
