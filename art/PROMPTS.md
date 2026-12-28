@@ -32,10 +32,82 @@ These images sit **behind** the cask cards (2.5″ square) and ship tiles (2.5�
   since 2026-08-02; coppersmith/lagerkeeper/quaymaster stay as legacy).
 
 > **Model note (current):** generated with Google's **`gemini-3.1-flash-image`** (nano-banana class) via the
-> Generative Language API — `:generateContent` with `responseModalities:["IMAGE"]` + `imageConfig.aspectRatio:"1:1"`.
-> The reusable generator (`gen.py`) lives in the session scratchpad; **the API key is never committed.**
-> `ART_ON` is already `true` in `print.html`. Output is JPEG-in-`.png` at 1024² — the same as the
-> existing cask/ship art (browsers decode by content, not extension).
+> Generative Language API — `:generateContent` with `responseModalities:["IMAGE"]` + `imageConfig.aspectRatio:"1:1"`
+> (`"3:2"` for boards). **The whole pipeline is committed at `art/tools/`** — `gen.py` (the REST core),
+> `pipeline.py` (the deframe/band/keyer/fill-frame gates + contact sheets), `marks.py` (the numeral
+> recipe) and its README with the per-family flows; **the API key is never committed** (session
+> scratchpad `.env` only — if a container reset eats it, the designer re-pastes it).
+> `ART_ON` is already `true` in `print.html`. Painted output lands as JPEG-in-`.png` at 1024² — the same as the
+> existing cask/ship art (browsers decode by content, not extension); icons as true PNG + alpha at 512².
+
+## THE WORKING PROMPT TEMPLATES (v8-era — the verbatim text the landed batches ran on)
+
+*Substitute `{subject}` / `{scene}` from the brief; keep everything else word for word — the
+anti-frame and anti-letterbox language in these is load-bearing (see the gotchas below and
+`archive/records/ICON-ROUNDS.md` for the rulings each clause encodes). Standing laws baked in:
+no proper nouns for geography (a named strait gets LETTERED onto the water — describe it
+namelessly); props strictly pre-1400 (a c.1350 cog steers by TILLER — the model loves the
+c.1700 ship's wheel; forbid it by name on ship subjects); an icon shows the action's OWN
+components and cost, nothing else.*
+
+**The STICKER ICON template** (icons — `art/icons/`; gates: adaptive keyout → orphan-shadow
+scrub → fill-frame; 5 candidates):
+> One single game icon: {subject} Hand-painted c. 1350 medieval style — watercolor and gouache
+> over sepia ink linework, BOLD dark contour outlines, warm muted palette, soft light from the
+> upper left, a small soft ground shadow. ONE object alone, centered on a PURE WHITE background,
+> large in the frame. A thin cream die-cut sticker border hugs the object's silhouette. No text,
+> no letters, no numbers, no frame, no border box, no scene, no background details. Square 1:1,
+> 1024x1024.
+
+**The SPECIALIST PORTRAIT template** (lands as `improve-<slug>.jpg`; gates: deframe → bandcrop;
+4 candidates; the spec it implements is above):
+> A half-body portrait (waist up) of ONE medieval person, c. 1350, of the Hanseatic League
+> world; period dress and props strictly pre-1400. {subject} The figure stands at the LEFT THIRD
+> of the frame, angled slightly toward the open right side; the face lit and readable at small
+> print size. Behind: {scene} — softly painted, secondary, muted, never competing with the
+> figure. Aged-manuscript painterly illustration, muted earthy palette with one deep anchor
+> tone. The painting FILLS THE WHOLE SQUARE, edge to edge: no frame, no border, no mat, no
+> margin, no letterbox, no flat solid bands at the top or bottom — paint the scene to the very
+> top edge and the very bottom edge; the composition is cut off at every edge like a cropped
+> photograph. No text, no letters, no numbers, no signs. Square 1:1, 1024x1024.
+
+**The SINGLE-BUILDING TILE template** (private/Kontor faces; gates: deframe → bandcrop; 4
+candidates — the v8 landings ran this; it is the shared style block above with the calm-band
+clause CUT and the letterbox language folded in):
+> A single old north-European merchant-town building, c. 1350. Hand-painted illustration in the
+> style of an aged manuscript illumination / old-map vignette — painterly, soft warm light,
+> muted earthy palette. {subject} A SINGLE building is the clear subject: ONE structure,
+> centered and fairly large in the frame, shown COMPLETE and uncropped — a PORTRAIT of that one
+> building, like a single icon being added to a game. It is NOT a city panorama, NOT a row of
+> many buildings, NOT a wide harbor scene. Keep the immediate surroundings simple, sparse and
+> uncluttered (a little plain ground / quay / sky — at most a faint hint of a neighbour, never a
+> crowd). The painting fills the ENTIRE square edge to edge with NO parchment border, NO paper
+> margin, NO frame, NO drawn frame line, NO cream or ivory mat, NO vignette ring, NO letterbox,
+> NO flat solid bands at the top or bottom edge — paint the sky to the very top edge and the
+> ground to the very bottom edge. No text, no letters, no numbers, no signage, no people in the
+> foreground, no modern objects. Slightly desaturated, low contrast, reads as a background.
+> Square 1:1, about 1024x1024.
+
+**The PORTOLAN CHART template** (boards, aspect `3:2`; gate: deframe ONLY — bandcrop would
+square-crop a board; this is the de-nouned text that landed `seamap.png`):
+> An aged medieval portolan sea chart, c. 1350, hand-drawn on parchment — a navigator's map of
+> two northern seas, seen flat from above. One great sea fills the LEFT half and another the
+> right half, separated by a long peninsula reaching down from the top middle, with two narrow
+> straits suggested around it: one curling over the peninsula's tip, one slipping past its
+> south-east side between the peninsula and the far shore. Coastlines in fine sepia ink with a
+> faint verdigris-green wash along the shores, the sea a muted warm parchment tone with sparse
+> tiny wave hatching, faint criss-crossing rhumb lines radiating from one small compass rose, a
+> few tiny hand-drawn cog ships scattered on the open water. Low contrast, muted and even — it
+> reads as a BACKGROUND under game panels. The chart is COMPLETELY WORDLESS, drawn by a
+> navigator who cannot write: no lettering, no place names, no words, no letters, no numbers, no
+> writing on water or land anywhere. The chart fills the ENTIRE frame edge to edge: no parchment
+> border, no drawn frame line, no mat, no rolled edges, no curling corners, no table under the
+> map — only the flat chart itself, cut off at every edge. Landscape 3:2.
+
+**Numbered marks** (`die-N` · `quality-N` · `goods-N` · `grain-N`/`hops-N` · `star-*` ·
+`bourse-*`) are never generated: composite with `art/tools/marks.py::mark()` over the landed
+base icon (single glyph .42H, two-glyph .34H, negatives in `RED`), and validate against an
+already-landed sibling (mean channel diff < 8) before landing.
 
 ## Shared style block — paste at the top of EVERY prompt
 > A single old north-European merchant-town building, c. 1350. Hand-painted illustration in the style of an
