@@ -5,7 +5,7 @@
 #   python3 art/tools/board.py proof <work> [A B C]     under the print, and with the guide over it
 import io, os, sys
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image, ImageChops
 import gen
 
 ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -13,11 +13,11 @@ ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 GUIDE = """Paint the finished game board of a medieval trading game, c. 1350, over image 1.
 Image 1 is a flat layout guide seen from straight above. Keep the position, size and shape of every
 area in it exactly, and replace each flat colour with painting:
-dark teal, upper left = deep harbour water;
-brown cross in that water = a timber quay on piles, seen from straight above, plain worn planks;
-blue, upper right = the open northern seas;
-tan = land;
-red bands = shipping routes;
+teal = water, one single sea from the harbour at the left to the far right, with no seam in it;
+brown cross in that water = a timber quay on piles, seen from straight above, plain worn planks; its outline
+is exactly that plus shape, with four square notches of open water at the corners;
+tan = land; where its left edge is cut off in a straight vertical line, finish it with a natural coast;
+the long curved bands from town to town = shipping routes, already in roughly their final colour;
 small yellow discs = port towns; the one large yellow disc = the great home port, the largest town;
 dark brown strip along the bottom = a dark, plain, quiet oak table top, with nothing on it."""
 
@@ -36,7 +36,7 @@ cut off at every edge. Landscape 3:2."""
 
 DIRECTIONS = {
  'A': ('Lamplit sea', """THE LOOK: dusk. The sea is deep green, dim and moody, the same water as image 2.
-The land is the aged parchment of image 3 but darker and warmer, with sepia ink coasts and a faint
+The land is the aged parchment of image 3 but in evening shade: much darker, a deep umber tan, with sepia ink coasts and a faint
 verdigris shore. The towns are the light in the picture: lamps in the windows and a warm amber glow on
 the water beside each. The routes are pale, worn channels that catch that light."""),
  'B': ('Merchant\'s chart', """THE LOOK: daylight on an old chart. Sea and land follow image 3: aged
@@ -51,9 +51,31 @@ image 2. The routes are heavy, dark, well-used lanes in the water with a pale wo
 solid clusters of tiled roofs with smoke and one or two lit windows."""),
 }
 
-def refs(work):
-    r = lambda p: open(p, 'rb').read()
+# The painter keeps the guide's colours, so each direction recolours it: sea at the map, route bed.
+TINT = {'A': ((24, 66, 64), (168, 160, 128)), 'B': ((126, 158, 150), (62, 54, 48)),
+        'C': ((38, 78, 82), (24, 38, 42))}
+
+def guide(work, k):
+    """The layout guide with one continuous sea and the direction's own route colour."""
     g = Image.open(os.path.join(work, 'guide-clean.png')).convert('RGB').resize((2160, 1440))
+    sea, bed = TINT[k]
+    harbour = (31, 74, 72)
+    def mask(c, tol=60):
+        d = ImageChops.difference(g, Image.new('RGB', g.size, c)).split()
+        return ImageChops.add(ImageChops.add(d[0], d[1]), d[2]).point(lambda v: 255 if v < tol else 0)
+    ramp = Image.new('RGB', (g.width, 1))
+    for x in range(g.width):
+        t = min(1, max(0, (x / g.width - .38) / .3))
+        ramp.putpixel((x, 0), tuple(round(a + (b - a) * t) for a, b in zip(harbour, sea)))
+    water = ImageChops.lighter(mask(harbour), mask((47, 127, 142)))
+    route = mask((224, 62, 42))
+    g.paste(ramp.resize(g.size), (0, 0), water)
+    g.paste(bed, (0, 0, *g.size), route)
+    return g
+
+def refs(work, k):
+    r = lambda p: open(p, 'rb').read()
+    g = guide(work, k)
     buf = io.BytesIO(); g.save(buf, 'PNG')
     return [('Image 1, the layout guide:', buf.getvalue()),
             ('Image 2, the look of the quay and the harbour water:', r(ART + '/wharf-board.png')),
@@ -64,9 +86,8 @@ def prompt(k):
     return '\n\n'.join([GUIDE, DIRECTIONS[k][1], 'Image 4 sets the brushwork and the houses. ' + COMMON])
 
 def paint(work, keys, size='2K'):
-    R = refs(work)
     def one(k):
-        data = gen.generate_from(prompt(k), R, aspect='3:2', size=size)
+        data = gen.generate_from(prompt(k), refs(work, k), aspect='3:2', size=size)
         open(os.path.join(work, f'raw-{k}.img'), 'wb').write(data)
         return k, Image.open(io.BytesIO(data)).size
     with ThreadPoolExecutor(3) as ex:
