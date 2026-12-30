@@ -51,7 +51,7 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 | Numeral mark | `marks.mark()` over the landed base icon — deterministic, no API | same |
 | Specialist portrait | generate (1:1, portrait template) → `deframe` → `bandcrop` | `art/improve-<slug>.jpg`, JPEG q88, 1024² |
 | Building/tile face | generate (1:1, building template) → `deframe` → `bandcrop` | `art/<name>.png` — JPEG bytes q88 under a .png name (the kit convention; browsers decode by content) |
-| The single board | `generate_from` over the layout guide (`'4K'`) → check the guide lines up → code overlay | brief: `art/PROMPTS.md` “The single board” |
+| The single board | `board-layers.js` → `board.py paint` → `board.py proof` | brief: `art/PROMPTS.md` “the single board” |
 | Board/chart | generate (aspect `'3:2'`) → `deframe` only | match the slot's px size (seamap is 1264×848) |
 
 ## The cadence (standing)
