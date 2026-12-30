@@ -19,7 +19,7 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 
 ## The scripts
 
-- **`gen.py`** — the REST core for `gemini-3.1-flash-image`: `generate(prompt, aspect='1:1')`
+- **`gen.py`** — the REST core for `gemini-nano-banana-3`: `generate(prompt, aspect='1:1')`
   and `generate_edit(prompt, png_bytes)` (image-edit: add a prop while keeping the base
   identical). Aspect `'3:2'` for boards; retries built in. `generate_from(prompt, refs, aspect,
   size)` paints from captioned references (a layout guide, then style pictures), up to `'4K'`.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# gemini-3.1-flash-image REST core ("Nano Banana"). The key travels in the x-goog-api-key
+# gemini-nano-banana-3 REST core ("Nano Banana 3"). The key travels in the x-goog-api-key
 # header: a network secret on the cloud environment fills it in, or NANOBANANA / GEMINI_API_KEY / a .env
 # beside a scratchpad copy of this file supplies it. NEVER committed. See art/tools/README.md.
 import base64, json, os, sys, time, urllib.error, urllib.request
@@ -15,7 +15,7 @@ def _key():
     return k or 'placeholder'      # the network secret replaces this on the way out
 
 BASE = 'https://generativelanguage.googleapis.com/v1beta/models'
-URL = BASE + '/gemini-3.1-flash-image:generateContent'
+URL = BASE + '/gemini-nano-banana-3:generateContent'
 
 def _open(url, body=None, timeout=300):
     req = urllib.request.Request(url, data=body, headers={
@@ -25,7 +25,7 @@ def _open(url, body=None, timeout=300):
             return json.load(r)
     except urllib.error.HTTPError as e:
         msg = f'HTTP {e.code}: ' + e.read().decode('utf8', 'replace')[:400]
-        if e.code in (400, 401, 403, 404):
+        if e.code in (400, 401, 402, 403, 404):
             raise SystemExit(msg)          # a retry cannot fix these
         raise RuntimeError(msg)
 

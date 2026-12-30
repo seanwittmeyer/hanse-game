@@ -4,7 +4,7 @@ These images sit **behind** the cask cards (2.5″ square) and ship tiles (2.5�
 `print.html`. A card's own text/icons are drawn on top, with a dark scrim for legibility.
 
 ## How to use
-1. Generate each image (prompts below) with **gemini-3.1-flash-image**.
+1. Generate each image (prompts below) with **gemini-nano-banana-3**.
 2. Save it into this `art/` folder with the **exact filename** listed.
 3. In `print.html` set `const ART_ON=false` → **`true`** (search "ART slot").
    Until then the slot shows a faint diagonal-hatch placeholder.
@@ -31,7 +31,7 @@ These images sit **behind** the cask cards (2.5″ square) and ship tiles (2.5�
   innkeeper · supercargo · chronicler · alderman · town-crier · chandler · shipwright (all own files
   since 2026-08-02; coppersmith/lagerkeeper/quaymaster stay as legacy).
 
-> **Model note (current):** generated with Google's **`gemini-3.1-flash-image`** (nano-banana class) via the
+> **Model note (current):** generated with Google's **`gemini-nano-banana-3`** (art before 2026-12-30: `gemini-3.1-flash-image`) via the
 > Generative Language API — `:generateContent` with `responseModalities:["IMAGE"]` + `imageConfig.aspectRatio:"1:1"`
 > (`"3:2"` for boards). **The whole pipeline is committed at `art/tools/`** — `gen.py` (the REST core),
 > `pipeline.py` (the deframe/band/keyer/fill-frame gates + contact sheets), `marks.py` (the numeral
