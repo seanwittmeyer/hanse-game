@@ -4,7 +4,7 @@
 `DESIGN.md`.*
 
 Any seat may be a person or an AI, in any mix, 2 to 5 players. **No tier cheats**: no bonus goods, no
-extra moves, and none sees the order of the Ship deck or of the building stacks. All of them play
+extra moves, and none sees the order of the Ship deck, of the recipes waiting or of the building stacks below the face-up tile. All of them play
 `engine.js` through the same `legal` and `apply` as a person does. The code is `ai.js`.
 
 ## The four tiers
@@ -24,11 +24,11 @@ extra moves, and none sees the order of the Ship deck or of the building stacks.
 - **It never peeks.** Before each playout it reshuffles what no player can see.
 - **It aims at the margin over the best rival**, not at raw points.
 - **`value`** reads a position part way: points on the table, offices the casks in the cellar can still
-  open, Ships about to sail, goods, buildings in hand. It is shared by the Trader and the search.
+  open, Ships about to sail, goods, the buildings a player could raise. It is shared by the Trader and the search.
 - **In the page it thinks in a worker** (`ai-worker.js`), so the table stays live. Where a page can't
   start a worker, such as a file opened from disk, the same search runs in short slices.
 
-**How strong it is.** With 2.5 seconds for every choice, a Cellarmaster won 7 of 8 games against two Traders,
+**How strong it is.** Measured before buildings left the hand, and not yet again: with 2.5 seconds for every choice, a Cellarmaster won 7 of 8 games against two Traders,
 about 43 points to 28, and 1 of 1 against three. In the page its smaller choices get less time than that.
 A small sample: it says the search beats the Trader, not by how much. No person has played it yet.
 

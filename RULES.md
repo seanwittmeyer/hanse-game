@@ -1,6 +1,6 @@
-# Merchant Brewer of the Hanse: The Rules
+# Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v90a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v91a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 5 players · c. 1350 · Hamburg.** You are a merchant brewer building a trading house. You brew beer and ship it, and each cask can open an office in a town of the Hanse. Offices are worth more when buildings of their trade line stand on the Wharf at home. The player with the most ★ wins.
 
@@ -17,12 +17,13 @@ By number of players:
 | Copies of each recipe to learn | 2 | 2 | 3 | 4 |
 
 - **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space. Clockwise from the top left they print: 1 Brew, grain · 2 Harbor, grain · 3 Harbor, hops · 4 Cellar, hops · 5 Cellar, grain · 6 Build, hops · 7 Build, grain · 8 Brew, hops.
-- **The trade map**: the Ship track starts at 0.
-- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The **charter** waits beside the board. The **pilot** stands at slot 5.
-- **Basic buildings**: shuffle the 24. Deal 2 different ones to each player, who keeps 1 and shuffles the other back. Then make one face-down stack for each line, 4 tiles of that line, or fewer if fewer are left. Remove the rest.
-- **Prestige buildings**: lay out the number above, face up. Nothing refills them.
-- **Recipes** of the town and strong beers lie face up. **Feast tiles**: 9, 6, 4 and 2★.
-- **Each player** takes a worker (off the board), 6 dice, 15 offices, 3 grain, 1 hop, the Gruit and Hopped recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites.
+- **The board** holds the Wharf on the left and the trade map on the right. Put the marker on the **Ship track** at the space for your number of players.
+- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The deck, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
+- **Basic buildings**: shuffle the 24. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack for each line beside that line's far city, 4 tiles of that line, or fewer if fewer are left, and turn the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
+- **Prestige buildings**: lay out the number above, face up at the notches along the top. Nothing refills them.
+- **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait face down in order. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer.
+- **Feast tiles**: 9, 6, 4 and 2★, on the banquet table.
+- **Each player** takes a worker (off the board), 6 dice, 15 offices, 3 grain, 1 hop, the Gruit and Hopped recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
 - Choose a start player at random. Play goes clockwise.
 
 ## 2. A turn
@@ -37,7 +38,7 @@ Always in that order.
 
 - **Brew.** Brew 1 beer, or 2 of the same beer. For each, pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
 - **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the deck unseen, or the charter if it is beside the board. Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line.
-- **Build.** Raise 1 building (§6), or hold a feast: serve your Jopenbier at age 6, take the best feast tile left, and take the die back.
+- **Build.** Raise 1 building (§6), after turning a stack first if you like, or hold a feast: serve your Jopenbier at age 6, take the best feast tile left, and take the die back.
 - **Cellar.** Run your cellar line from left to right. Each step is optional. Age 2 is first: two steps up, on one die or two, never past the age a beer can reach. Then each basic building at home, once. Then the **pilot** steps clockwise, even if you did nothing else (§5).
 
 ### A slot gives one of these
@@ -81,9 +82,19 @@ Move a cask from your cellar to a free berth. **Choose its office now**: lay one
 
 - An office may go to a town where you have a **standing office**, or to the **next town along**. You need a standing office in a town before you go past it.
 - If your only office in a town is still on its side, you can't lay another there.
-- **The age needed** goes up with your own offices in that town, laid ones included. Near: 1, 2, 3. Middle: 3, 4, 5. Far city: 5, one office each. Rivals' offices do not matter.
+- **Every town has rows of spaces, and each row asks an age:**
+
+| | 1st row | 2nd row | 3rd row |
+|---|---|---|---|
+| Near town | 5 spaces at age 1 | 3 at age 2 | 2 at age 3 |
+| Middle town | 3 spaces at age 3 | 2 at age 4 | 1 at age 5 |
+| Far city | 2 spaces at age 5 | | |
+
+- You may have **one office in each row**. Your next one goes in the **lowest row where you have none and a space is free**, so when a row is full, your office needs an older cask.
+- A **laid office fills its space** at once. If its Ship leaves part full, the space is free again.
+- If a town has no space for you, you can't lay an office there. Without a standing office there you can't go past it either.
 - **A far city** also needs a standing office in the town before it, and your own prestige building.
-- **Your first office in a town** lets you take a recipe. Choose it as you load and put it under that cask. It must be face up, one you do not have or have waiting, and one you are ready for now. You may brew it once the Ship has sailed full. If there is none you can take, gain 2 grain.
+- **Your first office in a town** lets you take a recipe. Choose it as you load and put it under that cask. It must be one of the four face up, one you do not have or have waiting, and one you are ready for now. You may brew it once the Ship has sailed full. If there is none you can take, gain 2 grain.
 
 ## 5. Sailing, and the pilot
 
@@ -91,12 +102,12 @@ Move a cask from your cellar to a free berth. **Choose its office now**: lay one
 
 1. Each cask's owner stands up its office, takes back the die, and keeps the recipe under the cask.
 2. Check who leads the line (§7).
-3. The player who filled the last berth keeps the Ship (2★) and wins a building from that line's stack. A house beer takes the top tile. A town beer looks at 2, a strong beer at 3; keep 1 and put the others under the stack. A charter goes back beside the board and gives a 2★ token instead of the Ship.
+3. The player who filled the last berth keeps the Ship (2★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No office on the line is needed. A house beer offers the face-up building. A town beer offers that one or the next in the stack; a strong beer, that one or the next two. Put the ones you looked at and left under the stack; the face-up one stays if you did not take it. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 2★ token instead of the Ship.
 4. Move the Ship track on 1.
 
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
 
-- Each cask aboard gives its owner 2 grain. The beer is gone. Dice and offices go home, and recipes under casks go back to the row.
+- Each cask aboard gives its owner 2 grain. The beer is gone. Dice and offices go home, and recipes under casks go back to their pile, or out of the game if that pile has been replaced.
 - Nobody wins a building or the 2★.
 - If it carried any beer, move the Ship track on 1.
 - The Ship goes under the deck, a charter beside the board.
@@ -104,9 +115,11 @@ Move a cask from your cellar to a free berth. **Choose its office now**: lay one
 
 ## 6. Buildings
 
-- **On the Wharf**: 3 grain and 1 hop. Put a building from your hand, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token. No two the same on the Wharf.
-- **At home**: put a building from your hand, home side up, on your next empty site. The sites cost 2 grain and 1 hop, then 3 and 2, then 4 and 3. It scores 1★. No two the same in one home.
-- **Prestige**: meet its goal, pay for your next empty home site, and put it there. One each. It scores 5★, its power always works, and it is not a step in your cellar line.
+**Which basic building.** At Build you may raise the **face-up building of any line where you have a standing office**. First, once a visit, you may put one such face-up building under its stack and turn up the next. When a stack's top tile leaves, turn up the next. A line whose stack is empty has no more buildings.
+
+- **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token. No two the same on the Wharf.
+- **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★. No two the same in one home.
+- **Prestige**: meet its goal, pay for your next empty home site, and put it there. It needs no office. One each. It scores 5★, its power always works, and it is not a step in your cellar line.
 
 | Basic building | Line | On the Wharf | At home |
 |---|---|---|---|
@@ -138,11 +151,11 @@ The first player with 3 offices on a line takes its token. A far city counts as 
 - **London**: hops cost you 1 grain less, never below 1.
 - **Bergen**: gain 1 more good, grain or hop, when you bring in a Ship.
 - **Riga**: gain 1 more grain at a printed grain slot.
-- **Novgorod**: look at 1 more tile when you win a building.
+- **Novgorod**: choose from 1 more building when you fill a Ship.
 
 ## 8. The end and the score
 
-When the Ship track reaches its number, finish the round so that everyone has had the same number of turns. Ships still docked pay nothing.
+When the marker reaches the end of the Ship track, finish the round so that everyone has had the same number of turns. Ships still docked pay nothing.
 
 **Line value** is the number of basic buildings of that line on the Wharf. It counts for everyone with offices on that line.
 

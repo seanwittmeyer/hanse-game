@@ -4,22 +4,23 @@
 
 ## The loop
 
-Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **offices** open, a building is won → **Build** on the Wharf (line value for everyone, a slot effect) or at home (your cellar line) → better goods, ageing and loading. The Ship track is the clock.
+Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **offices** open, and whoever filled it may raise a building at once → **Build** raises the face-up building of a line you have an office on, on the Wharf (line value for everyone, a slot effect) or at home (your cellar line) → better goods, ageing and loading. The Ship track is the clock.
 
 ## Change this, check that
 
 | Change | Check |
 |---|---|
-| **Costs in grain and hops** (beer, sites, wharf) | goods in slots · Ship cargo · the hop price · Granary, Hop yard, Exchange, Chandlery, Guild house · the Riga and London powers · prestige buildings, which pay the same site costs |
+| **Costs in grain and hops** (beer, sites, wharf) | goods in slots · Ship cargo · the hop price · Granary, Hop yard, Exchange, Chandlery, Guild house · the Riga and London powers · prestige buildings, which pay the same site costs · the site costs printed on the player boards · a building raised by filling a Ship, grain only |
 | **The hop price** (Ships docked) | room in the port · Harbor · the charter and Shipyard · the pilot · every strong beer · sites 2 and 3 · Counting house · London |
 | **Room in the port, pilot steps** | how long a Ship waits · part-full Ships · the hop price · who can load · an all-covered Wharf, where the pilot is what frees the port |
-| **Ships that end the game** | the deck (5 players use up to 22 of 24) · line stacks · turns · whether Jopenbier can age in time · Ship track on the map |
+| **Ships that end the game** | the deck (5 players use up to 22 of 24) · line stacks · turns · whether Jopenbier can age in time · the track's four starts and one End, printed on the board |
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player deck, which leaves out the 3-berth Ships |
 | **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot · why anyone visits the Cellar |
 | **Line value** | who builds on whose line · line stacks · town and far city points · what each slot stops printing · the AI's `officeWorth` |
+| **No buildings in hand** | the face-up building of each line · standing offices, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 5 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
 | **Points for a building** | Wharf against home. If home pays as much, almost nobody builds on the Wharf and line value fades |
-| **Office ages** | beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
-| **The recipe choice** | copies of each recipe · which beers are ready · Guild house · 5 players · first offices |
+| **Office rows and ages** | how many spaces a row has · laid offices, which fill a space · a full town closing the rest of its line · recipes for first offices · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
+| **The recipe choice** | four piles of seven · copies of each · the next pile when one runs out · which beers are ready · Guild house · 5 players · first offices |
 | **Prestige: goals, one each, count** | home sites · far cities, which need one · goods · filling Ships · Guildhall and leading a line |
 | **A Ship that leaves part full** | dice coming home · offices on their side · recipes under casks · the Ship track · Keut and Gose, which already paid |
 | **Brew two of the same** | trips to Brew · goods · dice and cellar room · game length. One switch: `brewTwo` |
@@ -30,8 +31,9 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 
 | Fact | Follows `rules-data.js` by itself | Must be edited by hand |
 |---|---|---|
-| Costs, counts, ages, points | `play.html` · `print.html` · `components.js` · `engine.js` · `ai.js` | `RULES.md` · `COMPONENTS.md` · `rulebook.html` · `playtests/verify.js` |
+| Costs, counts, ages, points | `play.html` · `print.html` · `components.js` · `boards.js` · `engine.js` · `ai.js` | `RULES.md` · `COMPONENTS.md` · `rulebook.html` · `playtests/verify.js` |
 | A building's or beer's effect | the printed line on the face | `engine.js` (what it does) · `RULES.md` · `rulebook.html` · `ai.js` (its weight) |
+| Where a thing lies on the board | `boards.js` · `play.html` · `print.html`, all from `geom.js` | the painting in `art/board/`. Moving a town, a route, the Wharf or a beam means painting it again |
 | A word on a component | | `STYLE.md` first, then every surface |
 
 ## No way to lock the game

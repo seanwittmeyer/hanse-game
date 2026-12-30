@@ -265,12 +265,15 @@ mission chapel on the quay, a lantern over its door, nets and a moored skiff bes
 - If a beer's color clashes with its card tint, lean the art toward the card's color (the card's `--c`
   shows through the scrim at the edges).
 
-## Queued (2026-12-28 — v9.0: Riga, and faces that borrow)
+## The one board, its panels, cards and player boards (2026-12-30)
+
+LANDED in `art/board/`, with the line crests in `art/icons/` and `art/logo.webp`. The board, the town positions, the Wharf
+and the beams are painted together: moving one of them means repainting. `geom.js` holds the measures they were painted to.
+
+## Queued (2026-12-28: Riga, and faces that borrow)
 
 Nothing here blocks play: every piece has a stand-in. Use the working templates above.
 
-- **The Riga crest** — `art/icons/kontor-riga.png`, the crest set's shield in violet `#5b3a8e`: the town gate
-  with two towers and crossed keys above it. Replaces a recoloured crest.
 - **The Riga painting** — `art/wharf-riga.png`, 1:1, the port at dusk from the Daugava: timber warehouses, a low
   brick wall, church spires. Then set `riga.art` in `components.js`. Today it shows `wharf-bruges`.
 - **Basic buildings that borrow a painting** — Tavern · Weigh house · Pilot house · Shipyard · Guild house ·

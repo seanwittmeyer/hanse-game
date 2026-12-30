@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="art/favicon.png">
-<title>Merchant Brewer of the Hanse &mdash; Rulebook</title>
+<title>Brew, the Merchant Brewers of the Hanse &mdash; Rulebook</title>
 <style>
 /* ============================================================================
    MERCHANT BREWER OF THE HANSE — THE PRINTED RULEBOOK
@@ -72,7 +72,7 @@ b .cube, strong .cube{margin-left:.08em}
 .phead .pt{font-variant:small-caps; font-size:12.5pt; font-weight:bold; letter-spacing:.02em}
 .phead .pn{margin-left:auto; font-size:8pt; color:var(--faint); font-variant:small-caps; letter-spacing:.09em}
 .pbody{flex:1 1 auto; min-height:0}
-.pfoot{flex:0 0 auto; border-top:.7pt solid var(--line); margin-top:5pt; padding-top:3pt;
+.boardpic{display:flex;gap:.2in;align-items:center}.boardpic img{width:4.1in;border-radius:6px;display:block}.pfoot{flex:0 0 auto; border-top:.7pt solid var(--line); margin-top:5pt; padding-top:3pt;
   font-size:7.2pt; color:var(--faint); display:flex; justify-content:space-between; letter-spacing:.02em}
 
 /* ---- section heads ----------------------------------------------------- */
@@ -272,7 +272,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
 <body>
 
 <div class="topbar no-print">
-  <h1>Merchant Brewer of the Hanse</h1>
+  <h1>Brew</h1>
   <span class="tb-sub">Rulebook &middot; 4 pages, 2 sheets, print double sided (flip on the long edge)</span>
   <span id="hnav"></span>
   <button class="pbtn" onclick="window.print()">Print</button>
@@ -282,7 +282,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
 <!-- PAGE 1 — THE GOAL, WHAT YOU OWN, SETUP -->
 <section class="sheet">
   <div class="hero">
-    <div class="ht">Merchant Brewer of the Hanse</div>
+    <div class="ht"><img src="art/logo.webp" alt="Brew" style="height:.6in;display:block"></div>
     <div class="hs">A merchant brewing house in Hamburg, about 1350</div>
     <div class="hd">
       <div><b>2&ndash;5</b> players</div>
@@ -326,7 +326,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             already printed, and has 3 home sites for buildings.</li>
           <li>The <b>Gruit</b> and <b>Hopped</b> recipes, <b>3 grain <span class="cube g"></span></b> and
             <b>1 hop <span class="cube h"></span></b>.</li>
-          <li><b>1 basic building</b> in your hand, face up to all. You are dealt 2 and keep 1.</li>
+          <li><b>1 basic building</b>, already built on your first home site. You are dealt 2 and keep 1.</li>
           <li>A worker, which starts off the board.</li>
         </ul>
       </div>
@@ -335,17 +335,18 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="block">
         <h2 class="sec"><span class="num">4</span>Setup</h2>
         <ol class="steps">
-          <li><span>Lay out <b>the Wharf</b> and <b>the trade map</b>. Put the marker on 0 of the Ship track.
+          <li><span>Unfold <b>the board</b>: the Wharf on the left, the trade lines on the right. Put the marker on the Ship track at your number of players.
             Set out grain, hops, beer tiles, line tokens, point tokens and the 4 <b>feast tiles</b>.</span></li>
           <li><span>Shuffle the 24 <b>Ships</b>. With 2 players, first remove every Ship with 3 berths.
-            Lay 2 face up. Lay the <b>charter</b> beside the board.</span></li>
+            Lay 2 face up at the notches on the left, with the <b>charter</b> below them.</span></li>
           <li><span>Dock the next Ship at the slot above <b>Brew</b>, on the left. Nobody takes its cargo. Stand the
             <b>pilot</b> at the slot below <b>Cellar</b>.</span></li>
-          <li><span>Shuffle the 24 <b>basic buildings</b>. Deal 2 to each player. Each keeps 1; shuffle the
-            others back in. Then make one face-down <b>stack for each line</b>, 4 tiles of that line. Put the rest in the box.</span></li>
-          <li><span>Lay out <b>prestige buildings</b> face up, one more than the players, at most 5. Nothing refills them.</span></li>
-          <li><span>Lay the <b>recipes</b> of the 7 other beers face up: one copy of each fewer than the players,
-            but at least 2.</span></li>
+          <li><span>Shuffle the 24 <b>basic buildings</b>. Deal 2 to each player. Each keeps 1 and stands it, home side up, on the
+            first home site; shuffle the others back in. Then make one <b>stack for each line</b> beside its far city, up to 4 tiles of that line, and turn
+            its top tile <b>face up</b>. Put the rest in the box.</span></li>
+          <li><span>Lay out <b>prestige buildings</b> face up along the top, one more than the players, at most 5. Nothing refills them.</span></li>
+          <li><span>Shuffle the 7 other <b>recipes</b> and lay <b>4</b> face up on the right, at least one a town beer: one copy of each fewer
+            than the players, but at least 2. The other 3 wait, face down. When a pile runs out, the next takes its place.</span></li>
           <li><span>Choose a start player at random. Play goes clockwise.</span></li>
         </ol>
         <h3 class="sub">By number of players</h3>
@@ -377,7 +378,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     brewing a strong beer. It needs no recipe card, and it never boards a Ship and is never served at a Tavern.</p>
   </div>
   </div>
-  <div class="pfoot"><span>Merchant Brewer of the Hanse</span><span>The player aid carries the turn, the beers and the score.</span><span>1</span></div>
+  <div class="pfoot"><span>Brew</span><span>The player aid carries the turn, the beers and the score.</span><span>1</span></div>
 </section>
 
 <!-- PAGE 2 — THE TURN -->
@@ -435,7 +436,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
         </div>
         <div>
           <h3 class="sub" style="margin-top:0"><img class="ic b" src="art/icons/build.png" alt=""> Build</h3>
-          <p>Raise <b>1 building</b> (&sect;11), or <b>hold a feast</b>: serve your Jopenbier at age 6 and take the best feast tile left.</p>
+          <p>Raise the <b>face-up building</b> of a line where you have a standing office (&sect;11), or <b>hold a feast</b>: serve your Jopenbier at age 6 and take the best feast tile left.</p>
           <h3 class="sub"><img class="ic b" src="art/icons/station-age-2.png" alt=""> Cellar</h3>
           <p>Run your <b>cellar line from left to right</b>. You may skip any of it. <b>Age 2</b> comes first: two steps up, on one die or
             two. A die never goes past the age its beer can reach. Then each home building once.</p>
@@ -452,13 +453,25 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             its <b>3 grain</b>, and dock it at the free slot beside the Harbor.</div>
           <div class="exs"><b>Slot.</b> You load your Hopped, age 1, onto it and lay an office for <b>Ribe</b>. It is your first there, so you
             take the <b>Keut</b> recipe and put it under the cask.</div>
-          <div class="exs"><b>Next turn.</b> You go to <b>Build</b> and raise the Weigh house on the Wharf for 3 grain and 1 hop. You take a
-            <b>3★</b> token. Every office on the Bergen line, yours and your rivals&rsquo;, is now worth 1★ more.</div>
-          <div class="exs"><b>Slot.</b> Two Ships are docked, so 2 hops cost you <b>2 grain</b>.</div>
-          <div class="exs done"><b>Then a rival loads the last berth.</b> The Ship sails at once. Your office opens in Ribe, your die comes home,
-            and the Keut recipe is yours. The rival keeps the Ship for 2★ and wins a building from the Bergen stack.</div>
+          <div class="exs"><b>A rival loads the last berth.</b> The Ship sails at once. Your office opens in Ribe, your die comes home,
+            and the Keut recipe is yours. The rival keeps the Ship for 2★, and may raise a Bergen building at once for its grain alone, but passes.</div>
+          <div class="exs"><b>Your next turn.</b> You go to <b>Build</b>. Your office in Ribe lets you raise the face-up Bergen building, a Weigh house.
+            You put it on the Wharf for 3 grain and 1 hop and take a <b>3★</b> token.</div>
+          <div class="exs done"><b>Slot.</b> One Ship is docked, so 2 hops cost you <b>1 grain</b>. Every office on the Bergen line, yours and your
+            rivals&rsquo;, is now worth 1★ more.</div>
         </div>
       </div>
+    </div>
+    <div class="block boardpic">
+      <img src="art/board/in-play.webp" alt="The board in play">
+      <ul class="tight">
+        <li><b>Left edge</b>: the Ships, and the charter below them.</li>
+        <li><b>The Wharf</b>: four spaces, eight slots, Ships and buildings around it.</li>
+        <li><b>Bottom left</b>: the hop price. Beside it, the Ship track and the feast tiles.</li>
+        <li><b>The four lines</b> out of Hamburg, each town with its rows of office spaces.</li>
+        <li><b>Beside each far city</b>: that line&rsquo;s stack of buildings.</li>
+        <li><b>Top edge</b>: prestige buildings. <b>Right edge</b>: the four recipes.</li>
+      </ul>
     </div>
   </div>
   <div class="pfoot"><span>A Turn</span><span>Move, act, then one slot.</span><span>2</span></div>
@@ -480,14 +493,15 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             <li>The <b>next town along</b>. You need a standing office in a town before you can go past it.</li>
             <li>If your only office in a town is still on its side, you can&rsquo;t lay another there yet.</li>
           </ul>
-          <h3 class="sub">How old the beer must be</h3>
+          <h3 class="sub">Which space, and how old the beer must be</h3>
           <table>
-            <tr><th>Town</th><th class="n">1st office</th><th class="n">2nd</th><th class="n">3rd</th></tr>
-            <tr><td>Near</td><td class="n">1</td><td class="n">2</td><td class="n">3</td></tr>
-            <tr><td>Middle</td><td class="n">3</td><td class="n">4</td><td class="n">5</td></tr>
-            <tr><td>Far city</td><td class="n">5</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr>
+            <tr><th>Town</th><th class="n">1st row</th><th class="n">2nd row</th><th class="n">3rd row</th></tr>
+            <tr><td>Near</td><td class="n">5 at age 1</td><td class="n">3 at age 2</td><td class="n">2 at age 3</td></tr>
+            <tr><td>Middle</td><td class="n">3 at age 3</td><td class="n">2 at age 4</td><td class="n">1 at age 5</td></tr>
+            <tr><td>Far city</td><td class="n">2 at age 5</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr>
           </table>
-          <p>Count your own offices in that town, those on their side too. Rivals&rsquo; offices never matter.</p>
+          <p>Spaces are shared. You may have <b>one office in each row</b>, and your next goes in the <b>lowest row</b> with room where you have none.
+            When a row is full, you need an older cask. An office on its side fills its space until its Ship leaves.</p>
         </div>
         <div>
           <table>
@@ -499,7 +513,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           </table>
           <div class="note"><span class="nl">A far city</span>also asks for a standing office in the town before it, and <b>your own prestige building</b>.</div>
           <div class="note"><span class="nl">Your first office in a town</span>lets you <b>take a recipe</b>. Choose it as you load and put it
-            under that cask. It must be one you don&rsquo;t have, and one you are ready for. You may brew it once the Ship has sailed full.
+            under that cask. It must be one of the four face up, one you don&rsquo;t have, and one you are ready for. You may brew it once the Ship has sailed full.
             If there is none you can take, gain 2 grain instead.</div>
           <div class="note"><span class="nl">Tricks</span>Most beers have a trick that happens as you load them. A Duckstein counts as 1 older than its die.</div>
         </div>
@@ -514,8 +528,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <ol class="steps" style="gap:3pt">
             <li><span>Each cask&rsquo;s owner <b>stands up the office</b>, takes the die back, and keeps the recipe under the cask.</span></li>
             <li><span>Check <b>who leads the line</b> (below).</span></li>
-            <li><span>Whoever filled the last berth <b>keeps the Ship, 2★</b>, and <b>wins a building</b> from that line&rsquo;s stack. A house beer
-              takes the top tile. A town beer looks at 2, a strong beer at 3; keep 1 and put the others under the stack.</span></li>
+            <li><span>Whoever filled the last berth <b>keeps the Ship, 2★</b>, and <b>may raise a building</b> of that line at once, <b>for its grain
+              only, no hops</b>, with or without an office there. A house beer offers the face-up one, a town beer the next one too, a strong beer the next two. Those left go under the stack; the face-up one stays.</span></li>
             <li><span>Move the Ship track on 1. A charter goes back beside the board, and pays a 2★ token instead.</span></li>
           </ol>
         </div>
@@ -524,8 +538,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <p>Each time someone uses the Cellar, the pilot steps clockwise from slot to slot. <b>A Ship at a slot it steps onto leaves</b>, full or not.</p>
           <ul class="tight">
             <li>Each cask aboard pays its owner <b>2 grain</b>. The beer is gone.</li>
-            <li>Dice and offices go home, and recipes under casks go back to the row.</li>
-            <li>Nobody wins a building or points.</li>
+            <li>Dice and offices go home, and recipes under casks go back to their pile, or out of the game if it was replaced.</li>
+            <li>Nobody raises a building or takes the 2★.</li>
             <li>If it carried any beer, move the Ship track on 1. The Ship goes under the deck.</li>
           </ul>
           <p style="margin:0">A Ship docked where the pilot already stands is safe until the pilot comes round again.</p>
@@ -539,7 +553,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
         them; a tie changes nothing. While you hold it, it is worth <b>3★</b> and gives you a power.</p>
       <table>
         <tr><th>London</th><th>Bergen</th><th>Riga</th><th>Novgorod</th></tr>
-        <tr><td>Hops cost you 1 grain less, never below 1</td><td>Take 1 more good, grain or hop, when you bring in a Ship</td><td>Take 1 more grain at a grain slot</td><td>Look at 1 more tile when you win a building</td></tr>
+        <tr><td>Hops cost you 1 grain less, never below 1</td><td>Take 1 more good, grain or hop, when you bring in a Ship</td><td>Take 1 more grain at a grain slot</td><td>Choose from 1 more building when you fill a Ship</td></tr>
       </table>
     </div>
   </div>
@@ -552,12 +566,14 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
   <div class="pbody stack">
     <div class="block">
       <h2 class="sec"><span class="num">11</span>Raising a Building</h2>
+      <p>At <b>Build</b>, raise the <b>face-up building of any line where you have a standing office</b>. First, once a visit, you may put one of them under its
+        stack and turn up the next. When you <b>fill a Ship</b>, you may raise one of its line at once (&sect;9). A prestige building needs no office.</p>
       <div class="cols3">
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/wharf.png" alt="">On the Wharf</div>
-          <p>Pay <b>3 grain and 1 hop</b>. Put a building from your hand, wharf side up, on <b>any slot without a building</b>. It covers the good printed there.
+          <p>Pay <b>3 grain and 1 hop</b>. Put the building, wharf side up, on <b>any slot without a building</b>. It covers the good printed there.
           Take a <b>3★</b> token. Everyone may use it, and it raises its line&rsquo;s value by 1. No two the same on the Wharf.</p></div>
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/building.png" alt="">At home</div>
-          <p>Put it, home side up, on your <b>next empty site</b>. The sites cost <b>2 grain 1 hop</b>, then <b>3 and 2</b>, then <b>4 and 3</b>.
+          <p>Put it, home side up, on your <b>next empty site</b>. Your starting building has the first. The next costs <b>2 grain 1 hop</b>, the last <b>3 and 2</b>.
           It joins your cellar line and scores <b>1★</b>. No two the same in one home.</p></div>
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/hall.png" alt="">Prestige</div>
           <p>Meet its goal, then pay for your <b>next home site</b> and put it there. <b>One each.</b> It scores <b>5★</b>, gives you a power all the time,
@@ -611,7 +627,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <div class="cols2" style="gap:0 .28in">
       <div class="block">
         <h2 class="sec"><span class="num">14</span>The End</h2>
-        <p>When the Ship track reaches your number (<b>7, 10, 13 or 16</b> for 2, 3, 4 or 5 players), <b>finish the round</b> so that everyone has had
+        <p>When the marker reaches <b>End</b>, after <b>7, 10, 13 or 16</b> Ships with 2, 3, 4 or 5 players, <b>finish the round</b> so that everyone has had
           the same number of turns. Ships still docked pay nothing.</p>
         <p><b>A tie</b> goes to the player with more offices, then to the one with more grain and hops together.</p>
         <div class="note"><span class="nl">Line value</span>is the number of <b>basic buildings of that line on the Wharf</b>. It counts for every player with

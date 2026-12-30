@@ -1,0 +1,179 @@
+// Brew, the merchant brewers of the Hanse — THE BOARDS. The one board and the five player boards, drawn in inches from
+// geom.js and rules-data.js. play.html and print.html both draw with this file, so the table and the kit are the same board.
+// The painting is one file: replace art/board/board.webp and nothing else changes.
+(function(){
+'use strict';
+const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+'board.webp';
+const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
+const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
+const none=()=>({c:'',a:''});
+// an office: a small house in its player's colour; laid on its side while it waits on a Ship
+const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
+const seat='<svg class="hs" viewBox="0 0 20 20"><path d="M1 19.5V8.6L10 .5l9 8.1v10.9z" fill="#f6ecd2" opacity=".72"/></svg>';
+const turned=(html,w,h,t)=>'<div class="turn" style="width:'+w+'in;height:'+h+'in;transform:translate(-50%,-50%) rotate('+t+'deg)">'+html+'</div>';
+const SPACE_LOOK={brew:['scene-brewhouse','station-brew'],harbor:['scene-harbor','station-harbor'],build:['building-workshop','build'],cellar:['scene-cellar','station-age-2']};
+const FAR=t=>TOWNS[t].kind==='far';
+// where a town's panel lies: narrower for a middle town
+function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&&Math.max(...n)===3?1.78:g.TW,h=FAR(t)?g.CH:g.TH;
+  return [P[0]+(v.port[0]>P[0]+g.TW/2?g.TW-w:0),P[1],w,h];}
+const START={};for(const n in DIALS.shipsEnd)START[Math.max(...Object.values(DIALS.shipsEnd))-DIALS.shipsEnd[n]]=n;   // each player count starts on its own space of the Ship track
+const LAST=Math.max(...Object.values(DIALS.shipsEnd));
+
+// ---- the one board. L is the live table, or nothing for the printed board:
+//   at(kind,value) the class and attributes of a place · pawns(space) · slot(i) {tile,ship,pilot,wait} · rows(town) the offices
+//   in each row [[{c,laid}]] · token(line) · stack(line) {tile,n} · track, the marker's space · feast, the tiles left · hop, the price now
+function mainBoard(L){
+  const at=L&&L.at||none;let H='';const put=(...x)=>{H+=box(...x);};
+  // the painting and the sea lanes
+  let sv='<image href="'+PAINTING+'" x="0" y="0" width="27" height="16" preserveAspectRatio="none"/>';
+  LN.forEach(l=>{const p=g.routes[l].join(''),q='<path d="'+p+'" fill="none" stroke-linecap="round" stroke="';
+    sv+=q+'#dcc79a" stroke-opacity=".5" stroke-width=".3"/>'+q+'#14323c" stroke-opacity=".82" stroke-width=".25"/>'+q+C(l)+'" stroke-width=".13"/>'+q+'#fff" stroke-opacity=".5" stroke-width=".025"/>';});
+  for(const t in g.towns){const v=g.towns[t].port;sv+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r=".2" fill="#f3e9d2" stroke="#2b2018" stroke-width=".05"/><circle cx="'+v[0]+'" cy="'+v[1]+'" r=".1" fill="'+C(D.lineOf[t])+'"/>';}
+  H+='<svg class="paint" viewBox="0 0 27 16">'+sv+'</svg>';
+  // the wharf: four spaces, and one ribbon a space that reads building / load
+  for(const k in g.spaces){const r=g.spaces[k],R=k==='harbor'||k==='cellar',low=k==='build'||k==='cellar',G=at('space',k);
+    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png">'+ic(SPACE_LOOK[k][1],1.25,'position:absolute;top:.5in;filter:drop-shadow(0 .03in .06in #0009);'+(R?'left:.3in':'right:.3in'))+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir'),'',G);
+    put(r,'','fb','border-width:.115in;border-image:url('+A+'frame-wide.webp) 58 / .115in stretch');
+    const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.43;
+    put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
+      +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
+    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+(R?.3:.72)+i*Math.min(.46,1.5/ps.length),r[1]+(low?.14:1.9),.44,.44],'','pawn4','background:'+c+';z-index:5;pointer-events:none'));}
+  // the eight slots, each with its quay for a Ship and its place for the pilot
+  g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
+    put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
+    put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
+    if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',Gs);
+    put(b,turned(x.tile?HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
+    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('current',.44)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sail',.36,'opacity:.8'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
+  put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
+  // the feast table
+  const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
+  put(T,'','fb','border-width:.13in;border-image:url('+A+'frame-wide.webp) 58 / .13in stretch');
+  put([T[0]+1.01,T[1]+1,.58,.58],ic('hall',.58,'filter:drop-shadow(0 .02in .03in #000a)'),'','z-index:4;pointer-events:none');
+  DIALS.feast.forEach((n,i)=>{const [x,y]=g.feast[i],r=g.feastR,on=L&&L.feast&&L.feast.includes(n);
+    put([x-r,y-r,2*r,2*r],on?feastTile(n):'<b class="fn off">'+n+'<i>★</i></b>','','pointer-events:none');});
+  // the hop price: three harbours filling up, a price under each
+  {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
+   put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
+   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.33)+'<span style="font:small-caps bold .19in/1 Georgia,serif">cost</span>');
+   [['0–1',1],['2',2],['3+',3]].forEach(([s,n],i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.36),L&&L.hop===n?'now':'');
+     put([X+(u+.263)*W-.42,Y+.655*Q-.21,.42,.23],s,'hs2');});}
+  // the towns: a row of office spaces for each age it asks
+  for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.2,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
+    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.28)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
+    const tk=F&&L&&L.token?L.token(l):null;
+    put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
+      +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
+      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):DIALS.leadAt+ic('kontorhaus',.32))+'</span><div>'+row(AGES.far[0],0)+'<p>'+LINES[l].power+'</p></div></div>'
+        :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
+  put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
+  // the Ship track: every player count starts on its own space, and every game ends on the last
+  const man='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#2b2018"/></svg>',mark=L&&L.track!=null?L.track:-1;
+  put(g.track,Array.from({length:LAST+1},(_,i)=>{const s=START[i],z=i===LAST;return '<span class="'+(z?'z':s?'e':'p')+'">'+(z?'End':s?s+man:'')+(i===mark?ic('sail',.78,'position:absolute;z-index:2;filter:drop-shadow(0 .02in .04in #000) drop-shadow(0 0 .02in #000)'):'')+'</span>';}).join(''),'tr','',at('track'));
+  // the oak beams: how a Ship, a prestige building and a recipe are gained
+  const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],'<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>'),
+    tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55'),xl=.525,xr=27-.525;
+  plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
+  plate(xr,.1,1.4);put2(xr,.38,.52,ic('build',.52));tri(xr,.74);put2(xr-.17,1.12,.6,ic('hall',.6));tx(xr+.13,1.36,.2,'−',.24);put2(xr+.25,1.2,.4,ic('goods',.4));
+  {const y=g.icons.recipe[1];plate(xr,y,2.18);put2(xr-.18,y+.34,.5,ic('kontorhaus',.5));tx(xr+.21,y+.36,.45,'1st',.23);tri(xr,y+.7);put2(xr,y+1.13,.72,ic('recipe',.72));
+   put([xr-.46,y+1.53,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.93,.3,'+',.3);put2(xr+.02,y+1.93,.44,ic('grain',.44));tx(xr+.3,y+1.93,.3,DIALS.recipeNone,.28);}
+  put([g.notch.prestige[0][0],.405,2.66,.3],'4 or 5 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
+  // the building stacks, face up beside their line
+  for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
+    if(x.tile)put([r[0]+g.gap,r[1]+g.gap,2.5,1.32],HC.buildingTile(x.tile,'A')+(x.n>1?'<span class="cnt up">×'+x.n+'</span>':''),'pc'+(x.n>1?' pile':''),'',at('stack',l));}
+  const clip=g.outline.replace(/A[^A-Z]*|[\d.]+/g,m=>m[0]==='A'?'A'+m.slice(1).trim().split(/\s+/).map((v,i)=>i>1&&i<5?v:(v*96).toFixed(1)).join(' '):(m*96).toFixed(1));
+  return '<div class="mb"><div class="mbin" style="clip-path:path(\''+clip+'\')">'+H+'</div></div>';
+}
+// ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes; each {html,at,n}
+const STAGE={x:2.36,y:1.14,w:31.02,h:17.24};
+function table(L){
+  let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',x.at);};
+  g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));
+  return '<div class="mbstage" style="width:'+STAGE.w+'in;height:'+STAGE.h+'in"><div style="position:absolute;left:'+STAGE.x+'in;top:'+STAGE.y+'in;filter:drop-shadow(0 .05in .1in #0007)">'+mainBoard(L)+'</div><div class="mbo">'+H+'</div></div>';}
+function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><b class="fn">'+n+'<i>★</i></b></div>';}
+
+// ==== THE PLAYER BOARD: the gabled street, 11 in wide. Two layers of card: the top one is cut away wherever a piece sits.
+const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.72,4.78,7.84],
+  rr=(x,y,w,h,r)=>'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+r+'h'+-(w-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+-r+'v'+-(h-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+-r+'Z';
+const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.93]),age:[.86,1.62],cask:CK.map(x=>[x+q,3.76]),
+  dice:[0,1,2,3,4,5].map(i=>[.38+i*.62,2.33]),off:[4.3,2.22,2.85,.8],grain:[7.35,2.22,1.6,.8],hops:[9.12,2.22,1.55,.8],card:NX+q,
+  shelf:SITE.map(x=>[x-.05,1.25,T+.1,.5]),
+  wells:CK.map(x=>'M'+x+' 4.75V3.68C'+x+' 3.2 '+(x+.75)+' 3.17 '+(x+1.28)+' 3.17S'+(x+2.56)+' 3.2 '+(x+2.56)+' 3.68V4.75Z')
+    .concat([0,1,2,3,4,5].map(i=>rr(.38+i*.62,2.33,.55,.55,.09)),[[4.3,2.22,2.85,.8],[7.35,2.22,1.6,.8],[9.12,2.22,1.55,.8]].map(r=>rr(...r,.2)),['M'+NX+' 5V'+(PH-ND+.08)+'a.08 .08 0 0 1 .08 -.08h1.85a.08 .08 0 0 1 .08 .08V5Z'])};
+const HOUSES=[
+ {k:'a',nm:'Lübeck',front:'M0 .95H.18V.6H.38V.25H.56V-.1H.7V-.4H1.02V-.1H1.16V.25H1.34V.6H1.54V.95H1.72V1.7',post:(x,w)=>'V1.02H'+(x+.09)+'V.8H'+(x+w-.09)+'V1.02H'+(x+w)},
+ {k:'c',nm:'Bruges',front:'M0 -.35H.3V-.12H.56V-.35H1V-.12H1.16V-.35H1.72V1.7',post:(x,w)=>'V.82H'+(x+.12)+'V.96H'+(x+w-.12)+'V.82H'+(x+w)},
+ {k:'b',nm:'Brunswick',front:'M0 1C.3 .72 .55 .2 .76 -.32Q.86 -.5 .96 -.32C1.17 .2 1.42 .72 1.72 1V1.7',post:(x,w)=>'V1.05C'+x+' .72 '+(x+w)+' .72 '+(x+w)+' 1.05'},
+ {k:'d',nm:'Bergen',front:'M0 1.12L.24 .78V.42L.8 -.36Q.86 -.44 .92 -.36L1.48 .42V.78L1.72 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'},
+ {k:'e',nm:'Novgorod',front:'M0 .98C0 .7 .2 .55 .42 .55V.38C.42 .16 .55 .08 .66 .06V-.04C.55 -.1 .55 -.26 .68 -.32C.78 -.36 .83 -.39 .86 -.44C.89 -.39 .94 -.36 1.04 -.32C1.17 -.26 1.17 -.1 1.06 -.04V.06C1.17 .08 1.3 .16 1.3 .38V.55C1.52 .55 1.72 .7 1.72 .98V1.7',post:(x,w)=>'V1.06C'+x+' .87 '+(x+w/2-.04)+' .87 '+(x+w/2)+' .71C'+(x+w/2+.04)+' .87 '+(x+w)+' .87 '+(x+w)+' 1.06'}];
+HOUSES.forEach(v=>{v.out=v.front+[[4.38,.4],[7.44,.4],[10.5,.5]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('').replace(/V1\.7$/,'')+'V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';});
+const notch='<rect x="'+NX+'" y="'+(PH-ND)+'" width="2.01" height="3" fill="#000"/>';
+// one of its two layers, as cut: 'lo' the plain card under the wells, 'hi' the painted one with the wells cut through
+// where the knife goes round each of the two layers
+const cut=(i,which)=>which==='lo'?HOUSES[i].out.replace(/V1\.7(?=\D|$)/g,'V1.25')+'M'+NX+' '+PH+'V'+(PH-ND)+'h2.01V'+PH:HOUSES[i].out+PB.wells.join('').replace('M'+NX+' 5','M'+NX+' '+PH).replace(/V5Z$/,'V'+PH);
+function layer(i,which,pc){const v=HOUSES[i],id='pb'+i+which;
+  return '<svg width="1152" height="547.2" viewBox="-.5 -.6 12 5.7" style="display:block"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1" y="-1" width="13" height="8"><path d="'+v.out+'" fill="#fff"/>'
+    +(which==='lo'?PB.shelf.map(r=>'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#fff"/>').join('')+notch:PB.wells.map(p=>'<path d="'+p+'" fill="#000"/>').join(''))+'</mask></defs><g mask="url(#'+id+')">'
+    +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
+// what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
+function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
+  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];p(x,y,'<div class="cost2">'+(c[0]||c[1]?ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]:'<span>start</span>')+'</div>','z-index:4');});
+    p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');}
+  if(which!=='hi'){PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
+    [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
+  return H;}
+// the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, offices, grain, hops, cards[] and at(kind,value)
+function playerBoard(d,L){
+  const pc=d.c,at=L&&L.at||none,Sh='filter:drop-shadow(0 .03in .04in #0009);';let H='';
+  const cards=L&&L.cards||[],hgt=Math.max(PH,PH-ND+.11+PB.step*cards.length)+.15;
+  const put=(x,y,w,h,html,st,cls,a)=>H+=box([x,y,w,h],html,cls,st,a);
+  for(let n=cards.length-1;n>=0;n--)put(PB.card,PH-ND+.11+PB.step*(n+1)-2.55,1.85,2.55,HC.recipeCard(cards[n]),'z-index:0;'+Sh,'pc3',null);   // each slides under the one above, its foot showing
+  H+='<div class="i" style="left:-.5in;top:-.6in;z-index:1;filter:drop-shadow(0 .05in .07in #0009)">'+layer(d.i,'lo',pc)+'</div><div class="i" style="left:-.5in;top:-.6in;z-index:2;pointer-events:none;filter:drop-shadow(0 .015in 0 #e4d3ac) drop-shadow(0 .05in .05in #000c)">'+layer(d.i,'hi',pc)+'</div>'+prints();
+  if(L){
+    // the strip of each recipe that shows is what a hand reaches for
+    cards.forEach((c,n)=>{put(PB.card,PH-ND+.11+PB.step*n,1.85,PB.step,'','z-index:5','hot',at('beer',c));});
+    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
+    PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc),'z-index:4;'+Sh,'pc2',at('cask',i));});
+    for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4');
+    const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4');
+    [[PB.grain,'grain',L.grain],[PB.hops,'hops',L.hops]].forEach(([r,n,v])=>{const w=r[2]-.62,m=Math.min(v,8);for(let i=0;i<m;i++)put(r[0]+.06+(m>1?i*Math.min(.3,(w-.5)/(m-1)):0),r[1]+.12,.56,.56,ic(n,.56),'z-index:4;filter:drop-shadow(0 .02in .02in #000a)');
+      put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4');});
+  }
+  return {html:'<div class="pb4" style="width:11in;height:'+(hgt-TOP)+'in"><div style="position:absolute;left:0;top:'+-TOP+'in">'+H+'</div></div>',w:11,h:hgt-TOP,tail:Math.max(0,hgt-PH-.15)};}
+// a beer tile with its die standing on the printed seat
+function cask(b,d,pc){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(b)+'</div><div class="die4" style="position:absolute;left:.18in;top:.265in;background:'+pc+'">'+d+'</div></div>';}
+
+const css=`
+.mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:27in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
+.mb .paint{position:absolute;left:0;top:0;width:27in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
+.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.12in;font:small-caps bold .3in Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .ir b{right:.16in}.mb .il b{left:.16in}
+.mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
+.mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
+.mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
+.mb .pl{border-radius:50%;background:#e8c87a40;color:#ffe08a;display:flex;align-items:center;justify-content:center;z-index:4}.mb .pl.w{background:#1d120ab0}.mb .pl b{font:bold .3in/1 Georgia,serif}
+.mb .pilot{width:.62in;height:.62in;border-radius:50%;background:#e8c87a;border:.045in solid #2b2018;box-shadow:0 .04in .08in #000a;display:flex;align-items:center;justify-content:center}
+.pawn4{border-radius:50%;border:.035in solid #fff;box-shadow:0 .03in .06in #000a}
+.mb .hh{border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3020,#1f130b);border:.05in solid #c9a45c;box-shadow:0 0 0 .02in #3a2412,inset 0 0 0 .02in #1b110a,0 .04in .09in #000a;color:#fff;font:small-caps bold .25in Georgia,serif;display:flex;align-items:center;justify-content:center}
+.mb .bx{border-radius:.1in;display:flex;align-items:center;justify-content:center;gap:.08in;color:#f4ead0;font:small-caps bold .2in Georgia,serif;text-align:center}
+.mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .27in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
+.mb .tr{display:flex;align-items:center;justify-content:space-between}.mb .tr span{position:relative;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold .32in/1 Georgia,serif}.mb .tr .p{width:.46in;height:.46in;background:#1d120a9c}.mb .tr .e{gap:.05in;background:#f3e9d2;color:#2b2018;width:.78in;height:.78in}.mb .tr .e svg{width:.2in;height:.24in}.mb .tr .z{width:.92in;height:.92in;background:#b8860b;color:#fff;font:small-caps bold .32in/1 Georgia,serif}
+.mb .cn{display:flex;align-items:center;justify-content:center}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
+.fn{position:absolute;left:0;right:0;bottom:.07in;text-align:center;font:bold .24in/1 Georgia,serif;color:#fff;text-shadow:0 0 .04in #000,0 .01in .03in #000,0 0 .02in #000}.fn i{font-style:normal;color:#ffd75e;font-size:.2in}.fn.off{opacity:.6;bottom:.3in}
+.platter{position:relative;width:.86in;height:.86in}.platter img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
+.mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
+.mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:6.6%;height:34%;background-repeat:no-repeat;background-color:#efe5cd}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:41.4%;bottom:6.4%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
+.mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:small-caps bold .25in/.31in Georgia,serif;display:flex;align-items:center;gap:.06in;white-space:nowrap}
+.mb .ot .rows{left:0;right:0;top:42.6%;bottom:6.4%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .155in}.mb .ot .row>img{margin-right:.05in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.4in;height:.385in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
+.mb .ot .key{right:.2in;top:.58in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.16in;display:flex;align-items:center;gap:.1in}.mb .ot .pw .row{padding:0}.mb .ot .pw p{margin:.05in 0 0;font:bold .15in/1.15 Georgia,serif;color:#fff;text-shadow:0 .01in .03in #000}
+.mb .seat{flex:none;width:.86in;height:.86in;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.22in;color:#fff}
+.mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
+.pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Georgia,serif}
+.die4{width:.47in;height:.47in;border-radius:.07in;color:#fff;font:bold .3in/.47in Georgia,serif;text-align:center;box-shadow:inset 0 0 0 .015in #fff5,0 .03in .05in #0008}
+.pb4 .cost2{display:flex;gap:.06in;align-items:center;color:#fff;font:bold .24in Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000;transform:translate(-50%,-50%);background:#1d120a99;border-radius:.2in;padding:0 .14in 0 .08in;white-space:nowrap}.pb4 .cost2 span{font:small-caps bold .22in/.34in Georgia,serif;padding-left:.06in}
+.mb .pile>.cnt.up,.cnt.up{right:auto;bottom:auto;left:1.02in;top:-.13in}
+.pb4 .num4{display:flex;align-items:center;justify-content:center;color:#fff;font:bold .36in/1 Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000}.pb4 .hot{border-radius:.08in}
+.ck4{position:relative;width:2.4in;height:1in}.ck4in{width:2.4in;height:1in}
+`;
+if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
+window.BRD={cut,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
+})();

@@ -1,4 +1,4 @@
-# Merchant Brewer of the Hanse: Term Registry & Style
+# Brew: Term Registry & Style
 
 **This file is rank 1.** Every word printed on a component comes from this registry; the
 house style guide (§G) governs sentence shape. Rules: `RULES.md`. Code identifiers are not
@@ -9,20 +9,24 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 
 | Term | Definition | Icon | Plural · caps | Banned |
 |---|---|---|---|---|
-| the title | *Merchant Brewer of the Hanse*; *Merchant Brewer* for short | | | ~~Brewhouses of the Hanse~~ |
+| the title | ***Brew***, subtitle *The Merchant Brewers of the Hanse* | | | ~~Merchant Brewer of the Hanse~~, ~~Brewhouses of the Hanse~~ |
+| the board | the one main board: the Wharf on the left, the trade map on the right | | · no | |
 | player | you, the person at a seat | | players · no | house |
-| the Wharf | the shared core: 4 spaces ringed by 8 slots | wharf | · yes | the board |
+| the Wharf | the shared core: 4 spaces ringed by 8 slots | wharf | · yes | |
 | space | one of the 4 action spaces (Brew · Harbor · Build · Cellar); each prints one action | station-* · build | spaces · no | station, cell |
 | slot | one of the 8 places around the Wharf, two beside each space: a printed good, a building, a docked Ship | | slots · no | |
 | Hamburg | the home port, where the Wharf stands | | · yes | |
-| the trade map | the board printing Hamburg, the four lines and the Ship track | | · no | sea board |
+| the trade map | the right half of the board: Hamburg and the four lines | | · no | sea board |
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
 | town | a place on a line where offices open; **near** is the first, **middle** the second | | towns · no | port |
 | far city | the end of a line | kontor-* | far cities · no | Kontor, destination |
 | office | your piece in a town; **laid** on its side while its cask is aboard, **standing** once the Ship has sailed full | kontorhaus | offices · no | floor, post, branch |
+| row | the office spaces of a town that ask the same age; one office a row for each player | die-N | rows · no | tier |
+| office space | one house-shaped place in a row; a laid office fills it | | office spaces · no | slot |
 | line value | the number of basic buildings of a line on the Wharf | | · no | multiplier |
 | line token | the token of the player who leads a line, 3★ and a power | presence | line tokens · no | majority |
-| player board | 3 cellar spaces and the cellar line | | · no | |
+| player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
+| starting building | the basic building standing on your first home site from setup | building | · no | hand |
 | the cellar | the 3 spaces where your casks age | cask | · no | vessel, tray |
 | the cellar line | Age 2 and your home buildings, run left to right at the Cellar | station-age-2 | · no | engine, tableau |
 | home site | one of the 3 places for buildings in your cellar line | | home sites · no | seat |
@@ -31,7 +35,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | house beer · town beer · strong beer | the three steps of the craft | | beers · no | export, Q1 |
 | Jopenbier | the masterpiece, one a player | | · yes | |
 | trick | what a beer does as you brew or load it | | tricks · no | bonus, perk |
-| recipe | the card that lets you brew a beer | recipe | recipes · no | licence |
+| recipe | the card that lets you brew a beer; four are in play, each a **pile** of copies | recipe | recipes · no | licence |
 | Ship | a shared tile bound for one line, with 2 or 3 berths | ship | Ships · yes | hull, boat |
 | berth | one cask space on a Ship | | berths · no | |
 | cargo | the goods you take when you bring in a Ship | goods | · no | |
@@ -39,10 +43,10 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | the port | all docked Ships together | | · no | harbor (lower case) |
 | the hop price | the number of Ships docked now, at least 1, at most 3 grain | hops | · no | market |
 | the pilot | the pawn that walks the slots and sends Ships away | | · no | timer |
-| the Ship track | counts Ships that have sailed or left with beer; ends the game | sail | · no | |
+| the Ship track | counts Ships that have sailed or left with beer, from the space for your player count to **End** | sail | · no | |
 | basic building | a two-sided tile of one line: wharf side, home side | building | basic buildings · no | Venture, Work |
 | prestige building | a one-sided tile with a goal and a power, 5★ | hall | prestige buildings · no | level 2 |
-| stack | the face-down basic buildings of one line | | stacks · no | pile |
+| stack | the basic buildings of one line beside its far city, the top one **face up** | | stacks · no | hand, deck |
 | feast tile | what a Jopenbier served at age 6 earns: 9 · 6 · 4 · 2★ | | feast tiles · no | |
 | goods | grain and hops together | goods, grain, hops | · no | resources, money |
 | ★ | the scoring unit, the glyph on every surface | star, star-N | | VP, stars (text) |
@@ -65,16 +69,17 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **lay / stand up** | an office on its side while its cask is aboard, upright once it opens | |
 | **sail** | a full Ship goes, and every office aboard opens | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything | fail, sink |
-| **raise** | put up a building. The space prints **Build** | construct |
+| **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
+| **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |
-| **win** | take a building from a line's stack | draw |
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe | buy |
+| **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 
-**Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
+**Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
 
 ## §3. Canonical orders (every surface, no exceptions)
 

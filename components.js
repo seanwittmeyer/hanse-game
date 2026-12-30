@@ -1,4 +1,4 @@
-// Merchant Brewer of the Hanse — the shared CARD COMPONENT LIBRARY.
+// Brew, the merchant brewers of the Hanse — the shared CARD COMPONENT LIBRARY.
 // Single source of the printed card faces: data + generators + card CSS, used by BOTH
 // print.html (the print kit) and play.html (the app mirrors the kit). Faces are the
 // canon — edit a card HERE, never per-page. Everything lives in one IIFE and is exposed as
@@ -43,9 +43,10 @@ const BEER_LOOK={
 const STEP_NM={house:'house beer',town:'town beer',strong:'strong beer',master:'masterpiece'};
 // ---- the trade lines: the crest colour, the port painting on its Ships ----
 const LINE_LOOK={
-  london:{c:'#b8860b',art:'wharf-london.png'},bergen:{c:'#4a6b3a',art:'wharf-bergen.png'},
-  riga:{c:'#5b3a8e',art:'wharf-bruges.png'},   // PLACEHOLDER painting (no Riga yet) and PLACEHOLDER crest
-  novgorod:{c:'#7c2128',art:'wharf-novgorod.png'}};
+  london:{art:'wharf-london.png'},bergen:{art:'wharf-bergen.png'},
+  riga:{art:'wharf-bruges.png'},   // PLACEHOLDER painting (no Riga yet)
+  novgorod:{art:'wharf-novgorod.png'}};
+if(F)for(const l in LINE_LOOK)LINE_LOOK[l].c=F.LINES[l].c;
 const lineC=l=>(LINE_LOOK[l]||{}).c||'#6f6253';
 // ---- the buildings: the painting and the icon of each side ----
 const TILE_LOOK={
@@ -97,10 +98,6 @@ function prestigeTile(k,ring){const t=F.PRESTIGE[k],L=PRESTIGE_LOOK[k];
     +'<span class="bt-tcol"><span class="'+nmCls(t.nm)+'">'+t.nm+'</span><span class="bt-trig bt-goal">'+t.need+'</span></span></div>'
   +'<div class="bt-foot vt2"><span class="vt-own"><span class="ac">'+LU(L.ic)+'</span><span class="vt-txt">'+t.power+'</span></span>'
     +stars(F.DIALS.prestigePts)+'</div></div>';}
-// the starting building, printed on the player board: Age 2, the first step of every cellar line
-function ageTile(){return '<div class="btile btW agetile" style="--c:#2f3f2a">'+artLayer('scene-cellar.png')
-  +'<div class="bt-top"><span class="bt-nm">Age '+F.DIALS.startAge+'</span></div>'
-  +'<div class="ag-ic">'+LU('age-2')+'</div></div>';}
 // the GOOD printed on a wharf slot; a building raised there covers it
 function goodSeat(good){const g=good==='grain';
   return '<div class="gseat">'+LU(g?'grain':'hops')+'<span class="gs-t"><b>'+(g?F.DIALS.grainSlot:F.DIALS.hopsSlot)+'</b>'
@@ -115,14 +112,13 @@ function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
     +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2" title="ages up to '+B.max+'">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
       +(B.tk?'<span class="ct-act2"><span class="ac">'+LU(L.ai)+'</span><span class="t">'+B.tk+'</span></span>':'')+'</div>'
   +'</div>';}
-// a RECIPE CARD (1.85×2.55in): the step and the trick on top; the foot (the edge that shows when tucked) is the brew cost
+// a RECIPE CARD (1.85×2.55in) in its carved frame: the beer and its trick above; the name, the age it can reach, the cost
+// and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
-  return '<div class="card" style="--cc:'+L.c+'">'+artLayer('cask-'+b+'.png')
-  +'<div class="c-costpanel"><span class="clab">'+STEP_NM[B.step]+'</span>'+(B.tk?'<span class="ctrick">'+LU(L.ai)+'<span>'+B.tk+'</span></span>':'')+'</div>'
-  +'<div class="c-strip">'
-    +'<div class="c-row"><span class="c-rung">'+LU('quality-'+B.max)+'</span><span class="c-nm">'+B.nm+'</span></div>'
-    +'<div class="c-row"><span class="c-lbl">brew</span><span class="c-cost">'+cost(B.g,B.h)+'</span><span class="c-lbl">at</span><span class="c-start">'+LU('dice-'+B.start)+'</span></div>'
-  +'</div></div>';}
+  return '<div class="rco" style="--c:'+L.c+'" title="'+STEP_NM[B.step]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-recipe.webp" alt="">'
+  +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' lg':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
+  +'<div class="ft"><div class="nm">'+LU('quality-'+B.max,'q')+B.nm+'</div><div class="ln">'+(B.g?'<span class="gc">'+LU('grain')+B.g+'</span>':'')+(B.h?'<span class="gc">'+LU('hops')+B.h+'</span>':'')
+  +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}
 
 // the SHIP TILE (2.5×3in): the port painting under the line's colour, the cargo it brings top right,
 // one 1in berth a cask; the top berth is the last to fill, and filling it sails the Ship
@@ -146,41 +142,12 @@ function disc(c,ic){return '<div class="disc" style="--c:'+c+'">'+LU(ic||'circle
 function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?'<span>'+d.nm+'</span>':'')+'</div>';}
 // a LINE TOKEN: whoever leads the line holds it
 function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'★</span></div>';}
-// a FEAST TILE: the points for serving a Jopenbier at 6
-function feastTile(n){return '<div class="ptdisc"><span class="pt-ic">'+LU('crown')+'</span><span class="pt-nm">Feast</span><b class="ft-n">'+n+'★</b></div>';}
 // the PILOT pawn
 function pilotTok(){return '<span class="pilotpawn">'+LU('waves')+'</span>';}
 
-// ---- PLAYER BOARD: 9.7×3.85in, ONE generator for the print sheet AND the live app. The top row: name, score,
-// dice, grain and hops. The middle row: three cellar spaces (2.4×1in, a beer tile sits in each) and the spare dice.
-// The bottom row is the cellar line, left to right: Age 2, printed, then the three home sites with their costs.
-const PBRD_W=9.7, PBRD_H=3.85;
-function playerBoard(d,live){const L=live||{};
-  const seatBox=(v)=>v!=null?'<b class="pbrd-num">'+v+'</b>':'<span class="pbrd-box"></span>';   // live: a bare number · print: the empty well stays
-  const vsl=(i)=>'<div class="pbrd-slot pbrd-vsl"><span class="sn">Cellar space '+i+'</span>'
-    +((L.v&&L.v[i-1])||'<span class="si">'+LU('beer')+LU('dices')+'</span>')+'</div>';
-  const site=(i)=>{const c=F.DIALS.siteCost[i];
-    return '<div class="pbrd-slot pbrd-site'+(L.next===i?' next':'')+'"><span class="sn">Home site '+(i+1)+' <span class="sc">'+cost(c[0],c[1])+'</span></span>'
-    +((L.sites&&L.sites[i])||'<span class="si">'+LU('building-2')+'</span>')+'</div>';};
-  const arr='<span class="pbrd-arr">▸</span>';
-  return '<div class="pbrd" style="--pc:'+(d.c||'#7c2128')+'">'
-    +'<div class="pbrd-id">'
-      +'<span class="pbrd-crest">'+LU('beer')+'</span>'
-      +'<span class="pbrd-name">'+d.nm+'</span>'
-      +'<span class="pbrd-score" title="the score">'+LU('star')+seatBox(L.score)+'</span>'
-      +'<span class="pbrd-supply"><span class="pbrd-sup" title="offices still to open">'+LU('kontorhaus')+seatBox(L.offices)+'</span>'
-        +'<span class="pbrd-sup" title="dice free to brew with">'+LU('dices')+seatBox(L.dice)+'</span>'
-        +'<span class="pbrd-sup pbg" title="grain">'+LU('wheat')+seatBox(L.grain)+'</span>'
-        +'<span class="pbrd-sup pbh" title="hops">'+LU('sprout')+seatBox(L.hops)+'</span></span>'
-    +'</div>'
-    +'<div class="pbrd-row">'+vsl(1)+vsl(2)+vsl(3)
-      +'<div class="pbrd-supwell"><span class="sn">'+LU('dices')+' Your '+F.DIALS.dice+' dice</span>'+(L.supply||'<span class="si">'+LU('dices')+LU('dices')+LU('dices')+'</span>')+'</div></div>'
-    +'<div class="pbrd-row pbrd-line"><div class="pbrd-slot pbrd-age"><span class="sn">Cellar line '+arr+'</span>'+ageTile()+'</div>'+site(0)+site(1)+site(2)+'</div>'
-  +'</div>';}
-
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 // ---- the card CSS, injected once ----
-var HC_CSS='/* Merchant Brewer of the Hanse — the shared CARD component styles (injected by components.js).\n\
+var HC_CSS='/* Brew — the shared CARD component styles (injected by components.js).\n\
    Verbatim from print.html (the vetted print kit); generic helpers are SCOPED to the\n\
    component roots so the library never restyles a host page\'s own UI (play.html). */\n\
 .ccard,.bcard,.icard,.card,.tok,.disc,.frame,.cover,.wtok{--ink:#2b2018;--ink2:#5b4a37;--parch:#f3e9d2;--green:#4a6b3a;--gold:#b8860b;--red:#7c2128;--sea:#274b5c}\n\
@@ -487,41 +454,11 @@ var HC_CSS3='.ctB .ct-start{display:inline-flex;align-items:center;gap:.03in;fon
 +'.btile .btFC{flex-direction:column;align-items:flex-start;gap:.02in;padding-top:.14in}'
 +'.btile .bt-nm,.btile .bt-cond,.btile .bt-eff,.btile .bt-etext{text-align:left}'   // the face owns its alignment — a centering ancestor (the app's board slot) must never restyle a printed component
 +'\n/* ===== PLAYER BOARD (9.7x3.85in) \u2014 print + live app, one component ===== */'
-+'.pbrd{--pc:#7c2128;width:9.7in;height:3.85in;background:var(--parch,#f3e9d2);color:var(--ink,#2b2018);position:relative;border-radius:.14in;display:flex;flex-direction:column;gap:.07in;padding:.12in .15in;box-sizing:border-box;border:2.5px solid var(--pc);overflow:hidden}'
-+'.pbrd .sn{font-variant:small-caps;font-weight:bold;font-size:.085in;opacity:.62;line-height:1.05}'
-+'.pbrd-id{display:flex;align-items:center;gap:.09in;flex:0 0 .38in}'
-+'.pbrd-crest{width:.32in;height:.32in;border-radius:.05in;background:var(--pc);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}'
-+'.pbrd-crest svg,.pbrd-crest .ic{width:.2in;height:.2in}'
-+'.pbrd-name{font-variant:small-caps;font-weight:bold;font-size:.2in;color:var(--pc);line-height:1;white-space:nowrap;overflow:hidden;max-width:1.9in}'
-+'.pbrd-score{display:inline-flex;align-items:center;gap:.04in;margin-left:.12in;font-size:.16in;color:var(--pc)}'
-+'.pbrd-score svg,.pbrd-score .ic,.pbrd-score img.ai{width:.26in;height:.26in}'
-+'.pbrd-box{display:inline-flex;align-items:center;justify-content:center;min-width:.42in;height:.3in;border:1.6px solid var(--pc);border-radius:.05in;background:rgba(255,255,255,.5);font-size:.17in;padding:0 .04in}'
-+'.pbrd-num{font-size:.21in;line-height:1;color:var(--ink,#2b2018)}'   // the live readout — no printed well around a number
-+'.pbrd-supply{margin-left:auto;display:inline-flex;align-items:center;gap:.12in}'
-+'.pbrd-sup{display:inline-flex;align-items:center;gap:.04in;font-size:.14in}'
-+'.pbrd-sup svg,.pbrd-sup .ic,.pbrd-sup img.ai{width:.26in;height:.26in}'
-+'.pbrd-sup.pbg,.pbrd-sup.pbg .pbrd-num{color:#9c7414}'   // grain rides the grain gold
-+'.pbrd-sup.pbh,.pbrd-sup.pbh .pbrd-num{color:#5d7d34}'   // hops ride the hops green
-+'.pbrd-note{font-size:.075in;color:var(--ink2,#5b4a37);font-variant:small-caps;max-width:1in;line-height:1.15;text-align:right}'
-+'.pbrd-row{display:flex;gap:.08in;flex:0 0 auto;align-items:stretch}'
-+'.pbrd-slot{position:relative;border:1.7px solid var(--pc);border-radius:.07in;background:rgba(255,255,255,.38);display:flex;align-items:center;justify-content:center}'
-+'.pbrd-slot .sn{position:absolute;top:.045in;left:0;right:0;text-align:center;z-index:0}'
-+'.pbrd-slot .si{display:flex;gap:.06in;opacity:.35}.pbrd-slot .si svg,.pbrd-slot .si .ic,.pbrd-slot .si img.ai{width:.3in;height:.3in}'
-+'.pbrd-vsl{width:2.42in;height:1.06in;flex:0 0 auto}'
-+'.pbrd-seat{width:2.06in;height:2.06in;flex:0 0 auto;border-style:dashed}'
-+'.pbrd-seat .sn img.ai,.pbrd-seat .sn .ic{width:.16in;height:.16in;vertical-align:-.04in;margin-left:.02in}'
-+'.pbrd-flight{flex:1;min-width:0;border:1.6px solid var(--pc);border-radius:.07in;background:rgba(255,255,255,.45);padding:.05in .07in;display:flex;flex-direction:column;justify-content:center}'
-+'.pbrd-flight .fl-t{font-variant:small-caps;font-weight:bold;font-size:.09in;color:var(--pc);display:flex;align-items:center;gap:.04in;margin-bottom:.04in;line-height:1.1}'
-+'.pbrd-flight .fl-t svg,.pbrd-flight .fl-t .ic,.pbrd-flight .fl-t img.ai{width:.13in;height:.13in}'
 +'.fl-row{display:flex;gap:.035in}'
 +'.fl-cell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.4px dashed var(--pc);border-radius:.05in;padding:.025in 0;line-height:1.05}'
 +'.fl-cell b{font-size:.13in}.fl-cell span{font-size:.09in;color:var(--ink2,#5b4a37)}'
 +'.fl-cell.on{border-style:solid;background:var(--pc);color:#fff}.fl-cell.on span{color:rgba(255,255,255,.85)}'
 
-+'.pbrd-supwell{position:relative;flex:1;min-height:.9in;border:1.7px dashed var(--pc);border-radius:.07in;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;padding:.16in .06in .05in}'
-+'.pbrd-supwell .sn{position:absolute;top:.04in;left:0;right:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:.03in}'
-+'.pbrd-supwell .sn img.ai,.pbrd-supwell .sn .ic{width:.14in;height:.14in}'
-+'.pbrd-supwell .si{display:flex;gap:.08in;opacity:.3}.pbrd-supwell .si img.ai,.pbrd-supwell .si .ic{width:.32in;height:.32in}'
 ;
 var HC_CSS4=''
 /* a tri-folded letter under a wax seal (unused) */
@@ -596,20 +533,19 @@ var HC_CSS6=''
 +'.gseat .gs-t{display:flex;flex-direction:column;align-items:center;line-height:1}.gseat .gs-t b{font-size:.5in}'
 +'.gseat .gs-c{display:inline-flex;align-items:center;gap:.03in;font-size:.15in;font-weight:bold;margin-top:.04in}'
 +'.gseat .gs-c img.ai{width:.24in;height:.24in}.gseat .gs-c .ic{width:.19in;height:.19in;color:#ffe08a}'
-/* the cellar line on the player board */
-+'.pbrd-line{flex:1 1 auto;min-height:0}'
-+'.pbrd-site{flex:1 1 0;min-width:0;border-style:dashed}.pbrd-site .sn{display:flex;align-items:center;justify-content:center;gap:.05in;font-size:.1in}'
-+'.pbrd-site .sc{display:inline-flex;gap:.05in;font-size:.15in;font-weight:bold;opacity:1}.pbrd-site .sc .gc{display:inline-flex;align-items:center;gap:.015in}'
-+'.pbrd-site .sc .g{color:#9c7414}.pbrd-site .sc .h{color:#5d7d34}.pbrd-site .sc .ic{width:.17in;height:.17in}'
-+'.pbrd-site .sn{opacity:1;color:var(--ink2,#5b4a37)}.pbrd-site.next{border-style:solid;background:rgba(255,255,255,.62)}'
-+'.pbrd-age{flex:0 0 1.42in}.pbrd-age .sn{font-size:.1in}.pbrd-age .btile{width:1.3in;height:1.32in}'
-+'.agetile .ag-ic{position:absolute;left:0;right:0;top:.34in;display:flex;justify-content:center;z-index:2}.agetile .ag-ic img.ai{width:.86in;height:.86in;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}'
-+'.pbrd-supply{gap:.16in}'
-/* the feast tile and the pilot */
-+'.ptdisc .ft-n{font-size:.24in;line-height:1;color:#ffd76a}'
+/* the recipe card in its carved frame */
++'.rco{position:relative;width:1.85in;height:2.55in;overflow:hidden;border-radius:.07in;background:#3c2414;color:#2b2018;font-family:Georgia,serif;line-height:normal}.rco>*{position:absolute}.rco .fr{inset:0;width:100%;height:100%;pointer-events:none}'
++'.rco .win{left:.13in;top:.13in;width:1.59in;height:1.62in;overflow:hidden;background:#efe5cd}.rco .win img{position:absolute;left:-.18in;top:-.16in;width:1.95in;height:auto}'
++'.rco .stp{left:0;right:0;top:.31in;text-align:center;font:small-caps bold .14in/1 Georgia,serif;color:#fff;text-shadow:0 0 .03in #1d120a,0 0 .05in #1d120a,0 .01in .02in #1d120a}'
++'.rco .tag{left:50%;transform:translateX(-50%);bottom:.87in;max-width:1.46in;white-space:nowrap;display:flex;align-items:center;gap:.05in;margin:0;padding:.025in .09in .025in .05in;background:#f6ecd2;color:#2b2018;border-radius:.05in;font:bold .125in/1.1 Georgia,serif;box-shadow:0 .015in .04in #0009}.rco .tag.lg{white-space:normal;width:1.3in}.rco .tag img.ai{width:.27in;height:.27in;flex:0 0 auto;margin:0}'
++'.rco .ft{left:.17in;right:.17in;top:1.79in;height:.57in;display:block;padding:0}'
++'.rco .nm{position:absolute;left:0;right:0;top:0;height:.29in;border-radius:.04in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .012in #c9a45c,0 0 0 .022in #3a2412;color:#fff;text-shadow:0 .01in .03in #000a;display:flex;align-items:center;justify-content:center;gap:.04in;font:small-caps bold .23in/.24in Georgia,serif}'
++'.rco .ln{position:absolute;left:0;right:0;top:.305in;height:.26in;display:flex;align-items:center;justify-content:center;gap:.07in;font:bold .23in/1 Georgia,serif}'
++'.rco .ln .gc{display:inline-flex;align-items:center;gap:.01in;color:#2b2018}.rco .ln .gc img.ai{width:.27in;height:.27in}.rco .nm img.q{width:.27in;height:.27in}.rco .ln svg{width:.09in;height:.11in}.rco .ln img.d{width:.24in;height:.24in}'
+/* the pilot */
 +'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
 +'.pilotpawn img.ai{width:26px;height:26px}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
-window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,ageTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,feastTile,pilotTok,playerBoard,PBRD_W,PBRD_H};
+window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok};
 })();
