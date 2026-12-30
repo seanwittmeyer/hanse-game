@@ -265,6 +265,43 @@ mission chapel on the quay, a lantern over its door, nets and a moored skiff bes
 - If a beer's color clashes with its card tint, lean the art toward the card's color (the card's `--c`
   shows through the scrim at the edges).
 
+## Queued (2026-12-30 — the single board: the wharf and the map in one painting)
+
+*One board: the wharf fills the left half, the trade map the right half, at true size. The layout
+guide gives every position; the painting follows it and carries no words. Names, dice, slot
+outlines, frames and the Ship track are drawn in code on top.*
+
+**References, in this order:** 1 the layout guide (flat colours, no text) · 2 `wharf-board.png`
+(the deck and the water) · 3 `seamap.png` (the ink coast and the parchment land) ·
+4 `kontor-bergen.png` (the brush, the houses).
+
+**The look.** The wharf's teal-green sea runs unbroken under the whole board, so the two halves are
+one place: the dock at Hamburg opens straight onto the trade routes. Land is the sea chart's
+parchment with sepia ink coasts and a verdigris shore. Towns are small painted clusters of
+half-timber and brick, all seen from the same height. The Brass: Birmingham feel is a quality, not a
+copy: a dim, moody ground, routes that are broad and physical, and warm lit towns at the nodes. Our
+c. 1350 palette and brush stay; nothing industrial.
+
+**The SINGLE BOARD template** (`generate_from`, `4K`; 4 candidates; gate: deframe only, then lay the
+guide over it and reject any candidate whose towns or routes have moved):
+> Paint the finished board of a medieval trading game, c. 1350, over image 1. Image 1 is a flat
+> layout guide: keep the position, size and shape of every area in it exactly, and replace each
+> flat colour with painting. {colour key from the guide} Image 2 sets the look of the timber wharf
+> and the deep green water. Image 3 sets the look of the land: aged parchment, fine sepia ink
+> coastline, a faint verdigris wash along the shore. Image 4 sets the brushwork and the houses.
+> One continuous scene seen from above: at the left, a broad timber wharf standing in deep green
+> water; that same water flows on to the right and becomes a chart of the northern seas between
+> parchment coasts. The sea is dim and moody, darker at the board's edges, with soft low waves.
+> The shipping routes are the strongest shapes on the map: each is a BROAD, continuous lane laid
+> through the water between two towns, a paler worn channel edged by two fine dark ink lines, its
+> width even along its whole length, with nothing drawn inside it. Each town is a small tight
+> cluster of c. 1350 houses at its marked place, warm lamplight in a few windows and a small glow on
+> the water beside it. The areas marked quiet stay plain, even and low in contrast. Hand-painted
+> watercolor and gouache over sepia ink linework, muted earthy palette. COMPLETELY WORDLESS: no
+> lettering, no place names, no letters, no numbers, no symbols, no icons, no compass rose. No
+> railways, no canals, no chimneys, no factories, no ship's wheel. No frame, no border, no
+> parchment margin, no vignette ring, no table: the painting is cut off at every edge.
+
 ## Queued (2026-12-28 — v9.0: Riga, and faces that borrow)
 
 Nothing here blocks play: every piece has a stand-in. Use the working templates above.

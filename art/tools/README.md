@@ -9,10 +9,11 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 ## Setup (per session)
 
 - `pip install pillow` (fresh containers lack PIL).
-- The key: put `GEMINI_API_KEY=…` in `<scratchpad>/.env`, `chmod 600`. **Never commit it; never
-  put it in the repo or an environment file in the repo.** `gen.py` reads the env var or a
-  `.env` beside itself — copy these scripts to the scratchpad and put `.env` there, or export
-  the var. If the key is lost to a container reset, ask the designer to re-paste it.
+- The key: save it as a **network secret** on the project's cloud environment (host
+  `generativelanguage.googleapis.com`, header `x-goog-api-key`); `gen.py` then needs nothing
+  else. Otherwise a `GEMINI_API_KEY` environment variable, or a `.env` beside a scratchpad copy
+  of `gen.py`. **Never in a chat, never in the repo.** `python3 art/tools/gen.py check` tests it
+  without making an image.
 - Candidates and contact sheets go in the scratchpad, never the repo. Only picked winners land
   in `art/`.
 
@@ -20,7 +21,8 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 
 - **`gen.py`** — the REST core for `gemini-3.1-flash-image`: `generate(prompt, aspect='1:1')`
   and `generate_edit(prompt, png_bytes)` (image-edit: add a prop while keeping the base
-  identical). Aspect `'3:2'` for boards; retries built in.
+  identical). Aspect `'3:2'` for boards; retries built in. `generate_from(prompt, refs, aspect,
+  size)` paints from captioned references (a layout guide, then style pictures), up to `'4K'`.
 - **`pipeline.py`** — the landing gates and sheet builder:
   - `deframe(img)` — iterative 2 px ring trims while the ring is uniform (stddev < 18) or
     ring-vs-core contrast > 90; cap 8 %/side. Catches baked frames/mats. A textured mat can
@@ -49,6 +51,7 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 | Numeral mark | `marks.mark()` over the landed base icon — deterministic, no API | same |
 | Specialist portrait | generate (1:1, portrait template) → `deframe` → `bandcrop` | `art/improve-<slug>.jpg`, JPEG q88, 1024² |
 | Building/tile face | generate (1:1, building template) → `deframe` → `bandcrop` | `art/<name>.png` — JPEG bytes q88 under a .png name (the kit convention; browsers decode by content) |
+| The single board | `generate_from` over the layout guide (`'4K'`) → check the guide lines up → code overlay | brief: `art/PROMPTS.md` “The single board” |
 | Board/chart | generate (aspect `'3:2'`) → `deframe` only | match the slot's px size (seamap is 1264×848) |
 
 ## The cadence (standing)
