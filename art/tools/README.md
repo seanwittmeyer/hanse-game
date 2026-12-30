@@ -11,7 +11,7 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
 - `pip install pillow` (fresh containers lack PIL).
 - The key: save it as a **network secret** on the project's cloud environment (host
   `generativelanguage.googleapis.com`, header `x-goog-api-key`); `gen.py` then needs nothing
-  else. Otherwise a `GEMINI_API_KEY` environment variable, or a `.env` beside a scratchpad copy
+  else. Otherwise a `NANOBANANA` or `GEMINI_API_KEY` environment variable (only sessions started after it is saved can read it), or a `.env` beside a scratchpad copy
   of `gen.py`. **Never in a chat, never in the repo.** `python3 art/tools/gen.py check` tests it
   without making an image.
 - Candidates and contact sheets go in the scratchpad, never the repo. Only picked winners land

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # gemini-3.1-flash-image REST core ("Nano Banana"). The key travels in the x-goog-api-key
-# header: a network secret on the cloud environment fills it in, or GEMINI_API_KEY / a .env
+# header: a network secret on the cloud environment fills it in, or NANOBANANA / GEMINI_API_KEY / a .env
 # beside a scratchpad copy of this file supplies it. NEVER committed. See art/tools/README.md.
 import base64, json, os, sys, time, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 def _key():
-    k = os.environ.get('GEMINI_API_KEY')
+    k = os.environ.get('NANOBANANA') or os.environ.get('GEMINI_API_KEY')
     if not k and os.path.exists(os.path.join(HERE, '.env')):
         for ln in open(os.path.join(HERE, '.env')):
             if ln.startswith('GEMINI_API_KEY='):
