@@ -206,6 +206,7 @@ and gain resources. this seems good. maybe make the point 1."*
 kept Ship is the point, and the charter, which goes back, leaves a 1★ token. The Long quay counts both.
 
 **What it did.** Between Traders with 2 players the second wins 56%: 66% at 2★, 50% at none. Fewer Ships leave part full than at none.
+Between Guildmasters, 8 games: 3 and 5 wins, 31 rounds, against 46 at 2★ and 29 at none.
 
 ### v9.6 — No Bounty (2026-12-31, designer-chosen — `KEY hanse-v96a`)
 
