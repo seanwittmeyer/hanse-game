@@ -86,6 +86,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 33 | An unclaimed line token waits on its far city | Everyone sees it is still free, and what it asks |
 | 34 | Player aids are cut cards on the card sheet, 3.56 × 8.1 in | They print with the recipes, so nothing is left on letter paper |
 | 35 | The 3 recipes not dealt wait in a pile in the order dealt, and anyone may see what comes next | Recipes read the same on both sides, so they cannot wait face down |
+| 36 | The guided opening is for 2 players, five scripted turns each, with every move chosen for you. You can leave it at any step and play on | Long enough to use all four spaces, sail two Ships and build on both sides of a tile; short enough to finish the game after it |
 | 30 | The rulebook says "space" where the old one said "station" | It is the word you use |
 | 31 | The rulebook calls it about 15 turns each, 60 to 90 minutes | The turns are measured on computer players. The minutes are a guess |
 

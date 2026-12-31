@@ -81,6 +81,19 @@
   #bar .acts{min-height:35px}
   /* a wide window: the prompt and its choices share one row, so the board keeps the height */
   @media(min-width:861px){#bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:5px}#bar .top{flex:1 1 100%}#bar .row2{flex:0 1 auto;margin:0}#bar .prompt{flex:0 1 auto}#bar .acts{margin:0;flex:1 1 420px}}
+  /* THE GUIDE — what to do now in the guided opening, on parchment under the choices, always in view */
+  #coach{flex:1 1 100%;display:flex;gap:16px;align-items:center;margin:4px 0 2px;padding:9px 14px;min-height:96px;background:var(--parch2);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+  #coach.hidden{display:none}
+  #coach .cw{flex:none;width:92px;text-align:center;font-variant:small-caps;font-weight:bold;font-size:.86rem;line-height:1.25;color:var(--ink2)}
+  #coach .cw .who2{display:block;color:#fff;border-radius:6px;padding:1px 6px;margin-bottom:4px;font-size:1rem}
+  #coach .ct{flex:1;min-width:0;font-size:.95rem;line-height:1.4}
+  #coach h3{margin:0;font-variant:small-caps;color:var(--red);font-size:1.15rem;line-height:1.25}
+  #coach .cg{display:block;margin-top:2px;color:var(--green)}#coach .cg b{color:var(--ink)}
+  #coach .ca{display:block;margin-top:2px;font-size:.84rem;color:var(--ink2)}
+  #coach .cb{flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch;max-width:230px}
+  #coach button{color:var(--ink)}#coach button.go{color:var(--parch)}#coach button.ghost{border-color:rgba(0,0,0,.35);font-size:.8rem;padding:4px 10px}#coach button.ghost:hover{background:rgba(0,0,0,.07)}
+  .coachnote{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:0 0 12px;font-size:.95rem;line-height:1.4}.coachnote .cg{display:block;margin-top:2px;color:var(--green)}.coachnote .cg b{color:var(--ink)}
+  @media(max-width:860px){#coach{flex-wrap:wrap;gap:4px 10px;padding:7px 10px;min-height:0}#coach .cw{width:auto;display:flex;gap:8px;align-items:center}#coach .cw .who2{margin:0}#coach .ct{flex:1 1 100%;font-size:.88rem}#coach .cb{max-width:none;flex-direction:row;flex-wrap:wrap}}
   .panel{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:12px}
   .panel h3{margin:0 0 8px;font-variant:small-caps;color:var(--red);font-size:1.1rem;border-bottom:1px solid var(--line);padding-bottom:4px}
   .copybtn{float:right;font-family:inherit;font-variant:normal;font-size:.66rem;cursor:pointer;background:var(--ink);color:var(--parch);border:none;border-radius:5px;padding:2px 8px;letter-spacing:.3px}
@@ -227,6 +240,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
     <span class="prompt" id="prompt">Loading…</span>
   </div>
   <div class="acts" id="acts"></div>
+  <div id="coach" class="hidden"></div>
 </div>
 
 <main>
@@ -245,6 +259,8 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
     <button class="modal-x" onclick="closeSetup()" aria-label="Close" title="Close">×</button>
     <h2>New Game</h2>
     <p class="note" style="margin:0 0 6px">On this device, with people, AI seats or both · choose the number of players.</p>
+    <div class="ng-row" style="border-top:none"><div class="ng-lbl"><b>New to Brew?</b><span class="ng-sub">Play a guided opening: ten turns, told what to do and why, then carry on</span></div>
+      <button class="go" style="flex:none" onclick="startLearn()">Learn by playing</button></div>
     <div id="pcount" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
     <div id="names"></div>
     <div class="ng-row" style="margin-top:10px"><div class="ng-lbl"><b>Brew two at once</b><span class="ng-sub">One visit to Brew may fill two cellar spaces with the same beer</span></div>
@@ -264,6 +280,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="nav.js"></script><!-- the shared SITE NAV: one roster of pages for all four surfaces -->
 <script src="rules-data.js"></script><!-- the facts: every cost, count and printed line -->
 <script src="engine.js"></script><!-- the rules -->
+<script src="learn.js"></script><!-- the guided opening: its table, its moves and its words -->
 <script src="ai.js"></script><!-- the AI seats -->
 <script src="geom.js"></script><!-- where everything lies on the board, in inches -->
 <script src="components.js"></script><!-- the shared CARD library: the app renders the SAME card faces the print kit cuts -->
@@ -388,14 +405,14 @@ function cur(){const a=seat();return a>=0?S.players[a]:S.players[S.turn];}
 const task=()=>S&&!S.over&&UI.hold==null?E.top(S):null;
 const human=()=>!!(S&&!S.over&&(UI.hold!=null||(E.actor(S)>=0&&!S.players[E.actor(S)].ai)));
 const canClick=()=>human()&&UI.hold==null;
-function refreshMoves(){M=canClick()?E.legal(S):[];}
+function refreshMoves(){M=canClick()?E.legal(S):[];const g=guide();if(g)M=g.m?M.filter(m=>MBL.fits(m,g.m)):[];}   // the guide leaves one move open
 const findI=f=>M.findIndex(f);
 const go=i=>i>=0?'play('+i+')':null;
 const pickSel=o=>'choose('+attr(JSON.stringify(o))+')';
 function choose(o){Object.assign(UI.sel,o);render();}
 function back(k){if(k)delete UI.sel[k];else UI.sel={};render();}
 function play(i){const m=M[i];if(!m)return;snapshot();const p=E.actor(S),setup=S.phase==='setup';
-  UI.sel={};E.apply(S,m);drain();
+  UI.sel={};E.apply(S,m);if(guide()){MBL.after(S);S.learn.n++;}drain();
   if(!S.over&&!setup&&(E.actor(S)!==p||E.top(S).k==='move'))UI.hold=p;
   if(setup&&S.phase!=='setup'){undoStack=[];UI.since=[];}
   if(!setup||S.phase!=='setup')activeTab=UI.hold!=null?UI.hold:Math.max(0,E.actor(S));
@@ -470,8 +487,9 @@ function bigFace(k){const [t,v,x]=k.split(':');
 //==================================================================
 // PERSISTENCE · SETUP
 //==================================================================
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+const LEARN_KEY=KEY+'-learn';   // a game begun with the guide has its own place, so it never replaces one in progress
+function save(){try{localStorage.setItem(S.learn?LEARN_KEY:KEY,JSON.stringify(S));}catch(e){}}
+function load(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
 function newGame(){document.getElementById('over').classList.add('hidden');openSetup();}
 function toggleMenu(){const m=document.getElementById('topmenu');if(m)m.classList.toggle('hidden');}
 document.addEventListener('click',e=>{const m=document.getElementById('topmenu');
@@ -509,12 +527,45 @@ function startGame(){
   for(let i=0;i<setupN;i++){const el=document.getElementById('ai'+i),av=(el&&el.value)||'human';
     pl.push({name:attr(document.getElementById('nm'+i).value.trim().replace(/[<>&]/g,''))||CNAMES[i],color:COLORS[i],ai:av==='human'?null:av});}
   const sw=document.getElementById('brewtwo');
-  S=E.newGame({players:pl,brewTwo:!sw||sw.checked});S.log=[];S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
+  S=E.newGame({players:pl,brewTwo:!sw||sw.checked});S.log=[];learnUrl(false);S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
   UI=freshUI();undoStack=[];activeTab=Math.max(0,pl.findIndex(p=>!p.ai));
   document.getElementById('setup').classList.add('hidden');document.getElementById('over').classList.add('hidden');
   S.log.unshift('<div>New game, '+setupN+' players'+(pl.some(p=>p.ai)?'. AI seats: '+pl.filter(p=>p.ai).map(p=>p.name+' ('+AI_TIERS[p.ai]+')').join(', '):'')+'. The game ends when '+DIALS.shipsEnd[setupN]+' Ships have sailed.</div>');
   drain();UI.since=[];save();render();maybeRunAI();
 }
+
+//==================================================================
+// THE GUIDE — the opening in learn.js: it leaves one legal move open at a time and says why. S.learn.n is the step;
+// past the last one the player chooses how to go on, and S.learn.off marks the guide as over
+//==================================================================
+function guide(){const l=S&&S.learn;return l&&!l.off&&!S.over?MBL.STEPS[l.n]||{end:1}:null;}
+function learnUrl(on){try{const u=new URL(location.href);if(on)u.searchParams.set('learn','1');else u.searchParams.delete('learn');if(u.href!==location.href)history.replaceState(null,'',u.href);}catch(e){}}
+function startLearn(){aiCancel();
+  S=MBL.deal(E,COLORS);S.log=[];S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
+  UI=freshUI();undoStack=[];activeTab=0;learnUrl(true);
+  ['setup','over'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  S.log.unshift('<div>A guided opening, 2 players: the table is dealt and the first ten turns are scripted. The game ends when '+DIALS.shipsEnd[2]+' Ships have sailed.</div>');
+  drain();UI.since=[];save();render();window.scrollTo(0,0);}
+function learnNext(){S.learn.n++;save();render();}
+function learnLeave(){S.learn.back=S.learn.n;S.learn.n=MBL.STEPS.length;UI.sel={};save();render();}
+function learnBack(){S.learn.n=S.learn.back;delete S.learn.back;save();render();}
+function learnPlay(ai){S.learn.off=1;delete S.learn.back;if(ai)S.players[1].ai=ai;undoStack=[];UI.sel={};
+  S.log.unshift('<div>The guide is over.'+(ai?' '+S.players[1].name+' is now the '+AI_TIERS[ai]+' AI.':'')+'</div>');save();render();maybeRunAI();}
+const learnText=x=>x.replace(/\[([gh])(\d+)\]/g,(a,k,n)=>k==='g'?Gi(n):Hi(n));
+let coachAt=null;
+function renderCoach(){const el=document.getElementById('coach'),g=guide();
+  if(!g){el.classList.add('hidden');coachAt=null;return;}
+  const n=S.learn.n,d=UI.hold!=null&&n?MBL.STEPS[n-1]:null,early=S.learn.back!=null,x=early?{t:'Play on from here',x:'The guide stops and the table stays as it is. Who plays Hinrich?'}:d?{t:'What that did',x:d.done,go:'Click <b>End Turn</b>.',alt:d.alt?'<i>Or:</i> '+d.alt:d.also}:g.end?MBL.END:g;
+  const p=S.players[early?Math.max(0,E.actor(S)):d?d.p:g.end?0:g.p],lead=early?'':d?d.head:g.end?'Your game':g.head;
+  const acts=early||(g.end&&!d)?btn('Play against the Trader','learnPlay(\'trader\')','primary','The computer plays Hinrich. It looks one turn ahead.')+btn('Play against the Cellarmaster','learnPlay(\'cellarmaster\')','','The computer plays Hinrich. The strongest, and slower.')+btn('Play both houses','learnPlay()','')+(early?btn('◂ Back to the guide','learnBack()','ghost'):'')
+    :(!d&&g.read?btn(g.read+' ▸','learnNext()','go'):'')+(S.phase==='setup'?'':btn('Play on from here','learnLeave()','ghost','Stop the guide and play this game your own way.'));
+  el.classList.remove('hidden');
+  el.innerHTML='<div class="cw"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+lead+'</div><div class="ct"><h3>'+x.t+'</h3>'+learnText(x.x)
+    +(x.go?'<span class="cg">▸ '+learnText(x.go)+'</span>':'')+(d&&!early&&x.alt?'<span class="ca">'+learnText(x.alt)+'</span>':'')+'</div>'+(acts?'<div class="cb">'+acts+'</div>':'');
+  const at=n+(d?'d':'')+JSON.stringify(UI.sel);if(at===coachAt)return;coachAt=at;   // bring the next glowing piece into view, once a step
+  setTimeout(()=>{if(!guide())return;const s=document.querySelector('#stage .stopgo'),q=s||(document.querySelector('#mine .stopgo')?document.getElementById('mine'):null);if(!q)return;const r=q.getBoundingClientRect(),top=document.getElementById('bar').getBoundingClientRect().bottom;
+    if(r.top<top||(s?r.bottom>innerHeight:r.top>top+40)){const y=scrollY+r.top-top-(s?Math.max(12,(innerHeight-top-r.height)/2):12);window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
+    const f=document.getElementById('felt');if(s&&(r.left<0||r.right>innerWidth))f.scrollLeft+=r.left+r.width/2-innerWidth/2;},60);}
 
 //==================================================================
 // AI SEATS — ai.js thinks in a worker so the page stays smooth; where a worker cannot start
@@ -754,7 +805,7 @@ function kids(a,b){let x=a.firstChild,y=b.firstChild;
 function render(){
   if(!S)return;
   refreshMoves();
-  renderBar();renderTable();renderHouses();renderAiSpeed();renderChoice();fitAll();
+  renderBar();renderTable();renderHouses();renderAiSpeed();renderChoice();renderCoach();fitAll();
   document.getElementById('log').innerHTML=S.log.slice(0,140).join('');
   document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+S.round)+(S.ending&&!S.over?' · final':'');
   refreshIcons();
@@ -766,7 +817,7 @@ function fitAll(){const f=document.getElementById('felt'),st=document.getElement
   document.querySelectorAll('#houses .fit').forEach(e=>{const W=+e.dataset.w,H=+e.dataset.h,z=e.parentElement.clientWidth/(W*96);e.style.width=W*96*z+'px';e.style.height=H*96*z+'px';e.style.setProperty('--k',z);
     if(e.closest('#mine')){const u=document.getElementById('under').style,tuck=innerWidth>860&&e.dataset.tail>0;u.marginTop=tuck?18-e.dataset.tail*96*z+'px':'';u.width=tuck?'76%':'';}});}   // the log sits beside the hanging recipes
 function btn(label,fn,cls,tip){return '<button class="'+(cls||'')+'"'+(tip?' data-tip="'+attr(tip)+'"':'')+' onclick="'+fn+'">'+label+'</button>';}
-function btnOff(label,why){return '<button disabled style="opacity:.42;cursor:not-allowed" data-tip="'+attr(why||'Not available right now.')+'">'+label+'</button>';}
+function btnOff(label,why){if(guide())why='Not this time: follow the guide.';return '<button disabled style="opacity:.42;cursor:not-allowed" data-tip="'+attr(why||'Not available right now.')+'">'+label+'</button>';}
 
 function renderBar(){
   const p=cur(),W=document.getElementById('wholbl'),A=document.getElementById('acts'),Pr=document.getElementById('prompt');
@@ -781,6 +832,7 @@ function renderBar(){
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> is taking a turn…';A.innerHTML='';return;}
   let prompt='',acts='';const undo=undoStack.length?btn('↶ Undo','doUndo()','ghost'):'';
   if(UI.hold!=null){Pr.innerHTML='Your turn is done.';A.innerHTML=btn('End Turn ▸','endTurn()','primary')+undo;return;}
+  if(guide()&&!M.length){Pr.innerHTML=S.phase==='setup'?'<b>Setup</b> — the table is dealt.':'<b>'+p.name+'</b> to play.';A.innerHTML=undo;return;}
   const t=task(),sel=UI.sel,skip=findI(m=>m.k==='skip'),L=loadSel();
   const b=(f,label,cls,tip)=>{const i=typeof f==='number'?f:findI(f);return i<0?'':btn(label,'play('+i+')',cls||'go',tip);};
   const Skip=(w)=>skip>=0?btn(w||'Skip','play('+skip+')','ghost'):'';
@@ -864,13 +916,14 @@ let choiceShut=null;
 function shutChoice(){choiceShut=JSON.stringify(task());document.getElementById('choice').classList.add('hidden');}
 function showChoice(){choiceShut=null;UI.sel={};render();}
 function renderChoice(){const el=document.getElementById('choice'),t=task();
-  if(!t||!canClick()||!(t.k==='pick'||t.k==='win')){el.classList.add('hidden');choiceShut=null;return;}
+  if(!t||!canClick()||!(t.k==='pick'||t.k==='win')||(guide()&&!M.length)){el.classList.add('hidden');choiceShut=null;return;}
   if(UI.sel.t||choiceShut===JSON.stringify(t)){el.classList.add('hidden');return;}
   const p=S.players[t.p],won=t.k==='win',side=(k,s,js,lbl)=>'<div class="side">'+fit(HC.buildingTile(k,s),2.5,1.32,250,js?'stopgo':'',js?' onclick="'+js+'"':'')+'<span class="lbl">'+lbl+'</span></div>';
   const opts=won?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip');
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close" title="Look at the board first">×</button>'
     +'<h2>'+(won?'You filled the '+LINES[t.line].nm+' Ship: raise a building':p.name+': keep one building')+'</h2>'
     +'<p class="note" style="margin:0 0 12px">'+(won?'One tile, two sides, and you pay the grain only. Raise one now, or none.':'It starts on your first home site, home side up. The other is shuffled back in, and the building stacks are made.')+'</p>'
+    +(guide()?'<div class="coachnote">'+learnText(guide().x)+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
       return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+DIALS.wharfPts+'★')+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+DIALS.homePts+'★':'· no site left'))
         :side(k,'B',keep,LU('beer')+' Your home side')+side(k,'A',keep,LU('anchor')+' Its wharf side'))+'</div>';}).join('')
@@ -1002,7 +1055,9 @@ function renderAid(){
 // BOOT
 //==================================================================
 (function boot(){
-  const saved=load();
+  const want=new URLSearchParams(location.search).get('learn'),lg=want==='1'?load(LEARN_KEY):null;   // ?learn=new starts the guide, ?learn=1 goes on with it
+  if(want&&!(lg&&lg.schema===KEY)){startLearn();return;}
+  const saved=lg||load(KEY);
   if(saved&&saved.players&&saved.schema===KEY){S=saved;S.ev=[];UI=freshUI();activeTab=Math.max(0,S.over?0:E.actor(S));
     render();if(S.over)gameOver();else maybeRunAI();
   } else openSetup();

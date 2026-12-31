@@ -7,6 +7,7 @@
 const PAGES=[
   {k:'home', href:'index.html',   ic:'⚓',nm:'Home',    c:'#3d6b7e',tip:'The landing page — links & summary'},
   {k:'rules',href:'rulebook.html',ic:'📖',nm:'Rulebook',c:'#b8860b',tip:'The printed rulebook — the complete rules'},
+  {k:'learn',href:'play.html?learn=new',ic:'🎓',nm:'Learn',c:'#6b6256',tip:'Learn by playing — ten guided turns in the playable game'},
   {k:'play', href:'play.html',    ic:'▶', nm:'Play',    c:'#4a6b3a',tip:'Play it — hot-seat, with AI seats'},
   {k:'print',href:'print.html',   ic:'🖨',nm:'Print',   c:'#9c3b2e',tip:'The print-and-play kit — cut the prototype'},
 ];

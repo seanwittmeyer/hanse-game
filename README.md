@@ -9,10 +9,11 @@ A theme-first **medium euro** for **2–4 players**. It's c. 1350 in Hamburg: yo
 - **`index.html`** — the landing page.
 - **`rulebook.html`** — the **printed rulebook** (US Letter, duplex — it goes in the box). Rulebook + player aid = the complete rules.
 - **`play.html`** — the playable hot-seat client. Any seat can be an AI opponent, up to Monte Carlo tree search; same rules, same information, no cheating.
+- **`play.html?learn=new`** — **learn by playing**: a dealt table and ten guided turns that bring up each rule as it first matters, then an ordinary game from there.
 - **`print.html`** — the **print-and-play kit**: every board, tile, card and token on 24 in wide sheets, with 2 mm of art past every cut, a cut layer and native print-to-PDF.
 
 ## The code
-- **`rules-data.js`** — every number and printed line. **`engine.js`** — the rules. **`ai.js`** · **`ai-worker.js`** — the AI players. **`components.js`** — the card faces. **`geom.js`** · **`boards.js`** — where everything lies on the board, and the board and player boards themselves, the same in the game and the print kit.
+- **`rules-data.js`** — every number and printed line. **`engine.js`** — the rules. **`ai.js`** · **`ai-worker.js`** — the AI players. **`learn.js`** — the guided opening. **`components.js`** — the card faces. **`geom.js`** · **`boards.js`** — where everything lies on the board, and the board and player boards themselves, the same in the game and the print kit.
 
 ## The documents
 - **`RULES.md`** — the rules: the latest snapshot, nothing else.

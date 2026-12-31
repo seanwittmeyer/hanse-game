@@ -34,6 +34,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | Costs, counts, ages, points | `play.html` · `print.html` · `components.js` · `boards.js` · `engine.js` · `ai.js` | `RULES.md` · `COMPONENTS.md` · `rulebook.html` · `playtests/verify.js` |
 | A building's or beer's effect | the printed line on the face | `engine.js` (what it does) · `RULES.md` · `rulebook.html` · `ai.js` (its weight) |
 | Where a thing lies on the board | `boards.js` · `play.html` · `print.html`, all from `geom.js` | the painting in `art/board/`. Moving a town, a route, the Wharf or a beam means painting it again |
+| The first turns of a 2-player game, as told in the guided opening | the numbers in its words | `learn.js`: any rule it teaches, any cost its script pays. The battery fails if a scripted move is no longer legal |
 | A word on a component | | `STYLE.md` first, then every surface |
 
 ## No way to lock the game

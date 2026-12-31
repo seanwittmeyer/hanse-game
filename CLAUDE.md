@@ -112,7 +112,8 @@ weight; the common good against your own house) · **components** (counts, faces
 - `archive/` — everything before v9: the frozen, playable builds v5.8 (`archive/v5/`), v6.5b
   (`archive/v6/`) and v8.2b (`archive/v8/`), and the older records (`archive/records/`). Never edit it.
 - The code: `rules-data.js` (every number and printed line) · `engine.js` (`legal`, `apply`, `score`) ·
-  `ai.js` and `ai-worker.js` (the AI players). They know nothing of the page.
+  `ai.js` and `ai-worker.js` (the AI players) · `learn.js` (the guided opening: its dealt table, its ten turns and their
+  words). They know nothing of the page.
 - The pages: `index.html` (landing) · `rulebook.html` (the printed rulebook, a player-facing
   snapshot of `RULES.md`, no version tags) · `print.html` (the print-and-play kit) ·
   `play.html` (the table: setup, render, input, log, Send to Studio; the rules are `engine.js`'s) ·
@@ -162,7 +163,9 @@ eight places around them · *lines*, *towns*, *far cities*, *offices* · *the ce
 - **`node playtests/match.js <games> <tier,tier,…>`** — AI seats against each other on `engine.js`, and
   what the games looked like. Env: `MS=` · `ITERS=` · `BREWTWO=0` · `SEED=`.
 - **`node playtests/render-check.js`** — the pages loaded headless, failing on any page error;
-  **`node playtests/ui-game.js [players]`** — one whole game through the real page. Both need
+  **`node playtests/ui-game.js [players]`** — one whole game through the real page. **`node playtests/learn-check.js [shots folder]`** — clicks
+  through the guided opening, then plays on. A rules change can break its script: the battery says at which step, and its
+  words in `learn.js` need a read whenever a rule or a cost moves. All three need
   `playwright-core` and a Chromium (`playtests/_browser.js` finds them; its header says how).
 - **Light by default:** after an engine change, the battery plus 5–10 matches. The designer calls a full
   validation, and never a corpus before a human table. Bulk runs FAN OUT: shards in parallel.

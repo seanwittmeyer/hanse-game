@@ -25,14 +25,14 @@ h1 img.logo{height:104px; width:auto; max-width:100%; object-fit:contain}
 .tag{color:var(--ink2); font-style:italic; margin:0 0 1.1em}
 p{margin:.55em 0; color:var(--ink2)}
 p b{color:var(--ink)}
-.pages{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:1.4em 0 .4em}
+.pages{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:1.4em 0 .4em}
 .pg{display:block; text-decoration:none; border-radius:9px; padding:15px 16px 13px;
   color:#f6efdd; border:1px solid rgba(0,0,0,.28); box-shadow:0 2px 8px rgba(0,0,0,.18);
   transition:filter .13s, transform .13s}
 .pg:hover{filter:brightness(1.12)} .pg:active{transform:translateY(1px)}
 .pg .t{font-weight:bold; font-size:1.06rem; display:block}
 .pg .d{font-size:.82rem; opacity:.88; display:block; margin-top:2px}
-.pg.rules{background:var(--gold)} .pg.play{background:var(--green)} .pg.print{background:var(--red)}
+.pg.rules{background:var(--gold)} .pg.learn{background:var(--sea)} .pg.play{background:var(--green)} .pg.print{background:var(--red)}
 h2{font-variant:small-caps; font-size:1.02rem; letter-spacing:.03em; margin:1.5em 0 .3em;
   border-bottom:1.5px solid var(--line); padding-bottom:3px}
 ul{margin:.3em 0 .2em; padding-left:1.25em; color:var(--ink2)}
@@ -57,6 +57,8 @@ a{color:var(--sea)}
   <div class="pages">
     <a class="pg rules" href="rulebook.html"><span class="t">📖 Rulebook</span>
       <span class="d">The printed rulebook — read it, or print it for the box</span></a>
+    <a class="pg learn" href="play.html?learn=new"><span class="t">🎓 Learn</span>
+      <span class="d">Ten guided turns in the playable game, then carry on</span></a>
     <a class="pg play" href="play.html"><span class="t">▶ Play</span>
       <span class="d">Hot-seat in the browser, with AI opponents</span></a>
     <a class="pg print" href="print.html"><span class="t">🖨 Print kit</span>
