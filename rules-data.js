@@ -99,7 +99,7 @@ const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
 // how every game opens: who you are, what you build, how you win
-const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. At home, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
+const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. In Hamburg, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
 const D={STORY,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));

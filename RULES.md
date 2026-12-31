@@ -2,7 +2,7 @@
 
 *The rules of the live build (`play.html`, KEY `hanse-v93a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
-**2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. At home, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
+**2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. In Hamburg, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
 
 ## 1. Setup
 
