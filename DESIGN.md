@@ -218,6 +218,8 @@ two of backs replace the letter pages. The board keeps its own.
 **Two-sided recipes.** *"the cards should have a back side with the same content."* A recipe reads the same on both sides, so
 nothing can wait face down: the three recipes not dealt stand in a pile in the order dealt, and anyone may see what comes next.
 
+**Strong beers stand out.** *"strong beer should have a special border."* By card: black oak and gold, on Zerbster, Mumme and Bock.
+
 ### v9.1 — One Board (2026-12-30, designer-asked — `KEY hanse-v91a`)
 
 **What was asked.** *"Let's rebuild the digital play app with all of this. Board is full width."* And:

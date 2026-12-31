@@ -112,10 +112,10 @@ function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
     +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2" title="ages up to '+B.max+'">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
       +(B.tk?'<span class="ct-act2"><span class="ac">'+LU(L.ai)+'</span><span class="t">'+B.tk+'</span></span>':'')+'</div>'
   +'</div>';}
-// a RECIPE CARD (1.85×2.55in) in its carved frame: the beer and its trick above; the name, the age it can reach, the cost
+// a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age it can reach, the cost
 // and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
-  return '<div class="rco" style="--c:'+L.c+'" title="'+STEP_NM[B.step]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-recipe.webp" alt="">'
+  return '<div class="rco" style="--c:'+L.c+'" title="'+STEP_NM[B.step]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
   +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' lg':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
   +'<div class="ft"><div class="nm">'+LU('quality-'+B.max,'q')+B.nm+'</div><div class="ln">'+(B.g?'<span class="gc">'+LU('grain')+B.g+'</span>':'')+(B.h?'<span class="gc">'+LU('hops')+B.h+'</span>':'')
   +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}

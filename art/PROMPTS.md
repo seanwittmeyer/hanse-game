@@ -688,3 +688,9 @@ went through the deframe + band gates (frames auto-trimmed on roughly half). The
 ### 6 · Nothing wanted
 The wild Ship face rides `ship-back.png` (a cog at sea — the unnamed hull); the ⚜ token and the
 three Kontor chits print their glyph and crest; the hall die is a plain d6.
+
+## The strong beer frame — LANDED
+
+`board/frame-strong.webp` (and `-bleed`): `frame-recipe.webp` on a flat green window, repainted by the image model with every
+edge kept in place. *"nearly black smoked oak, with the hop vine carving picked out in bright polished gold leaf, a rich double
+gold rim round the outside and round the arch, and a gold hop flower set in each corner."* The green is then keyed out.

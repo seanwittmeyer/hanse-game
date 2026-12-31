@@ -336,7 +336,7 @@ function houseLayers(){const o=[],B=BLEED,P=BRD.PB;
   return o;}
 const bl=h=>'<div class="bl">'+h+'</div>',rnd=(h,c)=>'<div class="rnd" style="--c:'+c+'">'+h+'</div>';
 const ptTok=(nm,n)=>'<div class="ptdisc"><span class="pt-ic">'+LU('building-2')+'</span><span class="pt-nm">'+nm+'</span><b class="ft-n">'+n+'★</b></div>';
-const cardBl=b=>bl(recipeCard(b).replace('frame-recipe.webp','frame-recipe-bleed.webp'));
+const cardBl=b=>bl(recipeCard(b).replace(/(frame-\w+)\.webp/,'$1-bleed.webp'));
 function buildPages(){
   const pages=[],famPages={},rep=(n,f)=>Array.from({length:cnt(n)},(_,i)=>f(i));
   // --- BOARDS ---
