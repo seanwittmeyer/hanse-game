@@ -262,7 +262,7 @@ function aidFaces(){
     +st(1,'<b>Move</b> to another space')+st(2,'Do its <b>action</b>, or skip it')+st(3,'Use <b>one</b> of its two <b>slots</b>, or none')
     +'<h5>'+LU('anchor')+'The four spaces</h5>'
     +ip(LU('flask-conical'),'<b>Brew</b>: 1 beer, or 2 of the same')
-    +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship')
+    +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship. One docked Ship a line')
     +ip(LU('hammer'),'<b>Build</b>: raise the face-up building of a line you have an office on (you may put one under its stack first), or a feast')
     +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then '+LU('move-pilot')+' '+slash(DIALS.pilotSteps)+' for '+NP.join(' / ')+' players')
     +'<h5>'+LU('building-2')+'A slot gives one of these</h5>'
@@ -273,8 +273,8 @@ function aidFaces(){
     +'<h5>'+LU('sailboat')+'A cask’s way</h5>'
     +'<div class="dstrip">'+AID_CHIP('flask-conical','Brew','')+AID_ARR+AID_CHIP('hourglass','Age','')+AID_ARR+AID_CHIP('package-plus','Load','pick the office')+AID_ARR+AID_CHIP('sail','Sail','full')+AID_ARR+AID_CHIP('kontorhaus','Office','opens')+'</div>'
     +ln('· An office may go to a town where you have one, or the next town along')
-    +ln('· <b>First office in a town</b>: as the Ship sails, take a recipe, or '+DIALS.recipeNone+G+' if none fits')
-    +ln('· <b>Fill the last berth</b>: keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
+    +ln('· <b>First office in a town</b>: its die goes on your recipe cards. As your turn starts, trade the die for a recipe, or '+DIALS.recipeNone+G+' if none fits')
+    +ln('· <b>Fill the last berth</b>: stand up all offices, give the dice back, take your own recipe now. Keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
     +ln('· '+LU('waves')+' <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
     +'<h5>'+LU('hammer')+'Building</h5>'
     +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s offices +1★ each')
@@ -289,7 +289,7 @@ function aidFaces(){
     +'<h5>'+LU('beer')+'The beers</h5>'
     +'<table class="kt"><tr><th>Beer</th><th>Cost</th><th>Age</th><th>Trick</th></tr>'
     +BN.map(b=>{const B=BEERS[b];return '<tr><td class="kn">'+B.nm+'</td><td>'+c(B.g,B.h)+'</td><td>'+B.start+'–'+B.max+'</td><td>'+(B.tk||'')+'</td></tr>';}).join('')+'</table>'
-    +ln('Broyhan’s trick fires as you brew it; the others as you load. Strong beers need a town beer brewed first, Jopenbier a strong one')
+    +ln('Broyhan’s trick fires as you brew it; the others as you load. Strong beers need a town recipe, Jopenbier a strong one')
     +'<h5>'+LU('star')+'End and score</h5>'
     +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> ('+NP.join(' / ')+' players): finish the round')
     +ln('<b>Line value</b> = buildings of that line on the wharf')

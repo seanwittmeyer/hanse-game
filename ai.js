@@ -40,8 +40,9 @@ function value(s,pid,ff){
   for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
     for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
   for(const b of p.recipes)v+=STEPV[BEERS[b].step]*.45*f;
-  if(p.brewed.some(b=>BEERS[b].step==='town'))v+=.7*f;
-  if(!p.jop&&p.brewed.some(b=>BEERS[b].step==='strong'))v+=1.2*f;
+  if(E.crafts(p,'bock'))v+=.5*f;                                    // strong beers are open, then the masterpiece
+  if(!p.jop&&E.crafts(p,'jopenbier'))v+=.8*f;
+  v+=p.due.length*.9*f;                                             // a recipe to take next turn
   for(const t of p.line)v+=(PRESTIGE[t]?2.6:1.9)*f;
   return v;}
 // the margin over the best rival, which is what a player wants
@@ -62,7 +63,7 @@ function weight(s,p,m,t){
         for(const t of s.prestige)if(!E.prestiges(p)&&E.met(p,t)&&E.canHome(p,t))can=2;
         if(p.cellar.some(c=>c.b==='jopenbier'&&c.d>=6))return 9;return can===2?6:can?3.2:on?.4:.1;}
       case 'cellar':{let up=0;for(const c of p.cellar)up+=Math.min(2,BEERS[c.b].max-c.d);return Math.min(2,up)*1.2+p.line.length*.8+.1;}}return 1;
-    case 'brew':{const B=BEERS[m.b];if(m.b==='gruit'&&E.TN.every(t=>TOWNS[t].kind!=='near'||p.off[t]))return .15;return {house:m.b==='gruit'?.6:1.5,town:3.2,strong:4.5,master:f>.35?6:.4}[B.step]*(p.brewed.includes(m.b)?1:1.4);}
+    case 'brew':{const B=BEERS[m.b];if(m.b==='gruit'&&E.TN.every(t=>TOWNS[t].kind!=='near'||p.off[t]))return .15;return {house:m.b==='gruit'?.6:1.5,town:3.2,strong:4.5,master:f>.35?6:.4}[B.step]*1.2;}
     case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c];let w=m.t?1.5+officeWorth(s,p,m.t)*1.1:.25;
       if(m.t){let a=c.d;w-=Math.max(0,a-3)*.2*(TOWNS[m.t].kind==='near'?1:0);}
       if(last)w+=m.t?4:1.6;else if(!m.t)w=.08;return Math.max(.05,w);}
@@ -93,7 +94,6 @@ function planTurn(s,noise){
   let best=null,bv=-1e9,n=0;const cap=E.top(s).k==='move'?900:2600;
   const mine=x=>!x.over&&E.actor(x)===me&&E.top(x).k!=='move';
   const go=(x,first)=>{
-    while(!x.over&&E.actor(x)!==me&&E.top(x).k==='recipe')E.apply(x,E.legal(x)[0]);   // a rival's recipe, then the turn goes on
     if(!mine(x)){const v=worth(x,me,f)+(noise?Math.random()*noise:0);if(v>bv){bv=v;best=first;}return;}
     for(const m of E.legal(x)){if(++n>cap)return;const y=E.clone(x);hide(y);E.apply(y,m);go(y,first);}};
   const z=E.clone(s);E.reshuffle(z,(Math.random()*4294967296)|0);   // it plans on a guess at what is hidden

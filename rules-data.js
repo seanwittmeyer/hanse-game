@@ -87,7 +87,7 @@ const TILES={
 const PRESTIGE={
   guildhall:{nm:'Guildhall',need:'4 offices on one line',power:'later offices in a town ask 1 less'},
   counting: {nm:'Counting house',need:'an office on all 4 lines',power:'hops always cost you 1 grain'},
-  great:    {nm:'Great cellar',need:'a strong beer brewed',power:'your beers start 1 older'},
+  great:    {nm:'Great cellar',need:'a strong recipe',power:'your beers start 1 older'},
   overseas: {nm:'Overseas hall',need:'an office in a middle town',power:'skip a middle town to its far city'},
   quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship'}
 };
