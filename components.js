@@ -26,7 +26,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'star-minus1':'star-minus1','star-minus2':'star-minus2','star-minus3':'star-minus3',
   'star-1':'star-1','star-2':'star-2','star-3':'star-3','star-4':'star-4','star-5':'star-5','star-6':'star-6',
   'swap-dice':'swap-dice','venture-build':'venture-build',redeal:'redeal',truck:'cart',crown:'hall',
-  compass:'chart',waves:'pilot','move-pilot':'move-pilot',closure:'closure',factor:'factor',kontorhaus:'kontorhaus',post:'post',mail:'mail',
+  compass:'chart',waves:'pilot','move-pilot':'move-pilot','first-player':'first-player',closure:'closure',factor:'factor',kontorhaus:'kontorhaus',post:'post',mail:'mail',
   'die-plus1':'die-plus1','die-plus2':'die-plus2','die-plus3':'die-plus3','die-minus1':'die-minus1'};
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
 const LU=(n,cls)=>ICON_ART[n]?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+ICON_ART[n]+'.png" alt="">':LUX(n,cls);
@@ -145,6 +145,10 @@ function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?
 const powerRow=t=>t.split(' ').map(w=>w==='>'?'<i></i>':w==='slot'?'<em>'+LU('grain')+'</em>':/^(hops|grain|building-2|sail|ship)$/.test(w)?LU(w):'<b'+(w==='choice'?' class="w"':'')+'>'+w.replace('-','\u2212')+'</b>').join('');
 function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'"><div class="kt1">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'<u>★</u></span></div><div class="kt2">'+powerRow(F.LINES[l].show)+'</div></div>';}
 // the PILOT pawn
+/* the first player marker: its size and its outline, in inches; the painting runs 2 mm past it */
+const FIRST={w:1.472,h:1.73,path:'M0.635 1.728L0.543 1.728L0.442 1.721L0.308 1.705L0.234 1.689L0.134 1.659L0.06 1.621L0.017 1.588L0.005 1.568L-0.002 1.545L0.005 1.457L0.032 1.398L0.039 1.365L0.026 1.235L0.058 1.1L0.087 0.647L0.07 0.515L0.105 0.377L0.1 0.342L0.072 0.257L0.073 0.222L0.092 0.181L0.159 0.111L0.223 0.082L0.284 0.035L0.378 0.001L0.408 0L0.465 0.007L0.533 0.027L0.586 0.03L0.635 0.039L0.663 0.037L0.718 0.022L0.753 0.023L0.81 0.037L0.872 0.077L0.934 0.087L0.97 0.103L0.996 0.125L1.052 0.199L1.058 0.243L1.046 0.295L1.044 0.32L1.056 0.347L1.078 0.37L1.114 0.382L1.19 0.382L1.24 0.374L1.302 0.351L1.322 0.348L1.348 0.355L1.372 0.375L1.386 0.402L1.396 0.48L1.444 0.6L1.466 0.695L1.472 0.79L1.461 0.872L1.44 0.953L1.386 1.088L1.37 1.178L1.356 1.195L1.338 1.205L1.26 1.21L1.211 1.233L1.172 1.273L1.126 1.358L1.122 1.395L1.142 1.457L1.15 1.528L1.146 1.557L1.134 1.582L1.108 1.607L1.062 1.635L0.964 1.675L0.822 1.707ZM1.17 1.06L1.196 1.051L1.22 1.033L1.248 1.004L1.268 0.973L1.302 0.888L1.314 0.833L1.318 0.785L1.308 0.678L1.298 0.635L1.282 0.6L1.262 0.573L1.238 0.551L1.211 0.539L1.178 0.535L1.128 0.542L1.094 0.563L1.072 0.598L1.064 0.645L1.088 1.008L1.1 1.032L1.118 1.05L1.142 1.06Z'};
+function firstArt(b){return '<img alt="" src="'+ART_DIR+'board/first-player.webp" style="display:block;width:'+(FIRST.w+2*b)+'in;height:'+(FIRST.h+2*b)+'in">';}
+function firstTok(){return '<span class="firsttok" title="First player">'+LU('first-player')+'</span>';}
 function pilotTok(){return '<span class="pilotpawn">'+LU('waves')+'</span>';}
 
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
@@ -548,10 +552,12 @@ var HC_CSS6=''
 +'.rco .nm{position:absolute;left:0;right:0;top:0;height:.29in;border-radius:.04in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .012in #c9a45c,0 0 0 .022in #3a2412;color:#fff;text-shadow:0 .01in .03in #000a;display:flex;align-items:center;justify-content:center;gap:.06in;font:.2in/.29in "Pirata One",Georgia,serif;letter-spacing:.014in}'
 +'.rco .ln{position:absolute;left:0;right:0;top:.305in;height:.26in;display:flex;align-items:center;justify-content:center;gap:.07in;font:bold .2in/1 Georgia,serif}'
 +'.rco .ln .gc{display:inline-flex;align-items:center;gap:.01in;color:#2b2018}.rco .ln .gc img.ai{width:.27in;height:.27in}.rco .nm img.q{width:.24in;height:.24in}.rco .ln svg{width:.09in;height:.11in}.rco .ln img.d{width:.24in;height:.24in}'
+/* the first player marker, beside a name */
++'.firsttok{display:inline-flex;vertical-align:middle}.firsttok img.ai{width:1.7em;height:1.7em;object-fit:contain}'
 /* the pilot */
 +'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
 +'.pilotpawn img.ai{width:26px;height:26px}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
-window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok};
+window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok};
 })();

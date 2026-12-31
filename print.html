@@ -217,7 +217,7 @@
 //==================================================================
 // DATA — rules-data.js holds every number; components.js draws every face
 //==================================================================
-const {LU,LUX,cost,ART_ON,slug,artLayer,ART_DIR,GOODS,STEP_NM,SHIP_H,buildingTile,prestigeTile,beerTile,recipeCard,shipTile,shipBack,tok,lineToken,lineC}=HC,{feastTile}=BRD;   // the shared card library
+const {LU,LUX,cost,ART_ON,slug,artLayer,ART_DIR,GOODS,STEP_NM,SHIP_H,buildingTile,prestigeTile,beerTile,recipeCard,shipTile,shipBack,tok,lineToken,lineC,FIRST,firstArt}=HC,{feastTile}=BRD;   // the shared card library
 const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,LN,BN}=MBD;
 const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'}];
 const NP=[2,3,4];
@@ -346,7 +346,7 @@ function buildPages(){
   packSheets(pages,'punch','Punchboard, one side',[].concat(houseLayers(),
     ...BN.map(b=>rep(PER.beer,()=>T('caskc','Beer tiles',bl(beerTile(b))))),
     rep(PER.wharfTok,()=>T('pd','Point tokens',rnd(ptTok('Wharf',DIALS.wharfPts),PT))),
-    Object.keys(PRESTIGE).map(k=>T('bld','Prestige buildings',bl(prestigeTile(k)))),LN.map(l=>T('line','Line tokens',bl(lineToken(l)))),DIALS.feast.map(n=>T('ft','Feast tiles',rnd(feastTile(n),'#4a2c17'))),
+    Object.keys(PRESTIGE).map(k=>T('bld','Prestige buildings',bl(prestigeTile(k)))),LN.map(l=>T('line','Line tokens',bl(lineToken(l)))),{w:FIRST.w+2*BLEED,h:FIRST.h+2*BLEED,ox:BLEED,oy:BLEED,path:FIRST.path,fam:'First player marker',html:firstArt(BLEED)},DIALS.feast.map(n=>T('ft','Feast tiles',rnd(feastTile(n),'#4a2c17'))),
     rep(PER.charterTok,()=>T('pd','Point tokens',rnd(ptTok('Charter',DIALS.fillPts),PT))),
     ...GOODS.map(d=>rep(d.n,()=>T('tok','Goods tokens',rnd(tok(d),d.c))))),famPages);
   // --- PUNCHBOARD, printed on both sides ---
@@ -384,7 +384,7 @@ function checklist(pages,famPages){
   +T('Cards (cardstock)')+R('Recipes, house beers',DIALS.startRecipes.map(b=>BEERS[b].nm).join(' · ')+', one of each a player',P*DIALS.startRecipes.length,'Recipe cards')
     +R('Recipes to learn',LEARNED.map(b=>BEERS[b].nm).join(' · ')+', '+PER.recipe+' of each',LEARNED.length*PER.recipe,'Recipe cards')
     +R('Player aids','Two sides: the turn, and the lines and score',P,'Player aids')+'</table>'
-  +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★ and the power of leading',LN.length,'Line tokens')
+  +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★ and the power of leading',LN.length,'Line tokens')+R('First player marker','Cut to its own outline',1,'First player marker')
     +R('Wharf tokens',DIALS.wharfPts+'★, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Charter tokens',DIALS.fillPts+'★, for filling the charter',PER.charterTok,'Point tokens')
     +R('Feast tiles',DIALS.feast.join(' · ')+'★',DIALS.feast.length,'Feast tiles')+'</table>'
   +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Offices, small wooden houses',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)

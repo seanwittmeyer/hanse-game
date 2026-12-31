@@ -33,6 +33,7 @@
 |---|---|---|
 | **Grain · hops** | 50 · 40 | cubes, or the printed tokens |
 | **Line tokens** | 4 | 1.14 × 0.94 in: the line's crest, 3★, and the power of leading it in icons |
+| **First player marker** | 1 | 1.47 × 1.73 in, cut to its own outline: a carved oak tankard with foam. It stays with the first player all game |
 | **Wharf tokens** | 8 | 3★, taken as you raise a building on the Wharf |
 | **Charter tokens** | 4 | 2★, for filling the charter |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
