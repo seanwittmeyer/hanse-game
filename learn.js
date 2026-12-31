@@ -48,7 +48,7 @@ const TURNS=[
  // ---- round 1
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'A turn: move, act, use a slot',x:'Always in that order. <b>Move</b> to any space but the one you are on, do what it says, then use one of the two <b>slots</b> beside it.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'gruit'},t:'The action: brew',x:'Greta knows two house beers. Gruit costs '+beer('gruit')+'. One of her '+DIALS.dice+' dice becomes the cask, and shows its age.',go:'Brew a <b>Gruit</b>.'},
+  {m:{k:'brew',b:'gruit'},t:'The action: brew',x:'Greta knows two house beers. Gruit is the old kind, without hops: cheap at '+beer('gruit')+', but it won’t keep, so it opens only a first office in the nearest towns. One of her '+DIALS.dice+' dice becomes the cask, and shows its age.',go:'Brew a <b>Gruit</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Two of the same',x:'One visit may brew two casks of the same beer. A Ship needs two casks, so the second won’t go to waste.',go:'Brew <b>another</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'The slot: load a cask',x:'A <b>Ship</b> for the Riga line is docked beside Brew. A slot gives <b>one</b> thing: its good, its building, or a load. Load now, and place an office <b>on its side</b> in a town: Rostock, first town on the line, takes beer aged '+D.AGES.near[0]+'.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}],
   done:'Greta’s office lies on its side in Rostock. It opens when the Ship sails full, and one berth is still empty.',alt:'She could have taken '+G(gs)+' or hops from a slot instead, and kept both casks at home.'},
@@ -56,18 +56,18 @@ const TURNS=[
   {m:{k:'move',to:'harbor'},t:'Hinrich brings in a Ship',x:'Greta’s worker never blocks him. He wants goods, and a Ship pays whoever brings it in.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'The Ship pays you to come',x:'Two Ships wait face up. He takes the cargo at once, but anyone may load the berths.',go:'Take the <b>London</b> Ship, for '+G(3)+'.'},
   {m:{k:'dock',s:3},t:'Dock it on any slot',x:'Only players on the space beside a Ship can load it. The <b>pilot</b> also walks round the slots, and sends off any Ship it reaches, full or not. More on that soon.',go:'Dock at the glowing slot beside the <b>Cellar</b>.'},
-  {m:{k:'hops',s:2},t:'Hops cost what the port says',x:'The price is the number of Ships docked: two now, so '+H(hs)+' cost '+G(price(2))+'. A busy port makes hops dear.',go:'Click the <b>hops</b> beside the Harbor.'}],
+  {m:{k:'hops',s:2},t:'Hops are what everyone wants',x:'They make a beer keep, so it can travel. Their price is the number of Ships docked: two now, so '+H(hs)+' cost '+G(price(2))+'. A busy port makes hops dear.',go:'Click the <b>hops</b> beside the Harbor.'}],
   done:'Hinrich has the goods for better beer, and there are two Ships to fill.',alt:'His other slot had '+G(gs)+' for nothing. Hops are the harder good to come by.'},
  // ---- round 2
  {p:0,steps:[
   {m:{k:'move',to:'cellar'},t:'The Cellar runs your home',x:'She can’t stay at Brew. The Cellar is a line on your own board, run from left to right: turn dice up, then each building at home, then move the <b>pilot</b>.',go:'Click <b>Cellar</b>.'},
-  {m:{k:'cellar'},t:'Age, then your buildings',x:'Gruit never ages past '+B.gruit.max+', so <b>Age '+DIALS.startAge+'</b> does nothing for her today. But her Malt kiln is next.',go:'<b>Run the cellar line</b>.'},
+  {m:{k:'cellar'},t:'Age, then your buildings',x:'Without hops, Gruit never ages past '+B.gruit.max+', so <b>Age '+DIALS.startAge+'</b> does nothing for her today. But her Malt kiln is next.',go:'<b>Run the cellar line</b>.'},
   {m:{k:'use',t:'kiln'},t:'Her own building works',x:'The Malt kiln brews a free Gruit on every visit.',go:'Use the <b>Malt kiln</b>.'},
-  {m:{k:'load',s:3,c:0,t:'kampen'},t:'The pilot has moved',x:'It is the last step of the line, and each visit moves it '+steps+' slots. The small numbers beside the other Ships count the visits they have left. She has a cask, and a second line to start.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}],
+  {m:{k:'load',s:3,c:0,t:'kampen'},t:'The pilot has moved',x:'It is the last step of the line, printed at the right end of her board, and each visit moves it '+steps+' slots. The small numbers beside the other Ships count the visits they have left. She has a cask, and a second line to start.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}],
   done:'Two Ships, one of Greta’s casks on each, one berth open on each. Whoever fills them helps her.',alt:'Loading the Riga Ship herself would fill it at once, but only from Brew, and she just left it.'},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Hinrich goes for the last berth',x:'The Riga Ship lies beside Brew. If he fills it, Greta’s office opens too, and so does his.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'hopped'},t:'Hopped beer keeps',x:'Hopped costs '+beer('hopped')+' and can age to '+B.hopped.max+'.',go:'Brew a <b>Hopped</b>.'},
+  {m:{k:'brew',b:'hopped'},t:'The new beer: hopped, so it keeps',x:'Hopped costs '+beer('hopped')+' and can age to '+B.hopped.max+', where Gruit stays at '+B.gruit.max+'. Towns further out ask for older beer, and most beers that last are brewed with hops.',go:'Brew a <b>Hopped</b>.'},
   {m:{k:'skip'},t:'Keep the grain',x:'He could brew a second. But filling a Ship lets him raise a building at once, and that takes grain.',go:'<b>One is enough</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'Fill the Ship',x:'Rostock has '+D.SPOTS.near[0]+' spaces in its first row, one for each player.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'},
   {p:0,m:{k:'learn',b:'duckstein'},t:'It sails! Both offices open',x:'Greta and Hinrich each have a first office abroad: both stand up, and both dice come home. <b>Your first office in a town earns a recipe</b>, there and then, in the order the casks were loaded. So Greta picks first, on Hinrich’s turn. Strong beers, in black and gold, come later: she must brew a town beer first.',go:'For Greta, take <b>Duckstein</b>.'},

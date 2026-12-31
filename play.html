@@ -884,7 +884,7 @@ function renderBar(){
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',tileTip(k))).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · 5★','play('+i+')','primary',tileTip(m.t)):'').join('')
             +b(m=>m.k==='feast',LU('crown')+' Hold a feast · '+(S.feast[0]||0)+'★','primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, put one face-up building under its stack and turn up the next.'):'')+Skip('Skip the action');}}
-      else{prompt='<b>Cellar</b> — run your line left to right. It ends with the pilot, '+plural(DIALS.pilotSteps[S.np],'slot')+' on.';acts=b(m=>m.k==='cellar',LU('age-2')+' Run the cellar line')+Skip('Skip the action');}
+      else{prompt='<b>Cellar</b> — run your line left to right. It ends with the pilot: '+LU('move-pilot')+' '+plural(DIALS.pilotSteps[S.np],'slot')+'.';acts=b(m=>m.k==='cellar',LU('age-2')+' Run the cellar line')+Skip('Skip the action');}
       break;
     case 'again':prompt='Brew a second <b>'+bn(t.b)+'</b>?';acts=b(m=>m.k==='brew',LU('beer')+' Brew another '+costIcons(BEERS[t.b].g,BEERS[t.b].h))+Skip('One is enough');break;
     case 'age':prompt=LU('hourglass')+' <b>Age</b> — '+plural(t.n,'step')+' left. Turn a die up.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
@@ -1001,7 +1001,7 @@ function renderAid(){
     +'<div class="asec"><b>Your turn</b><div class="alife">'+stp('user-round','Move to another space')+ARR+stp('hammer','Do its action, or skip it')+ARR+stp('anchor','Use one of its two slots, or none')+'</div></div>'
     +'<div class="asec"><b>The four spaces</b><div class="astgrid">'
       +row('flask-conical','Brew','1 beer, or 2 of the same')+row('ship','Harbor','bring in a Ship, take its cargo, dock it anywhere free')
-      +row('hammer','Build','1 building, or a feast')+row('age-2','Cellar','run your line left to right. Its last step is the pilot, '+plural(DIALS.pilotSteps[n],'slot'))+'</div></div>'
+      +row('hammer','Build','1 building, or a feast')+row('age-2','Cellar','run your line left to right. Its last step is the pilot: '+LU('move-pilot')+' '+plural(DIALS.pilotSteps[n],'slot'))+'</div></div>'
     +'<div class="asec"><b>A slot gives one of these</b><div class="astgrid">'
       +row('coins','The good printed there','2 grain, or 2 hops at the hop price: Ships docked, 1 to 3 grain')+row('building-2','The building there','its wharf side, free, whoever raised it')
       +row('package-plus','A load','1 cask onto the Ship docked there')+'</div></div>'

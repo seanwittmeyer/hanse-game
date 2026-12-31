@@ -207,14 +207,16 @@ leaves part full has no cards to give back. Recipes come before the filler's bui
 
 **The cost.** A player can now have a card to pick on a rival's turn. The co-designer's pick, for review: `plan/V9-DECISIONS.md` 6.
 
-**The story comes first.** *"the beginning of the game should set the story of you as a player and your role."* One short
-opening, the same in the guided opening, the New Game screen, the rulebook and the rules: who you are, what you build, how
+**The story comes first.** *"the beginning of the game should set the story of you as a player and your role."* And: *"hops are the new
+thing to brewing and the thing that is making the trading network possible."* One short opening, the same in the guided opening, the New Game screen, the rulebook and the rules: who you are, what you build, how
 you win. The app reads it from `rules-data.js`.
 
 **The words.** An office is placed on its side as you load, and stands up as it opens. The pilot is the last step of the
-cellar line; the rule did not change.
+cellar line, printed in a small tower at the right end of every player board with its steps for 2 players and for 3 or 4; the
+rule did not change.
 
-**Surfaces.** The rules, the engine, the computer players, the app, the guided opening, the rulebook, the aid, the registry.
+**Surfaces.** The rules, the engine, the computer players, the app, the guided opening, the rulebook, the aid, the registry, the player boards and
+their two pilot icons.
 
 ### The guided opening (2026-12-31, designer-asked — no rules change, same `KEY`)
 
