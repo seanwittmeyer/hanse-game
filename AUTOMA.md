@@ -28,9 +28,9 @@ extra moves, and none sees the order of the Ship deck or of the building stacks 
 - **In the page it thinks in a worker** (`ai-worker.js`), so the table stays live. Where a page can't
   start a worker, such as a file opened from disk, the same search runs in short slices.
 
-**How strong it is.** Measured before buildings left the hand, and not yet again: with 2.5 seconds for every choice, a Cellarmaster won 7 of 8 games against two Traders,
-about 43 points to 28, and 1 of 1 against three. In the page its smaller choices get less time than that.
-A small sample: it says the search beats the Trader, not by how much. No person has played it yet.
+**How strong it is.** On the current rules, with 2 players, a Guildmaster at its normal pace won 20 of 20 games against a Trader, on equal deals
+with each going first ten times, by about 47 points to 29. Two Guildmasters against each other can leave Ships empty for a long time: see
+`DESIGN.md` §10. The Cellarmaster, and games of 3 and 4, are not measured on these rules. No person has played it yet.
 
 ## The harnesses
 

@@ -406,8 +406,7 @@ looks one turn ahead, so read these as clues to pace and to what it finds easy, 
 | Buildings raised a game: Wharf · home · prestige | 6.5 · 3.4 · 0.3 | 7.2 · 5.2 · 0.4 | 6.9 · 7.0 · 0.7 |
 | Wins by turn order, first to last, % (240 games) | 35 · 65 | 31 · 45 · 23 | 25 · 40 · 20 · 15 |
 
-No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
-measured again since the hand went away: `AUTOMA.md`.
+No game failed to finish. Home counts leave out the starting building. How strong the search tiers are: `AUTOMA.md`.
 
 **Tried on v9.5, not built.** (1) *Fewer Ships*, 6 · 9 · 12 to end the game instead of 7 · 10 · 13: 17.0, 19.2 and 18.5 rounds, a third to
 half fewer strong beers. The smallest change that shortens the game. (2) *Two of the same beer after a mark on the Ship
@@ -416,9 +415,13 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 
 **Watch at the table:**
 
-- **Does going second win?** The computer's second player wins 65% with 2 players, 45% with 3 and 40% with 4. One or two extra grain for the
-  starting player did not mend it. Leaving out the first docked Ship evened 3 players, and did nothing with 2. The cause is not known. It may be the
-  one-turn view: the first loads a berth, the second fills it. Note at the table who went first and who won.
+- **Who opens a Ship?** The first cask aboard gets nothing at once; the last takes 2★ and a cheap building. That is why going second wins between
+  Traders with 2 players, 66% of 1,000 games: the starting player opens the Ship beside Brew and the second fills it, nine games in ten. It is
+  not new. v9.3 had it at 70%, and no single newer rule changes it much. Guildmasters see it coming and share wins evenly, 9 and 11 of 20, but by
+  leaving Ships empty: their games ran 46 rounds, and in v9.3 all four reached the 60-round cap. **Tried, not built**, with 2 players: 1★ for the first cask aboard
+  and 1★ for the last, in place of 2★ for the last. Traders 46 and 54%, 19 rounds; Guildmasters 3 and 5 of 8, 24 rounds. Nothing for the last cask: even
+  wins, 21 and 29 rounds. 2 grain for the first: 39 and 62%. The first Ship beside the Cellar: Traders 52 and 48%, but Guildmasters still stalled, 48 rounds.
+- **The last seat falls behind** between Traders: 20% of wins with 3 players, 16% with 4. The 1★ and 1★ rule makes it 24% and 18%.
 - **Is the game too long now?** If it is, fewer Ships is the first thing to try.
 - **Is a turn ever half empty?** With one step to take, neither space beside you has a useful action on 9 to 14% of turns, most often a
   full port on one side and nothing to pay for on the other. The slot still pays.
