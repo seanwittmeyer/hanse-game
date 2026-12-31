@@ -130,7 +130,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (169 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (171 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -227,6 +227,11 @@ and Luthier's *Rehearsal*, where the players are told their first turns.
 **What it is.** Two houses, five turns each, on a table dealt for it. One move is open at a time, with why, what it did, and
 often the move it passed up. It stops with a Ship one cask short and the pilot one visit away, and the game goes on from
 there against a computer player or with both houses by hand. It runs on the real engine, and the battery plays its script.
+
+**Why this recipe.** *"it's unclear in the tutorial why the players take one recipe over another."* At each pick the recipes on
+offer stand side by side, with how far each can go and what it is good for to that player now. The three picks ask three
+questions: what can I pay for next turn (Duckstein), what can I spare (Gose), where do I want to end up (Zerbster). Later turns
+show each one paying off.
 
 **What it leaves out, for the length:** prestige buildings beyond a line, turning a stack, the charter, leading a line, the
 feast, and a Ship that leaves part full, which it only warns of.
@@ -350,6 +355,8 @@ measured again since the hand went away: `AUTOMA.md`.
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
 - **Does picking a recipe on a rival's turn slow the table?** Two or three players may pick from one sailing.
+- **Are the town beers different enough?** All four reach age 3, the first row of a middle town, and no further. They differ in
+  cost, in a step or two of ageing and in a small trick, so the pick is mostly about what you hold that turn.
 - **Stacks run dry** with 4 players, one or two of the four before the end. Is that a race, or a shut door?
 - **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
 - **Recipes run low.** By the last rounds most of the seven piles can be gone, and a first office pays 2 grain

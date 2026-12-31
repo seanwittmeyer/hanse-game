@@ -93,6 +93,9 @@
   #coach .cb{flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch;max-width:230px}
   #coach button{color:var(--ink)}#coach button.go{color:var(--parch)}#coach button.ghost{border-color:rgba(0,0,0,.35);font-size:.8rem;padding:4px 10px}#coach button.ghost:hover{background:rgba(0,0,0,.07)}
   .coachnote{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;margin:0 0 12px;font-size:.95rem;line-height:1.4}.coachnote .cg{display:block;margin-top:2px;color:var(--green)}.coachnote .cg b{color:var(--ink)}
+  .recpick{display:flex;gap:16px;justify-content:center}.rp{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}.rp:not(.on) .fit{opacity:.6}
+  .rt{font-size:.88rem;line-height:1.35;color:var(--ink2)}.rp.on .rt{color:var(--ink)}.rf{display:block;margin-bottom:3px;color:var(--ink)}
+  @media(max-width:600px){.recpick{flex-direction:column}.rp{flex-direction:row;align-items:flex-start;gap:12px}.rp .fit{flex:none;zoom:.62}}
   @media(max-width:860px){#coach{flex-wrap:wrap;gap:4px 10px;padding:7px 10px;min-height:0}#coach .cw{width:auto;display:flex;gap:8px;align-items:center}#coach .cw .who2{margin:0}#coach .ct{flex:1 1 100%;font-size:.88rem}#coach .cb{max-width:none;flex-direction:row;flex-wrap:wrap}}
   .panel{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:12px}
   .panel h3{margin:0 0 8px;font-variant:small-caps;color:var(--red);font-size:1.1rem;border-bottom:1px solid var(--line);padding-bottom:4px}
@@ -489,7 +492,7 @@ function bigFace(k){const [t,v,x]=k.split(':');
 //==================================================================
 // PERSISTENCE · SETUP
 //==================================================================
-const LEARN_KEY=KEY+'-learn';   // a game begun with the guide has its own place, so it never replaces one in progress
+const LEARN_KEY=KEY+'-learn2';   // a game begun with the guide has its own place, so it never replaces one in progress
 function save(){try{localStorage.setItem(S.learn?LEARN_KEY:KEY,JSON.stringify(S));}catch(e){}}
 function load(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
 function newGame(){document.getElementById('over').classList.add('hidden');openSetup();}
@@ -892,7 +895,7 @@ function renderBar(){
     case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship: click a glowing slot. <span class="note">Your next step is a slot at the Harbor.</span>';break;
     case 'good':prompt=crest('bergen')+' <b>You lead Bergen</b> — take 1 more good.';acts=b(m=>m.g==='grain',Gi(1)+' grain')+b(m=>m.g==='hops',Hi(1)+' hop');break;
     case 'recipe':prompt=LU('scroll-text')+' <b>Your first office in '+ton(t.t)+' is open</b> — take a recipe.'+(t.p!==S.turn?' <span class="note">Then '+S.players[S.turn].name+'’s turn goes on.</span>':'');
-      acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',BEERS[m.b].tk||'')).join('');break;
+      acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',BEERS[m.b].tk||'')).join('')+(guide()&&guide().why?btn('Compare the recipes','showChoice()','ghost'):'');break;
     case 'more':loadUI('<b>Mumme</b> — ');acts+=Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}
@@ -913,13 +916,24 @@ function renderBar(){
   }
   Pr.innerHTML=prompt;A.innerHTML=acts+undo;
 }
+// the guide's recipe picks: every recipe this player could take, what it can reach, and what it is good for right now
+const reachOf=(p,b)=>{const a=E.beerAge(b,BEERS[b].max),n=BEERS[b].max-E.startDie(p,b),A=MBD.AGES;
+  return (a>BEERS[b].max?'Counts as':'Grows to')+' <b>age '+a+'</b> in '+plural(n,'step')+': old enough for a '+(a>=A.far[0]?'far city':a>=A.middle[0]?'middle town':'near town');};
+function recipeChoice(el,t){const p=S.players[t.p],g=guide();
+  document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close" title="Look at the board first">×</button>'
+    +'<h2>'+p.name+': take a recipe</h2><p class="note" style="margin:0 0 12px">For a first office in '+ton(t.t)+'. '+p.name+' has '+Gi(p.grain)+' '+Hi(p.hops)+' now.</p>'
+    +'<div class="coachnote">'+learnText(g.x)+'<span class="cg">▸ '+learnText(g.go)+'</span></div><div class="recpick">'
+    +E.legal(S).map(m=>{const i=findI(x=>x.b===m.b),on=i>=0;return '<div class="rp'+(on?' on':'')+'">'+fit(HC.recipeCard(m.b),1.85,2.55,150,on?'stopgo':'',on?' onclick="play('+i+')"':'')
+      +'<div class="rt"><span class="rf">'+reachOf(p,m.b)+'</span>'+learnText(g.why[m.b]||'')+'</div></div>';}).join('')+'</div>';
+  el.classList.remove('hidden');}
 // the tiles to choose from, big, both sides (setup, and after filling a Ship)
 let choiceShut=null;
 function shutChoice(){choiceShut=JSON.stringify(task());document.getElementById('choice').classList.add('hidden');}
 function showChoice(){choiceShut=null;UI.sel={};render();}
 function renderChoice(){const el=document.getElementById('choice'),t=task();
-  if(!t||!canClick()||!(t.k==='pick'||t.k==='win')||(guide()&&!M.length)){el.classList.add('hidden');choiceShut=null;return;}
+  if(!t||!canClick()||!(t.k==='pick'||t.k==='win'||(t.k==='recipe'&&guide()&&guide().why))||(guide()&&!M.length)){el.classList.add('hidden');choiceShut=null;return;}
   if(UI.sel.t||choiceShut===JSON.stringify(t)){el.classList.add('hidden');return;}
+  if(t.k==='recipe'){recipeChoice(el,t);return;}
   const p=S.players[t.p],won=t.k==='win',side=(k,s,js,lbl)=>'<div class="side">'+fit(HC.buildingTile(k,s),2.5,1.32,250,js?'stopgo':'',js?' onclick="'+js+'"':'')+'<span class="lbl">'+lbl+'</span></div>';
   const opts=won?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip');
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close" title="Look at the board first">×</button>'

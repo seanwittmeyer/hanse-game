@@ -145,12 +145,15 @@ group('end and score');
   z.players[1].off={ribe:19};z.players[1].grain=0;t('ties go to more offices',E.ranking(z)[0].id===1);}
 
 group('the guided opening');
-{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='';
-  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);});
+{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='',offer='';const took=[];
+  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(x.m.k==='learn'){if(E.legal(s).map(m=>m.b).sort().join()!==Object.keys(x.why||{}).sort().join())offer='step '+i;took.push(BEERS[x.m.b].g+'/'+BEERS[x.m.b].h+' of '+E.top(s).p+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);}
+    if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);});
   t('every step is one legal move'+(broke&&': '+broke),!broke);
+  t('each recipe pick explains every recipe on offer'+(offer&&': '+offer),!offer&&took.length===3);
+  t('and the reasons are true: '+took.join(', '),took.join()==='1/1 of 0 1/1,2/0 of 1 3/2,0/3 of 0 3/0');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.values(n).every(v=>v<=2));t('12 Ships in all',s.deck.length+s.show.length+E.docked(s)+s.sailed===12);
-  t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='harbor'&&E.pilotNext(s,1)===1&&s.slots[1].ship.load[0].t==='danzig'&&b.cellar.some(c=>c.b==='gose')&&E.lineValue(s,'riga')===2&&a.off.rostock===1&&b.off.rostock===1&&a.off.kampen===1&&a.recipes.join()==='gruit,hopped,duckstein,broyhan'&&b.recipes.join()==='gruit,hopped,gose'&&s.row.includes('zerbster')&&E.crafts(a,'zerbster'));}
+  t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='harbor'&&E.pilotNext(s,1)===1&&s.slots[1].ship.load[0].t==='danzig'&&b.cellar.some(c=>c.b==='gose')&&E.lineValue(s,'riga')===2&&a.off.rostock===1&&b.off.rostock===1&&a.off.kampen===1&&a.recipes.join()==='gruit,hopped,duckstein,zerbster'&&b.recipes.join()==='gruit,hopped,gose'&&a.hops===2&&a.line.includes('hopyard')&&b.hops===2);}
 
 group('whole games, random moves');
 {let n=0,ended=0,inv=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
