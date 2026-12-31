@@ -18,7 +18,7 @@
 - The name *Brew*, the subtitle, and the quill logo.
 - As you load, you place an office on its side. On its side it waits for a Ship; standing, it is open. Whoever fills the Ship does all the moving.
 - A worker moves only to a space beside its own. One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
-- No ★ for the first or the last cask on a Ship. Filling one gives its building, and nothing more.
+- Bringing in a Ship gives its cargo; filling one gives 1★ and the chance to build.
 - One docked Ship a line. Owning a recipe is enough for the next step. A first player marker, the tankard.
 - The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
@@ -59,7 +59,6 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |
 | 6c | If neither face-up Ship can dock, both go under the deck and two more come out | Otherwise a quarter of Harbor visits had no face-up Ship to take |
 | 6d | The Great cellar asks for a cask aged 3, not a strong recipe | A strong recipe now takes your last home site, or a full cellar: the building would have come too late |
-| 6f | The filler keeps the Ship, for no ★, and a charter goes back uncounted. The charter tokens are gone | The Long quay asks for 3 Ships filled, and the kept Ships are what shows it. **The other way**: give the Long quay another goal, and put full Ships under the deck |
 | 6e | The Guild house at home gives 1 grain or 1 hop, no longer a recipe | A recipe every Cellar visit would have made the other two ways pointless. **The other way**: keep it as a place to buy one. It added a little with 2 players |
 | 7 | Copies of each recipe: one fewer than the players, at least 2. If a home building brings none you can take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |

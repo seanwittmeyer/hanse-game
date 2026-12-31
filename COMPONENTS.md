@@ -14,7 +14,7 @@
 | Component | Count | Size | What it prints |
 |---|---|---|---|
 | **Beer tiles** | 40 | 2.4 × 1 in | Ten beers, four each: name, step, seat for the die with its start age, the age it reaches, its trick. |
-| **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, berths, cargo, and the building icon on the last berth. Back: the line only. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
+| **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, berths, cargo, 1★. Back: the line only. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
 | **The charter** | 1 | 2.5 × 3 in | Two berths, any line, no cargo. |
 | **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, three designs a line. Wharf side: name, line, effect. Home side: name, line, effect, 1★. |
 | **Prestige buildings** | 5 | 2.5 × 1.32 in | Guildhall · Counting house · Great cellar · Overseas hall · Long quay. Goal, power, 5★. |
@@ -35,6 +35,7 @@
 | **Line tokens** | 4 | 1.14 × 0.94 in: the line's crest, 3★, and the power of leading it in icons |
 | **First player marker** | 1 | 1.47 × 1.73 in, cut to its own outline: a carved oak tankard with foam. It stays with the first player all game |
 | **Wharf tokens** | 8 | 3★, taken as you raise a building on the Wharf |
+| **Charter tokens** | 4 | 1★, for filling the charter |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
 
 ## To source

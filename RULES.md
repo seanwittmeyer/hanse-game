@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v96a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v97a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. In Hamburg, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
 
@@ -108,13 +108,13 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 1. Stand up every office of the casks aboard, and give each owner their dice back. An office on its side is always waiting for a Ship; a standing one is always open.
 2. Check who leads the line (§7).
-3. You **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No office on the line is needed. A house beer offers the face-up building. A town beer offers that one or the next in the stack; a strong beer, that one or the next two. Put the ones you looked at and left under the stack; the face-up one stays if you did not take it. If you raise nothing, nothing is kept for later.
-4. Move the Ship track on 1. Keep the Ship by your board: it scores nothing, but Long quay counts it (§6). A charter goes back beside the main board and is not counted.
+3. You keep the Ship (1★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No office on the line is needed. A house beer offers the face-up building. A town beer offers that one or the next in the stack; a strong beer, that one or the next two. Put the ones you looked at and left under the stack; the face-up one stays if you did not take it. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 1★ token instead of the Ship.
+4. Move the Ship track on 1.
 
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
 
 - Whoever moved the pilot gives each owner 2 grain a cask, and their dice and offices back. The beer is gone.
-- Nobody raises a building.
+- Nobody wins a building or the 1★.
 - If it carried any beer, move the Ship track on 1.
 - The Ship goes under the deck, a charter beside the board.
 - A Ship docked where the pilot already stands is safe until the pilot comes round again.
@@ -149,7 +149,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 | Counting house | An office on all 4 lines | 2 hops always cost you 1 grain |
 | Great cellar | A cask aged 3 or more in your cellar | Your beers start 1 older, up to their limit |
 | Overseas hall | An office in a middle town | You may skip the middle town on the way to a far city. You still need the near town |
-| Long quay | 3 Ships you filled and kept, so not the charter | Gain 3 grain each time you fill a Ship |
+| Long quay | 3 Ships filled, the charter included | Gain 3 grain each time you fill a Ship |
 
 ## 7. Leading a line
 
@@ -174,6 +174,7 @@ When the marker reaches the end of the Ship track, finish the round: play on unt
 | Each building you raised on the Wharf (token) | 3 |
 | Each basic building at home | 1 |
 | Your prestige building | 5 |
+| Each Ship you filled | 1 |
 | The Jopenbier feast | 9, 6, 4 or 2 |
 
 A tie goes to the player with more offices, then to the one with more grain and hops together. If still tied, share the win.

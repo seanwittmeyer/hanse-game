@@ -21,6 +21,7 @@ const DIALS={
   portRoom:{2:2,3:3,4:3},
   pilotSteps:{2:2,3:1,4:1},
   show:2,                    // Ships face up
+  fillPts:1,                 // points to the player who fills a Ship
   failGrain:2,               // the minor benefit: grain for each cask on a Ship that left part full
   charterBerths:2,firstShip:0,firstPilot:4,
   // --- buildings ---

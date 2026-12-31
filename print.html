@@ -221,7 +221,7 @@ const {LU,LUX,cost,ART_ON,slug,artLayer,ART_DIR,GOODS,STEP_NM,SHIP_H,buildingTil
 const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,LN,BN}=MBD;
 const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'}];
 const NP=[2,3,4];
-const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8};   // copies of each
+const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8,charterTok:4};   // copies of each
 const LEARNED=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
 const slash=o=>NP.map(n=>o[n]).join(' / ');
 
@@ -273,7 +273,7 @@ function aidFaces(){
     +'<h5>'+LU('sailboat')+'A cask’s way</h5>'
     +'<div class="dstrip">'+AID_CHIP('flask-conical','Brew','')+AID_ARR+AID_CHIP('hourglass','Age','')+AID_ARR+AID_CHIP('package-plus','Load','pick the office')+AID_ARR+AID_CHIP('sail','Sail','full')+AID_ARR+AID_CHIP('kontorhaus','Office','opens')+'</div>'
     +ln('· An office may go to a town where you have one, or the next town along')
-    +ln('· <b>Fill the last berth</b>: stand up all offices, give the dice back. You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
+    +ln('· <b>Fill the last berth</b>: stand up all offices, give the dice back. Keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
     +ln('· '+LU('waves')+' <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
     +'<h5>'+LU('hammer')+'Building</h5>'
     +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s offices +1★ each')
@@ -294,7 +294,7 @@ function aidFaces(){
     +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> ('+NP.join(' / ')+' players): finish the round')
     +ln('<b>Line value</b> = buildings of that line on the wharf')
     +ln('Office '+DIALS.officePts+'★ + line value · far city '+DIALS.farPts+'★ + twice that')
-    +ln('Line token '+DIALS.leadPts+'★ · wharf building '+DIALS.wharfPts+'★ · home '+DIALS.homePts+'★ · prestige '+DIALS.prestigePts+'★ · feast '+DIALS.feast.join(', ')+'★')
+    +ln('Line token '+DIALS.leadPts+'★ · wharf building '+DIALS.wharfPts+'★ · home '+DIALS.homePts+'★ · prestige '+DIALS.prestigePts+'★ · Ship filled '+DIALS.fillPts+'★ · feast '+DIALS.feast.join(', ')+'★')
     +ln('Tie: more offices, then more grain and hops'));
   return {front,back};
 }
@@ -347,6 +347,7 @@ function buildPages(){
     ...BN.map(b=>rep(PER.beer,()=>T('caskc','Beer tiles',bl(beerTile(b))))),
     rep(PER.wharfTok,()=>T('pd','Point tokens',rnd(ptTok('Wharf',DIALS.wharfPts),PT))),
     Object.keys(PRESTIGE).map(k=>T('bld','Prestige buildings',bl(prestigeTile(k)))),LN.map(l=>T('line','Line tokens',bl(lineToken(l)))),{w:FIRST.w+2*BLEED,h:FIRST.h+2*BLEED,ox:BLEED,oy:BLEED,path:FIRST.path,fam:'First player marker',html:firstArt(BLEED)},DIALS.feast.map(n=>T('ft','Feast tiles',rnd(feastTile(n),'#4a2c17'))),
+    rep(PER.charterTok,()=>T('pd','Point tokens',rnd(ptTok('Charter',DIALS.fillPts),PT))),
     ...GOODS.map(d=>rep(d.n,()=>T('tok','Goods tokens',rnd(tok(d),d.c))))),famPages);
   // --- PUNCHBOARD, printed on both sides ---
   const ships=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>rep(c[li],()=>ships.push(T('shipc','Ships',bl(shipTile({line:l,b,g,h})),bl(shipBack(l)))))));
@@ -384,7 +385,7 @@ function checklist(pages,famPages){
     +R('Recipes to learn',LEARNED.map(b=>BEERS[b].nm).join(' · ')+', '+PER.recipe+' of each',LEARNED.length*PER.recipe,'Recipe cards')
     +R('Player aids','Two sides: the turn, and the lines and score',P,'Player aids')+'</table>'
   +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★ and the power of leading',LN.length,'Line tokens')+R('First player marker','Cut to its own outline',1,'First player marker')
-    +R('Wharf tokens',DIALS.wharfPts+'★, taken as you raise a wharf building',PER.wharfTok,'Point tokens')
+    +R('Wharf tokens',DIALS.wharfPts+'★, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Charter tokens',DIALS.fillPts+'★, for filling the charter',PER.charterTok,'Point tokens')
     +R('Feast tiles',DIALS.feast.join(' · ')+'★',DIALS.feast.length,'Feast tiles')+'</table>'
   +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Offices, small wooden houses',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)
     +R('Worker pawns','one a player',P)+R('The pilot','one pawn',1)+R('A marker','for the Ship track',1)+'</table></div>'
@@ -459,7 +460,7 @@ function exportItems(){
   Object.keys(TILES).forEach(k=>{B('building',slug(TILES[k].nm),'wharf',2.5,1.32,buildingTile(k,'A'));B('building',slug(TILES[k].nm),'home',2.5,1.32,buildingTile(k,'B'));});
   Object.keys(PRESTIGE).forEach(k=>B('prestige',slug(PRESTIGE[k].nm),'',2.5,1.32,prestigeTile(k)));
   LN.forEach(l=>B('token','line-'+l,'',1.14,.94,lineToken(l)));DIALS.feast.forEach(n=>B('token','feast-'+n,'',.86,.86,feastTile(n)));
-  B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));
+  B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));B('token','charter','',1.1,1.1,ptTok('Charter',DIALS.fillPts));
   BN.filter(b=>BEERS[b].step!=='master').forEach(b=>B('recipe',b,'',1.85,2.55,recipeCard(b)));
   {const A=aidFaces();B('aid','card','front',3.4,7.9,A.front);B('aid','card','back',3.4,7.9,A.back);}
   return it;

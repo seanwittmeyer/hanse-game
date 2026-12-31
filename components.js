@@ -127,8 +127,8 @@ function shipTile(d){const c=lineC(d.line),cap=d.b;
   const cg=d.ch?'':'<span class="st-cost">+'+cost(d.g,d.h)+'</span>';
   let rows='<div class="st-trig"><div class="st-toprow"><span class="st-k">'+(d.line?LU('kontor-'+d.line)+' '+F.LINES[d.line].nm:LU('kontor')+' Any line')+'</span>'
       +'<span class="st-meta">'+(d.ch?'<span class="st-cost">Charter</span>':cg)+'</span></div>'
-    +'<div class="st-seat st-tseat" title="the last berth: fill it and the Ship sails at once; whoever does may raise a building"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
-      +'<span class="st-hop">+'+LU('building-2')+'</span></div></div>';
+    +'<div class="st-seat st-tseat" title="the last berth: fill it and the Ship sails at once; its owner keeps the Ship and wins a building"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
+      +'<span class="st-hop">+'+LU('building-2')+' '+F.DIALS.fillPts+'★</span></div></div>';
   for(let i=cap-1;i>=1;i--)rows+='<div class="st-berth"><div class="st-seat"><span class="st-num">'+i+'</span><span class="st-ghost">'+LU(QI)+'</span></div></div>';
   rows+='<div class="st-hold"></div>';
   return '<div class="stile" style="--c:'+c+';height:'+SHIP_H()+'in">'+artLayer(d.line&&!d.ch?LINE_LOOK[d.line].art:'ship-back.png')+'<div class="st-wash"></div>'+rows+'</div>';}
