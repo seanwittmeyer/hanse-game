@@ -265,33 +265,17 @@ mission chapel on the quay, a lantern over its door, nets and a moored skiff bes
 - If a beer's color clashes with its card tint, lean the art toward the card's color (the card's `--c`
   shows through the scrim at the edges).
 
-## Queued (2026-12-30 — the single board: the wharf and the map in one painting)
+## The one board, its panels, cards and player boards (2026-12-30)
 
-*One board: the wharf fills the left half, the trade map the right half, at true size. The layout
-guide gives every position; the painting follows it and carries no words. Names, dice, slot
-outlines, frames and the Ship track are drawn in code on top.*
+LANDED in `art/board/`, with the line crests in `art/icons/` and `art/logo.webp`. The board, the town positions, the Wharf
+and the beams are painted together: moving one of them means repainting. `geom.js` holds the measures they were painted to.
+The painting comes in two sizes, `board.webp` (5400 px wide, the app) and `board-print.webp` (8100 px, the print kit), both cut from one
+600 dpi master painted in 81 small sections; always replace the two together.
 
-**References, in this order:** 1 the layout guide (flat colours, no text) · 2 `wharf-board.png`
-(the deck and the water) · 3 `seamap.png` (the ink coast and the parchment land) ·
-4 `kontor-bergen.png` (the brush, the houses).
-
-**The prompts live in `art/tools/board.py`**, beside the code that sends them: one guide block, one
-common block, and three directions to choose between. A · Lamplit sea · B · Merchant's chart ·
-C · Painted coast. The Brass: Birmingham feel is a quality, not a copy: broad, solid routes that sit
-in the landscape, and towns with weight and light. Our c. 1350 palette and brush stay; nothing
-industrial.
-
-**The run:** `board-layers.js` draws a panel-free guide and a transparent print layer from the layout
-page; `board.py paint` makes the renders; `board.py proof` puts each one under the print, and the
-guide over it. Reject any render whose towns or routes have moved. The final painting waits until the
-designer approves the board's size and positions.
-
-## Queued (2026-12-28 — v9.0: Riga, and faces that borrow)
+## Queued (2026-12-28: Riga, and faces that borrow)
 
 Nothing here blocks play: every piece has a stand-in. Use the working templates above.
 
-- **The Riga crest** — `art/icons/kontor-riga.png`, the crest set's shield in violet `#5b3a8e`: the town gate
-  with two towers and crossed keys above it. Replaces a recoloured crest.
 - **The Riga painting** — `art/wharf-riga.png`, 1:1, the port at dusk from the Daugava: timber warehouses, a low
   brick wall, church spires. Then set `riga.art` in `components.js`. Today it shows `wharf-bruges`.
 - **Basic buildings that borrow a painting** — Tavern · Weigh house · Pilot house · Shipyard · Guild house ·

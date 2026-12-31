@@ -1,4 +1,4 @@
-# Merchant Brewer of the Hanse — Design
+# Brew, the Merchant Brewers of the Hanse — Design
 
 > The design story: **why the game is the way it is**, the **current architecture**, **the one
 > change log**, the **balance lessons**, and **the state of play with its open watches** (§10).
@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.0 “The Trading House”** — live (`play.html`, KEY `hanse-v90a`). The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.1 “One Board”** — live (`play.html`, KEY `hanse-v91a`). The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -42,8 +42,8 @@
 - **No dice-as-randomizers** — fully deterministic; the quality die is a **marker**, never
   rolled. The managed-uncertainty seat is the *steerable* variance of the face-up Ships and the
   building stacks (Orléans-lite), not randomness.
-- **No secret hands** — everything a player holds lies face up; only the order of the Ship deck and
-  the building stacks is hidden.
+- **No hands at all** — nobody holds tiles for later. What you can build lies face up on the board for
+  everyone; only the order of the Ship deck and what lies under the top of a building stack is hidden.
 - **No money** — pre-modern barter: **goods (grain `G`, hops `H`) are the only currency;**
   ★ is earned, unspendable score.
 - **The component-state constitution:** every value and state is tracked with components on
@@ -57,7 +57,7 @@
 
 c. 1350, the Hanse at its height; Hamburg was literally *"the brewhouse of the Hanse."* The
 pivotal innovation is **hopped beer**, which (unlike perishable gruit ale) survives a sea voyage
-— a preservable, shippable export. You are a **merchant brewer** (literally the title), and
+— a preservable, shippable export. You are a **merchant brewer** (literally the subtitle), and
 **brewing is the means to building a trading house**: you learn the craft, fill the Ships, and
 open offices town by town along four lines out of Hamburg — **London · Bergen · Riga ·
 Novgorod**. The deeper axis is **the common good against your own house**: the same building
@@ -71,9 +71,9 @@ The target depth and the lessons we steer by:
 
 | Comp | Its soul | What we take |
 |---|---|---|
-| **Lisboa** (Lacerda) | a relentless multi-use squeeze + system interlock | **the interlock**: a cask opens the office, a building on the Wharf makes the office score, and the Ship that carries one wins you the other |
+| **Lisboa** (Lacerda) | a relentless multi-use squeeze + system interlock | **the interlock**: a cask opens the office, a building on the Wharf makes the office score, and filling the Ship lets you raise that building at once |
 | **Great Western Trail** (Pfister) | a player-built track; tempo; win by several engines | a **shared board players build into**, cellar lines that grow with you, and winning by several engines |
-| **Orléans** (Stockhausen) | steerable variance (bag-building) | **random tiles as small incentives**: the building you win differs every game |
+| **Orléans** (Stockhausen) | steerable variance (bag-building) | **random tiles as small incentives**: what lies on top of the stacks differs every game |
 | **Agricola** (Rosenberg) | one rule → a whole decision economy; scarcity/blocking | scarce **cellar spaces, slots and berths**; the race for the last berth; prestige buildings as asymmetric powers |
 | **Wingspan** (Hargrave) | a compounding engine; a content spine; "one more turn" | a **content roster under one grammar** (basic and prestige buildings · beers) |
 | **Obsession / Viticulture / Unconscious Mind** | theme-mechanism fusion; an approachable bridge | hopped-beer-as-cargo + the **legible scoring spine** |
@@ -84,13 +84,14 @@ and **the shared Wharf as the price list** (what stands there sets what every of
 
 ---
 
-## 6. The current architecture — v9.0 “The Trading House”
+## 6. The current architecture — v9.1 “One Board”
 
 **In one breath.** Move your worker to another of four spaces, do its one action, then use one of
 its two slots. **Brew** sets a die on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2 and turns dice up. A **slot** gives a good, a building's effect, or a **load**: a
 cask goes onto a shared Ship and lays an office in a town. When the Ship is **full** it sails at
-once, every office aboard opens, and whoever filled it wins a building. That building goes on the
+once, every office aboard opens, and whoever filled it may raise a building of its line there and then,
+for grain alone. At **Build** you raise the face-up building of a line where you have an office. A building goes on the
 **Wharf**, where everyone may use it and every office on its line is worth 1★ more, or **home**,
 where it joins your cellar line. The **pilot** walks the slots and sends off Ships that are not full
 in time, and those open nothing. After a set number of Ships the game ends.
@@ -105,12 +106,18 @@ in time, and those open nothing. After a set number of Ships the game ends.
   what a town asks for. It always comes home. Six dice are a limit, never a budget.
 - **The craft** — house, town, strong, masterpiece. Your first office in a town lets you learn a
   beer, so opening offices is how you become a better brewer, and better beer is how you go further.
-- **The four lines** — near, middle, far. A second and third office in a town ask for older beer, so
-  you can go **deep, far or wide**. Leading a line pays 3★ and a power.
+- **The four lines** — near, middle, far. Each town has rows of office spaces that taper as they ask for
+  older beer: 5, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
+  you can go **deep, far or wide**, and a full row sends you up to the next. Leading a line pays 3★ and a power.
+- **Four recipes in play** — dealt from seven, any mix, so each game teaches a different craft.
 - **The Ship as a contract** — shared berths, one line, cargo for whoever brings it in. Full, it pays
   everyone aboard. Part full, it pays 2 grain a cask. This is where the players need each other.
 - **The building as a choice** — one tile, two sides. On the Wharf: 3★ now, an effect for everyone,
   line value for everyone on that line. At home: a private step in your line and 1★.
+- **The stacks** — one a line, beside its far city, top tile face up. Everyone sees what can be built, and
+  an office on the line is what lets you build it. The first building already stands in your home at setup.
+- **One board** — the Wharf on the left, the four lines on the right, 686 × 406 mm in six panels. Every
+  stack of cards or tiles that players draw from sits at a notch in its edge or beside its far city.
 - **Prestige** — a goal first, then a home site. 5★, a lasting power, and the key to a far city.
 - **The clock** — Ships that have sailed, visible on one track.
 - **The score** — read off the table: offices, what stands on the Wharf, tokens, tiles, Ships.
@@ -122,7 +129,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (135 checks, and 60 whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (168 checks, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -186,6 +193,31 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### v9.1 — One Board (2026-12-30, designer-asked — `KEY hanse-v91a`)
+
+**What was asked.** *"Let's rebuild the digital play app with all of this. Board is full width."* And:
+*"i don't like having a hand to manage. let's consider how we can build without the building sitting in
+our hand."*
+
+**The one board.** The Wharf and the trade map are one 686 × 406 mm board, painted as one coast, with
+carved beams, city panels and recipe cards in one ornate style. In the app it fills the width of the
+window, and every choice is made on it. Player boards are gabled houses in two layers, a different house for each
+of five seats. The line colours moved to sand, teal, plum and rust so that none is also a player's. The game is
+called **Brew**.
+
+**The race for offices.** Spaces taper by row (5, 3, 2 · 3, 2, 1 · 2). One office a row for each player; the
+lowest row with room is the one you fill.
+
+**Four recipes.** Four of the seven are in play; an empty pile is replaced by the next one waiting.
+
+**No hand.** The co-designer's answer, waiting for review. The stacks turn their top tile up. Build raises one from a line
+where you have an office, after turning one stack if you like. Filling a Ship raises one of its line at once, for grain
+alone. The starting building begins the game on the first home site. What this buys: the office is now the way to the
+building, as the building is the way to a better office, and there is nothing to hold, forget or hide.
+
+**Surfaces.** All of them. New: `geom.js` (the board's measures), `boards.js` (the board and the player
+boards, one drawing for the app and the kit), `art/board/`. Gone: the wharf cross and the sea chart as separate sheets.
+
 ### v9.0 — The Trading House (2026-12-28, designer-asked — `KEY hanse-v90a`)
 
 **What was asked.** *"Ok, take all of the work and discussions so far and let's build an updated
@@ -228,35 +260,42 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-28).** v9.0 is on every surface and plays from start to end with 2 to 5
+**Where the build stands (2026-12-30).** v9.1 is on every surface and plays from start to end with 2 to 5
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**First figures.** The Trader against itself, 20 games a count, two of the same beer allowed. The Trader
+**Figures.** The Trader against itself, 40 games a count, two of the same beer allowed. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
 | | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|
-| Rounds | 13.7 | 15.2 | 14.4 | 13.4 |
-| Points a player | 27 | 33 | 34 | 32 |
-| Ships full · part full, a game | 6.8 · 0.5 | 9.6 · 0.7 | 12.5 · 0.9 | 15.2 · 1.2 |
-| Offices a player | 6.3 | 6.7 | 6.7 | 6.5 |
-| Buildings a player: Wharf · home · prestige | 1.3 · 0.3 · 0.6 | 1.5 · 0.2 · 0.7 | 1.5 · 0.2 · 0.7 | 1.3 · 0.2 · 0.6 |
-| Turns at Brew · Harbor · Build · Cellar | 35 · 35 · 18 · 12% | 35 · 33 · 20 · 12% | 36 · 32 · 20 · 12% | 37 · 33 · 19 · 10% |
+| Rounds | 14.3 | 14.8 | 13.8 | 12.9 |
+| Points a player | 34 | 39 | 36 | 35 |
+| Ships full · part full, a game | 6.6 · 0.5 | 9.4 · 0.9 | 12.4 · 1.0 | 15.0 · 1.5 |
+| Offices a player | 6.1 | 6.5 | 6.4 | 6.2 |
+| Buildings raised a player: Wharf · home · prestige | 2.3 · 0.9 · 0.4 | 2.3 · 0.9 · 0.5 | 1.8 · 0.8 · 0.5 | 1.6 · 0.8 · 0.4 |
+| Line stacks that run out, of 4 | 0.3 | 1.1 | 1.7 | 1.8 |
+| Stacks turned a game | 3.0 | 4.2 | 5.0 | 5.5 |
+| Wins of the first seat | 35% | 38% | 23% | 18% |
 
-No game failed to finish. How strong the search tiers are: `AUTOMA.md`.
+No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
+measured again since the hand went away: `AUTOMA.md`.
 
 **Watch at the table:**
 
-- **Far cities stay shut.** Three opened in 280 seats, all with 3 players. The prestige key may ask too much for the length of
-  the game, or the players may only be too short-sighted to try. This is the first thing to look for.
-- **Home loses to the Wharf.** 3★ now against 1★ and a step in the line. If nobody builds at home, the
-  cellar line never becomes an engine and the Cellar is only Age 2.
-- **The Cellar is the quiet space**, at 10 to 12% of turns. That was asked for; check that it isn't dull.
+- **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
+  automatic, the choice may be too cheap.
+- **Stacks run dry** with 4 and 5 players, one or two of the four before the end. Is that a race, or a shut door?
+- **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
+- **Recipes run low.** By the last rounds most of the seven piles can be gone, and a first office pays 2 grain
+  instead. Check whether that feels like a race or a letdown.
+- **Far cities stay shut.** About one office in a hundred seats. The prestige key may ask too much for the length of
+  the game, or the players may only be too short-sighted to try.
+- **The rows seldom bite** with 2 players. Do they with 4 and 5?
+- **The Cellar is the quiet space**, at 15 to 17% of turns. That was asked for; check that it isn't dull.
 - **Young beer clogs a cellar.** Gruit and Hopped stop opening offices once the near towns are past their
-  first and second. Three of them leave only filling berths, or a Tavern.
-- **Cheap beer does the work.** Gruit, Duckstein, Gose and Broyhan are nearly all the brewing. Strong beer
-  is rare, and no feast was held.
+  first and second rows. Three of them leave only filling berths, or a Tavern.
+- **Strong beer is rare**, and no feast was held.
 - **With 2 players** some Ships wait for one rival who has no reason to come.
 - **Guesses:** every beer, building and power is a first design.
 

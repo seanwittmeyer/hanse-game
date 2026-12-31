@@ -63,6 +63,7 @@ Read the canon in full at the top of every session, in this order:
 | `rules-data.js` · `engine.js` | the rules as data and as code; every page, the AI and the tests read them |
 | `play.html` | the **mirror** — the playable game; its `KEY` marks the live version |
 | `components.js` | the shared card faces, edited here and never per page |
+| `boards.js` · `geom.js` | the main board and the player boards, drawn once for the app and the kit · their measures |
 
 On demand: `plan/V9-DECISIONS.md` (the decisions waiting for the designer's review),
 `rulebook.html` and `print.html` before landing any ruling (every rules change touches them;
@@ -81,11 +82,11 @@ every surface, never just one side.
 3. **Build the touch list before editing.** Grep for the old value, term and icon across the
    repo; list every doc, page, board, card face, aid line and engine/AI site that states the
    fact. A number changes in `rules-data.js`, and the pages follow; the doc tables, the
-   rulebook and the battery restate it, so it is still a multi-file edit. A card face edits in `components.js` only.
+   rulebook and the battery restate it, so it is still a multi-file edit. A card face edits in `components.js` only, a board in `boards.js` only.
 4. **Land the whole set in one pass** — the docs, the data and the engine, then the pages.
 5. **Gates:** `node playtests/verify.js` always; `node playtests/match.js 5 trader,trader,trader` if
    the engine changed (every game finishes is the bar); `node playtests/render-check.js` if a page or
-   `components.js` changed; bump the save `KEY` on any rules change, never on
+   `components.js` or `boards.js` changed; bump the save `KEY` on any rules change, never on
    doc-only work.
 6. **Publish to `main` the same turn** (§6).
 
@@ -115,7 +116,8 @@ weight; the common good against your own house) · **components** (counts, faces
 - The pages: `index.html` (landing) · `rulebook.html` (the printed rulebook, a player-facing
   snapshot of `RULES.md`, no version tags) · `print.html` (the print-and-play kit) ·
   `play.html` (the table: setup, render, input, log, Send to Studio; the rules are `engine.js`'s) ·
-  `components.js` (card data + face generators + card CSS) · `nav.js` (one nav roster).
+  `components.js` (card data + face generators + card CSS) · `boards.js` (the board, the player boards, the feast tiles) ·
+  `geom.js` (every position on the board; the painting in `art/board/` was made to it, so moving a town means repainting) · `nav.js` (one nav roster).
 - `art/PROMPTS.md` is the art repository (prompts, briefs, the queue); `art/ICONS.md` the
   accounting of the icon files the pages can use.
 - `AUTOMA.md` — the AI tiers and the harnesses, current state only. `README.md` orients.
@@ -141,16 +143,17 @@ and no rulings.** A comment says what the code does; the story is `DESIGN.md`'s 
 
 ## 7 · What the game is
 
-*Merchant Brewer of the Hanse* (*Merchant Brewer* for short) — a 2–5 player medieval-Hanseatic brewing euro, c. 1350, Hamburg;
+*Brew*, subtitle *The Merchant Brewers of the Hanse* — a 2–5 player medieval-Hanseatic brewing euro, c. 1350, Hamburg;
 medium weight, for players who like Lacerda and want it faster and lighter; print-and-play. You are a
 merchant brewer, and **beer is the means to building a trading house**. At **the Wharf** you move to one of
 four spaces (Brew · Harbor · Build · Cellar), do its action, then use one of its two slots. A cask is a die
 that ages; loaded onto a shared Ship it lays an **office** in a town on one of four lines. **Only a full
-Ship opens its offices**, and whoever fills it wins a building: on the Wharf it serves everyone and lifts
+Ship opens its offices**, and whoever fills it may raise one of its line at once, for grain alone. At Build you raise the face-up building
+of a line where you have an office; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
 its line's value, at home it joins your cellar line. The rules: `RULES.md`. The shape and the state of
 play: `DESIGN.md` §6 and §10.
 
-Canonical terms: *the Wharf* = the whole core area · *spaces* = the four action spaces · *slots* = the
+Canonical terms: *the board* = the one board, the Wharf on its left and the trade map on its right · *the Wharf* = the whole core area · *spaces* = the four action spaces · *slots* = the
 eight places around them · *lines*, *towns*, *far cities*, *offices* · *the cellar line*.
 
 ## 8 · Testing the engine

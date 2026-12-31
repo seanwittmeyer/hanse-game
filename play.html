@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="art/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Merchant Brewer of the Hanse — Play (hot-seat) · v8.2 “The Simple Core”</title>
+<title>Brew, the Merchant Brewers of the Hanse · Play</title>
 <style>
   :root{
     --parch:#f3e9d2; --parch2:#e9dcc0; --ink:#2b2018; --ink2:#5b4a37;
@@ -55,394 +55,58 @@
   button.primary{background:var(--gold);font-weight:bold}
   button.go{background:var(--green);color:var(--parch)}
   button.go:hover{background:#5d8549}
+  button.go .i-grain,button.primary .i-grain{color:#ffe08a!important}button.go .i-hops,button.primary .i-hops{color:#d3f0b4!important}
   button.ghost{background:transparent;color:var(--parch);border-color:rgba(255,255,255,.4)}
   button.ghost:hover{background:rgba(255,255,255,.15)}
   button:disabled{opacity:.4;cursor:not-allowed}
-  /* LAYOUT */
-  main{margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
-  main>.maincol{min-width:0}
-  @media(max-width:1100px){main{grid-template-columns:1fr}}
-  @media(max-width:760px){
-    main{padding:8px;gap:10px}
-    .panel{padding:9px 8px;border-radius:8px}
-    .panel h3{font-size:1rem}
-    #bar{padding:5px 8px}
-    #bar .who{max-width:38vw;font-size:1.02rem}
-    #bar .acts{gap:5px}
-    #bar .acts button{padding:7px 9px;font-size:.84rem}
-    .shop{max-height:none}
-  }
-  /* wide monitors: the sidebar splits in two — the supply (Market) beside the wharf at full height, the rest outboard; the extra column comes out of the main column's flex width */
-  @media(min-width:1600px){
-    main{grid-template-columns:minmax(0,1fr) auto}
-    .sidewrap{display:grid;grid-template-columns:330px 330px;gap:16px;align-items:start}
-    .sidewrap .shop{max-height:none}
-  }
-  .panel{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
+  /* THE TABLE — the one board fills the window; ships, prestige buildings and recipes hang in its notches */
+  #felt{background:#b5a482;overflow-x:auto;overflow-y:hidden}
+  #stage{position:relative;overflow:hidden;margin:0 auto}
+  #stage>.mbstage,.fit>*{transform-origin:0 0;transform:scale(var(--k));position:absolute;left:0;top:0}
+  .fit{position:relative;overflow:visible}
+  .fit>*{max-width:none}
+  main{padding:0}
+  /* THE HOUSES — your player board large, the others beside it */
+  #houses{background:#b5a482;border-top:1px solid #9b8a66;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px 26px;padding:10px 26px 22px;align-items:start}
+  #houses>div{min-width:0}
+  #rivals{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 20px}#rivals.two{grid-template-columns:repeat(2,minmax(0,1fr))}#rivals>div{min-width:0}
+  .cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-variant:small-caps;font-weight:bold;font-size:1.05rem;line-height:1.3}
+  .cap .who2{color:#fff;border-radius:6px;padding:1px 10px;white-space:nowrap}.cap .chip{font-variant:normal;font-size:.84rem;margin:0}.cap .chip img.ai{width:1.25em;height:1.25em}
+  #rivals .cap{font-size:.88rem;cursor:pointer;gap:5px}#rivals .cap .chip{font-size:.74rem;padding:0 6px}#rivals .fit{cursor:pointer}
+  #mine .cap{font-size:1.2rem}
+  /* UNDER THE TABLE — the log and the settings */
+  #under{margin-top:18px;display:grid;gap:12px}
+  @media(max-width:860px){#houses{grid-template-columns:1fr;padding:10px 12px 18px}#bar{padding:5px 8px}#bar .who{max-width:38vw;font-size:1.02rem}#bar .acts{gap:5px}#bar .acts button{padding:7px 9px;font-size:.84rem}#bar .logo{display:none}#barres .chip{margin-right:1px;padding:1px 5px;font-size:.78rem}}
+  #bar .logo{height:34px;width:auto;flex:none;margin-right:2px}
+  #bar .acts{min-height:35px}
+  /* a wide window: the prompt and its choices share one row, so the board keeps the height */
+  @media(min-width:861px){#bar{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px;row-gap:5px}#bar .top{flex:1 1 100%}#bar .row2{flex:0 1 auto;margin:0}#bar .prompt{flex:0 1 auto}#bar .acts{margin:0;flex:1 1 420px}}
+  .panel{background:var(--parch2);border:1px solid var(--line);border-radius:10px;padding:12px}
   .panel h3{margin:0 0 8px;font-variant:small-caps;color:var(--red);font-size:1.1rem;border-bottom:1px solid var(--line);padding-bottom:4px}
   .copybtn{float:right;font-family:inherit;font-variant:normal;font-size:.66rem;cursor:pointer;background:var(--ink);color:var(--parch);border:none;border-radius:5px;padding:2px 8px;letter-spacing:.3px}
   .copybtn:hover{background:var(--red2)}
-  /* GRID */
-  .agwrap{container-type:inline-size;display:flex;justify-content:center;padding:12px 8px;position:relative}   /* the board sizes from ITS COLUMN (cq units), never the viewport — no bleed under the sidebar */
-  #boardcut{position:absolute;left:0;top:0;pointer-events:none;z-index:0}
-  .ag{position:relative;z-index:1}   /* the protrusion room scales WITH the board — the whole envelope always fits, down to a phone */
-  .ag{display:grid;margin:0 auto;   /* NO fixed aspect — the top/bottom rows size to their content and the board's height breathes */
-    --gap:clamp(10px,1.5vw,16px);gap:var(--gap);
-    --cw:calc((min(96cqw,1100px) - 3*var(--gap))/5.6);
-    grid-template-columns:calc(1.8*var(--cw)) var(--cw) var(--cw) calc(1.8*var(--cw));
-    grid-template-rows:auto var(--cw) var(--cw) auto}
-  /* phone: the board renders at 2× the fitted size (192cqw = twice the container; capped so the whole
-     board HEIGHT still fits one screen — the wharf never scrolls vertically, only pans left/right;
-     boardCross centers the first view on the stations). This override must sit AFTER the base .ag
-     rule — same specificity, source order decides. */
-  @media(max-width:760px){.agwrap{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;-webkit-overflow-scrolling:touch}
-    .ag{--cw:calc((min(192cqw,700px) - 3*var(--gap))/5.6)}}   /* the board stays BIG on a phone and scrolls sideways — legibility over fit */
-  /* explicit square rows make every cell a guaranteed square from the GRID — not from each
-     item's own aspect-ratio under size-containment (which mobile Safari collapses). */
-  .cell,.slot{min-width:0;min-height:0}
-  /* stations are containers; their content sits in an absolute full-bleed .stn layer (like a slot's .ptile),
-     so it scales in cqmin and never collapses under size containment */
-  .cell{border-radius:12px;color:var(--parch);position:relative;box-shadow:0 3px 9px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.14);overflow:hidden;container-type:size}
-  .cell .scn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-  .cell .scngrad{position:absolute;inset:0;z-index:0;background:linear-gradient(to bottom,rgba(18,14,10,.72),rgba(18,14,10,.3) 34%,rgba(18,14,10,0) 55%,rgba(18,14,10,0) 68%,rgba(18,14,10,.62) 100%)}   /* top scrim for the action icon + a foot scrim for the title */
-  .cell .stn{color:#f4ead0;text-shadow:0 1px 3px rgba(0,0,0,.8)}
-  .cell .stn{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:7cqmin}
-  /* the station face — the P/A pair at the TOP-LEFT (PRIMARY big, ALTERNATE beside it
-     smaller — both fire on a visit), the name plain at the BOTTOM-LEFT */
-  .cell .pa{position:absolute;top:5cqmin;left:5cqmin;z-index:4;display:flex;align-items:center;gap:3cqmin}
-  .cell .pic,.cell .aic,.cell .tic{display:inline-flex}
-  .cell .tic{align-items:center;gap:.4cqmin;font-size:3cqmin;font-weight:900;color:#fff;background:rgba(20,14,8,.58);border-radius:2cqmin;padding:.6cqmin 1.4cqmin;text-shadow:0 1px 2px rgba(0,0,0,.7)}
-  .cell .tic img.ai{width:5cqmin!important;height:5cqmin!important}
-  .cell .pic .ic,.cell .pic svg,.cell .pic img.ai{width:38cqmin;height:38cqmin;stroke-width:1.6;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}
-  .cell .aic .ic,.cell .aic svg,.cell .aic img.ai{width:26cqmin;height:26cqmin;stroke-width:1.8;opacity:.95;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-  .cell .nm{position:absolute;left:6cqmin;bottom:5cqmin;z-index:3;font-variant:small-caps;font-weight:bold;font-size:12cqmin;line-height:1;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.85)}
-  /* loop colours: A Market=gold · B Brewhouse=red · C Harbor=sea · D Cellar=green */
-  .cell.A{background:linear-gradient(155deg,#cda522,#9c7414);color:#2b2018}
-  .cell.B{background:linear-gradient(155deg,#9c3b2e,#7c2128)}
-  .cell.C{background:linear-gradient(155deg,#3d6b7e,#244554)}
-  .cell.D{background:linear-gradient(155deg,#5a7e46,#34492a)}
-  .cell .wk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:2cqmin;flex-wrap:wrap;justify-content:center;align-items:center;max-width:58%;z-index:3}   /* the workers stand at the tile's centre */
   .pawn{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .cell .wk .pawn{width:13cqmin;height:13cqmin;border-width:1.5cqmin}
-  .cell.legal{cursor:pointer;outline:3px solid var(--gold2);outline-offset:2px;animation:pulse 1s infinite}
+  /* what you may click glows */
+  .stopgo{cursor:pointer;outline:3px solid #ffd23f;outline-offset:2px;animation:pulse 1s infinite}
+  .mbstage .stopgo{outline:.085in solid #ffd23f;outline-offset:.02in;box-shadow:0 0 .3in .1in #ffe27a}
+  .pb4 .stopgo{outline:.055in solid #ffd23f;outline-offset:.01in;box-shadow:0 0 .18in .04in #ffe27a}
+  .mbstage .pl.stopgo{border-radius:50%}
+  .pb4 .hot.stopgo{background:#ffe27a30}
   @keyframes pulse{50%{outline-color:#fff}}
   @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.stopgo{animation:none}}
   .ai-spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
-  .slot{background:transparent;border:none;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.55rem;text-align:center;color:var(--ink2);padding:2px;overflow:hidden}
-  /* the EMPTY seat outline hugs the inner edge and matches a FILLED chain's depth (building band + a hulk) */
-  .slot:not(.pfilled)::before{content:'';position:absolute;border:1.5px dashed rgba(255,255,255,.8);border-radius:9px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-  .slot.tk-up:not(.pfilled)::before{left:0;right:0;bottom:0;height:97%}
-  .slot.tk-down:not(.pfilled)::before{left:0;right:0;top:0;height:97%}
-  .slot.tk-left:not(.pfilled)::before{top:0;bottom:0;right:0;width:97%}
-  .slot.tk-right:not(.pfilled)::before{top:0;bottom:0;left:0;width:97%}
-  /* VERTICAL slots (top/bottom rows): flex stacks sized by their tiles — empty rows collapse */
-  .slot.vslot{container-type:normal;display:flex;flex-direction:column;align-items:stretch;height:auto;gap:5px}
-  .slot.tk-up.vslot{align-self:end}.slot.tk-down.vslot{align-self:start}
-  .slot.vslot .bhalf,.slot.vslot .ohalf{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:100%;height:auto}
-  .slot.vslot .bhalf{aspect-ratio:2.5/1.44}
-  .slot.vslot .bhalf:has(.halfemp){aspect-ratio:2.5/0.42}
-  .slot.vslot .bhalf:has(.halfemp) .ic,.slot.vslot .bhalf:has(.halfemp) svg{width:16px;height:16px}
-  .slot.vslot:not(.pfilled){aspect-ratio:2.5/1.1}
-  .slot.vslot:not(.pfilled)::before{top:0;bottom:0;left:0;right:0;width:auto;height:auto}
-  .slot.vslot .semp{top:0;bottom:0;left:0;right:0;width:auto;height:auto}
-
-  .slot.vslot .halfemp .ic,.slot.vslot .halfemp svg{width:24px;height:24px}
-  .slot.vslot .pqboost{top:4px;left:4px;gap:2px;font-size:13px;border-radius:5px;padding:1px 5px}
-  .slot .ic,.slot svg{width:1.5em;height:1.5em}
-  .slot.filled{border-style:solid;border-width:3px;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.32);padding:3px}
-  .slot .tface{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;text-align:center;line-height:1.05}
-  .slot .tface .bigic .ic,.slot .tface .bigic svg{width:clamp(1.4em,5.5vw,2em);height:clamp(1.4em,5.5vw,2em);stroke-width:1.8}
-  .slot .tnm{font-size:.6rem;font-weight:bold;font-variant:small-caps;white-space:nowrap;letter-spacing:.3px}
-  .slot .tinfo{font-size:.52rem;opacity:.92;display:inline-flex;align-items:center;gap:1px;flex-wrap:wrap;justify-content:center;max-width:100%}
-  .slot .tinfo .ic,.slot .tinfo svg{width:.95em;height:.95em}
-  .slot .tpips{display:flex;gap:1.5px;margin:1px 0}
-  .slot .tpip{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.32)}
-  .slot .tpip.on{background:#fff;box-shadow:0 0 2px rgba(0,0,0,.4)}
-  .slot.place{cursor:pointer;outline:3px solid var(--gold2);outline-offset:2px;animation:pulse 1s infinite;color:var(--gold);border-color:var(--gold)}
-  /* BOARD CONTROL — clickable affordances mirror the toolbar */
-  .stopgo{cursor:pointer;outline:3px solid var(--gold2);outline-offset:2px;animation:pulse 1s infinite}
-  .lanego{cursor:pointer;outline:3px dashed rgba(184,134,11,.75);outline-offset:2px}
-  .dgo{display:inline-flex;border-radius:4px}
-  .flippable{cursor:pointer}
-  .pbsp-card.stopgo{outline-offset:1px}
-  .lanego:hover{outline-style:solid;outline-color:var(--gold2)}
-  .floor.lanego{outline-offset:0}
-  #shoppop{position:fixed;z-index:70;width:380px;background:var(--parch);border:2px solid var(--gold);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.45);padding:12px}
-  #shoppop .popbox{position:relative;height:280px}
-  #shoppop .poptxt{font-size:.85rem;color:var(--ink2);margin-top:10px;line-height:1.4}
-  .slot{position:relative;container-type:size}
-  .slot.pfilled{border:none;padding:0;background:transparent;overflow:visible}
-  /* a BUILDING is the slot's FULL tile (the keystone's authored layer); the occupant is a token on it */
-  .slot.hasbldg{border-style:solid;border-width:3px;padding:0;background:var(--parch);box-shadow:0 2px 6px rgba(0,0,0,.28)}
-  .slot .bface{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    width:100%;height:100%;box-sizing:border-box;padding:2px;border:2px solid;border-radius:7px;
-    background:linear-gradient(158deg,#f4ead0,#e6d3a6);color:var(--ink)}
-  .slot .bface.occupied{justify-content:flex-start;padding-top:3px;padding-bottom:16px}
-  .slot .bface .bbig .ic,.slot .bface .bbig svg{width:clamp(1.3em,5vw,1.9em);height:clamp(1.3em,5vw,1.9em);stroke-width:1.7;color:var(--ink)}
-  .slot .bnm{font-size:.55rem;font-weight:bold;font-variant:small-caps;line-height:1.02;letter-spacing:.2px;color:var(--ink)}
-  .slot .btag{font-size:.46rem;font-weight:bold;letter-spacing:.6px;text-transform:capitalize;padding:0 4px;border-radius:7px;margin-top:1px}
-  .slot .btag.value{background:#2e7bab;color:#fff}
-  .slot .btag.transform{background:#2f5d50;color:#fff}
-  .slot .bowner{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.35);box-shadow:0 0 0 1px rgba(255,255,255,.6)}
-  .slot .occ{position:absolute;left:3px;right:3px;bottom:3px;z-index:2;display:flex;align-items:center;justify-content:center;gap:2px;
-    font-size:.5rem;font-weight:bold;font-variant:small-caps;color:#fff;padding:1px 3px;border-radius:6px;
-    background:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;max-width:calc(100% - 6px)}
-  .slot .occ .ic,.slot .occ svg{width:.92em;height:.92em}
-  .slot .occ.ship{background:var(--sea2)}
-  .slot .btgt{position:absolute;top:2px;left:2px;z-index:2;display:flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:4px;background:rgba(0,0,0,.16)}
-  .slot .btgt .ic,.slot .btgt svg{width:9px;height:9px;color:var(--ink)}
-  .slot .btgt.value{background:rgba(138,60,18,.9)}
-  .slot .btgt.transform{background:rgba(47,93,80,.9)}
-  .slot .btgt.value .ic,.slot .btgt.value svg,.slot .btgt.transform .ic,.slot .btgt.transform svg{color:#fff}
-  /* the Buildings-on-the-Wharf reference panel (always visible; mobile-friendly) */
-  #bldgref .bref{padding:5px 7px;border:1px solid var(--line);border-radius:7px;margin-bottom:5px;background:var(--parch)}
-  #bldgref .brh{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.82rem;line-height:1.3}
-  #bldgref .brh .ic,#bldgref .brh svg{width:1em;height:1em}
-  #bldgref .brdot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.3);display:inline-block}
-  #bldgref .brtag{font-size:.58rem;font-weight:bold;text-transform:capitalize;letter-spacing:.4px;padding:0 5px;border-radius:7px;color:#fff}
-  #bldgref .brtag.value,#bldgref .brtag.transform{background:#3f5c30}   /* Buildings = green */
-  #bldgref .brtgt{font-size:.66rem;opacity:.82;display:inline-flex;align-items:center;gap:2px}
-  #bldgref .brtgt .ic,#bldgref .brtgt svg{width:.85em;height:.85em}
-  #bldgref .bref.disp{background:transparent;border-style:dashed}
-  .s1{grid-area:1/2}.s2{grid-area:1/3}.cA{grid-area:2/2}.cB{grid-area:2/3}
-  .s8{grid-area:2/1}.s3{grid-area:2/4}.s7{grid-area:3/1}.s4{grid-area:3/4}
-  .cC{grid-area:3/2}.cD{grid-area:3/3}.s6{grid-area:4/2}.s5{grid-area:4/3}
-  /* ===== the REAL kit tiles, rendered in the slots (scaled to the slot via cq units) ===== */
-  .semp{position:absolute;inset:0;opacity:.85;color:#f4ead0;text-shadow:0 1px 2px rgba(0,0,0,.5);font-variant:small-caps;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-  .slot.tk-up .semp{top:auto;bottom:0;height:97%}
-  .slot.tk-down .semp{bottom:auto;top:0;height:97%}
-  .slot.tk-left .semp{left:auto;right:0;width:97%}
-  .slot.tk-right .semp{right:auto;left:0;width:97%}
-  .semp .sid{font-size:1.05rem}
-  .semp .sdep{opacity:.8}
-  .semp .sdep .ic,.semp .sdep svg{width:22px;height:22px}
-  /* ===== the slots seat the PRINT KIT'S CARDS (components.js) — fitCards() scales inches → the box.
-     Composition mirrors the table: building (owner ring) holds the slot · ship beside · casks tucked under. ===== */
-  .pfit{position:absolute;inset:0;overflow:visible}   /* an invisible fitting box — the TILE carries its own edge */
-  /* hover a sideways tile 1s -> it swings upright to read (sticky: once one tile has swung,
-     neighbours swing INSTANTLY; a beat away from all tiles re-arms the delay) */
-  .rw>div{transition:transform .3s ease 0s}
-  .pfit.rot-now .rw>div{transform:none!important}
-  .bhalf .pfit.rot-now,.ohalf .pfit.rot-now{z-index:90}
-  .slot .ctile,.slot .btile,.slot .stile,.mtile .ctile,.mtile .btile,.mtile .stile{box-shadow:0 2px 6px rgba(0,0,0,.35)}   /* the tiles carry their own printed .09in radius */
-  .pfit .pfin{position:absolute;top:50%;left:50%;transform-origin:center;transform:translate(-50%,-50%) scale(.5)}
-  .pring{position:absolute;inset:0;border-radius:10px;background:var(--oc,#8a8577);box-shadow:0 2px 6px rgba(0,0,0,.3)}
-  .pring .pfit{inset:8%;border-radius:4px;box-shadow:none}
-  .phouse{position:absolute;right:.08in;top:.08in;z-index:3}
-  .phouse svg,.phouse .ic{width:.26in;height:.26in;fill:var(--pc);stroke:#fff;stroke-width:1.7;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
-  .pqboost{position:absolute;top:4cqmin;left:4cqmin;z-index:4;display:inline-flex;align-items:center;gap:1cqmin;font-weight:900;font-size:12cqmin;color:#fff;background:rgba(20,14,8,.72);border-radius:3cqmin;padding:1cqmin 3cqmin}
-  .pqboost .ic,.pqboost svg{width:10cqmin;height:10cqmin}
-  .pcomm2{position:absolute;top:3cqmin;right:3cqmin;z-index:4;font-weight:bold;font-size:9cqmin;display:inline-flex;align-items:center;gap:1cqmin;background:rgba(244,234,208,.94);color:#2b2018;border:1px solid rgba(0,0,0,.25);border-radius:3cqmin;padding:1cqmin 2.5cqmin}
-  .pcomm2 .ic,.pcomm2 svg{width:10cqmin;height:10cqmin}
-
-  /* the OWNERSHIP (presence) disc rides the tucked cask's visible edge */
-
-  .slot .bhalf,.slot .ohalf{position:absolute}
-  /* the building band shrinks (2\u00d71.32 tiles); the occupant zone takes the rest */
-  .tk-left .bhalf{right:0;top:0;bottom:0;width:30%}   .tk-left .ohalf{left:0;top:0;bottom:0;width:70%}   .tk-left .ohalf.full{width:100%}
-  .tk-right .bhalf{left:0;top:0;bottom:0;width:30%}   .tk-right .ohalf{right:0;top:0;bottom:0;width:70%}   .tk-right .ohalf.full{width:100%}
-  .tk-up .bhalf{bottom:0;left:0;right:0;height:30%}   .tk-up .ohalf{top:0;left:0;right:0;height:70%}   .tk-up .ohalf.full{height:100%}
-  .tk-down .bhalf{top:0;left:0;right:0;height:30%}    .tk-down .ohalf{bottom:0;left:0;right:0;height:70%}   .tk-down .ohalf.full{height:100%}
-  .slot .ohalf{overflow:visible}
-  .halfemp{position:absolute;inset:6%;border:1px dashed rgba(255,255,255,.7);color:#f4ead0;border-radius:8px;display:flex;align-items:center;justify-content:center;opacity:.45}
-  .halfemp .ic,.halfemp svg{width:20cqmin;height:20cqmin}
-  .bhalf .pfit,.bhalf .pring{z-index:8}   /* the building owns its half */
-  .ohalf .pfit{z-index:8}                 /* the Ship/cask paints ABOVE its tucked cargo */
-  
-  .slot .die.dcask,.mtile .die.dcask{position:absolute;bottom:4.5cqmin;right:5.5cqmin;width:15cqmin;height:15cqmin;z-index:5}
-  .seatdie .die{width:.44in;height:.44in;gap:.02in;padding:.03in;border-radius:.08in;border-width:.07in}
-  .bmdie{position:absolute;right:.07in;bottom:.07in;z-index:3;display:flex}   /* bottom-RIGHT — clear of the action line's icon at bottom-left */
-  .bmk .bt-foot{padding-right:.5in}   /* reserve the die's corner so the action text never hides under it */
-  .bmdie .die{width:.4in;height:.4in;gap:.02in;padding:.03in;border-radius:.07in;border-width:.06in}   /* the owner's colour IS the ring — read it across the table */   /* the tally die on the tile's printed seat (scales with the tile) */
-  .slot.pfilled{overflow:visible;z-index:2}   /* protruding tucks/ships paint OVER neighbouring cells */
-  .sea-leg .segtile{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;
-    background:rgba(243,233,210,.14);border:1px solid rgba(243,233,210,.28);border-radius:9px;padding:1px 6px;white-space:nowrap}
-  .sea-leg .segtile svg,.sea-leg .segtile .ic{width:11px;height:11px}
-  /* the contracts above the player board */
-  .ctr{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0}
-  .ctr .cc{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;
-    background:rgba(90,60,30,.12);border:1px solid rgba(90,60,30,.3)}
-  .ctr .cc.done{opacity:.45;text-decoration:line-through}
-  .ctr .cc svg,.ctr .cc .ic{width:12px;height:12px}
-  /* ===== the QUALITY DIE — a cask's, a post's, a building's face ===== */
-  .die{display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1cqmin;position:relative;
-    background:#f4ead0;border:3px solid #8a6a2a;border-radius:3cqmin;padding:2cqmin;box-shadow:0 1px 2px rgba(0,0,0,.45);box-sizing:border-box}
-  .die .pip{display:flex;align-items:center;justify-content:center}
-  .die .pip.on::after{content:"";width:66%;height:66%;border-radius:50%;background:#2a1d08}
-  .die.pdie{border-color:rgba(0,0,0,.4)}   /* the PLAYER'S die — solid colour body, white pips (matches the physical component) */
-  .die.pdie .pip.on::after{background:#fff;box-shadow:0 0 1px rgba(0,0,0,.5)}
-  /* ===== tiles shown in the Market & the brew-pile display (a sized container = the cq context) ===== */
-  .mtile{position:relative;width:90px;height:90px;flex:0 0 auto;container-type:size}
-  /* display boxes take the REFIT tiles' own aspects (no letterboxing) */
-  .mtile:has(.ctile){height:36px}
-  .mtile:has(.btile){height:48px}
-  .mtile:has(.stile){height:110px}
-  .shopgrid .mtile:has(.ctile){height:auto;aspect-ratio:2.4/1}
-  .shopgrid .mtile:has(.btile){height:auto;aspect-ratio:2.5/1.32}
-  .shopgrid .mtile:has(.stile){height:auto;aspect-ratio:2.5/3.6}
-  .mtile.sm{width:78px;height:78px}
-  .shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0}   /* 2/row = big, legible tiles; .wide (the header toggle) = 4/row compact */
-  .shopgrid.wide{grid-template-columns:repeat(4,1fr)}
-  .shopgrid.estgrid.wide{grid-template-columns:1fr}   /* the establishment toggle goes LARGER, not compact */
-  .shophead{display:flex;align-items:center;gap:6px}
-  .gridtoggle{margin-left:auto;flex:none;font-size:.72rem;line-height:1;padding:2px 8px;background:var(--parch);border:1px solid var(--line);border-radius:5px}
-  .shopgrid .mtile{width:100%;height:auto;aspect-ratio:1}
-  .shopcell{display:flex;flex-direction:column;align-items:stretch;gap:3px}
-  .shopcell button{font-size:.72rem;padding:2px 5px}
-  .shopcell .note{text-align:center}
-  .pilerow{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
-  .ppile{justify-content:flex-end;background:var(--tc,#777)}
-  .ppbeers{font-size:7cqmin;font-weight:normal;font-variant:small-caps;opacity:.95;line-height:1.05;white-space:normal}
-  /* ===== THE PLAYER BOARD, LITERAL — the print component (9.7×3.85in) rendered live,
-     card splays beside it as on the table: collected LEFT · completed RIGHT (bottom bars only). */
-  .pbscene{display:grid;grid-template-columns:minmax(92px,12.5%) minmax(0,1fr) minmax(92px,12.5%);gap:8px;align-items:start}
-  @media(max-width:760px){.pbscene{grid-template-columns:1fr 1fr}.pbmid{grid-column:1/-1;order:-1}}
-  .pbmid{position:relative;width:100%;aspect-ratio:9.7/3.85;container-type:size}
-  .pbmid .pbrd{box-shadow:0 2px 8px rgba(0,0,0,.22)}
-  .pbrd-piece{position:absolute;inset:.015in;z-index:1}
-  .pbrd-piece .ctile,.pbrd-piece .icard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.3)}
-  .pbrd-rdy{position:absolute;right:.03in;bottom:.03in;z-index:2;font-size:.09in;font-weight:bold;font-variant:small-caps;
-    background:var(--gold);color:#3a2c00;border-radius:.08in;padding:.01in .05in;box-shadow:0 1px 2px rgba(0,0,0,.4)}
-  .pbrd-rdy svg,.pbrd-rdy .ic,.pbrd-rdy img.ai{width:.1in;height:.1in}
-  .pbsplay{border:1.6px dashed var(--line);border-radius:10px;padding:6px;background:rgba(255,255,255,.28)}
-  .pbsplay.done{border-style:solid;border-color:var(--gold);background:rgba(255,255,255,.4)}
-  .pbsp-t{font-variant:small-caps;font-weight:bold;font-size:.68rem;color:var(--ink2);display:flex;align-items:center;gap:3px;
-    border-bottom:1px solid rgba(0,0,0,.12);padding-bottom:3px;margin-bottom:5px}
-  .pbsp-t .ic,.pbsp-t svg,.pbsp-t img.ai{width:.95em;height:.95em}
-  .pbsp-card{position:relative;width:100%;aspect-ratio:1.85/0.52;overflow:hidden;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.3);margin-bottom:4px}
-  .pbsp-card .pbsp-in{position:absolute;left:0;bottom:0}
-  .pbsp-ghost{position:relative;width:100%;aspect-ratio:1.85/2.55;border:1.5px dashed var(--line);border-radius:6px;
-    display:flex;align-items:center;justify-content:center;opacity:.5;color:var(--ink2)}
-  .pbsp-ghost .ic,.pbsp-ghost svg,.pbsp-ghost img.ai{width:22px;height:22px}
-  .pbsp-fl{font-size:.72rem;margin-top:3px;line-height:1.25}
-  /* brewery tableau: tiles on their own line under each title */
-  .trow{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 8px;align-items:flex-start}
-  .tsec{margin-bottom:2px}
-  .pbhead{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
-  .pbhead h3{border:none;margin:0;padding:0}
-  /* DESTINATIONS */
-  .kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}   /* the four Kontor cards FILL the panel */
-  @media(max-width:600px){.kgrid{grid-template-columns:1fr 1fr}}
-  /* THE SEA BOARD — the map as a component: water-tile legs, the Kontor caps end the lanes */
-  .seamap{display:grid;grid-template-columns:26px minmax(88px,1.1fr) minmax(88px,1.1fr) minmax(96px,1fr);grid-auto-rows:minmax(54px,auto);gap:7px;max-width:880px;margin:0 auto;background:linear-gradient(rgba(24,32,36,.55),rgba(24,32,36,.55)),url('art/seamap.png') center/cover;border-radius:10px;padding:8px}
-  .sea-wharf{grid-row:1/5;grid-column:1;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;gap:5px;background:var(--parch2);border:2px solid var(--line);border-radius:8px;font-variant:small-caps;font-weight:bold;letter-spacing:1.5px;color:var(--ink2);font-size:.8rem}
-  .sea-leg{border:2px solid #1d3845;border-radius:8px;background:linear-gradient(160deg,var(--sea2),var(--sea));color:#f4ead0;padding:4px 7px;display:flex;flex-direction:column;gap:2px;min-width:0}
-  .sea-leg .lnm{font-variant:small-caps;font-weight:bold;font-size:.76rem;line-height:1.2;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-  .sea-leg .lk{font-weight:normal;font-size:.68rem;opacity:.95;font-variant:normal}
-  .sea-leg .lposts{display:flex;gap:4px;align-items:center;min-height:22px;flex-wrap:wrap}
-  .sea-leg .lposts .die{width:22px;height:22px;gap:1px;padding:2px;border-radius:4px;border-width:2px}
-  .sea-leg .lseat{width:22px;height:22px;border:1.5px dashed rgba(244,234,208,.55);border-radius:4px;display:inline-block}
-  .sea-k .kslots{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-  .sea-k .kslot{width:24px;height:24px;border:1.5px dashed rgba(244,234,208,.6);border-radius:4px;display:inline-flex;align-items:center;justify-content:center}
-  .sea-k .kslot .die{width:22px;height:22px;gap:1px;padding:2px;border-radius:4px;border-width:2px}
-  .sea-k .kfield{display:flex;gap:2px;flex-wrap:wrap;align-items:center;min-height:14px}
-  .seamap.wide{max-width:none;grid-template-columns:26px minmax(140px,1.1fr) minmax(140px,1.1fr) minmax(150px,1fr);grid-auto-rows:minmax(74px,auto)}
-  .seahead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-  .seahead .chip{margin-right:3px}
-  .hallstrip{display:flex;gap:6px;flex-wrap:wrap;align-items:stretch;margin-top:4px}
-  .hallpl{flex:1 1 60px;min-width:56px;border:1.5px dashed rgba(255,255,255,.55);border-radius:6px;padding:3px 4px;text-align:center;font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:2px;color:#f4ead0}
-  .hallpl.taken{border-style:solid;background:rgba(0,0,0,.18)}
-  .hallpl .die{width:22px;height:22px;gap:1px;padding:2px;border-radius:4px;border-width:2px}
-  .hallpl.next{outline:2px solid var(--gold2)}
-  .halldie{display:inline-flex;align-items:center;gap:6px;font-weight:bold}
-  .halldie .die{width:34px;height:34px;gap:2px;padding:3px;border-radius:6px;border-width:3px}
-  .yardtrack{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px}
-  .yardpl{width:30px;height:30px;border:1.5px dashed rgba(255,255,255,.55);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;color:#f4ead0;position:relative}
-  .yardpl .die{width:22px;height:22px;gap:1px;padding:2px;border-radius:4px;border-width:2px}
-  .yardpl.z-best{border-color:#ffd76a}.yardpl.z-good{border-color:#c4e69c}
-  .yardzone{font-size:.62rem;opacity:.85;margin-right:4px;font-variant:small-caps;font-weight:bold}
-  .mustgo{outline:3px solid var(--red2);outline-offset:2px}
-  .supdie{display:inline-flex;gap:3px;flex-wrap:wrap;align-items:center}
-  .supdie .die{width:18px;height:18px;gap:1px;padding:2px;border-radius:3px;border-width:2px}
-  .sea-leg .lpost{display:inline-flex;align-items:center;gap:1px}
-  .sea-leg .lpost .ic,.sea-leg .lpost svg{width:.95em;height:.95em}
-  .sea-leg .lships{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:auto}
-  .sea-leg.closed{background:linear-gradient(160deg,#332f3e,#1c1926);border:2px dashed var(--red2)}
-  .seamap .dsq{width:11px;height:11px;margin:0}
-  .seamap .dsq.sock{background:transparent;border:1.5px dashed rgba(244,234,208,.55)}
-  .seamap .dsq.sock.round{border-radius:50%}
-  .seamap .dsq.kh{outline:2px solid #c9a227}
-  .sea-ship{display:inline-flex;align-items:center;gap:3px;background:rgba(0,0,0,.3);border:1px solid rgba(244,234,208,.45);color:#fff;border-radius:6px;padding:1px 6px;font-size:.72rem}
-  .sea-ship .dsq{width:8px;height:8px}
-  .sea-ship .ic,.sea-ship svg{width:.95em;height:.95em}
-  .sea-ship img.ai{width:1.1em;height:1.1em}
-  .sea-k{border-radius:8px;color:var(--parch);padding:4px 8px;display:flex;flex-direction:column;gap:3px;justify-content:center;border:2px solid rgba(0,0,0,.3);min-width:0}
-  .sea-k .knm{display:flex;align-items:center;gap:5px;font-variant:small-caps;font-weight:bold;font-size:.86rem;min-width:0}
-  .sea-k .knm .ic,.sea-k .knm svg{width:1.2em;height:1.2em}
-  .sea-k .knm img.ai{width:1.5em;height:1.5em}
-  .sea-k .kfacs{display:flex;gap:3px;align-items:center;font-size:.72rem}
-  .sea-k .kfacs b{display:inline-flex;align-items:center;gap:1px;margin-right:3px}
-  .sea-k.bruges{background:linear-gradient(160deg,#274b5c,#1d3845)}
-  .sea-k.london{background:linear-gradient(160deg,#b8860b,#8a6408)}
-  .sea-k.bergen{background:linear-gradient(160deg,#4a6b3a,#37502c)}
-  .sea-k.novgorod{background:linear-gradient(160deg,#7c2128,#5a161c)}
-  @media(max-width:520px){.seamap{grid-template-columns:20px minmax(76px,1.1fr) minmax(76px,1.1fr) minmax(82px,1fr);gap:5px}
-    .sea-k .knm{font-size:.76rem}.sea-leg .lnm{font-size:.7rem}}
-  .route{border-radius:8px;padding:8px 10px;color:var(--parch);position:relative}
-  .route.bruges{background:linear-gradient(160deg,#274b5c,#1d3845)}
-  .route.london{background:linear-gradient(160deg,#b8860b,#8a6408)}
-  .route.bergen{background:linear-gradient(160deg,#4a6b3a,#37502c)}
-  .route.novgorod{background:linear-gradient(160deg,#7c2128,#5a161c)}
-  .route.hall{background:linear-gradient(160deg,#5b3a8e,#372456)}
-  .route .rh{display:flex;justify-content:space-between;align-items:baseline}
-  .route .rn{font-variant:small-caps;font-weight:bold}
-  .route .rv{font-size:.78rem;opacity:.95}
-  .route .gate{font-size:.65rem;opacity:.85;margin-top:1px}
-  .route .pres{font-size:.72rem;margin-top:4px;display:flex;gap:7px;flex-wrap:wrap}
-  .route.shipable{cursor:pointer;outline:3px solid var(--gold2)}
-  /* MARKET / SHOP */
-  .shop{display:flex;flex-direction:column;gap:5px;max-height:600px;overflow:auto}
-  .item{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--parch);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.82rem}
-  .cost{font-size:.78rem;color:var(--ink2);white-space:nowrap}
-  /* THE CLOCK */
-  .voybox{background:var(--parch);border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
-  /* TABLEAUS */
+  /* the buildings to choose from, both sides */
+  .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;justify-items:center;margin:0 0 14px}
+  .pickrow .side{display:flex;flex-direction:column;align-items:center;gap:7px}.pickrow .fit{border-radius:8px}.pickrow .fit:not(.stopgo){opacity:.62}
+  .pickrow .side .lbl{display:inline-flex;align-items:center;gap:4px;font-size:.86rem;font-weight:bold}
   .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
   .tab{padding:5px 12px;border-radius:6px 6px 0 0;cursor:pointer;font-variant:small-caps;font-weight:bold;border:1px solid var(--line);border-bottom:none;background:var(--parch)}
   .tab.active{color:var(--parch)}
-  .tableau{display:none}
-  .tableau.show{display:block}
-  .brew{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-  .vessel{border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-width:120px;background:var(--parch);font-size:.8rem}
-  .vtrack{display:flex;gap:2px;margin-top:3px}
-  .tstep{flex:1;height:7px;border-radius:2px;background:rgba(0,0,0,.12)}
-  .tstep.on{background:var(--green)}
-  .tstep.rdy{background:var(--gold)}
-  /* THE FLOOR — vessels as complete cask tiles (maturation below) beside the 4 improvement/flip slots */
-  .floor{border:1px solid var(--line);border-radius:8px;padding:8px 11px 10px;margin:6px 0 9px;background:var(--parch2)}
-  .floortop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .floorgrid{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;margin-top:4px}
-  .fhalf{display:flex;flex-direction:column}
-  .vrow,.irow{display:flex;gap:12px;flex-wrap:wrap;margin-top:5px;align-items:flex-end}
-  .vcell{display:flex;flex-direction:column;gap:4px;width:230px}
-  /* the Floor renders its tiles LARGE — the row is the player's working surface */
-  .vrow .vcell{width:auto}
-  .vrow .mtile{width:230px;height:96px}
-  .vrow .mtile:has(.btile){width:230px;height:121px}
-  .vrow .mtile:has(.icard),.vrow .mtile.imp{width:150px;height:150px}
-  .vrow .mtile.empty{width:120px;height:96px}
-  .ct-step{position:relative}
-  .agemark{position:absolute;inset:12%;border-radius:50%;background:var(--pc,#b7a77e);border:2px solid rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:2}
-  .vmat{font-size:.66rem;color:var(--ink2);min-height:26px}
-  .vmat .vtrack{margin-top:2px}
-  .mtile.empty{border:1.6px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--ink2);opacity:.6;background:transparent;box-shadow:none}
-  .mtile.empty .ic,.mtile.empty svg{width:22px;height:22px}
-  .vcell.locked .vmat{opacity:.7}
-  .mtile.flip{outline:2.5px solid var(--gold);outline-offset:-3px}
-  .mtile.flip::after{content:'★';position:absolute;top:3px;right:5px;color:#ffe08a;font-size:12px;z-index:6;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-  .tag{display:inline-block;background:var(--ink);color:var(--parch);border-radius:10px;padding:1px 7px;font-size:.7rem;margin:2px 2px 0 0}
-  /* cask drawn-action badge (vessels) */
-  .actchip{display:inline-flex;align-items:center;gap:2px;font-size:.66rem;background:rgba(0,0,0,.07);border:1px solid var(--line);border-radius:8px;padding:0 5px;text-transform:capitalize;color:var(--ink2)}
+  .actchip{display:inline-flex;align-items:center;gap:2px;font-size:.66rem;border:1px solid var(--line);border-radius:8px;padding:0 5px}
   .actchip svg,.actchip .ic{width:.95em;height:.95em}
-  /* delivered-cask quality pip (which beer went where) + flight tier pips */
-  .qd{display:inline-block;min-width:13px;text-align:center;font-size:.62rem;font-weight:bold;border-radius:3px;padding:0 1px;margin-left:2px;color:#fff;background:var(--ink2)}
-  .qd.q1{background:#8a949c}.qd.q2{background:#c2922f}.qd.q3{background:#b06a34}.qd.q4{background:#caa12a;color:#3a2c00}.qd.q5{background:#7c2128}.qd.q6{background:#5e2433}
-  .fpip{display:inline-block;min-width:20px;text-align:center;font-size:.64rem;font-weight:bold;font-variant:small-caps;border-radius:4px;padding:1px 6px;margin-right:3px;border:1px solid var(--line);background:rgba(0,0,0,.06);color:var(--ink2);opacity:.55}
-  .fpip.on{opacity:1;background:var(--gold);color:#3a2c00;border-color:var(--gold)}
-  .tag.good{background:var(--gold);color:#000}
-  .tag.dim{background:var(--parch);color:var(--ink2);border:1px solid var(--line)}
-  .res{display:inline-flex;align-items:center;gap:4px;margin-right:12px;font-weight:bold}
-  .cube{width:13px;height:13px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.3)}
+  .aboard{position:absolute;left:.05in;width:2.4in;height:1in;z-index:2}
+  .aboard .to{position:absolute;right:.04in;top:.04in;z-index:3;background:#2b2018e0;color:#f3e9d2;border-radius:.05in;padding:.02in .07in;font:small-caps bold .16in/1.15 Georgia,serif;white-space:nowrap}
   /* ICONS */
   .ic{width:1.05em;height:1.05em;vertical-align:-0.18em;stroke-width:2}
   img.ai{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-0.18em}
@@ -510,77 +174,25 @@
   #bar .note{color:rgba(244,234,208,.75)}
   #bar .chip .note{color:inherit;opacity:.72}
   #bar button .note{color:inherit;opacity:.85}
-  .route .note{color:rgba(243,233,210,.82)}
   .panel button.ghost{color:var(--ink);border-color:rgba(0,0,0,.35)}
   .panel button.ghost:hover{background:rgba(0,0,0,.07)}
   /* TOOLTIPS */
-  #tip{position:fixed;z-index:200;max-width:300px;background:var(--ink);color:var(--parch);
-    border:1px solid var(--gold2);border-radius:8px;padding:7px 10px;font-size:.74rem;line-height:1.4;
+  #tip{position:fixed;z-index:200;max-width:340px;background:var(--ink);color:var(--parch);
+    border:1px solid var(--gold2);border-radius:8px;padding:7px 10px;font-size:.8rem;line-height:1.4;
     box-shadow:0 5px 16px rgba(0,0,0,.45);pointer-events:none;opacity:0;display:none}
   #tip.on{display:block;opacity:1}
   #tip b{color:var(--gold2)}
   #tip .ic,#tip svg.lucide{width:1em;height:1em;vertical-align:-.13em}
   .iw{display:inline}
+  #tip .fit{margin:2px 0 8px}
   /* LOG board-glyphs (mini 2×2 of the Wharf with the chosen station/line lit) */
   .lg{display:inline-grid;grid-template-columns:7px 7px;gap:1px;vertical-align:middle;position:relative;top:-1px;margin:0 3px}
   .lg span{width:7px;height:7px;border-radius:1.5px;background:rgba(0,0,0,.14)}
   .lg span.on{background:var(--gold)}
-  /* quality pips outside the board tiles (.tpip is otherwise scoped to .slot) */
-  .qpd{display:inline-flex;gap:1.5px;align-items:center;vertical-align:-1px}
-  .qpd .tpip{width:6px;height:6px;border-radius:50%;display:inline-block;background:rgba(0,0,0,.14);box-shadow:none}
-  .qpd .tpip.on{background:var(--gold)}
-  .qpd b{margin-left:3px}
-  /* brewery recipe cards */
-  .rcard{display:inline-flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:var(--parch);margin:3px 5px 0 0;font-size:.74rem;box-shadow:0 1px 3px rgba(0,0,0,.12);vertical-align:top}
-  .rcard .rcn{font-weight:bold;font-variant:small-caps;white-space:nowrap}
-  /* destinations: data row + delivery squares */
-  .rmaj{font-weight:bold;font-size:.95rem;letter-spacing:.5px}
-  .route .ric .ic,.route .ric svg{width:1.25em;height:1.25em}
-  .route .ric img.ai{width:1.7em;height:1.7em}   /* the Kontor's OWN crest — the art earns the room */
-  .tag img.ai{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:2px}
-  /* kontor rows: name · gate (right), then ★ = die · + prize (right) */
-  .route .rline{margin-top:2px;font-size:.9rem}
-  .route .rline>span{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
-  .route .rben{font-size:.8rem;opacity:.95}
-  .vstar{color:var(--gold2);margin-left:1px}
-  .dsq{width:14px;height:14px;border-radius:3px;display:inline-block;margin:0 1.5px;vertical-align:middle;border:1px solid rgba(0,0,0,.35);box-sizing:border-box}
-  .dsq.bon{background:transparent!important;border-width:2.5px}
-  .dlead{color:var(--gold2);margin-right:2px;font-size:.95rem}
-  .dprow{margin-right:8px;white-space:nowrap}
   .osq{width:10px;height:10px;border-radius:2px;display:inline-block;margin:0 3px 0 1px;vertical-align:-1px;border:1px solid rgba(0,0,0,.35);box-sizing:border-box}
-  /* mobile: the Kontor cards wrap their long printed lines instead of painting past the card edge */
-  .route{min-width:0}
-  @media(max-width:600px){.route .rline{flex-wrap:wrap}.route .rline>span{white-space:normal}}
   .hidden{display:none}
-  /* the pilot stands where the Ships dock, between the building and the Ship */
-  .pilotat{position:absolute;z-index:20;pointer-events:auto;display:flex}
-  .tk-up .pilotat{top:-19px;left:50%;transform:translateX(-50%)}.tk-down .pilotat{bottom:-19px;left:50%;transform:translateX(-50%)}
-  .tk-left .pilotat{left:-19px;top:50%;transform:translateY(-50%)}.tk-right .pilotat{right:-19px;top:50%;transform:translateY(-50%)}
-  .pilotn{position:absolute;right:-9px;top:-9px;z-index:18;display:inline-flex;align-items:center;gap:2px;background:#2b2019;color:#f3e9d2;border:1px solid rgba(243,233,210,.45);border-radius:9px;padding:0 7px 0 4px;font-size:.8rem;font-weight:bold;line-height:1.5}
-  .pilotn img.ai{width:18px;height:18px}
   .since [style*="color"]{filter:brightness(2.1) saturate(.75)}
-  .bhalf.stopgo,.ohalf.stopgo{border-radius:9px;z-index:9}
-  .bhalf[data-tip],.ohalf[data-tip]{cursor:default}.bhalf.stopgo,.ohalf.stopgo{cursor:pointer}
-  /* the trade map */
-  .sea-k.riga{background:linear-gradient(160deg,#5b3a8e,#372456)}
-  .seamap .segtile{gap:1px;padding:1px 5px;margin-left:auto;display:inline-flex;align-items:center;background:rgba(243,233,210,.14);border:1px solid rgba(243,233,210,.28);border-radius:9px}
-  .seamap .segtile img.ai{width:17px;height:17px}.sea-k .segtile{margin-left:4px}
-  .seamap .dsq.ofc{border:1.5px solid rgba(255,255,255,.85)}.seamap .dsq{width:14px;height:14px;margin-right:2px}
-  .sea-leg .tval{margin-left:auto;font-weight:bold;font-size:.86rem;color:#ffd76a}
-  .seamap .osq{width:12px;height:12px;border-color:#fff}
-  .sea-k .lpow{font-size:.68rem;line-height:1.2;opacity:.92}.sea-k .ltok{display:inline-flex;align-items:center;gap:1px;font-weight:bold;font-size:.7rem;border:1.5px dashed rgba(244,234,208,.6);border-radius:9px;padding:0 5px;margin-right:4px}
-  .sea-k .kfield{flex-wrap:nowrap}
-  .pbsp-card{aspect-ratio:1.85/0.68}
   .arow .atx .ic,.arow .atx svg{width:1.15em;height:1.15em;vertical-align:-.2em}
-  @media (max-width:820px){.sea-k .kfield,.sea-k .knm,.seamap .lnm{flex-wrap:wrap}.sea-k .lpow{flex-basis:100%}.sea-k,.sea-leg{min-width:0}.seamap .segtile img.ai{width:13px;height:13px}}
-  /* the clock */
-  .clkrow{display:grid;grid-template-columns:repeat(var(--n,8),minmax(0,26px));gap:3px;justify-content:center;margin-top:6px}
-  .clk{width:auto;aspect-ratio:1;min-width:0;border:1.5px dashed var(--line);border-radius:5px;display:inline-flex;align-items:center;justify-content:center}
-  .clk img.ai{width:77%;height:77%;opacity:.28}.clk.on{border-style:solid;border-color:var(--gold);background:var(--parch2)}.clk.on img.ai{opacity:1}
-  /* the player board */
-  .pbrd-piece .btile{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.3)}
-  .pbrd-piece.stopgo{border-radius:.07in}.abd{position:absolute;bottom:.04in;font-size:.1in;color:var(--ink2)}.abd img.ai{width:.16in;height:.16in}
-  .pbrd-supwell .supdie .die{width:.24in;height:.24in;gap:.01in;padding:.02in;border-radius:.04in}
 </style>
 <script>
 // an online table still runs the game it was started on
@@ -591,6 +203,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 
 <div id="bar">
   <div class="top">
+    <img class="logo" src="art/logo.webp" alt="Brew, the merchant brewers of the Hanse">
     <span class="who" id="wholbl">—</span>
     <span id="barres"></span>
     <div class="menuwrap">
@@ -617,29 +230,14 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 </div>
 
 <main>
-  <div class="maincol">
-  <div class="panel"><h3>The Wharf</h3><div class="agwrap"><svg id="boardcut" aria-hidden="true"></svg><div class="ag" id="ag"></div></div>
-    <div class="note" id="boardnote" style="text-align:center;margin-top:6px"></div>
-  </div>
-  <div class="panel"><h3>The Sea <span class="note">(four trade lines out of Hamburg)</span></h3><div id="dests"></div></div>
-  <div class="panel">
-    <div class="pbhead"><h3>Player Breweries</h3><div class="tabs" id="tabs"></div></div>
-    <div id="tableaus"></div>
-  </div>
-  </div>
-  <div class="sidewrap">
-  <div class="supplycol">
-    <div class="panel"><h3>Market</h3><div class="shop" id="shop"></div></div>
-  </div>
-  <div class="sidecol">
-    <div class="panel"><h3>The Clock <span class="note">(Ships sailed)</span></h3><div id="voyage"></div></div>
-    <div class="panel"><h3>Log <button class="copybtn" onclick="copyDiag(this)" data-tip="Copy the game log + full diagnostic state (turn, UI, AI runtime, board, raw JSON) to the clipboard.">⧉ Copy log + diagnostics</button></h3><div id="log"></div></div>
-    <div class="panel" id="aispeedpanel" style="display:none"><h3>AI Speed <span class="note">(applies to every AI seat)</span></h3><div id="aispeed" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div></div>
-  </div>
-  </div>
+  <div id="felt"><div id="stage"></div></div>
+  <div id="houses"><div><div id="mine"></div>
+    <div id="under">
+      <div class="panel"><h3>Log <button class="copybtn" onclick="copyDiag(this)" data-tip="Copy the game log + full diagnostic state (turn, UI, AI runtime, board, raw JSON) to the clipboard.">⧉ Copy log + diagnostics</button></h3><div id="log"></div></div>
+      <div class="panel" id="aispeedpanel" style="display:none"><h3>AI speed</h3><div id="aispeed" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></div></div>
+    </div></div><div id="rivals"></div></div>
 </main>
 
-<div id="shoppop" class="hidden"></div>
 
 
 <div id="setup" class="modal hidden" onclick="if(event.target===this)closeSetup()">
@@ -652,7 +250,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
     <div class="ng-row" style="margin-top:10px"><div class="ng-lbl"><b>Brew two at once</b><span class="ng-sub">One visit to Brew may fill two cellar spaces with the same beer</span></div>
       <label class="ng-switch"><input type="checkbox" id="brewtwo" checked><span class="ng-tk"></span></label></div>
     <button class="primary" style="margin-top:12px;width:100%" onclick="startGame()">Start Game</button>
-    <p class="note" style="margin:12px 0 0;border-top:1px solid rgba(0,0,0,.15);padding-top:10px">The previous game (v8.2) is still here: <a href="archive/v8/play.html">play it on this device</a> or at <a href="https://play.pdx.waterworks.studio/hanse?create=1">an online table</a>.</p>
+    <p class="note" style="margin:12px 0 0;border-top:1px solid rgba(0,0,0,.15);padding-top:10px">An earlier game (v8.2) is still here: <a href="archive/v8/play.html">play it on this device</a> or at <a href="https://play.pdx.waterworks.studio/hanse?create=1">an online table</a>.</p>
   </div>
 </div>
 
@@ -667,14 +265,16 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="rules-data.js"></script><!-- the facts: every cost, count and printed line -->
 <script src="engine.js"></script><!-- the rules -->
 <script src="ai.js"></script><!-- the AI seats -->
+<script src="geom.js"></script><!-- where everything lies on the board, in inches -->
 <script src="components.js"></script><!-- the shared CARD library: the app renders the SAME card faces the print kit cuts -->
+<script src="boards.js"></script><!-- the board and the player boards, the same as the print kit's -->
 <script>
 //==================================================================
 // THE GAME — rules-data.js holds the facts, engine.js the rules, ai.js the opponents, components.js the
 // faces. This page only shows the table and passes on the move a player picks: every button and every
 // glowing piece is one of the engine's legal moves.
 //==================================================================
-const {DIALS,LINES,TOWNS,AGES,BEERS,TILES,PRESTIGE,SPACES,SPACE_NM,SLOTS,LN,BN}=MBD;
+const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SPACES,SPACE_NM,SLOTS,LN,BN}=MBD;
 const COLORS=['#7c2128','#274b5c','#4a6b3a','#b8860b','#5b3a8e'];   // seats 1-5
 const CNAMES=['Sean','Olli','Adaline','Jillian','Guest'];
 
@@ -699,23 +299,19 @@ const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the 
 const Gi=n=>LU('wheat','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('sprout','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
 function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 
-const CELL={brew:'B',harbor:'C',build:'A',cellar:'D'};            // the station's colour
-const CELL_AT={brew:'cA',harbor:'cB',build:'cC',cellar:'cD'};     // its place in the 2×2
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'hourglass'};
-const SCENE={brew:'scene-brewhouse.png',harbor:'scene-harbor.png',build:'building-workshop.png',cellar:'scene-cellar.png'};
 const SPACE_TIP={brew:'Brew — brew 1 beer, or 2 of the same.',harbor:'Harbor — bring in a Ship, take its cargo and dock it on any slot without a Ship.',
-  build:'Build — raise 1 building on the wharf or at home, or hold a feast.',cellar:'Cellar — run your cellar line left to right, then the pilot steps on.'};
+  build:'Build — raise 1 face-up building of a line you have an office on, or a prestige building, or hold a feast.',cellar:'Cellar — run your cellar line left to right, then the pilot steps on.'};
 const AI_TIERS={apprentice:'Apprentice',trader:'Trader',guildmaster:'Guildmaster',cellarmaster:'Cellarmaster'};
 const E=MBE;
-const STN_IC={brew:LU('flask-conical'),harbor:LU('ship'),build:LU('hammer'),cellar:LU('age-2')};
+
 
 //==================================================================
 // STATE — S is the engine's state plus the log; UI is what the player has half picked
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
-const HANDFLIP={},GRIDWIDE={recipes:true};
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v90a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v91a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -727,7 +323,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v9.0 “The Trading House” · '+KEY;
+const APP_VERSION='v9.1 “One Board” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -767,7 +363,10 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('waves')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
     case 'empty':return LU('waves')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
-    case 'tile':return e.first?P+' keeps a starting building':P+' wins a building: '+LU('building-2')+' <b>'+tnm(e.t)+'</b>';
+    case 'start':return P+' starts with the '+LU('building-2')+' <b>'+tnm(e.t)+'</b> at home';
+    case 'under':return P+' puts the '+LU('building-2')+' '+tnm(e.t)+' under the '+crest(e.line)+' '+LINES[e.line].nm+' stack';
+    case 'nowin':return P+' can’t raise a building from the '+crest(e.line)+' '+LINES[e.line].nm+' stack now';
+    case 'pile':return 'The '+LU('scroll-text')+' '+bn(e.b)+' recipes are gone, and <b>'+bn(e.n)+'</b> takes their place';
     case 'raise':return P+' raises the '+(PRESTIGE[e.t]?LU('crown'):LU('hammer'))+' <b>'+tnm(e.t)+'</b> '+(e.at==='home'?'at home':'on the wharf <b>+'+DIALS.wharfPts+'★</b>');
     case 'use':return P+' uses the '+LU('building-2')+' '+tnm(e.t)+(e.side==='B'?' at home':'');
     case 'serve':return P+' serves a '+bn(e.b);
@@ -822,7 +421,7 @@ function hit(kind,v){const t=task();if(!t||!canClick())return null;const L=loadS
       if(t.k==='dock')return go(findI(m=>m.k==='dock'&&m.s===v));
       return L&&sel.s==null&&L.ss.includes(v)?pickSel({s:v}):null;
     case 'plot':                                                                        // a slot's building half
-      if(t.k==='act'&&sel.t)return go(findI(m=>m.k==='raise'&&m.t===sel.t&&m.at===v));
+      if(sel.t)return go(findI(m=>m.k==='raise'&&m.t===sel.t&&m.at===v));
       if(t.k==='slot'&&sel.s==null)return go(findI(m=>(m.k==='grain'||m.k==='hops'||m.k==='tile')&&m.s===v));
       return null;
     case 'cask':{
@@ -835,8 +434,11 @@ function hit(kind,v){const t=task();if(!t||!canClick())return null;const L=loadS
     case 'line':return sel.ch||t.k!=='act'?go(findI(m=>m.k==='ship'&&m.src===v)):null;
     case 'recipe':{const i=findI(m=>m.k==='learn'&&m.b===v);return go(i>=0?i:findI(m=>m.k==='use'&&m.t==='guild'&&m.b===v));}
     case 'beer':return go(findI(m=>m.k==='brew'&&m.b===v));
-    case 'hand':return t.k==='act'&&!sel.t&&findI(m=>m.k==='raise'&&m.t===v)>=0?pickSel({t:v}):null;
-    case 'site':return t.k==='act'&&sel.t?go(findI(m=>m.k==='raise'&&m.t===sel.t&&m.at==='home')):null;
+    case 'stack':{                                                                      // a line's stack: raise its face-up building, or put it under
+      if(sel.turn)return go(findI(m=>m.k==='under'&&m.l===v));const k=E.faceUp(S,v);
+      return t.k==='act'&&!sel.t&&findI(m=>m.k==='raise'&&m.t===k)>=0?pickSel({t:k}):null;}
+    case 'site':return sel.t&&v===cur().line.length?go(findI(m=>m.k==='raise'&&m.t===sel.t&&m.at==='home')):null;
+    case 'feast':return go(findI(m=>m.k==='feast'));
     case 'prestige':return t.k==='act'&&!sel.t?go(findI(m=>m.k==='raise'&&m.t===v&&m.at==='home')):null;
     case 'homeTile':return t.k==='line'&&t.b===v&&M.filter(m=>m.k!=='skip').length===1?go(findI(m=>m.k!=='skip')):null;
   }
@@ -844,85 +446,26 @@ function hit(kind,v){const t=task();if(!t||!canClick())return null;const L=loadS
 const glow=(js,cls)=>js?{c:' '+(cls||'stopgo'),a:' onclick="'+js+'"'}:{c:'',a:''};
 
 //==================================================================
-// TILE FACES — the kit's own (components.js), scaled into their box by fitCards()
+// THE PIECES ON THE TABLE — the kit's own faces (components.js), laid out by boards.js
 //==================================================================
-const DIE_PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};   // 3×3 grid, 0-indexed
-function dieFace(n,cls,color,tip){n=Math.min(6,n|0);const show=Math.max(1,n);let c='';for(let i=0;i<9;i++)c+='<span class="pip'+(DIE_PIPS[show].includes(i)?' on':'')+'"></span>';
-  return '<span class="die'+(cls?' '+cls:'')+(color?' pdie':'')+'"'+(color?' style="background:'+color+'"':'')+' data-tip="'+attr(tip||'A quality die — its face is its whole record.')+'">'+c+'</span>';}
-
-function pfit(cardHtml,natW,natH,cls){return '<div class="pfit'+(cls?' '+cls:'')+'" data-natw="'+natW+'" data-nath="'+(natH||natW)+'"><div class="pfin">'+cardHtml+'</div></div>';}
-function rotWrap(html,W,H,ccw){return '<div class="rw" style="position:relative;width:'+H+'in;height:'+W+'in;flex:0 0 auto">'
-  +'<div style="position:absolute;width:'+W+'in;height:'+H+'in;transform:'+(ccw?'rotate(-90deg) translateX(-100%)':'rotate(90deg) translateY(-100%)')+';transform-origin:top left">'+html+'</div></div>';}
-// seat the die INSIDE the tile's printed seat square (it covers the printed start face, as on the table)
-function ctWithDie(tileHtml,dv,color){if(!(dv>0))return tileHtml;
-  return tileHtml.replace(/(<div class="ct-seat" data-die-seat[^>]*>)/,'$1<span class="seatdie">'+dieFace(dv,'dtile',color)+'</span>')
-    .replace('data-die-seat','data-die-seat data-filled');}
-const turned=(html,W,H,dir)=>dir==='left'?pfit(rotWrap(html,W,H,false),H,W):dir==='right'?pfit(rotWrap(html,W,H,true),H,W):pfit(html,W,H);
+const fit=(html,w,h,px,cls,at)=>'<div class="fit'+(cls?' '+cls:'')+'" style="width:'+px+'px;height:'+(px*h/w).toFixed(1)+'px;--k:'+(px/w/96).toFixed(5)+'"'+(at||'')+'><div style="width:'+w+'in;height:'+h+'in">'+html+'</div></div>';
 const tileTip=k=>PRESTIGE[k]?'<b>'+tnm(k)+'</b> — prestige building, '+DIALS.prestigePts+'★ and the key to a far city. Goal: '+PRESTIGE[k].need+'. Power: '+PRESTIGE[k].power+'.'
   :'<b>'+tnm(k)+'</b> ('+LINES[TILES[k].line].nm+'). On the wharf: '+TILES[k].A+'. At home: '+TILES[k].B+'.';
-function tileFace(k,side,dir,ring){return turned(PRESTIGE[k]?HC.prestigeTile(k,ring):HC.buildingTile(k,side,ring),2.5,1.32,dir);}
-function goodFace(g,dir){return turned(HC.goodSeat(g),2.5,1.32,dir);}
-function caskTile(b,d,color){return ctWithDie(HC.beerTile(b),d,color);}
-function beerFace(b){return pfit(HC.beerTile(b),2.4,1);}
-function shipFace(h,dir){let ov='';
-  (h.load||[]).forEach((L,i)=>{const o=S.players[L.p];
-    ov+='<div style="position:absolute;left:.05in;top:'+(h.b-1-i)+'in;width:2.4in;height:1in;z-index:2" data-tip="'+attr(o.name+'’s '+bn(L.b)+', age '+L.d+(L.t?', with an office for '+ton(L.t):', no office')+(L.r?' and the '+bn(L.r)+' recipe under it':''))+'">'
-      +'<div style="position:absolute;inset:0;transform:scale(.95);transform-origin:center">'+caskTile(L.b,L.d,o.color)
-      +(L.t?'<span class="pbrd-rdy" style="font-size:.13in;padding:.02in .07in">'+LU('kontorhaus')+' '+ton(L.t)+(L.r?' · '+LU('scroll-text')+' '+bn(L.r):'')+'</span>':'')+'</div></div>';});
-  return turned('<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+ov+'</div>',2.5,3,dir).replace('class="pfit','class="shipfit pfit');}
-// the DIE-CUT BOARD under the wharf — the print kit's cross-shaped Wharf board, simulated live
-function boardCross(){
-  const svg=document.getElementById('boardcut');const wrap=svg&&svg.parentElement;const ag=document.getElementById('ag');
-  if(!svg||!wrap||!ag||!S){if(svg)svg.innerHTML='';return;}
-  const wr=wrap.getBoundingClientRect();const sx=wrap.scrollLeft,sy=wrap.scrollTop;
-  const q=sel=>{const el=ag.querySelector(sel);return el?el.getBoundingClientRect():null;};
-  const A=q('.cell.cA'),B=q('.cell.cB'),C=q('.cell.cC'),D=q('.cell.cD');
-  if(!A||!B||!C||!D){svg.innerHTML='';return;}
-  const gapPx=Math.max(4,B.left-A.right);
-  const ext=gapPx+0.528*A.width+12;
-  const P=10;
-  const x1=A.left-ext, x2=A.left-P, x3=B.right+P, x4=B.right+ext;
-  const y1=A.top-ext, y2=A.top-P, y3=C.bottom+P, y4=C.bottom+ext;
-  const o=(v,axis)=>Math.round(axis==='x'?v-wr.left+sx:v-wr.top+sy)+.5;
-  const X1=o(x1,'x'),X2=o(x2,'x'),X3=o(x3,'x'),X4=o(x4,'x'),Y1=o(y1,'y'),Y2=o(y2,'y'),Y3=o(y3,'y'),Y4=o(y4,'y');
-  const r=10;
-  const d='M'+(X2+r)+' '+Y1
-    +'H'+(X3-r)+' Q'+X3+' '+Y1+' '+X3+' '+(Y1+r)+' V'+(Y2-r)+' Q'+X3+' '+Y2+' '+(X3+r)+' '+Y2
-    +' H'+(X4-r)+' Q'+X4+' '+Y2+' '+X4+' '+(Y2+r)+' V'+(Y3-r)+' Q'+X4+' '+Y3+' '+(X4-r)+' '+Y3
-    +' H'+(X3+r)+' Q'+X3+' '+Y3+' '+X3+' '+(Y3+r)+' V'+(Y4-r)+' Q'+X3+' '+Y4+' '+(X3-r)+' '+Y4
-    +' H'+(X2+r)+' Q'+X2+' '+Y4+' '+X2+' '+(Y4-r)+' V'+(Y3+r)+' Q'+X2+' '+Y3+' '+(X2-r)+' '+Y3
-    +' H'+(X1+r)+' Q'+X1+' '+Y3+' '+X1+' '+(Y3-r)+' V'+(Y2+r)+' Q'+X1+' '+Y2+' '+(X1+r)+' '+Y2
-    +' H'+(X2-r)+' Q'+X2+' '+Y2+' '+X2+' '+(Y2-r)+' V'+(Y1+r)+' Q'+X2+' '+Y1+' '+(X2+r)+' '+Y1+' Z';
-  const sw=Math.max(wrap.clientWidth,Math.ceil(X4+8)), sh=Math.max(wrap.clientHeight,Math.ceil(Y4+8));
-  svg.style.width=sw+'px';svg.style.height=sh+'px';
-  svg.setAttribute('viewBox','0 0 '+sw+' '+sh);
-  if(sw>wrap.clientWidth+8&&!boardCross._c){boardCross._c=true;wrap.scrollLeft=(sw-wrap.clientWidth)/2;}
-  svg.innerHTML='<defs><clipPath id="crossclip"><path d="'+d+'"/></clipPath></defs>'
-    +'<image href="art/wharf-board.png" x="'+(X1-4)+'" y="'+(Y1-4)+'" width="'+(X4-X1+8)+'" height="'+(Y4-Y1+8)+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#crossclip)"/>'
-    +'<path d="'+d+'" fill="none" stroke="rgba(43,32,24,.55)" stroke-width="1.5"/>';
-}
-function fitCards(){
-  document.querySelectorAll('.pfit').forEach(w=>{const inn=w.firstElementChild;if(!inn)return;
-    const W=parseFloat(w.getAttribute('data-natw')||'2.5')*96;
-    const H=parseFloat(w.getAttribute('data-nath')||'2.5')*96;
-    const dir=(function(){const sl=w.closest('.tk-up')?'up':w.closest('.tk-down')?'down':w.closest('.tk-left')?'left':w.closest('.tk-right')?'right':null;return sl;})();
-    inn.style.cssText='';
-    if(dir){
-      const cross=(dir==='up'||dir==='down')?w.clientWidth:w.clientHeight;
-      const s=cross/240;
-      if(!(isFinite(s)&&s>0))return;
-      const oh=w.closest('.ohalf');const off=(oh&&!oh.classList.contains('full'))?9:4;
-      if(dir==='up')  inn.style.cssText='position:absolute;left:50%;top:auto;bottom:'+off+'px;transform:translateX(-50%) scale('+s+');transform-origin:bottom center';
-      if(dir==='down')inn.style.cssText='position:absolute;left:50%;top:'+off+'px;bottom:auto;transform:translateX(-50%) scale('+s+');transform-origin:top center';
-      if(dir==='left')inn.style.cssText='position:absolute;left:auto;right:'+off+'px;top:50%;transform:translateY(-50%) scale('+s+');transform-origin:center right';
-      if(dir==='right')inn.style.cssText='position:absolute;left:'+off+'px;right:auto;top:50%;transform:translateY(-50%) scale('+s+');transform-origin:center left';
-      return;}
-    const s=Math.min(w.clientWidth/W,w.clientHeight/H);
-    if(isFinite(s)&&s>0)inn.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale('+s+')';});
-  document.querySelectorAll('.pbsp-card').forEach(w=>{const inn=w.firstElementChild;if(!inn)return;
-    const s=w.clientWidth/(1.85*96);
-    if(isFinite(s)&&s>0)inn.style.cssText='position:absolute;left:0;bottom:0;transform-origin:bottom left;transform:scale('+s+')';});
-}
+const recipeTip=b=>'<b>'+bn(b)+'</b> — a '+HC.STEP_NM[BEERS[b].step]+', '+costIcons(BEERS[b].g,BEERS[b].h)+'. Starts at '+E.startDie(cur(),b)+', ages to '+BEERS[b].max+'.'+(BEERS[b].tk?' '+(BEERS[b].on==='brew'?'When brewed: ':'When loaded: ')+BEERS[b].tk+'.':'')+(BEERS[b].step==='strong'?' Brew a town beer before you take it.':'');
+// a Ship and the beer aboard: each cask on its berth, its die and its office with it
+function shipFace(h){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
+    return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b,L.d,o.color)+(L.t?'<span class="to">'+ton(L.t)+(L.r?' · '+bn(L.r):'')+'</span>':'')+'</div>';}).join('')+'</div>';}
+const shipTip=(h,n)=>(h.ch?'The charter':'A Ship')+(h.line?' for <b>'+LINES[h.line].nm+'</b>':'')+', '+h.load.length+' of '+h.b+' berths filled.'+h.load.map(L=>'<br>'+S.players[L.p].name+': '+bn(L.b)+', age '+L.d+(L.t?', an office for '+ton(L.t):', no office')+(L.r?', and the '+bn(L.r)+' recipe':'')).join('')
+  +(n?'<br>The pilot reaches it on the '+['','next','2nd','3rd','4th','5th','6th','7th','8th'][n]+' Cellar visit from now.':'');
+// a bigger look at a piece, in its tooltip
+function bigFace(k){const [t,v,x]=k.split(':');
+  switch(t){
+    case 'tile':return PRESTIGE[v]?fit(HC.prestigeTile(v),2.5,1.32,310):fit(HC.buildingTile(v,x||'A'),2.5,1.32,310)+(x?'':fit(HC.buildingTile(v,'B'),2.5,1.32,310));
+    case 'recipe':return fit(HC.recipeCard(v),1.85,2.55,230);
+    case 'dock':return S.slots[v].ship?fit(shipFace(S.slots[v].ship),2.5,3,300):'';
+    case 'show':return S.show[v]?fit(HC.shipTile(S.show[v]),2.5,3,280):'';
+    case 'cask':{const c=S.players[x].cellar[v];return c?fit(BRD.cask(c.b,c.d,S.players[x].color),2.4,1,300):'';}}
+  return '';}
 
 //==================================================================
 // PERSISTENCE · SETUP
@@ -934,38 +477,6 @@ function toggleMenu(){const m=document.getElementById('topmenu');if(m)m.classLis
 document.addEventListener('click',e=>{const m=document.getElementById('topmenu');
   if(!m||m.classList.contains('hidden'))return;
   if(!(e.target.closest&&e.target.closest('.menuwrap')))m.classList.add('hidden');},true);
-// ---- the MARKET POPOVER: hover a display tile 0.5s -> the tile large + its support text ----
-let shopPopTimer=null;
-document.addEventListener('mouseover',e=>{const m=e.target.closest?e.target.closest('.shop .shopcell .mtile'):null;if(!m)return;
-  clearTimeout(shopPopTimer);shopPopTimer=setTimeout(()=>showShopPop(m),500);});
-document.addEventListener('mouseout',e=>{const m=e.target.closest?e.target.closest('.shop .shopcell .mtile'):null;if(!m)return;
-  clearTimeout(shopPopTimer);hideShopPop();});
-function showShopPop(m){if(!document.body.contains(m))return;const pop=document.getElementById('shoppop');
-  pop.innerHTML='<div class="popbox">'+m.innerHTML+'</div><div class="poptxt">'+(m.getAttribute('data-tip')||'')+'</div>';
-  pop.classList.remove('hidden');
-  const r=m.getBoundingClientRect();const pw=380;
-  pop.style.left=Math.max(8,r.left-pw-16)+'px';
-  pop.querySelectorAll('.pfit').forEach(w=>{const inn=w.firstElementChild;if(!inn)return;
-    const W=parseFloat(w.getAttribute('data-natw')||'2.5')*96,H=parseFloat(w.getAttribute('data-nath')||'2.5')*96;
-    const sc=Math.min((pw-44)/W,270/H);
-    inn.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale('+sc+')';});
-  const bh=pop.getBoundingClientRect().height;
-  pop.style.top=Math.max(8,Math.min(window.innerHeight-bh-8,r.top-60))+'px';
-  refreshIcons();}
-function hideShopPop(){document.getElementById('shoppop').classList.add('hidden');}
-// ---- STICKY hover-rotate for the sideways tiles ----
-let rotMode=false,rotArm=null,rotArmEl=null,rotGrace=null;
-function rotTileOf(e){const w=e.target.closest?e.target.closest('.pfit'):null;return (w&&w.querySelector('.rw'))?w:null;}
-document.addEventListener('mouseover',e=>{const w=rotTileOf(e);if(!w)return;
-  clearTimeout(rotGrace);
-  if(rotMode){w.classList.add('rot-now');return;}
-  if(rotArmEl===w)return;
-  clearTimeout(rotArm);rotArmEl=w;
-  rotArm=setTimeout(()=>{rotMode=true;w.classList.add('rot-now');},1000);});
-document.addEventListener('mouseout',e=>{const w=rotTileOf(e);if(!w)return;
-  if(e.relatedTarget&&w.contains(e.relatedTarget))return;
-  clearTimeout(rotArm);rotArmEl=null;w.classList.remove('rot-now');
-  clearTimeout(rotGrace);rotGrace=setTimeout(()=>{rotMode=false;},900);});
 function closeSetup(){const m=document.getElementById('setup');if(m)m.classList.add('hidden');if(S)render();}
 
 function openSetup(){
@@ -1134,7 +645,7 @@ function studioPlainLog(){return S.log.slice().reverse()
   .map(l=>l.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()).filter(x=>x);}
 function safeJson(o){try{return JSON.stringify(o);}catch(e){return '[unserializable: '+(e&&e.message||e)+']';}}
 function diagText(){
-  const L=['=== Merchant Brewer of the Hanse — diagnostic ===','build: '+APP_VERSION,'captured: '+new Date().toISOString()];
+  const L=['=== Brew, the merchant brewers of the Hanse — diagnostic ===','build: '+APP_VERSION,'captured: '+new Date().toISOString()];
   if(!S){L.push('(no game in progress)');return L.join('\n');}
   L.push('players: '+S.np+'  ·  round '+S.round+'  ·  Ships sailed '+S.sailed+'/'+DIALS.shipsEnd[S.np]+'  ·  ending '+S.ending+'  ·  over '+S.over+'  ·  brew two '+S.brewTwo);
   L.push('to decide: '+(task()?S.players[E.actor(S)].name+' / '+safeJson(E.top(S)):'—')+'  ·  UI '+safeJson(UI.sel)+'  ·  AI speed '+aiSpeed());
@@ -1225,28 +736,46 @@ async function studioSend(){
 }
 
 //==================================================================
-// RENDER — components big, prose small; every tile family in the shopgrid with the shared ⊞/⊟ toggle
+// RENDER — the bar, the one board across the whole window, the player boards, the log
 //==================================================================
+// change only what differs, so nothing on the table blinks
+const tpl=document.createElement('template');
+function paint(el,html){if(el._h===html)return;el._h=html;tpl.innerHTML=html;kids(el,tpl.content);}
+function kids(a,b){let x=a.firstChild,y=b.firstChild;
+  while(y){const ny=y.nextSibling;
+    if(!x)a.appendChild(y);
+    else{const nx=x.nextSibling;
+      if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName)a.replaceChild(y,x);
+      else if(x.nodeType===1){for(const t of [...x.attributes])if(!y.hasAttribute(t.name))x.removeAttribute(t.name);for(const t of y.attributes)if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);kids(x,y);}
+      else if(x.data!==y.data)x.data=y.data;
+      x=nx;}
+    y=ny;}
+  while(x){const n=x.nextSibling;a.removeChild(x);x=n;}}
 function render(){
   if(!S)return;
   refreshMoves();
-  renderBar();renderGrid();renderSea();renderShop();renderClock();renderTableaus();renderAiSpeed();renderChoice();fitCards();boardCross();
+  renderBar();renderTable();renderHouses();renderAiSpeed();renderChoice();fitAll();
   document.getElementById('log').innerHTML=S.log.slice(0,140).join('');
   document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+S.round)+(S.ending&&!S.over?' · final':'');
   refreshIcons();
 }
+// the board takes the window's whole width (and pans sideways on a phone); each player board fills its column
+function fitAll(){const f=document.getElementById('felt'),st=document.getElementById('stage'),w=Math.max(f.clientWidth,980),k=w/(BRD.STAGE.w*96);
+  st.style.width=w+'px';st.style.height=Math.ceil(BRD.STAGE.h*96*k)+'px';st.style.setProperty('--k',k);
+  if(w>f.clientWidth+8&&!fitAll.c){fitAll.c=1;f.scrollLeft=w*.1;}
+  document.querySelectorAll('#houses .fit').forEach(e=>{const W=+e.dataset.w,H=+e.dataset.h,z=e.parentElement.clientWidth/(W*96);e.style.width=W*96*z+'px';e.style.height=H*96*z+'px';e.style.setProperty('--k',z);
+    if(e.closest('#mine')){const u=document.getElementById('under').style,tuck=innerWidth>860&&e.dataset.tail>0;u.marginTop=tuck?18-e.dataset.tail*96*z+'px':'';u.width=tuck?'76%':'';}});}   // the log sits beside the hanging recipes
 function btn(label,fn,cls,tip){return '<button class="'+(cls||'')+'"'+(tip?' data-tip="'+attr(tip)+'"':'')+' onclick="'+fn+'">'+label+'</button>';}
 function btnOff(label,why){return '<button disabled style="opacity:.42;cursor:not-allowed" data-tip="'+attr(why||'Not available right now.')+'">'+label+'</button>';}
 
 function renderBar(){
-  const p=cur(),W=document.getElementById('wholbl'),A=document.getElementById('acts'),Pr=document.getElementById('prompt'),bnote=document.getElementById('boardnote');
+  const p=cur(),W=document.getElementById('wholbl'),A=document.getElementById('acts'),Pr=document.getElementById('prompt');
   W.textContent=p.name+(p.ai?' · AI':'');W.style.background=p.color;W.style.color='#fff';
   const free=DIALS.dice-p.cellar.length-p.aboard;
   document.getElementById('barres').innerHTML='<span class="chip">'+Gi(p.grain)+'</span><span class="chip">'+Hi(p.hops)+'</span>'
     +'<span class="chip" data-tip="Dice free to brew with">'+LU('dices')+' <b>'+free+'</b><span class="note">/'+DIALS.dice+'</span></span>'
     +'<span class="chip" data-tip="Hop price now: grain for '+DIALS.hopsSlot+' hops. It is the number of Ships docked, at least 1 and at most 3.">'+Hi(DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
     +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="Score so far — click for the breakdown.">★ <b>'+E.score(S,p.id).total+'</b></span>';
-  bnote.innerHTML='';
   if(S.over){Pr.innerHTML='<b>Game over</b> — the final board stands for review.';
     A.innerHTML=btn('★ Final Standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> is taking a turn…';A.innerHTML='';return;}
@@ -1264,11 +793,19 @@ function renderBar(){
     else{const c=p.cellar[L.c];prompt='Load the '+caskLbl(c)+' onto the '+nm+' Ship: which office?'+(h.load.length===h.b-1?' <b>This fills the Ship.</b>':'');
       acts=L.to.map(([m,i])=>m.t?btn(LU('kontorhaus')+' '+ton(m.t)+(p.off[m.t]?' · office '+(p.off[m.t]+1):' · '+LU('scroll-text')+' take a recipe'),'play('+i+')','go')
         :btn('No office, just fill a berth','play('+i+')','ghost')).join('');
-      bnote.innerHTML='Click a glowing town on the trade map.';}
+      prompt+=' <span class="note">Or click a glowing town.</span>';}
     if(sel.s!=null||sel.c!=null)acts+=Back();};
+  // one building picked: at home or on the wharf
+  const raiseUI=won=>{const k=sel.t,h=E.costOf(p,true,won),w=E.costOf(p,false,won);
+    prompt='<b>'+tnm(k)+'</b> — at home, or on the wharf? <span class="note">For the wharf, click a glowing slot.</span>';
+    acts=b(m=>m.k==='raise'&&m.t===k&&m.at==='home',LU('beer')+' At home, site '+(p.line.length+1)+' · '+(h?costIcons(h[0],h[1]):'')+' · '+DIALS.homePts+'★')
+      +(findI(m=>m.k==='raise'&&m.t===k&&m.at!=='home')>=0?'<span class="note" style="align-self:center">'+LU('anchor')+' the wharf '+costIcons(w[0],w[1])+' · '+DIALS.wharfPts+'★</span>':'')+Back('t');};
   switch(t.k){
-    case 'pick':prompt='<b>Setup</b> — keep one of these two buildings.';acts=t.opts.map(k=>b(m=>m.t===k,LU('hammer')+' '+tnm(k),'go',tileTip(k))).join('')+btn('Show the tiles','UI.sel={};render()','ghost');break;
-    case 'win':prompt=LU('building-2')+' <b>You filled the Ship.</b> Keep one building.';acts=[...new Set(t.opts)].map(k=>b(m=>m.t===k,LU('hammer')+' '+tnm(k),'go',tileTip(k))).join('')+btn('Show the tiles','UI.sel={};render()','ghost');break;
+    case 'pick':prompt='<b>Setup</b> — keep one of these two buildings. It starts on your first home site.';acts=t.opts.map(k=>b(m=>m.t===k,LU('building-2')+' '+tnm(k),'go',tileTip(k))).join('')+btn('Show the tiles','showChoice()','ghost');break;
+    case 'win':{const st=S.stacks[t.line];
+      if(sel.t){raiseUI(true);break;}
+      prompt=LU('building-2')+' <b>You filled the Ship.</b> You may raise one '+LINES[t.line].nm+' building now, for its grain only.';
+      acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',tileTip(k))).join('')+btn('Show the tiles','showChoice()','ghost')+Skip('Raise nothing');break;}
     case 'move':{prompt='<b>Move</b> to another space, then do its action.';
       if(UI.since.length){const R=UI.since.slice(-9),more=UI.since.length-R.length;
         prompt='<span class="since" style="display:block;margin-bottom:3px;max-height:3.4em;overflow-y:auto">📜 <b>Since your last turn:</b> '+R.join(' · ')+(more>0?' · <span class="note">+'+more+' more in the log</span>':'')+'</span>'+prompt;}
@@ -1285,20 +822,20 @@ function renderBar(){
             +(hit('charter')?btn(LU('sailboat')+' The charter',hit('charter'),'go','2 berths, any line, no cargo'):'');
           if(!acts)prompt='<b>Harbor</b> — the port is full, so no Ship can come in.';acts+=Skip('Skip the action');}}
       else if(p.at==='build'){
-        if(sel.t){prompt='<b>'+tnm(sel.t)+'</b> — at home, or on the wharf? <span class="note">For the wharf, click a glowing slot.</span>';const c=DIALS.siteCost[p.line.length];
-          acts=(c?b(m=>m.t===sel.t&&m.at==='home',LU('beer')+' At home, site '+(p.line.length+1)+' · '+costIcons(c[0],c[1])+' · 1★'):'')
-            +(findI(m=>m.t===sel.t&&m.at!=='home')>=0?'<span class="note" style="align-self:center">'+LU('anchor')+' the wharf '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1])+' · 3★</span>':'')+Back('t');}
-        else{const hs=[...new Set(M.filter(m=>m.k==='raise'&&TILES[m.t]).map(m=>m.t))];const c=DIALS.siteCost[p.line.length]||[0,0];
-          prompt='<b>Build</b> — '+(M.length>1?'raise 1 building.':p.hand.length?'you can’t pay for a building now.':'you have no building in hand. Fill a Ship to win one.');
+        const hs=[...new Set(M.filter(m=>m.k==='raise'&&TILES[m.t]).map(m=>m.t))],un=M.filter(m=>m.k==='under');
+        if(sel.t)raiseUI(false);
+        else if(sel.turn){prompt='<b>Build</b> — put which face-up building under its stack? <span class="note">Then you may still raise one.</span>';acts=un.map(m=>b(x=>x.k==='under'&&x.l===m.l,crest(m.l)+' '+tnm(E.faceUp(S,m.l)))).join('')+Back('turn');}
+        else{const c=DIALS.siteCost[p.line.length]||[0,0],any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
+          prompt='<b>Build</b> — '+(M.some(m=>m.k==='raise')?'raise a face-up building of a line you have an office on.':M.some(m=>m.k==='feast')?'hold your feast.':any?'you can’t pay for a building now.':'you need an open office on a line to raise its building.');
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',tileTip(k))).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · 5★','play('+i+')','primary',tileTip(m.t)):'').join('')
-            +b(m=>m.k==='feast',LU('crown')+' Hold a feast · '+(S.feast[0]||0)+'★','primary')+Skip('Skip the action');}}
+            +b(m=>m.k==='feast',LU('crown')+' Hold a feast · '+(S.feast[0]||0)+'★','primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, put one face-up building under its stack and turn up the next.'):'')+Skip('Skip the action');}}
       else{prompt='<b>Cellar</b> — run your line left to right. Then the pilot steps on '+plural(DIALS.pilotSteps[S.np],'slot')+'.';acts=b(m=>m.k==='cellar',LU('age-2')+' Run the cellar line')+Skip('Skip the action');}
       break;
     case 'again':prompt='Brew a second <b>'+bn(t.b)+'</b>?';acts=b(m=>m.k==='brew',LU('beer')+' Brew another '+costIcons(BEERS[t.b].g,BEERS[t.b].h))+Skip('One is enough');break;
     case 'age':prompt=LU('hourglass')+' <b>Age</b> — '+plural(t.n,'step')+' left. Turn a die up.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
     case 'other':prompt='<b>Broyhan</b> — turn another die up 1.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
-    case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship: click a glowing slot. <span class="note">Your next step is a slot at the Harbor.</span>';bnote.innerHTML='Click a glowing slot.';break;
+    case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship: click a glowing slot. <span class="note">Your next step is a slot at the Harbor.</span>';break;
     case 'good':prompt=crest('bergen')+' <b>You lead Bergen</b> — take 1 more good.';acts=b(m=>m.g==='grain',Gi(1)+' grain')+b(m=>m.g==='hops',Hi(1)+' hop');break;
     case 'recipe':prompt=LU('scroll-text')+' <b>Your first office here</b> — take a recipe. <span class="note">It is yours when the Ship sails full.</span>';
       acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',BEERS[m.b].tk||'')).join('');break;
@@ -1325,114 +862,77 @@ function renderBar(){
 // the tiles to choose from, big, both sides (setup, and after filling a Ship)
 let choiceShut=null;
 function shutChoice(){choiceShut=JSON.stringify(task());document.getElementById('choice').classList.add('hidden');}
+function showChoice(){choiceShut=null;UI.sel={};render();}
 function renderChoice(){const el=document.getElementById('choice'),t=task();
   if(!t||!canClick()||!(t.k==='pick'||t.k==='win')){el.classList.add('hidden');choiceShut=null;return;}
-  if(choiceShut===JSON.stringify(t)&&Object.keys(UI.sel).length===0&&!renderChoice.open){el.classList.add('hidden');return;}
+  if(UI.sel.t||choiceShut===JSON.stringify(t)){el.classList.add('hidden');return;}
+  const p=S.players[t.p],won=t.k==='win',side=(k,s,js,lbl)=>'<div class="side">'+fit(HC.buildingTile(k,s),2.5,1.32,250,js?'stopgo':'',js?' onclick="'+js+'"':'')+'<span class="lbl">'+lbl+'</span></div>';
+  const opts=won?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip');
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close" title="Look at the board first">×</button>'
-    +'<h2>'+(t.k==='pick'?S.players[t.p].name+': keep one building':'You filled the Ship: keep one building')+'</h2>'
-    +'<p class="note" style="margin:0 0 8px">One tile, two sides. On the wharf it stands for everyone and lifts its trade line. At home it joins your cellar line.</p>'
-    +[...new Set(t.opts)].map(k=>{const i=findI(m=>m.t===k);return '<div class="shopgrid">'+['A','B'].map(s=>'<div class="shopcell"><div class="mtile stopgo" onclick="play('+i+')" style="aspect-ratio:2.5/1.32">'+tileFace(k,s)+'</div></div>').join('')+'</div>'
-      +'<div style="text-align:center;margin-bottom:10px">'+btn('Keep the '+tnm(k),'play('+i+')','primary')+'</div>';}).join('');
+    +'<h2>'+(won?'You filled the '+LINES[t.line].nm+' Ship: raise a building':p.name+': keep one building')+'</h2>'
+    +'<p class="note" style="margin:0 0 12px">'+(won?'One tile, two sides, and you pay the grain only. Raise one now, or none.':'It starts on your first home site, home side up. The other is shuffled back in, and the building stacks are made.')+'</p>'
+    +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
+      return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+DIALS.wharfPts+'★')+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+DIALS.homePts+'★':'· no site left'))
+        :side(k,'B',keep,LU('beer')+' Your home side')+side(k,'A',keep,LU('anchor')+' Its wharf side'))+'</div>';}).join('')
+    +(none>=0?'<div style="text-align:center">'+btn('Raise nothing','play('+none+')')+'</div>':'');
   el.classList.remove('hidden');}
 
-const TKDIR=['up','up','right','right','down','down','left','left'];
-function renderGrid(){
-  let h='';
-  SLOTS.forEach((sl,i)=>{const x=S.slots[i],d=TKDIR[i],vert=d==='up'||d==='down';
-    const D=glow(hit('dockside',i)),P=glow(hit('plot',i));
-    const n=x.ship?E.pilotNext(S,i):0;
-    const seatTip=x.tile?tileTip(x.tile)+' Used from '+SPACE_NM[sl.sp]+'.':(sl.good==='grain'?'Gain '+DIALS.grainSlot+' grain':'Buy '+DIALS.hopsSlot+' hops at the hop price, now '+E.hopPrice(S,cur())+' grain')+' — a slot of '+SPACE_NM[sl.sp]+'. A building raised here covers it.';
-    const pilot=S.pilot===i?'<span class="pilotat" data-tip="The pilot. It steps '+plural(DIALS.pilotSteps[S.np],'slot')+' clockwise each time someone uses the Cellar, and sends off any Ship it reaches.">'+HC.pilotTok()+'</span>':'';
-    const bH='<div class="bhalf'+P.c+'"'+P.a+' data-tip="'+attr(seatTip)+'">'+(x.tile?tileFace(x.tile,'A',d):goodFace(sl.good,d))+pilot+'</div>';
-    const oH='<div class="ohalf'+D.c+'"'+D.a+(vert?' style="aspect-ratio:2.5/'+(x.ship?3.08:1)+'"':'')+(x.ship?' data-tip="'+attr(shipTip(x.ship,n))+'"':'')+'>'
-      +(x.ship?shipFace(x.ship,d)+'<span class="pilotn">'+LU('waves')+n+'</span>':'<span class="halfemp" data-tip="A Ship can dock here">'+LU('sailboat')+'</span>')+'</div>';
-    h+='<div class="slot s'+(i+1)+' tk-'+d+(vert?' vslot':'')+' pfilled">'+(d==='up'?oH+bH:bH+oH)+'</div>';});
-  SPACES.forEach(c=>{const G=glow(hit('space',c),'legal');
-    const pawns=S.players.filter(p=>p.at===c).map(p=>'<span class="pawn" style="background:'+p.color+'" data-tip="'+attr(p.name)+'"></span>').join('');
-    h+='<div class="cell '+CELL[c]+' '+CELL_AT[c]+G.c+'"'+G.a+' data-tip="'+attr(SPACE_TIP[c])+'"><img class="scn" src="art/'+SCENE[c]+'" alt=""><span class="scngrad"></span>'
-      +'<div class="stn"><span class="pa"><span class="pic">'+STN_IC[c]+'</span></span><span class="nm">'+SPACE_NM[c]+'</span></div><div class="wk">'+pawns+'</div></div>';});
-  document.getElementById('ag').innerHTML=h;
-}
-const shipTip=(h,n)=>(h.ch?'The charter':'A Ship')+' for '+LINES[h.line].nm+', '+h.load.length+' of '+h.b+' berths filled. The pilot reaches it on the '+['','next','2nd','3rd','4th','5th','6th','7th','8th'][n]+' Cellar visit from now.';
+//==================================================================
+// THE TABLE — the one board, with the Ships, prestige buildings and recipes in its notches
+//==================================================================
+function place(js,tip,face,cls){const G=glow(js,cls);return {c:G.c,a:G.a+(tip?' data-tip="'+attr(tip)+'"':'')+(face?' data-face="'+face+'"':'')};}
+const townTip=t=>{const l=TOWNS[t].line,v=E.lineValue(S,l),far=TOWNS[t].kind==='far',sp=SPOTS[TOWNS[t].kind];
+  return '<b>'+ton(t)+'</b>, '+LINES[l].nm+' line — '+(far?'a far city: a cask aged 5, an office in the town before it, and your own prestige building. '+sp[0]+' spaces, one office each. Worth '+DIALS.farPts+'★ + twice the line value, now '+(DIALS.farPts+2*v)+'★.<br>The line token: the first to '+DIALS.leadAt+' offices on the line takes it, until someone has more. '+DIALS.leadPts+'★ and a power: '+LINES[l].power+'.'
+    :'a cask aged '+AGES[TOWNS[t].kind].map((a,i)=>a+' ('+plural(sp[i],'space')+')').join(', then ')+'. You take the lowest row with room where you have no office. Each is worth 1★ + the line value, now '+(1+v)+'★.');};
+function tableAt(kind,v){
+  switch(kind){
+    case 'space':return place(hit('space',v),SPACE_TIP[v]);
+    case 'dock':{const h=S.slots[v].ship;return place(hit('dockside',v),h?shipTip(h,E.pilotNext(S,v)):hit('dockside',v)?'Dock the Ship here.':'',h?'dock:'+v:'');}
+    case 'plot':{const x=S.slots[v],sl=SLOTS[v];return place(hit('plot',v),(x.tile?tileTip(x.tile):sl.good==='grain'?'Gain '+DIALS.grainSlot+' grain':'Buy '+DIALS.hopsSlot+' hops at the hop price, now '+E.hopPrice(S,cur())+' grain')+(x.tile?' A':' — a')+' slot of '+SPACE_NM[sl.sp]+'.',x.tile?'tile:'+x.tile+':A':'');}
+    case 'pilot':return place(null,S.pilot===v?'The pilot. It steps '+plural(DIALS.pilotSteps[S.np],'slot')+' clockwise each time someone uses the Cellar, and sends off any Ship it reaches.':S.slots[v].ship?'The pilot reaches this Ship on the '+['','next','2nd','3rd','4th','5th','6th','7th','8th'][E.pilotNext(S,v)]+' Cellar visit from now.':'');
+    case 'town':return place(hit('town',v)||(TOWNS[v].kind==='far'?hit('line',TOWNS[v].line):null),townTip(v));
+    case 'stack':{const k=E.faceUp(S,v);return place(hit('stack',v),k?tileTip(k)+'<br>'+plural(S.stacks[v].length,'building')+' in the '+LINES[v].nm+' stack.':'',k?'tile:'+k:'');}
+    case 'feast':return place(hit('feast'),'Serve a Jopenbier at age 6, at Build, for the best dish left.');
+    case 'hop':return place(null,'The hop price is the number of Ships docked, at least 1 and at most 3. Docked now: '+E.docked(S)+' of '+DIALS.portRoom[S.np]+' the port has room for.');
+    case 'track':return place(null,'Ships sailed: '+S.sailed+' of '+DIALS.shipsEnd[S.np]+'. When the marker reaches the end, finish the round and score.');}
+  return {c:'',a:''};}
+function renderTable(){
+  const top=S.deck[S.deck.length-1],
+    rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color}))
+      .concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t&&L.w===r).map(L=>({c:S.players[L.p].color,laid:1})):[])));
+  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,
+    pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.color),
+    slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
+    token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
+    stack:l=>({tile:E.faceUp(S,l),n:S.stacks[l].length}),
+    track:BRD.LAST-DIALS.shipsEnd[S.np]+Math.min(S.sailed,DIALS.shipsEnd[S.np]),feast:S.feast,hop:DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,E.docked(S))],
+    ships:[top?{html:HC.shipBack(top.line),n:S.deck.length,at:place(hit('ship','deck'),'The top of the deck: a Ship for <b>'+LINES[top.line].nm+'</b>. Its berths and cargo are hidden. '+S.deck.length+' left.')}:null,
+      ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),'A Ship for <b>'+LINES[x.line].nm+'</b>: '+x.b+' berths. Whoever brings it in takes '+costIcons(x.g,x.h)+'.','show:'+i)}:null;}),
+      S.charterOut?null:{html:HC.shipTile({line:null,b:DIALS.charterBerths,ch:1}),at:place(hit('charter'),'The charter: '+DIALS.charterBerths+' berths, any line you name, no cargo.')}],
+    prestige:Array(5-S.prestige.length).fill(null).concat(S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),tileTip(k),'tile:'+k)}))),
+    recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b)+' '+S.recs[b]+' left.','recipe:'+b)}:null)}));}
 
-// ---- the trade map: four lines out of Hamburg; the office pieces stand in the towns ----
-function renderSea(){
-  const tg=canClick()&&loadSel()&&loadSel().to?loadSel():null;
-  const sq=(p,t)=>{const n=p.off[t]||0,y=E.lying(S,p.id,t);if(!n&&!y)return '';
-    return '<span class="dprow" data-tip="'+attr(p.name+': '+plural(n,'office')+(y?', and '+y+' waiting on a Ship':''))+'">'+Array(n).fill('<span class="dsq ofc" style="background:'+p.color+'"></span>').join('')+Array(y).fill('<span class="dsq sock" style="border-color:'+p.color+';background:rgba(244,234,208,.8)"></span>').join('')+'</span>';};
-  const ages=t=>AGES[TOWNS[t].kind].map(a=>LU('dice-'+a)).join('');
-  const rowOf=l=>LN.indexOf(l)+1;
-  const town=(t,col)=>{const l=TOWNS[t].line,G=glow(hit('town',t),'stopgo'),v=E.lineValue(S,l);
-    return '<div class="sea-leg'+G.c+'"'+G.a+' style="grid-row:'+rowOf(l)+';grid-column:'+col+'" data-tip="'+attr('<b>'+ton(t)+'</b> — a cask aged '+AGES[TOWNS[t].kind].join(', then ')+' or more opens your 1st, 2nd and 3rd office. Each scores 1★ + the line value ('+v+').')+'">'
-      +'<div class="lnm">'+LU('kontorhaus')+' '+ton(t)+'<span class="segtile">'+ages(t)+'</span></div>'
-      +'<div class="lposts">'+(S.players.map(p=>sq(p,t)).join('')||'<span class="lseat"></span><span class="lseat"></span><span class="lseat"></span>')+'<span class="tval">'+(1+v)+'★</span></div></div>';};
-  const cap=l=>{const T=LINES[l].towns,t=T[T.length-1],G=glow(hit('town',t)||hit('line',l),'stopgo'),v=E.lineValue(S,l),w=S.tokens[l];
-    return '<div class="sea-k '+l+G.c+'"'+G.a+' style="grid-row:'+rowOf(l)+';grid-column:4" data-tip="'+attr('<b>'+ton(t)+'</b> — a far city: a cask aged 5, an office in the town before it, and your own prestige building. One office each: 5★ + twice the line value ('+v+').')+'">'
-      +'<div class="knm">'+crest(l)+' '+ton(t)+'<span class="segtile">'+ages(t)+'</span><span class="rmaj" style="margin-left:auto">'+(DIALS.farPts+2*v)+'★</span></div>'
-      +'<div class="kslots">'+(S.players.map(p=>sq(p,t)).join('')||'<span class="lseat"></span>')+'</div>'
-      +'<div class="kfield" data-tip="'+attr('The '+LINES[l].nm+' token: the first to '+DIALS.leadAt+' offices on the line holds it, until someone has more. 3★ and a power.')+'">'+(w!=null?'<span class="dlead">★</span>'+ownSq(w):'<span class="ltok">'+DIALS.leadAt+LU('kontorhaus')+' '+DIALS.leadPts+'★</span>')+'<span class="lpow">'+LINES[l].power+'</span></div></div>';};
-  let h='<div class="seahead">'+S.players.map(q=>'<span class="chip" data-tip="'+attr(q.name+': '+plural(E.pieces(q),'office')+' open')+'">'+ownSq(q.id)+LU('kontorhaus')+' <b>'+E.pieces(q)+'</b></span>').join('')
-    +'<span class="note">the dice are the age each office asks</span>'+gridToggleBtn('sea','Compact map','Wide map')+'</div>'
-    +'<div class="seamap'+(GRIDWIDE.sea?' wide':'')+'"><div class="sea-wharf" data-tip="Hamburg — every trade line leaves from here">Hamburg</div>';
-  LN.forEach(l=>{const T=LINES[l].towns;h+=town(T[0],2)+(T.length>2?town(T[1],3):'<div class="sea-leg" style="background:transparent;border-color:transparent;grid-row:'+rowOf(l)+';grid-column:3"></div>')+cap(l);});
-  document.getElementById('dests').innerHTML=h+'</div>';
-}
-function gridToggleBtn(k,a,b){return '<button class="gridtoggle" onclick="GRIDWIDE[\''+k+'\']=!GRIDWIDE[\''+k+'\'];render()" data-tip="'+(GRIDWIDE[k]?(a||'Larger tiles'):(b||'More tiles in a row'))+'">'+(GRIDWIDE[k]?'⊟':'⊞')+'</button>';}
-function shopGridCls(k){return 'shopgrid'+(GRIDWIDE[k]?' wide':'');}
-
-function renderShop(){
-  const cell=(face,ar,G,tip,foot)=>'<div class="shopcell"><div class="mtile'+G.c+'" style="aspect-ratio:'+ar+'"'+G.a+' data-tip="'+attr(tip)+'">'+face+'</div>'+(foot?'<span class="note" style="text-align:center">'+foot+'</span>':'')+'</div>';
-  const head=(ic,nm,k,extra,first)=>'<div class="note shophead"'+(first?'':' style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px"')+'><b>'+LU(ic)+' '+nm+'</b>'+gridToggleBtn(k)+(extra?'<span style="margin-left:6px">'+extra+'</span>':'')+'</div>';
-  let h=head('sailboat','Ships','ships',S.deck.length+' in deck',true)+'<div class="'+shopGridCls('ships')+'">'
-    +S.show.map((x,i)=>cell(shipFace(x),'2.5/3.1',glow(hit('ship',i)),'A Ship for '+LINES[x.line].nm+': '+x.b+' berths. Whoever brings it in takes '+(x.g?x.g+' grain':x.h+' hops')+'.')).join('')
-    +(S.deck.length?cell(pfit(HC.shipBack(S.deck[S.deck.length-1].line),2.5,3),'2.5/3.1',glow(hit('ship','deck')),'The top of the deck: for '+LINES[S.deck[S.deck.length-1].line].nm+'. Its berths and cargo are hidden.','top of the deck'):'')
-    +(S.charterOut?'':cell(shipFace({line:null,b:DIALS.charterBerths,ch:1,load:[]}),'2.5/3.1',glow(hit('charter')),'The charter: 2 berths, any line you name, no cargo.','the charter'))+'</div>';
-  h+=head('crown','Prestige buildings','prestige')+'<div class="'+shopGridCls('prestige')+'">'+(S.prestige.map(k=>cell(tileFace(k),'2.5/1.32',glow(hit('prestige',k)),tileTip(k))).join('')||'<span class="note">all raised</span>')+'</div>';
-  h+=head('scroll-text','Recipes','recipes')+'<div class="'+shopGridCls('recipes')+'">'+E.LEARN.map(b=>{const B=BEERS[b],n=S.recs[b];
-    return cell(n?pfit(HC.recipeCard(b),1.85,2.55):'<span class="note" style="display:block;padding:14px 4px;text-align:center">'+B.nm+'<br>all taken</span>','1.85/2.55',glow(hit('recipe',b)),'<b>'+B.nm+'</b> — a '+HC.STEP_NM[B.step]+'. Starts at '+B.start+', ages to '+B.max+'.'+(B.tk?' '+(B.on==='brew'?'When brewed: ':'When loaded: ')+B.tk+'.':'')+(B.step==='strong'?' Brew a town beer before you take it.':''),'×'+n);}).join('')+'</div>';
-  document.getElementById('shop').innerHTML=h;
-}
-
-function renderClock(){
-  const N=DIALS.shipsEnd[S.np],port=DIALS.portRoom[S.np],dk=E.docked(S);
-  const pip=(on,ic,tip)=>'<span class="clk'+(on?' on':'')+'"'+(tip?' data-tip="'+attr(tip)+'"':'')+'>'+LU(ic)+'</span>';
-  let h='<div class="voybox">'+LU('sail')+' <b>Ships sailed '+S.sailed+' of '+N+'</b>'+(S.ending?' · <b style="color:var(--red)">Final round</b>':'')
-    +'<div class="clkrow" style="--n:'+(N>10?Math.ceil(N/2):N)+'">'+Array.from({length:N},(_,i)=>pip(i<S.sailed,'sailboat')).join('')+'</div>'
-    +'<div class="note" style="margin-top:3px">at '+N+', finish the round and score</div></div>';
-  h+='<div class="voybox" style="margin-top:6px">'+LU('anchor')+' <b>In port '+dk+' of '+port+'</b> · '+Hi(DIALS.hopsSlot)+' for '+Gi(DIALS.hopPrice[Math.min(4,dk)])
-    +'<div class="note" style="margin-top:3px">the more Ships in port, the dearer the hops</div></div>';
-  h+='<div class="note shophead" style="margin-top:8px"><b>'+LU('building-2')+' Building stacks</b></div><div class="trow" style="margin-bottom:4px">'+LN.map(l=>'<span class="tag dim" data-tip="'+attr('The '+LINES[l].nm+' stack: '+S.stacks[l].length+' left. Fill a '+LINES[l].nm+' Ship to win one.')+'">'+crest(l)+' '+S.stacks[l].length+'</span>').join('')+'</div>';
-  h+='<div class="note shophead" style="margin-top:4px"><b>'+LU('crown')+' Feast tiles</b></div><div class="trow" style="margin-bottom:4px">'+(S.feast.map(n=>'<span class="tag dim" data-tip="Serve a Jopenbier at age 6, at Build, for the best tile left">'+n+'★</span>').join('')||'<span class="note">all taken</span>')+'</div>';
-  h+='<div class="note" style="margin-top:6px">Score so far: '+S.players.map(p=>'<span style="color:'+p.color+';font-weight:bold">'+p.name+' '+E.score(S,p.id).total+'</span>').join(' · ')+'</div>';
-  document.getElementById('voyage').innerHTML=h;
-}
-
-function handFlip(p,k){HANDFLIP[p+k]=!HANDFLIP[p+k];render();}
-function renderTableaus(){
-  let tabs='',body='';
-  S.players.forEach((p,i)=>{const sc=E.score(S,i),mine=canClick()&&E.actor(S)===i,on=i===activeTab,G=(k,v)=>mine?glow(hit(k,v)):glow(null);
-    tabs+='<div class="tab '+(on?'active':'')+'" style="'+(on?'background:'+p.color+';color:#fff':'')+'" onclick="activeTab='+i+';render()"><span class="pawn" style="background:'+p.color+';display:inline-block;vertical-align:middle;width:11px;height:11px"></span> '+p.name+' <span style="opacity:.85;font-size:.74rem">★ '+sc.total+'</span>'+(p.ai?' <span style="opacity:.75;font-size:.72rem">· AI</span>':'')+'</div>';
-    const v=p.cellar.map((c,ci)=>{const g=G('cask',ci),top=c.d>=BEERS[c.b].max;
-      return '<div class="pbrd-piece'+g.c+'"'+g.a+' data-tip="'+attr('<b>'+bn(c.b)+'</b>, age '+c.d+', ages to '+BEERS[c.b].max+'.'+(BEERS[c.b].tk?' '+BEERS[c.b].tk+'.':''))+'">'+caskTile(c.b,c.d,p.color)+(top?'<span class="pbrd-rdy">'+LU('check')+' oldest</span>':'')+'</div>';});
-    const next=p.line.length,sites=[0,1,2].map(j=>{const k=p.line[j];
-      if(k){const g=G('homeTile',k);return '<div class="pbrd-piece site'+g.c+'"'+g.a+' data-tip="'+attr(tileTip(k))+'">'+(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B'))+'</div>';}
-      const g=j===next?G('site',j):glow(null);return g.a?'<div class="pbrd-piece'+g.c+'"'+g.a+'></div>':null;});
-    const free=DIALS.dice-p.cellar.length-p.aboard;
-    const board=HC.playerBoard({nm:p.name,c:p.color},{score:sc.total,dice:free,offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,v,sites,next,
-      supply:'<span class="supdie" style="gap:.05in;justify-content:center">'+Array(free).fill(0).map(()=>dieFace(1,'',p.color,p.name+'’s free die')).join('')+'</span>'+(p.aboard?'<span class="abd">'+LU('sailboat')+' '+p.aboard+' aboard</span>':'')});
-    const card=b=>{const g=G('beer',b);return '<div class="pbsp-card'+g.c+'"'+g.a+' data-tip="'+attr('<b>'+bn(b)+'</b> — starts at '+E.startDie(p,b)+', ages to '+BEERS[b].max+'.'+(BEERS[b].tk?' '+BEERS[b].tk+'.':''))+'"><div class="pbsp-in">'+HC.recipeCard(b)+'</div></div>';};
-    const rec=p.recipes.concat(p.brewed.some(b=>BEERS[b].step==='strong')&&!p.jop?['jopenbier']:[]);
-    const hand=p.hand.map((k,hi)=>{const g=G('hand',k),B=HANDFLIP[i+k];
-      return '<div class="shopcell"><div class="mtile'+(g.c||' flippable')+'" style="aspect-ratio:2.5/1.32"'+(g.a||' onclick="handFlip('+i+',\''+k+'\')"')+' data-tip="'+attr(tileTip(k)+(g.a?' Click to raise it.':' Tap to turn it over.'))+'">'+tileFace(k,B?'B':'A',null,p.color)+'</div></div>';}).join('');
-    body+='<div class="tableau '+(on?'show':'')+'"><div class="pbscene">'
-      +'<div class="pbside L"><div class="pbsplay"><div class="pbsp-t">'+LU('scroll-text')+' Recipes</div>'+rec.map(card).join('')+'</div></div>'
-      +'<div class="pbmid">'+pfit(board,HC.PBRD_W,HC.PBRD_H)+'</div>'
-      +'<div class="pbside R"><div class="pbsplay"><div class="pbsp-t">'+LU('hammer')+' In hand</div><div class="shopgrid" style="grid-template-columns:1fr">'+(hand||'<span class="note">no building in hand</span>')+'</div></div></div></div>'
-      +'<div style="margin-top:6px"><b class="note">'+LU('kontorhaus')+' Offices:</b> '+(LN.map(l=>{const n=E.lineCount(p,l);return n?'<span class="tag good">'+crest(l)+n+(S.tokens[l]===i?' ★':'')+'</span>':'';}).join('')||'<span class="note">none yet</span>')
-      +' <span class="note" style="margin-left:8px">offices '+(sc.offices+sc.lines)+' · line tokens '+sc.leads+' · buildings '+sc.build+' · prestige '+sc.prestige+' · Ships '+sc.ships+(sc.feast?' · feast '+sc.feast:'')+'</span></div></div>';});
-  document.getElementById('tabs').innerHTML=tabs;
-  document.getElementById('tableaus').innerHTML=body;
-}
+//==================================================================
+// THE HOUSES — the player boards: the one you are looking at large, the others beside it
+//==================================================================
+function look(i){activeTab=i;render();}
+function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E.score(S,i);
+  const cards=p.recipes.concat(p.brewed.some(b=>BEERS[b].step==='strong')&&!p.jop?['jopenbier']:[]);
+  const at=(k,v)=>{const js=mine?hit(k,v):null;
+    switch(k){case 'cask':{const c=p.cellar[v];return place(js,'<b>'+bn(c.b)+'</b>, age '+c.d+', ages to '+BEERS[c.b].max+'.'+(BEERS[c.b].tk?' '+BEERS[c.b].tk+'.':''),'cask:'+v+':'+i);}
+      case 'homeTile':return place(js,tileTip(v),PRESTIGE[v]?'tile:'+v:'tile:'+v+':B');case 'beer':return place(js,recipeTip(v),'recipe:'+v);}
+    return place(js);};
+  const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:DIALS.dice-p.cellar.length-p.aboard,offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards});
+  const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
+  return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'
+    +chip('★ '+sc.total,p.name+': offices '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', Ships '+sc.ships+', feast '+sc.feast)
+    +chip(LU('kontorhaus')+' '+E.pieces(p),plural(E.pieces(p),'office')+' open')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,plural(p.aboard,'cask')+' aboard Ships'):'')
+    +(p.filled?chip(LU('sail')+' '+p.filled,plural(p.filled,'Ship')+' filled, '+DIALS.fillPts+'★ each'):'')
+    +led.map(l=>chip(crest(l)+' '+DIALS.leadPts+'★','Leads '+LINES[l].nm+': '+LINES[l].power)).join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
+    +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
+function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.filter(p=>p!==me),R=document.getElementById('rivals');
+  paint(document.getElementById('mine'),houseHtml(me,true));
+  R.className=o.length>2?'two':'';paint(R,o.map(p=>houseHtml(p,false)).join(''));}
 
 // ---- PLAYER AID ----
 function toggleAid(){const el=document.getElementById('aid');if(el.classList.contains('hidden')){renderAid();el.classList.remove('hidden');refreshIcons();}else el.classList.add('hidden');}
@@ -1452,14 +952,15 @@ function renderAid(){
       +row('package-plus','A load','1 cask onto the Ship docked there')+'</div></div>'
     +'<div class="asec"><b>A cask’s way</b><div class="alife">'+stp('flask-conical','Brew')+ARR+stp('hourglass','Age')+ARR+stp('package-plus','Load: pick the office')+ARR+stp('sail','Full, it sails')+ARR+stp('kontorhaus','Offices open')+'</div>'
       +row('scroll-text','Your first office in a town','take a recipe as you load. Strong beers need a town beer brewed first')
-      +row('building-2','Fill the last berth','keep the Ship ('+DIALS.fillPts+'★) and win a building: a better beer looks at more tiles')
+      +row('building-2','Fill the last berth','keep the Ship ('+DIALS.fillPts+'★), and you may raise a building of its line at once, for its grain only: a better beer chooses from more')
       +row('waves','The pilot reaches a Ship','it leaves part full: 2 grain a cask, no offices')+'</div>'
     +'<div class="asec"><b>Building</b>'
+      +row('building-2','The face-up building of a line','you need an open office on that line. First you may put one face-up building under its stack')
       +row('anchor','On the wharf · '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1]),'3★ now, and every office on its line is worth 1★ more')
-      +row('beer','At home · '+c.map(x=>costIcons(x[0],x[1])).join(' / '),'1★, and it runs each time you use the Cellar')
+      +row('beer','At home · '+c.slice(1).map(x=>costIcons(x[0],x[1])).join(', then '),'1★, and it runs each time you use the Cellar')
       +row('crown','Prestige · the cost of your next home site','meet its goal: 5★, a power, and the key to a far city')+'</div>'
     +'<div class="asec"><b>Trade lines</b><table class="atable"><tr><th></th><th>Line</th><th>3 offices first: 3★ and</th></tr>'+lines+'</table>'
-      +'<div class="subnote">near towns ask for age 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one office each, counted as two</div></div>'
+      +'<div class="subnote">one office a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one office each, counted as two</div></div>'
     +'<div class="asec"><b>Beers</b><table class="atable"><tr><th></th><th>Cost</th><th>Age</th><th>Trick</th></tr>'+beers+'</table></div>'
     +'<div class="asec"><b>End &amp; score</b>'+row('sail',DIALS.shipsEnd[n]+' Ships sailed','finish the round')
       +row('star','Office 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · Ship filled 2 · feast 9, 6, 4, 2')+'</div>'
@@ -1477,7 +978,7 @@ function renderAid(){
     let top=r.bottom+8;if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-8);
     TIP.style.left=left+'px';TIP.style.top=top+'px';}
   function show(el){const tip=el.getAttribute('data-tip');if(!tip)return;
-    curEl=el;TIP.innerHTML=tip;if(tip.indexOf('data-lucide')>=0)refreshIcons();place(el);}
+    curEl=el;TIP.innerHTML=(el.dataset.face?bigFace(el.dataset.face):'')+tip;if(tip.indexOf('data-lucide')>=0)refreshIcons();place(el);}
   function hide(){clearTimeout(timer);timer=null;pending=null;curEl=null;TIP.classList.remove('on');}
   document.addEventListener('mouseover',e=>{
     const el=e.target.closest?e.target.closest('[data-tip]'):null;
@@ -1494,7 +995,7 @@ function renderAid(){
     hide();
   },true);
   window.addEventListener('scroll',hide,true);
-  window.addEventListener('resize',function(){if(S){fitCards();boardCross();}});
+  window.addEventListener('resize',function(){if(S)fitAll();});
 })();
 
 //==================================================================

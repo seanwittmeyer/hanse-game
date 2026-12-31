@@ -18,7 +18,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `cask` | `beer` | a cask, a beer, the cellar |
 | `star` · `star-N` | `star` · `star-N` | ★ · printed points |
 | `ship` · `sail` | `sailboat` · `sail` | a Ship · a full Ship sails |
-| `kontor-london` · `kontor-bergen` · `kontor-riga` · `kontor-novgorod` | `kontor-*` | the crests of the four lines. **`kontor-riga` is a stand-in**, a recoloured crest |
+| `kontor-london` · `kontor-bergen` · `kontor-riga` · `kontor-novgorod` | `kontor-*` | the crests of the four lines. |
 | `kontorhaus` | `kontorhaus` | an office |
 | `presence` | `map-pin` | leading a line |
 | `building` | `building-2` | a basic building |
@@ -35,7 +35,9 @@ use many of them, so do not delete one.
 
 ## The larger art the pages load (in `art/`, not `art/icons/`)
 
-`seamap` (the trade map's chart) · `wharf-board` (the app's dock backdrop) · `brewhouse` (the ageing
-ground) · `favicon`. The tile art is mapped in `components.js`: `BEER_LOOK` and the `cask-<beer>` files, the
-lines' `wharf-<town>` paintings on the Ships and `ship-back`, and a painting for each building. Riga borrows
+`board/` (the one board and everything on it: the painting `board`, the city panels, `frame-*` for panels and recipe
+cards, `ribbon`, `hop-price`, `feast-*`, the five player boards `player-*`, and `in-play`, the picture in the rulebook) ·
+`logo` · `brewhouse` (the ageing ground) · `favicon`. `boards.js` draws with all of `board/`. The tile art is mapped in
+`components.js`: `BEER_LOOK` and the `cask-<beer>` files, the lines' `wharf-<town>` paintings on the Ships and `ship-back`,
+and a painting for each building. The Riga Ships borrow
 `wharf-bruges`, and the twelve basic and five prestige buildings borrow paintings made for earlier buildings.

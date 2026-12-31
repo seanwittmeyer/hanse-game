@@ -1,4 +1,5 @@
-# Merchant Brewer of the Hanse
+# Brew
+### The Merchant Brewers of the Hanse
 
 A theme-first **medium euro** for **2–5 players**. It's c. 1350 in Hamburg: you are a **merchant brewer** building a trading house. You brew beer, fill shared Ships, and open offices town by town along four trade lines. The buildings on **the Wharf** (four spaces ringed by eight slots) serve everyone and set what each office is worth. No money: grain and hops are the only currency.
 
@@ -11,7 +12,7 @@ A theme-first **medium euro** for **2–5 players**. It's c. 1350 in Hamburg: yo
 - **`print.html`** — the **print-and-play kit**: every board, tile, card and token on deterministic sheets with cut guides and native print-to-PDF.
 
 ## The code
-- **`rules-data.js`** — every number and printed line. **`engine.js`** — the rules. **`ai.js`** · **`ai-worker.js`** — the AI players. **`components.js`** — the card faces.
+- **`rules-data.js`** — every number and printed line. **`engine.js`** — the rules. **`ai.js`** · **`ai-worker.js`** — the AI players. **`components.js`** — the card faces. **`geom.js`** · **`boards.js`** — where everything lies on the board, and the board and player boards themselves, the same in the game and the print kit.
 
 ## The documents
 - **`RULES.md`** — the rules: the latest snapshot, nothing else.

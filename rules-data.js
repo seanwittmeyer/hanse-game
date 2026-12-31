@@ -1,4 +1,4 @@
-// Merchant Brewer of the Hanse — THE FACTS. Every number, cost and printed line of the game, in one
+// Brew, the merchant brewers of the Hanse — THE FACTS. Every number, cost and printed line of the game, in one
 // place: the engine, the AI, the pages and the card faces all read this file. Change a value here and
 // every surface follows; plan/SYSTEMS.md says what else each value touches.
 (function(root){
@@ -11,7 +11,7 @@ const DIALS={
   startGrain:3,startHops:1,
   startRecipes:['gruit','hopped'],
   startAge:2,                // the building every cellar line starts with
-  startPick:2,               // building tiles dealt to each player, one is kept
+  startPick:2,               // building tiles dealt to each player; one is built on the first home site, free
   // --- the wharf ---
   grainSlot:2,               // grain taken at a grain slot
   hopsSlot:2,                // hops bought at a hops slot
@@ -26,33 +26,36 @@ const DIALS={
   failGrain:2,               // the minor benefit: grain for each cask on a Ship that left part full
   charterBerths:2,firstShip:0,firstPilot:4,
   // --- buildings ---
-  siteCost:[[2,1],[3,2],[4,3]],   // grain, hops: the three home sites, left to right
+  siteCost:[[0,0],[2,1],[3,2]],   // grain, hops: the three home sites, left to right; the first holds the starting building
   wharfCost:[3,1],
+  winHops:false,             // the building you raise for filling a Ship costs its grain only
   homePts:1,wharfPts:3,prestigePts:5,
   prestigeEach:1,            // prestige buildings a player may own
   guildFee:3,                // grain, the Guild house at home
   stackDeal:4,               // tiles dealt to each trade line's stack
-  search:{house:1,town:2,strong:3},  // tiles looked at by the beer that fills the Ship
+  search:{house:1,town:2,strong:3},  // buildings to choose from by the beer that fills the Ship: the face-up one, then the next in the stack
   prestigeDeal:n=>Math.min(5,n+1),
   // --- offices ---
   officePts:1,farPts:5,farCounts:2, // a far city counts as two offices
   leadAt:3,leadPts:3,
+  recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
   recipeCopies:n=>Math.max(2,n-1),recipeNone:2, // none to take: this much grain instead
   feast:[9,6,4,2],
   maxRound:60
 };
 const LINES={
-  london:{nm:'London',c:'#b8860b',towns:['kampen','bruges','london'],power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
-  bergen:{nm:'Bergen',c:'#4a6b3a',towns:['ribe','bergen'],power:'Take 1 more good when you bring in a Ship',icon:'goods'},
-  riga:{nm:'Riga',c:'#5b3a8e',towns:['rostock','danzig','riga'],power:'Take 1 more grain at a grain slot',icon:'grain'},
-  novgorod:{nm:'Novgorod',c:'#7c2128',towns:['luebeck','visby','novgorod'],power:'Look at 1 more tile when you win one',icon:'building'}
+  london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
+  bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],power:'Take 1 more good when you bring in a Ship',icon:'goods'},
+  riga:{nm:'Riga',c:'#97567f',towns:['rostock','danzig','riga'],power:'Take 1 more grain at a grain slot',icon:'grain'},
+  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],power:'Choose from 1 more building when you fill a Ship',icon:'building'}
 };
 const TOWNS={
   kampen:{nm:'Kampen',kind:'near'},ribe:{nm:'Ribe',kind:'near'},rostock:{nm:'Rostock',kind:'near'},luebeck:{nm:'Lübeck',kind:'near'},
   bruges:{nm:'Bruges',kind:'middle'},danzig:{nm:'Danzig',kind:'middle'},visby:{nm:'Visby',kind:'middle'},
   london:{nm:'London',kind:'far'},bergen:{nm:'Bergen',kind:'far'},riga:{nm:'Riga',kind:'far'},novgorod:{nm:'Novgorod',kind:'far'}
 };
-const AGES={near:[1,2,3],middle:[3,4,5],far:[5]};
+const AGES={near:[1,2,3],middle:[3,4,5],far:[5]};   // the age each row of office spaces asks
+const SPOTS={near:[5,3,2],middle:[3,2,1],far:[2]};  // how many offices each row holds, one a player
 // step: house (from the start) · town (learned) · strong (learned, after a town beer) · master (after a strong beer)
 const BEERS={
   gruit:    {nm:'Gruit',step:'house',g:1,h:0,start:1,max:1},
@@ -95,7 +98,7 @@ const SPACES=['brew','harbor','build','cellar'];
 const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
-const D={DIALS,LINES,TOWNS,AGES,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,
+const D={DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;
