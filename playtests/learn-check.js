@@ -2,15 +2,19 @@
 // then plays on to the end of the game against the computer. Fails on a page error or a step nothing can be clicked for.
 // Usage: node playtests/learn-check.js [shots folder]      SIZE=1440x900
 'use strict';
-const { launch, fileUrl } = require('./_browser.js');
+const http = require('http'), fs = require('fs'), path = require('path'), { launch } = require('./_browser.js');
+const root = path.join(__dirname, '..'), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const shots = process.argv[2], [W, H] = (process.env.SIZE || '1440x900').split('x').map(Number);
 
 (async () => {
+  // served, not opened from disk: Chromium can lose a file:// page's saved game on a reload
+  const web = http.createServer((q, r) => fs.readFile(path.join(root, path.normalize('/' + decodeURIComponent(q.url.split('?')[0]))), (e, d) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYPE[path.extname(q.url.split('?')[0])] || 'application/octet-stream' }); r.end(d); }));
+  await new Promise(ok => web.listen(0, '127.0.0.1', ok));
   const b = await launch(), p = await b.newPage({ viewport: { width: W, height: H } }), errs = [];
   p.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FILE_NOT_FOUND/.test(m.text())) errs.push('CONSOLE: ' + m.text().slice(0, 200)); });
   await p.addInitScript(() => { try { localStorage.setItem('hanse-ai-speed', 'instant'); } catch (e) {} });
-  await p.goto(fileUrl('play.html') + '?learn=new', { waitUntil: 'load', timeout: 60000 });
+  await p.goto('http://127.0.0.1:' + web.address().port + '/play.html?learn=new', { waitUntil: 'load', timeout: 60000 });
   await p.waitForTimeout(600);
   let clicks = 0, stuck = 0, tall = 0;
   for (; clicks < 200; clicks++) {
@@ -39,6 +43,6 @@ const shots = process.argv[2], [W, H] = (process.env.SIZE || '1440x900').split('
   }
   console.log(JSON.stringify(await p.evaluate(() => ({ over: !!S.over, round: S.round, totals: S.players.map(x => E.score(S, x.id).total) }))) + ' · ' + clicks + ' clicks in the guide · bar at most ' + tall + ' px');
   console.log(errs.length ? 'ERRORS: ' + errs.slice(0, 5).join(' | ') : 'no page errors');
-  await b.close();
+  await b.close(); web.close();
   process.exit(errs.length || !over ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

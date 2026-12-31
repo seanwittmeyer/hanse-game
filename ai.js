@@ -38,7 +38,7 @@ function value(s,pid,ff){
     if(!w)dead++;else v+=(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
   for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
-    for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5+(l.r?.3:0);}
+    for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
   for(const b of p.recipes)v+=STEPV[BEERS[b].step]*.45*f;
   if(p.brewed.some(b=>BEERS[b].step==='town'))v+=.7*f;
   if(!p.jop&&p.brewed.some(b=>BEERS[b].step==='strong'))v+=1.2*f;
@@ -93,6 +93,7 @@ function planTurn(s,noise){
   let best=null,bv=-1e9,n=0;const cap=E.top(s).k==='move'?900:2600;
   const mine=x=>!x.over&&E.actor(x)===me&&E.top(x).k!=='move';
   const go=(x,first)=>{
+    while(!x.over&&E.actor(x)!==me&&E.top(x).k==='recipe')E.apply(x,E.legal(x)[0]);   // a rival's recipe, then the turn goes on
     if(!mine(x)){const v=worth(x,me,f)+(noise?Math.random()*noise:0);if(v>bv){bv=v;best=first;}return;}
     for(const m of E.legal(x)){if(++n>cap)return;const y=E.clone(x);hide(y);E.apply(y,m);go(y,first);}};
   const z=E.clone(s);E.reshuffle(z,(Math.random()*4294967296)|0);   // it plans on a guess at what is hidden

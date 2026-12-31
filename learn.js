@@ -39,8 +39,9 @@ const B=BEERS,G=n=>'[g'+n+']',H=n=>'[h'+n+']',cost=(g,h)=>(g?G(g):'')+(g&&h?' ':
 const gs=DIALS.grainSlot,hs=DIALS.hopsSlot,W=DIALS.wharfCost,S2=DIALS.siteCost[1],price=n=>DIALS.hopPrice[n],steps=DIALS.pilotSteps[2];
 const TURNS=[
  {p:0,head:'Setup',steps:[
-  {read:'Start',t:'You are brewing your way to a trading house',x:'This table is dealt for you, and you play both houses: <b>Greta</b> in red, <b>Hinrich</b> in blue. Five turns each, and every main rule comes up once. Then the game is yours to finish.'},
-  {read:'Next',t:'Beer is the means, offices are the goal',x:'On the left is <b>the Wharf</b>, where you act. On the right are four trade lines out of Hamburg. Put beer on a Ship, and when that Ship is <b>full</b> it sails and opens your <b>office</b> in a town. Offices score, and score more as the Wharf fills with buildings of their line.'},
+  {read:'Begin',t:'You are a merchant brewer',x:D.STORY},
+  {read:'Next',t:'Two young houses',x:'You play both: <b>Greta</b> in red, <b>Hinrich</b> in blue. Neither has an office abroad yet. The table is dealt, and you take five turns each. Then the game is yours to finish.'},
+  {read:'Next',t:'Beer is the means, the trading house is the goal',x:'On the left is <b>the Wharf</b>, where you act. On the right are four trade lines out of Hamburg. Put beer on a Ship, and when that Ship is <b>full</b> it sails and opens your <b>office</b> in a town. Offices score, and score more as the Wharf fills with buildings of their line.'},
   {m:{k:'keep',t:'kiln'},t:'Greta keeps one building',x:'Each player starts with one building at home. It will work every time she uses the Cellar.',go:'Click the <b>Malt kiln</b>.'}]},
  {p:1,head:'Setup',steps:[
   {m:{k:'keep',t:'cold'},t:'Hinrich keeps one building',x:'Two houses, two different starts. The other building goes back in, and four stacks are laid out on the map.',go:'Click the <b>Cold cellar</b>.'}]},
@@ -49,9 +50,8 @@ const TURNS=[
   {m:{k:'move',to:'brew'},t:'A turn: move, act, use a slot',x:'Always in that order. <b>Move</b> to any space but the one you are on, do what it says, then use one of the two <b>slots</b> beside it.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gruit'},t:'The action: brew',x:'Greta knows two house beers. Gruit costs '+beer('gruit')+'. One of her '+DIALS.dice+' dice becomes the cask, and shows its age.',go:'Brew a <b>Gruit</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Two of the same',x:'One visit may brew two casks of the same beer. A Ship needs two casks, so the second won’t go to waste.',go:'Brew <b>another</b>.'},
-  {m:{k:'load',s:0,t:'rostock'},t:'The slot: load a cask',x:'A <b>Ship</b> for the Riga line is docked beside Brew. A slot gives <b>one</b> thing: its good, its building, or a load. Load now and choose the office: Rostock, first town on the line, takes beer aged '+D.AGES.near[0]+'.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'},
-  {m:{k:'learn',b:'duckstein'},t:'A new town teaches a recipe',x:'Your first office in a town lets you take a recipe. It waits under the cask, and is yours when the Ship sails full. Strong beers, in black and gold, come later: brew a town beer first.',go:'Take <b>Duckstein</b>.'}],
-  done:'Greta’s office lies on its side in Rostock. It is not open yet: this Ship has one empty berth.',alt:'She could have taken '+G(gs)+' or hops from a slot instead, and kept both casks at home.'},
+  {m:{k:'load',s:0,t:'rostock'},t:'The slot: load a cask',x:'A <b>Ship</b> for the Riga line is docked beside Brew. A slot gives <b>one</b> thing: its good, its building, or a load. Load now, and place an office <b>on its side</b> in a town: Rostock, first town on the line, takes beer aged '+D.AGES.near[0]+'.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}],
+  done:'Greta’s office lies on its side in Rostock. It opens when the Ship sails full, and one berth is still empty.',alt:'She could have taken '+G(gs)+' or hops from a slot instead, and kept both casks at home.'},
  {p:1,steps:[
   {m:{k:'move',to:'harbor'},t:'Hinrich brings in a Ship',x:'Greta’s worker never blocks him. He wants goods, and a Ship pays whoever brings it in.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'The Ship pays you to come',x:'Two Ships wait face up. He takes the cargo at once, but anyone may load the berths.',go:'Take the <b>London</b> Ship, for '+G(3)+'.'},
@@ -60,23 +60,23 @@ const TURNS=[
   done:'Hinrich has the goods for better beer, and there are two Ships to fill.',alt:'His other slot had '+G(gs)+' for nothing. Hops are the harder good to come by.'},
  // ---- round 2
  {p:0,steps:[
-  {m:{k:'move',to:'cellar'},t:'The Cellar runs your home',x:'She can’t stay at Brew. The Cellar turns dice up, then runs each building at home, left to right.',go:'Click <b>Cellar</b>.'},
+  {m:{k:'move',to:'cellar'},t:'The Cellar runs your home',x:'She can’t stay at Brew. The Cellar is a line on your own board, run from left to right: turn dice up, then each building at home, then move the <b>pilot</b>.',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Age, then your buildings',x:'Gruit never ages past '+B.gruit.max+', so <b>Age '+DIALS.startAge+'</b> does nothing for her today. But her Malt kiln is next.',go:'<b>Run the cellar line</b>.'},
   {m:{k:'use',t:'kiln'},t:'Her own building works',x:'The Malt kiln brews a free Gruit on every visit.',go:'Use the <b>Malt kiln</b>.'},
-  {m:{k:'load',s:3,c:0,t:'kampen'},t:'The pilot has moved',x:'Each Cellar visit moves it '+steps+' slots. The small numbers beside the other Ships count the visits they have left. She has a cask, and a second line to start.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'},
-  {m:{k:'learn',b:'broyhan'},t:'Another town, another recipe',x:'A second recipe waits under this cask.',go:'Take <b>Broyhan</b>.'}],
+  {m:{k:'load',s:3,c:0,t:'kampen'},t:'The pilot has moved',x:'It is the last step of the line, and each visit moves it '+steps+' slots. The small numbers beside the other Ships count the visits they have left. She has a cask, and a second line to start.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}],
   done:'Two Ships, one of Greta’s casks on each, one berth open on each. Whoever fills them helps her.',alt:'Loading the Riga Ship herself would fill it at once, but only from Brew, and she just left it.'},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Hinrich goes for the last berth',x:'The Riga Ship lies beside Brew. If he fills it, Greta’s office opens too, and so does his.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'hopped'},t:'Hopped beer keeps',x:'Hopped costs '+beer('hopped')+' and can age to '+B.hopped.max+'.',go:'Brew a <b>Hopped</b>.'},
   {m:{k:'skip'},t:'Keep the grain',x:'He could brew a second. But filling a Ship lets him raise a building at once, and that takes grain.',go:'<b>One is enough</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'Fill the Ship',x:'Rostock has '+D.SPOTS.near[0]+' spaces in its first row, one for each player.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'},
-  {m:{k:'learn',b:'gose'},t:'His first town, his first recipe',x:'The Ship is full the moment this is chosen.',go:'Take <b>Gose</b>.'},
-  {m:{k:'raise',t:'granary',at:7},t:'It sails! Both offices open',x:'Both players keep their recipes and get their dice back. Hinrich filled it, so he keeps the Ship for <b>'+DIALS.fillPts+'★</b> and may raise a Riga building for its grain only. On the <b>wharf side</b> it scores '+DIALS.wharfPts+'★, and anyone may use it.',go:'Click the <b>Granary’s wharf side</b>, then the glowing slot beside <b>Brew</b>.'}],
+  {p:0,m:{k:'learn',b:'duckstein'},t:'It sails! Both offices open',x:'Greta and Hinrich each have a first office abroad: both stand up, and both dice come home. <b>Your first office in a town earns a recipe</b>, there and then, in the order the casks were loaded. So Greta picks first, on Hinrich’s turn. Strong beers, in black and gold, come later: she must brew a town beer first.',go:'For Greta, take <b>Duckstein</b>.'},
+  {m:{k:'learn',b:'gose'},t:'His first town, his first recipe',x:'Rostock is new to Hinrich too.',go:'Take <b>Gose</b>.'},
+  {m:{k:'raise',t:'granary',at:7},t:'He filled it, so he may build',x:'Hinrich keeps the Ship for <b>'+DIALS.fillPts+'★</b> and may raise a Riga building for its grain only. On the <b>wharf side</b> it scores '+DIALS.wharfPts+'★, and anyone may use it.',go:'Click the <b>Granary’s wharf side</b>, then the glowing slot beside <b>Brew</b>.'}],
   done:'A Riga building on the Wharf makes <b>every</b> office on the Riga line worth 1★ more. That is Hinrich’s, and Greta’s too.',alt:'At home the Granary would score '+DIALS.homePts+'★, cost less, and work for him alone. This is the choice at the heart of the game.'},
  // ---- round 3
  {p:0,steps:[
-  {m:{k:'move',to:'brew'},t:'Greta’s new beer',x:'The Riga Ship sailed, so the Duckstein recipe is hers.',go:'Click <b>Brew</b>.'},
+  {m:{k:'move',to:'brew'},t:'Greta’s new beer',x:'She learned Duckstein when the Riga Ship sailed.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'duckstein'},t:'A town beer',x:'Duckstein costs '+beer('duckstein')+'. It counts as 1 older when you load it. And now that she has brewed a town beer, she may learn strong ones.',go:'Brew a <b>Duckstein</b>.'},
   {m:{k:'tile',s:7},t:'Use his building',x:'The Granary covers the good that was printed there. It gives '+G(3)+', free, to whoever stands beside it.',go:'Click the <b>Granary</b> beside Brew.'},
   {m:{k:'use',t:'granary'},t:'Take the grain',x:'Some buildings ask you to choose here. This one just pays.',go:'Gain '+G(3)+'.'}],
@@ -90,11 +90,12 @@ const TURNS=[
  // ---- round 4
  {p:0,steps:[
   {m:{k:'move',to:'cellar'},t:'Now ageing matters',x:'The <b>first</b> office in a near town takes young beer. Your second there, and every town further out, asks for older.',go:'Click <b>Cellar</b>.'},
-  {m:{k:'cellar'},t:'Run the line again',x:'Age first, then the Malt kiln, then the pilot moves.',go:'<b>Run the cellar line</b>.'},
+  {m:{k:'cellar'},t:'Run the line again',x:'The same steps in the same order: age, the Malt kiln, and the pilot last.',go:'<b>Run the cellar line</b>.'},
   {m:{k:'up',c:1},t:'Turn the die up',x:'The die is the cask’s age. Duckstein goes from 1 to '+B.duckstein.max+', as old as it gets.',go:'Age the <b>Duckstein</b>.'},
   {m:{k:'use',t:'kiln'},t:'And a free Gruit',x:'That fills her cellar: three casks at most.',go:'Use the <b>Malt kiln</b>.'},
-  {m:{k:'load',s:3,c:0,t:null},t:'Fill it herself',x:'Her Kampen office waits on this Ship. She can’t lay a second one there until the first is open, so this Gruit just fills the last berth.',go:'Click the <b>London Ship</b>, then <b>No office</b> in the bar above.'},
-  {m:{k:'raise',t:'hopyard',at:'home'},t:'Kampen opens, and she may build',x:'She fills a Ship: '+DIALS.fillPts+'★ and a London building. This time, take it <b>home</b>. It scores '+DIALS.homePts+'★, and gives her a hop on every Cellar visit.',go:'Click the <b>Hop yard’s home side</b>.'}],
+  {m:{k:'load',s:3,c:0,t:null},t:'Fill it herself',x:'Her Kampen office waits on this Ship. She can’t place a second one there until the first is open, so this Gruit just fills the last berth.',go:'Click the <b>London Ship</b>, then <b>No office</b> in the bar above.'},
+  {m:{k:'learn',b:'broyhan'},t:'Kampen opens',x:'A new town, so another recipe. Offices and recipes come first, then the building.',go:'Take <b>Broyhan</b>.'},
+  {m:{k:'raise',t:'hopyard',at:'home'},t:'And she may build',x:'She filled a Ship: '+DIALS.fillPts+'★ and a London building. This time, take it <b>home</b>. It scores '+DIALS.homePts+'★, and gives her a hop on every Cellar visit.',go:'Click the <b>Hop yard’s home side</b>.'}],
   done:'Greta’s Cellar visit is now worth three steps: age, a free Gruit, a hop. She paid grain and no hops, because the Ship was full.',alt:'On the Wharf the Hop yard would score '+DIALS.wharfPts+'★ and lift her Kampen office, but Hinrich could use it.'},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Build without a Ship',x:'You need not fill a Ship to build. At Build you pay full price, and you need an open office on that building’s line.',go:'Click <b>Build</b>.'},
@@ -106,18 +107,16 @@ const TURNS=[
   {m:{k:'move',to:'harbor'},t:'Greta goes further',x:'The Riga Ship is docked there, and so is her chance at the next town.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'First, the action',x:'There is room for one more Ship, and strong beer will want hops.',go:'Take the <b>Novgorod</b> Ship, for '+H(2)+'.'},
   {m:{k:'dock',s:7},t:'Away from the pilot',x:'It walks clockwise, and this slot is the last it will reach. A building there makes no difference.',go:'Dock at the glowing slot beside <b>Brew</b>.'},
-  {m:{k:'load',s:1,c:0,t:'danzig'},t:'The next town along',x:'Rostock is open, so Danzig is in reach. It asks for age '+D.AGES.middle[0]+'. Her Duckstein is 2 and counts as 3.',go:'Click the <b>Riga Ship</b>, then <b>Danzig</b>.'},
-  {m:{k:'learn',b:'zerbster'},t:'A strong beer',x:'She has brewed a town beer, so a strong one is open to her. Zerbster can age to '+B.zerbster.max+', old enough for a far city.',go:'Take <b>Zerbster</b>.'}],
-  done:'If this Ship sails full, Danzig is worth 3★ and Zerbster is hers. But the pilot reaches it on the <b>next</b> Cellar visit.',also:'A Ship it sends off part full opens nothing: '+G(DIALS.failGrain)+' for each cask aboard, and the beer is gone.'},
+  {m:{k:'load',s:1,c:0,t:'danzig'},t:'The next town along',x:'Rostock is open, so Danzig is in reach. It asks for age '+D.AGES.middle[0]+'. Her Duckstein is 2 and counts as 3.',go:'Click the <b>Riga Ship</b>, then <b>Danzig</b>.'}],
+  done:'If this Ship sails full, Danzig is worth 3★ and earns her a recipe. She has brewed a town beer, so it may be a strong one, like Zerbster. But the pilot reaches it on the <b>next</b> Cellar visit.',also:'A Ship it sends off part full opens nothing: '+G(DIALS.failGrain)+' for each cask aboard, and the beer is gone.'},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Hinrich starts a new line',x:'The Novgorod Ship lies beside Brew, and he has a new recipe to try.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gose'},t:'Beer without hops',x:'Gose costs '+beer('gose')+'.',go:'Brew a <b>Gose</b>.'},
   {m:{k:'brew',b:'gose'},t:'And one for later',x:'It takes his last grain, but leaves him a cask for the next Ship.',go:'Brew <b>another</b>.'},
-  {m:{k:'load',s:7,t:'luebeck'},t:'Each beer has its trick',x:'Loading a Gose gives '+H(1)+'. Lübeck is a new town for him.',go:'Click the <b>Novgorod Ship</b>, then <b>Lübeck</b>.'},
-  {m:{k:'learn',b:'broyhan'},t:'One more recipe',x:'This is the last Broyhan. The pile is empty, so a new beer, Keut, takes its place.',go:'Take <b>Broyhan</b>.'}],
+  {m:{k:'load',s:7,t:'luebeck'},t:'Each beer has its trick',x:'Loading a Gose gives '+H(1)+'. Lübeck is a new town for him, so it earns a recipe if this Ship sails.',go:'Click the <b>Novgorod Ship</b>, then <b>Lübeck</b>.'}],
   done:'Two Ships, each one cask short. That is the guide done. End the turn, and the table is yours.'}
 ];
-const END={t:'Now it is your game',x:'It is Greta’s turn. Her Danzig cask needs one more berth filled, and <b>one Cellar visit sends that Ship away</b>. Hinrich has a Gose ready: will he fill it for 2★ and a building, or let the pilot take it? After '+DIALS.shipsEnd[2]+' Ships, finish the round. Most ★ wins.'};
+const END={t:'Two trading houses, and the game is yours',x:'It is Greta’s turn. Her Danzig cask needs one more berth filled, and <b>one Cellar visit sends that Ship away</b>. Hinrich has a Gose ready: will he fill it for 2★ and a building, or let the pilot take it? After '+DIALS.shipsEnd[2]+' Ships, finish the round. Most ★ wins.'};
 // one flat list; each step knows its player and its turn, and the last of a turn carries what to say after it
 const STEPS=[];let k=0;TURNS.forEach(T=>{if(!T.head)k++;T.steps.forEach((x,i)=>STEPS.push(Object.assign({p:T.p,head:T.head||'Turn '+k+' of '+(TURNS.length-2)},x,i===T.steps.length-1?{done:T.done,alt:T.alt,also:T.also}:{})));});
 const fits=(m,want)=>Object.keys(want).every(q=>m[q]===want[q]);

@@ -15,14 +15,14 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | **Room in the port, pilot steps** | how long a Ship waits · part-full Ships · the hop price · who can load · an all-covered Wharf, where the pilot is what frees the port |
 | **Ships that end the game** | the deck (4 players use about 19 of 24) · line stacks · turns · whether Jopenbier can age in time · the track's three starts and one End, printed on the board |
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player deck, which leaves out the 3-berth Ships |
-| **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot · why anyone visits the Cellar |
+| **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot, its printed last step · why anyone visits the Cellar |
 | **Line value** | who builds on whose line · line stacks · town and far city points · what each slot stops printing · the AI's `officeWorth` |
 | **No buildings in hand** | the face-up building of each line · standing offices, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 4 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
 | **Points for a building** | Wharf against home. If home pays as much, almost nobody builds on the Wharf and line value fades |
-| **Office rows and ages** | how many spaces a row has · laid offices, which fill a space · a full town closing the rest of its line · recipes for first offices · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
-| **The recipe choice** | four piles of seven · copies of each · the next pile when one runs out · which beers are ready · Guild house · 4 players · first offices |
+| **Office rows and ages** | how many spaces a row has · offices on their side, which fill a space · a full town closing the rest of its line · recipes for first offices · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
+| **The recipe choice**, as a full Ship sails | loading order · a pick on a rival's turn · the 2 grain for none, which comes before the filler builds · four piles of seven · copies of each · the next pile when one runs out · which beers are ready · Guild house · 4 players · first offices |
 | **Prestige: goals, one each, count** | home sites · far cities, which need one · goods · filling Ships · Guildhall and leading a line |
-| **A Ship that leaves part full** | dice coming home · offices on their side · recipes under casks · the Ship track · Keut and Gose, which already paid |
+| **A Ship that leaves part full** | dice coming home · offices on their side · the Ship track · Keut and Gose, which already paid |
 | **Brew two of the same** | trips to Brew · goods · dice and cellar room · game length. One switch: `brewTwo` |
 | **A beer** | its tile, its recipe card, the aid, the rulebook table · its step · `STEPV` and `weight` in `ai.js` |
 | **A basic building** | its line's stack · both sides · no two the same · the Wharf slot it covers · `tileMoves` and `useTile` in `engine.js` |
@@ -35,6 +35,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | A building's or beer's effect | the printed line on the face | `engine.js` (what it does) · `RULES.md` · `rulebook.html` · `ai.js` (its weight) |
 | Where a thing lies on the board | `boards.js` · `play.html` · `print.html`, all from `geom.js` | the painting in `art/board/`. Moving a town, a route, the Wharf or a beam means painting it again |
 | The first turns of a 2-player game, as told in the guided opening | the numbers in its words | `learn.js`: any rule it teaches, any cost its script pays. The battery fails if a scripted move is no longer legal |
+| The opening story | the New Game screen · the guided opening | `RULES.md` · `rulebook.html` · `index.html`, shorter |
 | A word on a component | | `STYLE.md` first, then every surface |
 
 ## No way to lock the game

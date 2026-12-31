@@ -42,7 +42,7 @@ function newGame(opts){
 // ---- a fast copy, for undo and for the AI's look ahead ----
 function clone(s){
   const o={np:s.np,rng:s.rng,round:s.round,first:s.first,turn:s.turn,phase:s.phase,ending:s.ending,over:s.over,brewTwo:s.brewTwo,
-    slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w,r:l.r}))}:null})),
+    slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w}))}:null})),
     box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,charterOut:s.charterOut,
     tokens:Object.assign({},s.tokens),row:s.row.slice(),recs:Object.assign({},s.recs),wait:s.wait.slice(),feast:s.feast.slice(),prestige:s.prestige.slice(),
     q:s.q.map(t=>t.opts?Object.assign({},t,{opts:t.opts.slice()}):Object.assign({},t)),ev:null,
@@ -190,8 +190,7 @@ function legal(s){
   }
   return [];
 }
-const learnable=(s,p)=>s.row.filter(b=>s.recs[b]>0&&!p.recipes.includes(b)&&crafts(p,b)&&!saved(s,p,b));
-function saved(s,p,b){for(const x of s.slots)if(x.ship)for(const l of x.ship.load)if(l.p===p.id&&l.r===b)return true;return false;}
+const learnable=(s,p)=>s.row.filter(b=>s.recs[b]>0&&!p.recipes.includes(b)&&crafts(p,b));
 
 // one recipe leaves its pile; an empty pile makes way for the next one waiting
 function takeRecipe(s,b){if(--s.recs[b]>0||!s.wait.length)return;const n=s.wait.shift();s.row[s.row.indexOf(b)]=n;delete s.recs[b];s.recs[n]=DIALS.recipeCopies(s.np);say(s,{k:'pile',b,n});}
@@ -207,12 +206,10 @@ function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why})
 function turnUp(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
 function doLoad(s,p,m){
   const h=s.slots[m.s].ship,c=p.cellar.splice(m.c,1)[0];p.aboard++;
-  h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1,r:null});
+  h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1});
   say(s,{k:'load',p:p.id,b:c.b,d:c.d,line:h.line,t:m.t||null,s:m.s});
   const pid=p.id;s.q.push({k:'full',p:pid,s:m.s});
   if(c.b==='mumme')s.q.push({k:'more',p:pid,s:m.s});
-  if(m.t&&!p.off[m.t]&&!learnable(s,p).length)gain(s,p,DIALS.recipeNone,0,'norecipe');
-  else if(m.t&&!p.off[m.t])s.q.push({k:'recipe',p:pid,s:m.s,i:h.load.length-1});
   if(c.b==='keut')gain(s,p,2,0,'keut');
   if(c.b==='gose')gain(s,p,0,1,'gose');
   if(c.b==='zerbster'&&room(p))doBrew(s,p,'gruit',true);
@@ -222,21 +219,22 @@ function sailFull(s,i){
   const h=putBack(s,i),by=h.load[h.load.length-1],f=s.players[by.p];s.sailed++;
   say(s,{k:'sail',line:h.line,p:f.id,s:i});
   for(const l of h.load){const p=s.players[l.p];p.aboard--;
-    if(l.t){p.off[l.t]=(p.off[l.t]||0)+1;p.rows[l.t]=(p.rows[l.t]||0)|1<<l.w;say(s,{k:'office',p:p.id,t:l.t,n:p.off[l.t]});}
-    if(l.r){p.recipes.push(l.r);say(s,{k:'learn',p:p.id,b:l.r});}}
+    if(l.t){p.off[l.t]=(p.off[l.t]||0)+1;p.rows[l.t]=(p.rows[l.t]||0)|1<<l.w;say(s,{k:'office',p:p.id,t:l.t,n:p.off[l.t]});}}
   for(const l of h.load){const n=lineCount(s.players[l.p],h.line),w=s.tokens[h.line];
     if(w===undefined?n>=DIALS.leadAt:(w!==l.p&&n>lineCount(s.players[w],h.line))){s.tokens[h.line]=l.p;say(s,{k:'lead',p:l.p,line:h.line,from:w});}}
   f.filled++;f.pts.ships+=DIALS.fillPts;
   if(has(f,'quay'))gain(s,f,3,0,'quay');
   const st=s.stacks[h.line],n=Math.min(st.length,DIALS.search[BEERS[by.b].step]+(leads(s,f,'novgorod')?1:0));
   if(n)s.q.push({k:'win',p:f.id,line:h.line,n});
+  // before that, in loading order, an office that is its owner's only one in the town earns a recipe
+  for(let k=h.load.length-1;k>=0;k--){const l=h.load[k];if(l.t&&s.players[l.p].off[l.t]===1)s.q.push({k:'recipe',p:l.p,t:l.t});}
   if(s.sailed>=DIALS.shipsEnd[s.np]&&!s.ending){s.ending=true;say(s,{k:'ending'});}
 }
 function sendOff(s,i){                                   // the pilot reaches a Ship that is not full
   const h=putBack(s,i);
   if(!h.load.length){if(!h.ch)s.deck.unshift({line:h.line,b:h.b,g:h.g,h:h.h});say(s,{k:'empty',line:h.line});return;}
   s.sailed++;say(s,{k:'early',line:h.line,n:h.load.length,b:h.b});
-  for(const l of h.load){const p=s.players[l.p];p.aboard--;if(l.r&&s.row.includes(l.r))s.recs[l.r]++;gain(s,p,DIALS.failGrain,0,'early');}
+  for(const l of h.load){const p=s.players[l.p];p.aboard--;gain(s,p,DIALS.failGrain,0,'early');}
   if(s.sailed>=DIALS.shipsEnd[s.np]&&!s.ending){s.ending=true;say(s,{k:'ending'});}
 }
 function movePilot(s,n){for(let k=0;k<n;k++){s.pilot=(s.pilot+1)%8;if(s.slots[s.pilot].ship)sendOff(s,s.pilot);}}
@@ -293,7 +291,7 @@ function apply(s,m){
     case 'hops':{const c=hopPrice(s,p);p.grain-=c;p.hops+=DIALS.hopsSlot;say(s,{k:'buy',p:p.id,c});break;}
     case 'tile':s.q.push({k:'tileA',p:p.id,b:s.slots[m.s].tile});break;
     case 'load':doLoad(s,p,m);break;
-    case 'learn':{takeRecipe(s,m.b);const h=s.slots[t.s].ship;h.load[t.i].r=m.b;say(s,{k:'save',p:p.id,b:m.b});break;}
+    case 'learn':takeRecipe(s,m.b);p.recipes.push(m.b);say(s,{k:'learn',p:p.id,b:m.b,t:t.t});break;
     case 'use':useTile(s,p,m);break;
   }
   settle(s);return s;
@@ -306,6 +304,7 @@ function settle(s){
     if(t.k==='full'){s.q.pop();const h=s.slots[t.s].ship;if(h&&h.load.length>=h.b)sailFull(s,t.s);continue;}
     if(t.k==='pilot'){s.q.pop();movePilot(s,DIALS.pilotSteps[s.np]);continue;}
     const o=legal(s);
+    if(t.k==='recipe'&&!o.length){s.q.pop();gain(s,s.players[t.p],DIALS.recipeNone,0,'norecipe');continue;}
     if(!o.length||(o.length===1&&o[0].k==='skip')){s.q.pop();if(t.k==='win'){tidy(s,t);say(s,{k:'nowin',p:t.p,line:t.line});}continue;}
     if(o.length===1&&t.k==='recipe'){apply(s,o[0]);return;}
     return;
@@ -334,6 +333,6 @@ function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,
 const pilotNext=(s,i)=>Math.ceil((((i-s.pilot+8)%8)||8)/DIALS.pilotSteps[s.np]);
 
 const E={D,newGame,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,targets,pieces,met,has,room,leads,
-  brewable,crafts,startDie,beerAge,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,saved,pilotNext};
+  brewable,crafts,startDie,beerAge,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.MBE=E;
 })(typeof self!=='undefined'?self:this);

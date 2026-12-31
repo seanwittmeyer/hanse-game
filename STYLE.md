@@ -20,15 +20,15 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
 | town | a place on a line where offices open; **near** is the first, **middle** the second | | towns · no | port |
 | far city | the end of a line | kontor-* | far cities · no | Kontor, destination |
-| office | your piece in a town; **laid** on its side while its cask is aboard, **standing** once the Ship has sailed full | kontorhaus | offices · no | floor, post, branch |
+| office | your piece in a town; **on its side** while its cask is aboard, **standing** once the Ship has sailed full | kontorhaus | offices · no | floor, post, branch |
 | row | the office spaces of a town that ask the same age; one office a row for each player | die-N | rows · no | tier |
-| office space | one house-shaped place in a row; a laid office fills it | | office spaces · no | slot |
+| office space | one house-shaped place in a row; an office on its side fills it too | | office spaces · no | slot |
 | line value | the number of basic buildings of a line on the Wharf | | · no | multiplier |
 | line token | the token of the player who leads a line, 3★ and a power | presence | line tokens · no | majority |
 | player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
 | starting building | the basic building standing on your first home site from setup | building | · no | hand |
 | the cellar | the 3 spaces where your casks age | cask | · no | vessel, tray |
-| the cellar line | Age 2 and your home buildings, run left to right at the Cellar | station-age-2 | · no | engine, tableau |
+| the cellar line | Age 2, your home buildings, then the pilot: run left to right at the Cellar | station-age-2 | · no | engine, tableau |
 | home site | one of the 3 places for buildings in your cellar line | | home sites · no | seat |
 | cask | a brewed beer: a die on a beer tile | cask | casks · no | |
 | age | the number on a cask's die | die-N | · no | quality |
@@ -66,14 +66,14 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **bring in** | take a Ship at the Harbor and dock it | commission, buy a ship |
 | **dock** | stand a Ship at a slot | place (for Ships) |
 | **load** | put a cask on a berth and choose its office. Prints **Load 1** | embark |
-| **lay / stand up** | an office on its side while its cask is aboard, upright once it opens | |
+| **place on its side / stand up** | what you do with an office as you load its cask, and as its Ship sails full | lay |
 | **sail** | a full Ship goes, and every office aboard opens | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything | fail, sink |
 | **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
-| **learn** | take a recipe | buy |
+| **learn** | take a recipe: for a first office in a town, as its Ship sails full | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 
@@ -109,7 +109,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
    face, a beer's trick, a building's line, the aid, the app. A count rides the name (*Gain 2
    grain · Age 2 · Load 1*); a verb with no count is one of the thing (*Brew · Build*). A new face never prints a second name for a standing action.
 3. **Nothing prints in all caps.** An action name is Title Case wherever it names the action;
-   a state is sentence case (*empty · laid · standing*); emphasis is **bold**, never capitals; a heading may set small caps by CSS, never
+   a state is sentence case (*empty · on its side · standing*); emphasis is **bold**, never capitals; a heading may set small caps by CSS, never
    `text-transform: uppercase`. The same casing on every surface: the rules master, the
    rulebook, the aid, the faces, the app's prompts, buttons and log.
 4. **Icons carry the load.** The same icon for the same verb on every surface (`components.js`

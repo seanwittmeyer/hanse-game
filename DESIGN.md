@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.2 “Four Brewers”** — `play.html`, KEY `hanse-v92b`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.3 “Under Sail”** — `play.html`, KEY `hanse-v93a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,12 +84,12 @@ and **the shared Wharf as the price list** (what stands there sets what every of
 
 ---
 
-## 6. The current architecture — v9.2 “Four Brewers”
+## 6. The current architecture — v9.3 “Under Sail”
 
 **In one breath.** Move your worker to another of four spaces, do its one action, then use one of
 its two slots. **Brew** sets a die on a beer tile. The **Cellar** runs your line of buildings, which
-starts with Age 2 and turns dice up. A **slot** gives a good, a building's effect, or a **load**: a
-cask goes onto a shared Ship and lays an office in a town. When the Ship is **full** it sails at
+starts with Age 2, which turns dice up, and ends by moving the pilot. A **slot** gives a good, a building's effect, or a **load**: a
+cask goes onto a shared Ship and places an office on its side in a town. When the Ship is **full** it sails at
 once, every office aboard opens, and whoever filled it may raise a building of its line there and then,
 for grain alone. At **Build** you raise the face-up building of a line where you have an office. A building goes on the
 **Wharf**, where everyone may use it and every office on its line is worth 1★ more, or **home**,
@@ -104,7 +104,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
   cost as much grain as there are Ships docked, so a busy port is a dear one.
 - **The die is the cask** — it starts at the beer's start age and rises to its limit, and the age is
   what a town asks for. It always comes home. Six dice are a limit, never a budget.
-- **The craft** — house, town, strong, masterpiece. Your first office in a town lets you learn a
+- **The craft** — house, town, strong, masterpiece. Your first office in a town, as it opens, lets you learn a
   beer, so opening offices is how you become a better brewer, and better beer is how you go further.
 - **The four lines** — near, middle, far. Each town has rows of office spaces that taper as they ask for
   older beer: 4, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
@@ -130,7 +130,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (161 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (169 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -193,6 +193,28 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.3 — Under Sail (2026-12-31, designer-asked — `KEY hanse-v93a`)
+
+**What was asked.** *"Let's say you place it on it's side."* *"I shouldn't gain the recipe until the ship sets sail. I don't
+see me putting a recipe card under the ship on the board... remember that the game state must be tracked with boards and
+components, this is not a digital app."* *"Cellar should be a track of things to do ending on move pilot."*
+
+**The recipe comes with the open office.** A recipe used to be chosen while loading and kept under the cask. Now nothing is
+chosen or kept until the Ship sails full. Then, in loading order, each office that is its owner's only one in the town earns
+a recipe on the spot, or 2 grain if none fits. The board shows who is owed one at the moment it is paid, and a Ship that
+leaves part full has no cards to give back. Recipes come before the filler's building, so that grain can help pay for it.
+
+**The cost.** A player can now have a card to pick on a rival's turn. The co-designer's pick, for review: `plan/V9-DECISIONS.md` 6.
+
+**The story comes first.** *"the beginning of the game should set the story of you as a player and your role."* One short
+opening, the same in the guided opening, the New Game screen, the rulebook and the rules: who you are, what you build, how
+you win. The app reads it from `rules-data.js`.
+
+**The words.** An office is placed on its side as you load, and stands up as it opens. The pilot is the last step of the
+cellar line; the rule did not change.
+
+**Surfaces.** The rules, the engine, the computer players, the app, the guided opening, the rulebook, the aid, the registry.
 
 ### The guided opening (2026-12-31, designer-asked — no rules change, same `KEY`)
 
@@ -300,11 +322,11 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.2 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.3 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**Figures.** The Trader against itself, 40 games a count, two of the same beer allowed. The Trader
+**Figures**, from v9.2. The Trader against itself, 40 games a count, two of the same beer allowed. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
 | | 2 | 3 | 4 |
@@ -325,6 +347,7 @@ measured again since the hand went away: `AUTOMA.md`.
 
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
+- **Does picking a recipe on a rival's turn slow the table?** Two or three players may pick from one sailing.
 - **Stacks run dry** with 4 players, one or two of the four before the end. Is that a race, or a shut door?
 - **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
 - **Recipes run low.** By the last rounds most of the seven piles can be gone, and a first office pays 2 grain

@@ -16,6 +16,8 @@
 - The power of leading a line is shown on the leader's token.
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
+- As you load, you place an office on its side. A recipe is gained only when the Ship sails, never put under a cask.
+- The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
 - You leaned toward: line value set by buildings on the Wharf, a first office as a recipe choice, less brewing, two-sided tiles, a timer for Ships, cargo, and the climb to Jopenbier.
 
@@ -47,9 +49,9 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | # | Decision | Why |
 |---|---|---|
 | G | One office a row for each player, always in the lowest row with room | It keeps your 2nd and 3rd office asking for older beer, and a full row pushes you up |
-| H | A laid office fills its space until its Ship leaves | You can see on the board what is taken |
+| H | An office on its side fills its space until its Ship leaves | You can see on the board what is taken |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer | The craft never stops, and you can't be shut out of the first step |
-| 6 | You pick the recipe as you load, and it waits under the cask | Picking it when the Ship sails would be a decision on a rival's turn |
+| 6 | As a full Ship sails, each first office in a town earns its owner a recipe at once, in loading order, before the filler builds. **It can fall on a rival's turn**, which you had wanted to avoid | You see it on the board: the office standing up is the only one you have there. No card waits anywhere, nobody has to remember what they are owed. The other way: take it at the start of your own next turn, but then something must show that you are owed one |
 | 7 | Copies of each recipe: one fewer than the players, at least 2. If there is none to take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
