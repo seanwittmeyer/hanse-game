@@ -129,7 +129,9 @@ function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="le
     p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
     [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
-  if(which!=='hi'){PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
+  if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place
+    p(x+1.2,y-.27,'<div class="cost2">'+ic('grain',.32)+c[0]+'&nbsp;'+ic('hops',.32)+c[1]+'<svg viewBox="0 0 9 10" style="width:.15in;height:.17in;margin:0 .02in"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a"/></svg>'+ic('recipe',.38)+'</div>','z-index:5');
+    PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
     [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
 // the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, offices, grain, hops, cards[] and at(kind,value)

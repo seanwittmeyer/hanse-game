@@ -306,7 +306,7 @@ const ICONTIP={
   beer:'Cask — a beer with one of your dice on it; the die shows its age.',
   dices:'Dice — one rides every cask you brew. Six are yours; they come back when the Ship leaves.',
   sailboat:'Ship — full, it sails at once and its offices open.',
-  'scroll-text':'Recipe — lets you brew that beer. Raising a building on your second or third home site earns one.',
+  'scroll-text':'Recipe — lets you brew that beer. Raising a building on your second or third home site earns one; so can filling your cellar, for a price.',
   crown:'Prestige building — meet its goal and pay for your next home site. Also the feast.',
   'building-2':'Building — on the wharf for everyone (3★, and its line is worth more), or at home on your cellar line (1★).',
   kontorhaus:'Office — opens when the Ship carrying it sails full. Worth 1★ plus the line value; a far city 5★ plus twice the line value.',
@@ -375,7 +375,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'buy':return P+' buys '+Hi(DIALS.hopsSlot)+' for '+Gi(e.c);
     case 'up':return P+' ages a '+bn(e.b)+' '+e.a+' → <b>'+e.d+'</b>';
     case 'load':return P+' loads a '+bn(e.b)+' (age '+e.d+') for '+crest(e.line)+' '+LINES[e.line].nm+(e.t?', with an office for <b>'+ton(e.t)+'</b>':', to fill a berth');
-    case 'learn':return P+' learns '+LU('scroll-text')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':'');
+    case 'learn':return P+' learns '+LU('scroll-text')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':e.c?', for '+goods(e.c[0],e.c[1])+', with a full cellar':'');
     case 'fresh':return 'Neither face-up Ship could dock, so the next ones are laid out';
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
@@ -897,6 +897,8 @@ function renderBar(){
     case 'good':prompt=crest('bergen')+' <b>You lead Bergen</b> — take 1 more good.';acts=b(m=>m.g==='grain',Gi(1)+' grain')+b(m=>m.g==='hops',Hi(1)+' hop');break;
     case 'recipe':prompt=LU('scroll-text')+' <b>You raised the '+tnm(t.t)+' at home</b> — now take a recipe.';
       acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',BEERS[m.b].tk||'')).join('')+(guide()&&guide().why?btn('Compare the recipes','showChoice()','ghost'):'');break;
+    case 'buy':{const c=costIcons(...DIALS.cellarRecipe);prompt=LU('scroll-text')+' <b>Your cellar is full</b> — pay '+c+' for a recipe?';
+      acts=M.map((m,i)=>m.k==='learn'?btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',BEERS[m.b].tk||''):'').join('')+Skip('No recipe');break;}
     case 'more':loadUI('<b>Mumme</b> — ');acts+=Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}
@@ -1026,7 +1028,8 @@ function renderAid(){
     +'<div class="asec"><b>Building</b>'
       +row('building-2','The face-up building of a line','you need an open office on that line. First you may put one face-up building under its stack')
       +row('anchor','On the wharf · '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1]),'3★ now, and every office on its line is worth 1★ more')
-      +row('beer','At home · '+c.slice(1).map(x=>costIcons(x[0],x[1])).join(', then '),'1★ and a recipe, or 2 grain if none fits. It runs each time you use the Cellar. Strong beers need a town recipe')
+      +row('beer','At home · '+c.slice(1).map(x=>costIcons(x[0],x[1])).join(', then '),'1★ and a recipe, or 2 grain if none fits. It runs each time you use the Cellar')
+      +row('scroll-text','Fill your last cellar space with a cask you pay for','then you may pay '+costIcons(...DIALS.cellarRecipe)+' for a recipe too. Strong beers need a town recipe')
       +row('crown','Prestige · the cost of your next home site','meet its goal: 5★, a power, a recipe, and the key to a far city')+'</div>'
     +'<div class="asec"><b>Trade lines</b><table class="atable"><tr><th></th><th>Line</th><th>3 offices first: 3★ and</th></tr>'+lines+'</table>'
       +'<div class="subnote">one office a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one office each, counted as two</div></div>'

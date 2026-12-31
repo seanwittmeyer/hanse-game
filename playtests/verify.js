@@ -123,6 +123,12 @@ group('loading and sailing');
   [s,p]=at(['cold'],s=>s.row.forEach(b=>s.recs[b]=0));const g=p.grain;go(s,{k:'raise',t:'hopyard',at:'home'});t('none to take: 2 grain',p.grain===g-2+2&&E.top(s).k==='slot');
   s=table(3);p=s.players[0];p.line=['cold'];p.grain=9;s.stacks.riga=['granary'];p.at='harbor';s.q=[{k:'slot',p:0},{k:'win',p:0,line:'riga',n:1}];go(s,{k:'raise',t:'granary',at:'home'});t('so does filling a Ship, for grain only',E.top(s).k==='recipe'&&p.hops===1);
   s=table(3,{row:1});p=rich(s);p.line=['cold'];const b=s.row.find(x=>BEERS[x].step==='town'),n=s.wait[0];s.recs[b]=1;s.q=[{k:'slot',p:0},{k:'recipe',p:0,t:'cold'}];p.at='build';go(s,{k:'learn',b});t('an empty pile makes way for the next recipe',!s.row.includes(b)&&s.row.includes(n)&&s.recs[n]===2&&s.wait.length===2);
+  // filling the cellar at Brew
+  const cel=(c,f)=>{const s=table(3,{row:1}),p=rich(s);p.at='brew';p.cellar=c;s.q=[{k:'slot',p:0},{k:'act',p:0}];f&&f(s,p);return [s,p];};
+  [s,p]=cel([{b:'gruit',d:1},{b:'gruit',d:1}]);go(s,{k:'brew',b:'gruit'});t('a paid cask in the last cellar space: a recipe for 2 grain 1 hop, or not',E.top(s).k==='buy'&&can(s,{k:'skip'})&&can(s,{k:'learn'}));{const g=p.grain,h=p.hops;go(s,{k:'learn'});t('paid, then the slot',p.grain===g-2&&p.hops===h-1&&p.recipes.length===3&&E.top(s).k==='slot');}
+  [s,p]=cel([{b:'gruit',d:1}]);go(s,{k:'brew',b:'gruit'});t('not while a space is free',E.top(s).k==='again');go(s,{k:'brew',b:'gruit'});t('the second of two can fill it',E.top(s).k==='buy');go(s,{k:'skip'});t('once a visit',E.top(s).k==='slot');
+  [s,p]=cel([{b:'gruit',d:1},{b:'gruit',d:1}],(s,p)=>{p.grain=2;});go(s,{k:'brew',b:'gruit'});t('not without the goods',E.top(s).k==='slot');
+  [s,p]=cel([{b:'gruit',d:1},{b:'gruit',d:1}],(s,p)=>{p.at='cellar';s.q=[{k:'slot',p:0},{k:'line',p:0,b:'kiln'}];});go(s,{k:'use',t:'kiln'});t('a free Gruit does not count',p.cellar.length===3&&E.top(s).k==='slot');
   let ok1=0;for(let i=0;i<200;i++){const z=E.newGame({players:seats(2),seed:i});if(['town','strong'].every(k=>z.row.some(x=>BEERS[x].step===k))&&new Set(z.row.concat(z.wait)).size===7)ok1++;}t('always a town and a strong beer in play',ok1===200);}
 {let s=table(3),p=s.players[0];s.slots[1].ship=ship('riga',3);p.cellar=[{b:'mumme',d:1},{b:'keut',d:1},{b:'zerbster',d:1}];p.off.rostock=1;p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load',c:0,t:null});t('Mumme: 1 more',E.top(s).k==='more');go(s,{k:'load',c:1,t:null});t('Zerbster brews a Gruit',p.cellar.some(c=>c.b==='gruit'));
   s=table(3);p=s.players[0];p.cellar=[{b:'duckstein',d:2}];p.off.rostock=1;s.slots[1].ship=ship('riga',2);p.at='harbor';s.q=[{k:'slot',p:0}];t('Duckstein counts 1 older',can(s,{k:'load',t:'danzig'}));
@@ -169,7 +175,7 @@ group('the guided opening');
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn)rival++;E.apply(s,l[E.rnd(R)*l.length|0]);
-      if(new Set(s.slots.filter(x=>x.ship).map(x=>x.ship.line)).size!==E.docked(s))inv++;if(s.players.some(p=>p.recipes.length>1+Math.max(1,p.line.length)))inv++;
+      if(new Set(s.slots.filter(x=>x.ship).map(x=>x.ship.line)).size!==E.docked(s))inv++;if(s.players.some(p=>new Set(p.recipes).size!==p.recipes.length))inv++;
       for(const p of s.players){let ab=0;s.slots.forEach(x=>x.ship&&x.ship.load.forEach(c=>{if(c.p===p.id)ab++;}));if(ab!==p.aboard||p.cellar.length>3||ab+p.cellar.length>6||p.grain<0||p.hops<0||p.cellar.some(c=>c.d<1||c.d>BEERS[c.b].max))inv++;}
       if(E.docked(s)>DIALS.portRoom[np])inv++;if(s.row.length!==4||LN.some(l=>s.stacks[l].some(k=>TILES[k].line!==l)))inv++;for(const t in D.TOWNS)D.SPOTS[D.TOWNS[t].kind].forEach((cap,r)=>{let c=0;s.players.forEach(p=>{if((p.rows[t]||0)>>r&1)c++;});s.slots.forEach(x=>x.ship&&x.ship.load.forEach(l=>{if(l.t===t&&l.w===r)c++;}));if(c>cap)inv++;});
       for(const b of s.row){let c=s.recs[b];s.players.forEach(p=>{if(p.recipes.includes(b))c++;});if(c>DIALS.recipeCopies(np)||c<1)inv++;}}

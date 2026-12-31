@@ -38,6 +38,7 @@ const DIALS={
   officePts:1,farPts:5,farCounts:2, // a far city counts as two offices
   leadAt:3,leadPts:3,
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
+  cellarRecipe:[2,1],        // grain, hops: a recipe, bought as a cask you pay for fills your last cellar space
   recipeCopies:n=>Math.max(2,n-1),recipeNone:2, // none to take: this much grain instead
   feast:[9,6,4,2],
   maxRound:60

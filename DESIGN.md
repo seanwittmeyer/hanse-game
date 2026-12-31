@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.3 “Under Sail”** — `play.html`, KEY `hanse-v93a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.4 “Your Own Turn”** — `play.html`, KEY `hanse-v94a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -104,17 +104,18 @@ in time, and those open nothing. After a set number of Ships the game ends.
   cost as much grain as there are Ships docked, so a busy port is a dear one.
 - **The die is the cask** — it starts at the beer's start age and rises to its limit, and the age is
   what a town asks for. It always comes home. Six dice are a limit, never a budget.
-- **The craft** — house, town, strong, masterpiece. Your first office in a town, as it opens, lets you learn a
-  beer, so opening offices is how you become a better brewer, and better beer is how you go further.
+- **The craft** — house, town, strong, masterpiece. You learn a beer by building at home, or by
+  filling your cellar and paying for the recipe. Better beer is how you go further. The card is the proof: owning a town
+  recipe opens the strong ones, owning a strong one opens the masterpiece.
 - **The four lines** — near, middle, far. Each town has rows of office spaces that taper as they ask for
   older beer: 4, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
   you can go **deep, far or wide**, and a full row sends you up to the next. Leading a line pays 3★ and a power, printed on
   the token the leader holds.
 - **Four recipes in play** — dealt from seven, any mix, so each game teaches a different craft.
-- **The Ship as a contract** — shared berths, one line, cargo for whoever brings it in. Full, it pays
+- **The Ship as a contract** — shared berths, one docked Ship a line, cargo for whoever brings it in. Full, it pays
   everyone aboard. Part full, it pays 2 grain a cask. This is where the players need each other.
 - **The building as a choice** — one tile, two sides. On the Wharf: 3★ now, an effect for everyone,
-  line value for everyone on that line. At home: a private step in your line and 1★.
+  line value for everyone on that line. At home: a private step in your line, 1★ and a recipe.
 - **The stacks** — one a line, beside its far city, top tile face up. Everyone sees what can be built, and
   an office on the line is what lets you build it. The first building already stands in your home at setup.
 - **One board** — the Wharf on the left, the four lines on the right, 711 × 406 mm in six panels. Every
@@ -130,7 +131,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (171 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (190 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -193,6 +194,35 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.4 — Your Own Turn (2026-12-31, designer-asked — `KEY hanse-v94a`)
+
+**What was asked.** *"players take an action in the middle of other player turns when ships sail."* *"how do we know which
+offices need to be stood up vs ones that are waiting for a ship."* *"what if you gain recipes when building on your player
+board... it pushes you to build a building quickly but it also requires restraint."* *"maybe the third cellar slot being filled
+with a brewing cask allows you to buy a recipe."*
+
+**Nobody acts on a rival's turn.** Whoever fills a Ship stands up every office aboard and gives the dice back. Nothing else
+happens to anyone else. An office on its side waits for a Ship; one that stands is open.
+
+**One docked Ship a line.** So an office on its side always belongs to the one Ship of its line. If neither face-up Ship can
+dock, both go under the deck and two more come out: without that, a quarter of Harbor visits with 3 or 4 players had no face-up Ship to take.
+
+**Recipes come from the brewery, not from deliveries.** Two ways. Raise any building on home site 2 or 3 and take one free.
+Or fill your last cellar space with a cask you pay for and pay 2 grain and 1 hop. The first gives up 3★ and a line's value on
+the Wharf; the second gives up goods, and room to brew. The price is printed above the last cask, where it shows with the
+beer in place. Being tried: the designer asked "what if" and "maybe".
+
+**Owning the card is enough.** A town recipe opens strong beers, a strong one the Jopenbier. Nobody has to remember what
+they once brewed. A strong beer is always among the four, so the second step is always there.
+
+**What followed.** The Great cellar asked for a strong recipe, which had become a late thing: it now asks for a cask aged 3.
+The Guild house handed out a recipe every Cellar visit: at home it now gives 1 grain or 1 hop. A first player marker, a tankard.
+
+**Tried and left out.** Recipes at your own next turn, waiting under a die. Recipes for each new town, taken as you brew. A set
+recipe for each town: strong beer only by round 11 or 12. A cellar recipe at 2 grain: one player often took every pile. At 3
+grain 2 hops: seldom bought. Counting free Gruit too: no difference in play. A Guild house that sells recipes, face up
+from the start: a real extra with 2 players, little with more.
 
 ### v9.3 — Under Sail (2026-12-31, designer-asked — `KEY hanse-v93a`)
 
@@ -329,23 +359,26 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.3 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.4 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**Figures**, from v9.2. The Trader against itself, 40 games a count, two of the same beer allowed. The Trader
+**Figures**, from v9.4. The Trader against itself, 40 to 72 games a count, two of the same beer allowed. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
 | | 2 | 3 | 4 |
 |---|---|---|---|
-| Rounds | 14.3 | 14.8 | 13.8 |
-| Points a player | 34 | 39 | 36 |
-| Ships full · part full, a game | 6.6 · 0.5 | 9.4 · 0.9 | 12.4 · 1.0 |
-| Offices a player | 6.1 | 6.5 | 6.4 |
-| Buildings raised a player: Wharf · home · prestige | 2.3 · 0.9 · 0.4 | 2.3 · 0.9 · 0.5 | 1.8 · 0.8 · 0.5 |
-| Line stacks that run out, of 4 | 0.3 | 1.1 | 1.7 |
-| Stacks turned a game | 3.0 | 4.2 | 5.0 |
-| Wins of the first seat | 35% | 38% | 23% |
+| Rounds | 15.0 | 17.8 | 17.1 |
+| Points a player | 33 | 38 | 35 |
+| Ships full · part full, a game | 6.7 · 0.4 | 9.2 · 1.0 | 12.1 · 1.3 |
+| Round of the first recipe · the second | 3 · 7 | 3 · 6 | 3 · 6 |
+| Recipes a player: at home · from a full cellar | 1.7 · 0.1 | 1.8 · 0.7 | 1.8 · 0.8 |
+| Strong beers brewed a game | 0.5 | 1.6 | 1.9 |
+| Offices a player | 5.8 | 5.7 | 5.8 |
+| Buildings raised a player: Wharf · home · prestige | 2.6 · 1.4 · 0.3 | 2.4 · 1.4 · 0.3 | 1.7 · 1.5 · 0.3 |
+| Line stacks that run out, of 4 | 0.6 | 2.1 | 2.5 |
+| Stacks turned a game | 3.9 | 4.2 | 3.7 |
+| Wins of the first seat | 28% | 24% | 28% |
 
 No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
 measured again since the hand went away: `AUTOMA.md`.
@@ -354,20 +387,22 @@ measured again since the hand went away: `AUTOMA.md`.
 
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
-- **Does picking a recipe on a rival's turn slow the table?** Two or three players may pick from one sailing.
+- **Is a recipe worth a home site?** Home pays 1★ against 3★ on the Wharf, and the recipe is the rest of the price. The third
+  site has to carry a recipe, a prestige building or both. Watch whether players hold it back or fill it at once.
+- **Does anyone fill a cellar for the recipe with 2 players?** The computer players rarely do: one game in four. If people don't
+  either, the Guild house is the next thing to try.
+- **Is owning every recipe a plan?** A computer player told to chase recipes lost points by it, so it is not a machine.
 - **Are the town beers different enough?** All four reach age 3, the first row of a middle town, and no further. They differ in
   cost, in a step or two of ageing and in a small trick, so the pick is mostly about what you hold that turn.
-- **Stacks run dry** with 4 players, one or two of the four before the end. Is that a race, or a shut door?
+- **Stacks run dry** with 3 or 4 players, two or more of the four before the end, now that home building is worth more. Is that a race, or a shut door?
 - **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
-- **Recipes run low.** By the last rounds most of the seven piles can be gone, and a first office pays 2 grain
-  instead. Check whether that feels like a race or a letdown.
 - **Far cities stay shut.** About one office in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.
 - **The rows seldom bite** with 2 players. Do they with 4?
-- **The Cellar is the quiet space**, at 15 to 17% of turns. That was asked for; check that it isn't dull.
+- **The Cellar is the quiet space**, at about 21% of turns. That was asked for; check that it isn't dull.
 - **Young beer clogs a cellar.** Gruit and Hopped stop opening offices once the near towns are past their
   first and second rows. Three of them leave only filling berths, or a Tavern.
-- **Strong beer is rare**, and no feast was held.
+- **Strong beer is still uncommon**, one or two casks a game, and with 2 players almost none. A feast is held in about half the games with 3 or 4.
 - **With 2 players** some Ships wait for one rival who has no reason to come.
 - **Guesses:** every beer, building and power is a first design.
 

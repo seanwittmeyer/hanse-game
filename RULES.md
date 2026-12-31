@@ -36,7 +36,7 @@ Always in that order.
 
 ### The four spaces
 
-- **Brew.** Brew 1 beer, or 2 of the same beer. For each, pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
+- **Brew.** Brew 1 beer, or 2 of the same beer. For each, pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe. If a cask you paid for fills your last cellar space, you may pay for a recipe (§3).
 - **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the deck (its back shows only the line), or the charter if it is beside the board. **Each line may have only one docked Ship**, so choose one whose line has none. Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line. If neither face-up Ship can dock, first put both under the deck and lay out the next 2, until one can.
 - **Build.** Raise 1 building (§6), after turning a stack first if you like, or hold a feast: serve your Jopenbier at age 6, take the best feast tile left, and take the die back.
 - **Cellar.** Run your cellar line from left to right. **Age 2** is first: two steps up, on one die or two, never past the age a beer can reach. Then each basic building at home, once. The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
@@ -65,7 +65,9 @@ Always in that order.
 | Jopenbier | masterpiece | 3 | 3 | 1 | 6 | Serve it at Build, at age 6, for a feast tile |
 
 - A cask is a die on a beer tile. You have 3 cellar spaces and 6 dice; dice aboard Ships are not free.
-- **You learn a recipe by raising a building on your second or third home site** (§6), so you can learn two in a game. Choose a face-up one that you do not have and are ready for. If there is none, gain 2 grain.
+- **You learn a recipe in two ways.** Each time, choose a face-up one that you do not have and are ready for.
+  - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, gain 2 grain.
+  - **Fill your cellar.** When a cask you pay for at Brew goes into your last cellar space, you may at once pay **2 grain and 1 hop** for a recipe. A free Gruit does not count.
 - You are always ready for a town beer. You are ready for a **strong beer** once you own a town beer recipe.
 - Each player may brew **one Jopenbier**, once they own a strong beer recipe. It needs no recipe of its own. It never boards a Ship and is never served at a Tavern.
 - A free Gruit still needs a free die and a free cellar space.

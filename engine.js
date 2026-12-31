@@ -190,6 +190,7 @@ function legal(s){
     case 'other':{const o=upMoves(p,t.c);return o.length?o.concat(SKIP):o;}
     case 'dock':{const o=[];for(let i=0;i<8;i++)if(!s.slots[i].ship)o.push({k:'dock',s:i});return o;}
     case 'good':return [{k:'good',g:'grain'},{k:'good',g:'hops'}];
+    case 'buy':return (pays(p,DIALS.cellarRecipe)?learnable(s,p).map(b=>({k:'learn',b})):[]).concat(SKIP);
     case 'recipe':return learnable(s,p).map(b=>({k:'learn',b}));
     case 'more':{const o=s.slots[t.s].ship?loadMoves(s,p,t.s):[];return o.length?o.concat(SKIP):o;}
     case 'win':{const st=s.stacks[t.line],o=[];new Set(st.slice(st.length-t.n).reverse()).forEach(x=>o.push.apply(o,raiseMoves(s,p,x,true)));return o.concat(SKIP);}
@@ -207,6 +208,7 @@ function tidy(s,t,raised){const st=s.stacks[t.line],seen=st.splice(st.length-t.n
 // ---- what a move does ----
 function doBrew(s,p,b,free){const B=BEERS[b];if(!free){p.grain-=B.g;p.hops-=B.h;}
   p.cellar.push({b,d:startDie(p,b)});if(b==='jopenbier')p.jop=1;
+  if(!free&&p.cellar.length===DIALS.cellar)s.q.push({k:'buy',p:p.id});   // a cask you paid for fills the cellar: you may buy a recipe
   say(s,{k:'brew',p:p.id,b,free:!!free});}
 function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why});}
 function turnUp(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
@@ -295,7 +297,7 @@ function apply(s,m){
     case 'hops':{const c=hopPrice(s,p);p.grain-=c;p.hops+=DIALS.hopsSlot;say(s,{k:'buy',p:p.id,c});break;}
     case 'tile':s.q.push({k:'tileA',p:p.id,b:s.slots[m.s].tile});break;
     case 'load':doLoad(s,p,m);break;
-    case 'learn':takeRecipe(s,m.b);p.recipes.push(m.b);say(s,{k:'learn',p:p.id,b:m.b,t:t.t});break;
+    case 'learn':{const c=t.k==='buy'?DIALS.cellarRecipe:null;if(c){p.grain-=c[0];p.hops-=c[1];}takeRecipe(s,m.b);p.recipes.push(m.b);say(s,{k:'learn',p:p.id,b:m.b,t:t.t,c});break;}
     case 'use':useTile(s,p,m);break;
   }
   settle(s);return s;

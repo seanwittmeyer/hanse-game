@@ -74,7 +74,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
-| **learn** | take a recipe, for a building raised on home site 2 or 3. You need to **own** a town recipe for a strong beer | buy |
+| **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop as a cask you pay for fills your cellar. You need to **own** a town recipe for a strong beer | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 

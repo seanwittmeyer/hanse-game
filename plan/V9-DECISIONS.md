@@ -16,10 +16,11 @@
 - The power of leading a line is shown on the leader's token.
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
-- As you load, you place an office on its side. A recipe is gained only when the Ship sails, never put under a cask.
+- As you load, you place an office on its side. On its side it waits for a Ship; standing, it is open. Whoever fills the Ship does all the moving.
+- One docked Ship a line. Owning a recipe is enough for the next step. A first player marker, the tankard.
 - The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
-- You leaned toward: line value set by buildings on the Wharf, a first office as a recipe choice, less brewing, two-sided tiles, a timer for Ships, cargo, and the climb to Jopenbier.
+- You leaned toward: line value set by buildings on the Wharf, recipes from building at home and from a full cellar ("what if", "maybe": being tried), less brewing, two-sided tiles, a timer for Ships, cargo, and the climb to Jopenbier.
 
 ## Start here: building without a hand
 
@@ -50,9 +51,13 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 |---|---|---|
 | G | One office a row for each player, always in the lowest row with room | It keeps your 2nd and 3rd office asking for older beer, and a full row pushes you up |
 | H | An office on its side fills its space until its Ship leaves | You can see on the board what is taken |
-| I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer | The craft never stops, and you can't be shut out of the first step |
-| 6 | As a full Ship sails, each first office in a town earns its owner a recipe at once, in loading order, before the filler builds. **It can fall on a rival's turn**, which you had wanted to avoid | You see it on the board: the office standing up is the only one you have there. No card waits anywhere, nobody has to remember what they are owed. The other way: take it at the start of your own next turn, but then something must show that you are owed one |
-| 7 | Copies of each recipe: one fewer than the players, at least 2. If there is none to take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
+| I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer, and one always a strong beer | The craft never stops, and neither step can be shut to you |
+| 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, at Build or as you fill a Ship. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
+| 6b | Filling your last cellar space with a cask **you pay for** lets you buy a recipe for 2 grain and 1 hop. A free Gruit does not count | The same price as home site 2. At 2 grain one player often took every pile; at 3 and 2 it was seldom used. Counting free Gruit changed nothing, and would stop a Cellar visit for a choice |
+| 6c | If neither face-up Ship can dock, both go under the deck and two more come out | Otherwise a quarter of Harbor visits had no face-up Ship to take |
+| 6d | The Great cellar asks for a cask aged 3, not a strong recipe | A strong recipe now takes your last home site, or a full cellar: the building would have come too late |
+| 6e | The Guild house at home gives 1 grain or 1 hop, no longer a recipe | A recipe every Cellar visit would have made the other two ways pointless. **The other way**: keep it as a place to buy one. It added a little with 2 players |
+| 7 | Copies of each recipe: one fewer than the players, at least 2. If a home building brings none you can take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
 | 10 | The feast is a Build action | Actions sit only on spaces and buildings |
