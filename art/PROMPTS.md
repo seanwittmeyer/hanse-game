@@ -269,6 +269,8 @@ mission chapel on the quay, a lantern over its door, nets and a moored skiff bes
 
 LANDED in `art/board/`, with the line crests in `art/icons/` and `art/logo.webp`. The board, the town positions, the Wharf
 and the beams are painted together: moving one of them means repainting. `geom.js` holds the measures they were painted to.
+The painting comes in two sizes, `board.webp` (5400 px wide, the app) and `board-print.webp` (8100 px, the print kit), both cut from one
+600 dpi master painted in 81 small sections; always replace the two together.
 
 ## Queued (2026-12-28: Riga, and faces that borrow)
 

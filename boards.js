@@ -1,9 +1,10 @@
 // Brew, the merchant brewers of the Hanse — THE BOARDS. The one board and the five player boards, drawn in inches from
 // geom.js and rules-data.js. play.html and print.html both draw with this file, so the table and the kit are the same board.
-// The painting is one file: replace art/board/board.webp and nothing else changes.
+// The painting is one picture in two sizes: art/board/board.webp for the screen (200 dpi) and board-print.webp for the
+// print kit (300 dpi). Replace both together and nothing else changes. A page asks for the print size with BOARD_PAINTING.
 (function(){
 'use strict';
-const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+'board.webp';
+const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const none=()=>({c:'',a:''});
