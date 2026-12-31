@@ -81,7 +81,7 @@ function mainBoard(L,b){b=b||0;
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
-  {const y=g.icons.recipe[1];plate(xr,y,2.18);put2(xr-.18,y+.34,.5,ic('kontorhaus',.5));tx(xr+.21,y+.36,.45,'1st',.23);tri(xr,y+.7);put2(xr,y+1.13,.72,ic('recipe',.72));
+  {const y=g.icons.recipe[1];plate(xr,y,2.18);put2(xr,y+.35,.56,ic('building',.56));tri(xr,y+.7);put2(xr,y+1.13,.72,ic('recipe',.72));
    put([xr-.46,y+1.53,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.93,.3,'+',.3);put2(xr+.02,y+1.93,.44,ic('grain',.44));tx(xr+.3,y+1.93,.3,DIALS.recipeNone,.28);}
   put([g.notch.prestige[4][0],.405,2.66,.3],'4 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
   // the building stacks, face up beside their line
@@ -132,7 +132,7 @@ function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="le
   if(which!=='hi'){PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
     [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
-// the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, due (dice on the recipe cards), offices, grain, hops, cards[] and at(kind,value)
+// the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, offices, grain, hops, cards[] and at(kind,value)
 function playerBoard(d,L){
   const pc=d.c,at=L&&L.at||none,Sh='filter:drop-shadow(0 .03in .04in #0009);';let H='';
   const cards=L&&L.cards||[],hgt=Math.max(PH,PH-ND+.11+PB.step*cards.length)+.15;
@@ -145,7 +145,6 @@ function playerBoard(d,L){
     PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
     PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc),'z-index:4;'+Sh,'pc2',at('cask',i));});
     for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4');
-    for(let i=0;i<(L.due||0);i++)put(PB.card+.1+i*.55,PH-ND+.1,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:6;'+Sh);   // each earns a recipe as the next turn starts
     const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4');
     [[PB.grain,'grain',L.grain],[PB.hops,'hops',L.hops]].forEach(([r,n,v])=>{const w=r[2]-.62,m=Math.min(v,8);for(let i=0;i<m;i++)put(r[0]+.06+(m>1?i*Math.min(.3,(w-.5)/(m-1)):0),r[1]+.12,.56,.56,ic(n,.56),'z-index:4;filter:drop-shadow(0 .02in .02in #000a)');
       put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4');});

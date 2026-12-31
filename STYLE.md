@@ -29,13 +29,13 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | starting building | the basic building standing on your first home site from setup | building | · no | hand |
 | the cellar | the 3 spaces where your casks age | cask | · no | vessel, tray |
 | the cellar line | Age 2, your home buildings, then the pilot: run left to right at the Cellar | station-age-2 | · no | engine, tableau |
-| home site | one of the 3 places for buildings in your cellar line | | home sites · no | seat |
+| home site | one of the 3 places for buildings in your cellar line; raising one on the 2nd or 3rd earns a recipe | | home sites · no | seat |
 | cask | a brewed beer: a die on a beer tile | cask | casks · no | |
 | age | the number on a cask's die | die-N | · no | quality |
 | house beer · town beer · strong beer | the three steps of the craft | | beers · no | export, Q1 |
 | Jopenbier | the masterpiece, one a player | | · yes | |
 | trick | what a beer does as you brew or load it | | tricks · no | bonus, perk |
-| recipe | the card that lets you brew a beer; four are in play, each a **pile** of copies. A **die on your recipe cards** is a recipe to take as your turn starts | recipe | recipes · no | licence |
+| recipe | the card that lets you brew a beer; four are in play, each a **pile** of copies | recipe | recipes · no | licence |
 | Ship | a shared tile bound for one line, with 2 or 3 berths | ship | Ships · yes | hull, boat |
 | berth | one cask space on a Ship | | berths · no | |
 | cargo | the goods you take when you bring in a Ship | goods | · no | |
@@ -74,7 +74,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
-| **learn** | take a recipe, for a first office in a town. You need to **own** a town recipe for a strong beer | buy |
+| **learn** | take a recipe, for a building raised on home site 2 or 3. You need to **own** a town recipe for a strong beer | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 

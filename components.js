@@ -61,7 +61,7 @@ const TILE_LOOK={
   racking:{art:'building-racking.png',A:'swap-dice',B:'swap-dice'},
   kiln:{art:'building-maltkiln.png',A:'flask-conical',B:'flask-conical'},
   cold:{art:'private-coldstore.png',A:'die-plus1',B:'die-plus1'},
-  guild:{art:'building-hansediet.png',A:'coins',B:'scroll-text'}};
+  guild:{art:'building-hansediet.png',A:'coins',B:'coins'}};
 const PRESTIGE_LOOK={
   guildhall:{art:'private-guildhall.png',ic:'die-minus1'},counting:{art:'private-kaufhaus.png',ic:'hops'},
   great:{art:'venture-age-l2.png',ic:'die-plus1'},overseas:{art:'building-ch_bergen.png',ic:'kontorhaus'},

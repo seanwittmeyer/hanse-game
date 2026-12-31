@@ -18,7 +18,7 @@ const left=s=>Math.max(0,1-s.sailed/DIALS.shipsEnd[s.np]);   // how much of the 
 // what an office in town t is worth to player p
 function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff==null?left(s):ff;
   let x=(T.kind==='far'?DIALS.farPts+2*v:DIALS.officePts+v);
-  if(!p.off[t]&&T.kind!=='far')x+=2.2*f+.4;                         // a new town: a recipe and the way on
+  if(!p.off[t]&&T.kind!=='far')x+=1.3*f+.2;                         // a new town: the way on, and its line's buildings
   const n=E.lineCount(p,l),h=s.tokens[l];
   if(h===undefined)x+=n>=2?3:n*.5;else if(h!==p.id){const g=E.lineCount(s.players[h],l)-n;x+=g===0?3:g===1?1:0;}else x+=.4;
   x+=.5*f;return x;}
@@ -40,9 +40,8 @@ function value(s,pid,ff){
   for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
     for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
   for(const b of p.recipes)v+=STEPV[BEERS[b].step]*.45*f;
-  if(E.crafts(p,'bock'))v+=.5*f;                                    // strong beers are open, then the masterpiece
-  if(!p.jop&&E.crafts(p,'jopenbier'))v+=.8*f;
-  v+=p.due.length*.9*f;                                             // a recipe to take next turn
+  if(E.crafts(p,'bock'))v+=1.6*f;                                   // middle towns are in reach, then far cities and the masterpiece
+  if(E.crafts(p,'jopenbier'))v+=(p.jop?1.2:2)*f;
   for(const t of p.line)v+=(PRESTIGE[t]?2.6:1.9)*f;
   return v;}
 // the margin over the best rival, which is what a player wants
@@ -77,7 +76,7 @@ function weight(s,p,m,t){
     case 'tile':return 1.3;
     case 'cellar':return 3;
     case 'up':{const c=p.cellar[m.c],B=BEERS[c.b];return 1+c.d*.35+(B.max-c.d>0?.4:0)+(c.b==='jopenbier'?2:0);}
-    case 'use':return m.t==='tavern'?.15:m.t==='exchange'?(m.to==='hops'?(p.hops<2&&p.grain>3?1.5:.1):(p.grain<1?1:.05)):m.t==='racking'?(p.cellar[m.c].d>p.cellar[m.to].d?.1:.6):m.t==='guild'&&m.side==='B'?2.5*f:2;
+    case 'use':return m.t==='tavern'?.15:m.t==='exchange'?(m.to==='hops'?(p.hops<2&&p.grain>3?1.5:.1):(p.grain<1?1:.05)):m.t==='racking'?(p.cellar[m.c].d>p.cellar[m.to].d?.1:.6):2;
     case 'learn':return BEERS[m.b].step==='strong'?3:1.5;
     case 'keep':return {granary:1.3,cold:1.3,kiln:1.2,hopyard:1.2}[m.t]||1;
     case 'good':return m.g==='hops'?1.4:1;

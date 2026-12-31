@@ -31,7 +31,6 @@ const DIALS={
   winHops:false,             // the building you raise for filling a Ship costs its grain only
   homePts:1,wharfPts:3,prestigePts:5,
   prestigeEach:1,            // prestige buildings a player may own
-  guildFee:3,                // grain, the Guild house at home
   stackDeal:4,               // tiles dealt to each trade line's stack
   search:{house:1,town:2,strong:3},  // buildings to choose from by the beer that fills the Ship: the face-up one, then the next in the stack
   prestigeDeal:n=>Math.min(5,n+1),
@@ -82,12 +81,12 @@ const TILES={
   racking:   {nm:'Racking house',line:'riga',A:'one die −1, another +2',B:'one die −1, another +2'},
   kiln:      {nm:'Malt kiln',line:'novgorod',A:'Brew a free Gruit',B:'Brew a free Gruit'},
   cold:      {nm:'Cold cellar',line:'novgorod',A:'one die +1',B:'one die +1'},
-  guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'pay 3 grain: 1 recipe'}
+  guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop'}
 };
 const PRESTIGE={
   guildhall:{nm:'Guildhall',need:'4 offices on one line',power:'later offices in a town ask 1 less'},
   counting: {nm:'Counting house',need:'an office on all 4 lines',power:'hops always cost you 1 grain'},
-  great:    {nm:'Great cellar',need:'a strong recipe',power:'your beers start 1 older'},
+  great:    {nm:'Great cellar',need:'a cask aged 3',power:'your beers start 1 older'},
   overseas: {nm:'Overseas hall',need:'an office in a middle town',power:'skip a middle town to its far city'},
   quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship'}
 };

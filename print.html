@@ -273,12 +273,11 @@ function aidFaces(){
     +'<h5>'+LU('sailboat')+'A cask’s way</h5>'
     +'<div class="dstrip">'+AID_CHIP('flask-conical','Brew','')+AID_ARR+AID_CHIP('hourglass','Age','')+AID_ARR+AID_CHIP('package-plus','Load','pick the office')+AID_ARR+AID_CHIP('sail','Sail','full')+AID_ARR+AID_CHIP('kontorhaus','Office','opens')+'</div>'
     +ln('· An office may go to a town where you have one, or the next town along')
-    +ln('· <b>First office in a town</b>: its die goes on your recipe cards. As your turn starts, trade the die for a recipe, or '+DIALS.recipeNone+G+' if none fits')
-    +ln('· <b>Fill the last berth</b>: stand up all offices, give the dice back, take your own recipe now. Keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
+    +ln('· <b>Fill the last berth</b>: stand up all offices, give the dice back. Keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
     +ln('· '+LU('waves')+' <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
     +'<h5>'+LU('hammer')+'Building</h5>'
     +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s offices +1★ each')
-    +ip(LU('beer'),'<b>Home</b> '+S.slice(1).map(x=>c(x[0],x[1])).join(', then ')+': '+DIALS.homePts+'★, runs at the Cellar')
+    +ip(LU('beer'),'<b>Home</b> '+S.slice(1).map(x=>c(x[0],x[1])).join(', then ')+': '+DIALS.homePts+'★, a recipe, and it runs at the Cellar')
     +ip(LU('crown'),'<b>Prestige</b>, at your next home site’s cost: meet its goal. '+DIALS.prestigePts+'★, a power, the key to a far city')
     +'<div class="dontf"><b>Don’t forget:</b> the action comes first, then the slot. No two the same on the wharf, or in one home.</div>');
   const back=aid3('back','book-open','Lines and Score',

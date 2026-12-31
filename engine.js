@@ -23,7 +23,7 @@ function newGame(opts){
     slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,charterOut:false,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
-      at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),due:[],off:{},rows:{},aboard:0,filled:0,jop:0,feast:0,pts:{ships:0,build:0},turns:0}))};
+      at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,filled:0,jop:0,feast:0,pts:{ships:0,build:0},turns:0}))};
   LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>{if(n===2&&b>2)return;for(let i=0;i<c[li];i++)s.deck.push({line:l,b,g,h});}));   // 2 players: the two-berth Ships only
   shuffle(s,s.deck);
   // two starting buildings each come off the shuffled set; the stacks are made once everyone has kept one
@@ -31,7 +31,9 @@ function newGame(opts){
   s.first=s.turn=opts.first==null?rnd(s)*n|0:opts.first;
   for(let i=0;i<n;i++){const a=[];while(a.length<DIALS.startPick){let j=all.length-1;while(j>0&&a.includes(all[j]))j--;a.push(all.splice(j,1)[0]);}deal.push(a);}
   LN.forEach(l=>s.stacks[l]=[]);s.box=all;
-  s.wait=shuffle(s,LEARN.slice());s.row=s.wait.splice(0,DIALS.recipeRow);s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));
+  s.wait=shuffle(s,LEARN.slice());s.row=s.wait.splice(0,DIALS.recipeRow);
+  if(!s.row.some(b=>BEERS[b].step==='strong')){const b=s.row.pop();s.row.push(s.wait.shift());s.wait.push(b);}   // always a strong beer among them; a town beer there is anyway
+  s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));
   s.prestige=shuffle(s,Object.keys(PRESTIGE)).slice(0,DIALS.prestigeDeal(n));
   const c=s.deck.pop();s.slots[DIALS.firstShip].ship={line:c.line,b:c.b,g:c.g,h:c.h,ch:0,load:[]};s.pilot=DIALS.firstPilot;
   while(s.show.length<DIALS.show)s.show.push(s.deck.pop());
@@ -47,7 +49,7 @@ function clone(s){
     tokens:Object.assign({},s.tokens),row:s.row.slice(),recs:Object.assign({},s.recs),wait:s.wait.slice(),feast:s.feast.slice(),prestige:s.prestige.slice(),
     q:s.q.map(t=>t.opts?Object.assign({},t,{opts:t.opts.slice()}):Object.assign({},t)),ev:null,
     players:s.players.map(p=>({id:p.id,name:p.name,color:p.color,ai:p.ai,grain:p.grain,hops:p.hops,at:p.at,cellar:p.cellar.map(c=>({b:c.b,d:c.d})),
-      line:p.line.slice(),recipes:p.recipes.slice(),due:p.due.slice(),off:Object.assign({},p.off),rows:Object.assign({},p.rows),aboard:p.aboard,filled:p.filled,
+      line:p.line.slice(),recipes:p.recipes.slice(),off:Object.assign({},p.off),rows:Object.assign({},p.rows),aboard:p.aboard,filled:p.filled,
       jop:p.jop,feast:p.feast,pts:{ships:p.pts.ships,build:p.pts.build},turns:p.turns}))};
   for(const l of LN)o.stacks[l]=s.stacks[l].slice();
   return o;
@@ -100,7 +102,7 @@ function targets(s,p,l){
 function met(p,k){switch(k){
   case 'guildhall':return LN.some(l=>lineCount(p,l)>=4);
   case 'counting':return LN.every(l=>lineCount(p,l)>0);
-  case 'great':return knows(p,'strong');
+  case 'great':return p.cellar.some(c=>c.d>=3);
   case 'overseas':return TN.some(t=>TOWNS[t].kind==='middle'&&p.off[t]);
   case 'quay':return p.filled>=3;}}
 // what a building costs: at the next home site, or on the wharf; won by filling a Ship, its grain only
@@ -139,7 +141,7 @@ function tileMoves(s,p,t,side){
   const mk=(x)=>Object.assign({k:'use',t,side},x);
   switch(t){
     case 'hopyard':case 'granary':return [mk({})];
-    case 'guild':return side==='A'?[mk({})]:p.grain>=DIALS.guildFee?learnable(s,p).map(b=>mk({b})):[];
+    case 'guild':return side==='A'?[mk({})]:[mk({to:'grain'}),mk({to:'hops'})];
     case 'chandlery':return p.grain>0?[mk({})]:[];
     case 'tavern':{const seen={},o=[];p.cellar.forEach((c,i)=>{if(c.b==='jopenbier'||seen[c.b+c.d])return;seen[c.b+c.d]=1;o.push(mk({c:i}));});return o;}
     case 'weigh':return loadMoves(s,p,null);
@@ -230,10 +232,6 @@ function sailFull(s,i){
   if(has(f,'quay'))gain(s,f,3,0,'quay');
   const st=s.stacks[h.line],n=Math.min(st.length,DIALS.search[BEERS[by.b].step]+(leads(s,f,'novgorod')?1:0));
   if(n)s.q.push({k:'win',p:f.id,line:h.line,n});
-  // an office that is its owner's only one in the town earns a recipe: the filler's now, before the building;
-  // a rival's die waits on their recipe cards until their own turn begins
-  for(let k=h.load.length-1;k>=0;k--){const l=h.load[k],p=s.players[l.p];if(!l.t||p.off[l.t]!==1)continue;
-    if(p===f)s.q.push({k:'recipe',p:p.id,t:l.t});else{p.due.push(l.t);say(s,{k:'due',p:p.id,t:l.t});}}
   if(s.sailed>=DIALS.shipsEnd[s.np]&&!s.ending){s.ending=true;say(s,{k:'ending'});}
 }
 function sendOff(s,i){                                   // the pilot reaches a Ship that is not full
@@ -260,7 +258,7 @@ function useTile(s,p,m){
   switch(m.t){
     case 'hopyard':gain(s,p,0,A?2:1);break;
     case 'granary':gain(s,p,A?3:1,0);break;
-    case 'guild':if(A)gain(s,p,1,1);else{p.grain-=DIALS.guildFee;takeRecipe(s,m.b);p.recipes.push(m.b);say(s,{k:'learn',p:p.id,b:m.b});}break;
+    case 'guild':if(A)gain(s,p,1,1);else gain(s,p,m.to==='grain'?1:0,m.to==='hops'?1:0);break;
     case 'chandlery':p.grain--;gain(s,p,0,2);break;
     case 'tavern':{const c=p.cellar.splice(m.c,1)[0];say(s,{k:'serve',p:p.id,b:c.b});gain(s,p,A?2:1,A?2:1);break;}
     case 'pilothouse':movePilot(s,1);break;
@@ -289,7 +287,7 @@ function apply(s,m){
     case 'raise':{
       const won=t.k==='win',c=costOf(p,m.at==='home',won);p.grain-=c[0];p.hops-=c[1];
       if(PRESTIGE[m.t])s.prestige.splice(s.prestige.indexOf(m.t),1);else{if(won)tidy(s,t,m.t);else s.stacks[TILES[m.t].line].pop();p.pts.build+=m.at==='home'?DIALS.homePts:DIALS.wharfPts;}
-      if(m.at==='home')p.line.push(m.t);else s.slots[m.at].tile=m.t;
+      if(m.at==='home'){p.line.push(m.t);s.q.push({k:'recipe',p:p.id,t:m.t});}else s.slots[m.at].tile=m.t;   // a building raised at home brings a recipe
       say(s,{k:'raise',p:p.id,t:m.t,at:m.at});break;}
     case 'under':{const st=s.stacks[m.l],b=st.pop();st.unshift(b);say(s,{k:'under',p:p.id,t:b,line:m.l});s.q.push({k:'act',p:p.id,u:1});break;}
     case 'feast':{const i=p.cellar.findIndex(c=>c.b==='jopenbier');p.cellar.splice(i,1);const v=s.feast.shift()||0;p.feast+=v;say(s,{k:'feast',p:p.id,v});break;}
@@ -323,7 +321,6 @@ function endTurn(s){
   else{s.players[s.turn].turns++;s.turn=(s.turn+1)%s.np;
     if(s.turn===s.first){if(s.ending||s.round>=DIALS.maxRound){s.over=true;s.phase='over';say(s,{k:'over'});return;}s.round++;}}
   s.q.push({k:'move',p:s.turn});
-  const p=s.players[s.turn];while(p.due.length)s.q.push({k:'recipe',p:p.id,t:p.due.pop()});   // the recipes that came in since their last turn, first
 }
 
 // ---- scoring ----
