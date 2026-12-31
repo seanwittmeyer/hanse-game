@@ -82,6 +82,8 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 **Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
 
+**Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow between two spaces of the Wharf is *a worker may move here*.
+
 **Powers in icons.** A line token shows its power as icons, in this order: when, an arrow, what. *When* is left out where nothing else could set it off. Harbor's Ship icon is *bring in a Ship*, the sail is *fill a Ship*, a grain on a cream square is *a grain slot*.
 
 **Type.** Pirata One is for titles only: beers on recipe cards, towns, the four spaces. Everything else is Georgia.

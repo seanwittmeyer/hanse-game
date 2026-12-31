@@ -254,7 +254,7 @@ function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="at">'+title+'</div><div class="as">Brew</div></div>'
   +body+'</div>';}
 function aidFaces(){
-  const G=LU('wheat','gi'), H=LU('sprout','hi'), c=(g,h)=>(g?g+G:'')+(h?' '+h+H:'');
+  const G=LU('wheat','gi'), H=LU('sprout','hi'), c=(g,h)=>'<span style="white-space:nowrap">'+(g?g+G:'')+(h?' '+h+H:'')+'</span>';
   const st=(n,t)=>'<div class="step"><span class="sn">'+n+'</span><span class="sx">'+t+'</span></div>', ln=t=>'<div class="ln">'+t+'</div>',ip=(i,t)=>'<div class="ln ip">'+i+'<span>'+t+'</span></div>';
   const S=DIALS.siteCost,W=DIALS.wharfCost;
   const front=aid3('front','beer','Player Aid',

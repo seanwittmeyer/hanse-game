@@ -4,10 +4,11 @@
 // board-print.webp for the print kit (300 dpi, .12 in of spare all round). Replace both together and nothing else changes.
 (function(){
 'use strict';
-const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
+const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,BESIDE,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
+const STEP='<svg viewBox="0 0 9 10" style="width:.13in;height:.15in;margin:0 .02in 0 .05in"><path d="M1 0l7 5-7 5z" fill="#ffe08a"/></svg>';
 const none=()=>({c:'',a:''});
 // an office: a small house in its player's colour; laid on its side while it waits on a Ship
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
@@ -41,6 +42,9 @@ function mainBoard(L,b){b=b||0;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+(R?.3:.72)+i*Math.min(.46,1.5/ps.length),r[1]+(low?.14:1.9),.44,.44],'','pawn4','background:'+c+';z-index:5;pointer-events:none'));}
+  // a worker steps to a space beside its own: a mark across each side two spaces share
+  for(const k in BESIDE)BESIDE[k].forEach(n=>{const a=g.spaces[k],b=g.spaces[n],h=a[1]===b[1],x=(a[0]+b[0]+a[2])/2,y=(a[1]+b[1]+a[3])/2;
+    if(k<n)put([x-.27,y-.17,.54,.34],'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+(h?0:90)+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>','','z-index:4;pointer-events:none;filter:drop-shadow(0 .02in .03in #000a)');});
   // the eight slots, each with its quay for a Ship and its place for the pilot
   g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
     put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
@@ -81,8 +85,8 @@ function mainBoard(L,b){b=b||0;
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
-  {const y=g.icons.recipe[1];plate(xr,y,2.18);put2(xr,y+.35,.56,ic('building',.56));tri(xr,y+.7);put2(xr,y+1.13,.72,ic('recipe',.72));
-   put([xr-.46,y+1.53,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.93,.3,'+',.3);put2(xr+.02,y+1.93,.44,ic('grain',.44));tx(xr+.3,y+1.93,.3,DIALS.recipeNone,.28);}
+  {const y=g.icons.recipe[1];plate(xr,y,2.18);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('recipe',.66));
+   put([xr-.46,y+1.65,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.98,.3,'+',.3);put2(xr+.02,y+1.98,.44,ic('grain',.44));tx(xr+.3,y+1.98,.3,DIALS.recipeNone,.28);}
   put([g.notch.prestige[4][0],.405,2.66,.3],'4 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
   // the building stacks, face up beside their line
   for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
@@ -123,14 +127,14 @@ function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?
     +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':b?'<image href="'+A+'player-'+v.k+'-bleed.webp" x="-.1" y="'+(TOP-.1)+'" width="11.2" height="'+(PH-TOP+.2)+'" preserveAspectRatio="none"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
 // what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
-  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]+'</div>','z-index:4');});
+  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]+STEP+ic('recipe',.42)+'</div>','z-index:4');});
     p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     // the line ends in the turret on the right: the pilot steps, so many slots for so many players
     p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
     [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
-  if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place
-    p(x+1.2,y-.27,'<div class="cost2">'+ic('grain',.32)+c[0]+'&nbsp;'+ic('hops',.32)+c[1]+'<svg viewBox="0 0 9 10" style="width:.15in;height:.17in;margin:0 .02in"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a"/></svg>'+ic('recipe',.38)+'</div>','z-index:5');
+  if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place: the step of the cellar line before the pilot
+    p(x+1.2,y-.23,'<div class="cost2" style="font-size:.2in;gap:.035in;padding:0;background:none">'+ic('grain',.3)+c[0]+'&nbsp;'+ic('hops',.3)+c[1]+STEP+ic('recipe',.36)+STEP+ic('move-pilot',.36)+'</div>','z-index:5');
     PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
     [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
