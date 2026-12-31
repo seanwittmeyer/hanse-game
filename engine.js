@@ -7,7 +7,7 @@
 (function(root){
 'use strict';
 const D=(typeof module!=='undefined'&&module.exports)?require('./rules-data.js'):root.MBD;
-const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SLOTS,LN,BN}=D;
+const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SLOTS,LN,BN}=D;
 const TN=Object.keys(TOWNS),LEARN=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
 
 // ---- chance: one number in the state, so a saved game replays the same ----
@@ -15,11 +15,10 @@ function rnd(s){let a=s.rng=(s.rng+0x6D2B79F5)|0;let t=Math.imul(a^a>>>15,1|a);t
 function shuffle(s,a){for(let i=a.length-1;i>0;i--){const j=rnd(s)*(i+1)|0;const x=a[i];a[i]=a[j];a[j]=x;}return a;}
 
 // ---- setup ----
-// opts: {players:[{name,color,ai}], seed, brewTwo}
+// opts: {players:[{name,color,ai}], seed}
 function newGame(opts){
   const n=opts.players.length;
   const s={np:n,rng:(opts.seed==null?Math.random()*4294967296:opts.seed)|0,round:1,first:0,turn:0,phase:'setup',ending:false,over:false,
-    brewTwo:!!(opts.brewTwo==null?DIALS.brewTwo:opts.brewTwo),
     slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,charterOut:false,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
@@ -43,7 +42,7 @@ function newGame(opts){
 
 // ---- a fast copy, for undo and for the AI's look ahead ----
 function clone(s){
-  const o={np:s.np,rng:s.rng,round:s.round,first:s.first,turn:s.turn,phase:s.phase,ending:s.ending,over:s.over,brewTwo:s.brewTwo,
+  const o={np:s.np,rng:s.rng,round:s.round,first:s.first,turn:s.turn,phase:s.phase,ending:s.ending,over:s.over,
     slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w}))}:null})),
     box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,charterOut:s.charterOut,
     tokens:Object.assign({},s.tokens),row:s.row.slice(),recs:Object.assign({},s.recs),wait:s.wait.slice(),feast:s.feast.slice(),prestige:s.prestige.slice(),
@@ -178,11 +177,10 @@ function legal(s){
   const t=top(s);if(!t||s.over)return [];const p=s.players[t.p];
   switch(t.k){
     case 'pick':return t.opts.map(x=>({k:'keep',t:x}));
-    case 'move':return SPACES.filter(x=>x!==p.at).map(x=>({k:'move',to:x}));
+    case 'move':return (p.at?BESIDE[p.at]:SPACES).map(x=>({k:'move',to:x}));
     case 'act':{let o;
       if(p.at==='brew')o=brewMoves(p);else if(p.at==='harbor')o=shipMoves(s);else if(p.at==='build')o=buildMoves(s,p,t.u);else o=[{k:'cellar'}];
       return o.concat(SKIP);}
-    case 'again':return room(p)&&brewable(p,t.b)?[{k:'brew',b:t.b},SKIP]:[];
     case 'slot':return slotMoves(s,p).concat(SKIP);
     case 'line':{const b=t.b;return tileMoves(s,p,b,'B').concat(SKIP);}
     case 'tileA':return tileMoves(s,p,t.b,'A');
@@ -190,7 +188,7 @@ function legal(s){
     case 'other':{const o=upMoves(p,t.c);return o.length?o.concat(SKIP):o;}
     case 'dock':{const o=[];for(let i=0;i<8;i++)if(!s.slots[i].ship)o.push({k:'dock',s:i});return o;}
     case 'good':return [{k:'good',g:'grain'},{k:'good',g:'hops'}];
-    case 'buy':return (pays(p,DIALS.cellarRecipe)?learnable(s,p).map(b=>({k:'learn',b})):[]).concat(SKIP);
+    case 'buy':return (p.cellar.length===DIALS.cellar&&pays(p,DIALS.cellarRecipe)?learnable(s,p).map(b=>({k:'learn',b})):[]).concat(SKIP);
     case 'recipe':return learnable(s,p).map(b=>({k:'learn',b}));
     case 'more':{const o=s.slots[t.s].ship?loadMoves(s,p,t.s):[];return o.length?o.concat(SKIP):o;}
     case 'win':{const st=s.stacks[t.line],o=[];new Set(st.slice(st.length-t.n).reverse()).forEach(x=>o.push.apply(o,raiseMoves(s,p,x,true)));return o.concat(SKIP);}
@@ -208,7 +206,6 @@ function tidy(s,t,raised){const st=s.stacks[t.line],seen=st.splice(st.length-t.n
 // ---- what a move does ----
 function doBrew(s,p,b,free){const B=BEERS[b];if(!free){p.grain-=B.g;p.hops-=B.h;}
   p.cellar.push({b,d:startDie(p,b)});if(b==='jopenbier')p.jop=1;
-  if(!free&&p.cellar.length===DIALS.cellar)s.q.push({k:'buy',p:p.id});   // a cask you paid for fills the cellar: you may buy a recipe
   say(s,{k:'brew',p:p.id,b,free:!!free});}
 function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why});}
 function turnUp(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
@@ -277,12 +274,11 @@ function apply(s,m){
       p.line.push(m.t);p.pts.build+=DIALS.homePts;say(s,{k:'start',p:p.id,t:m.t});break;}
     case 'move':p.at=m.to;say(s,{k:'move',p:p.id,to:m.to});if(m.to==='harbor')freshShips(s);s.q.push({k:'slot',p:p.id},{k:'act',p:p.id});break;
     case 'brew':doBrew(s,p,m.b);
-      if(t.k==='act'&&s.brewTwo&&m.b!=='jopenbier')s.q.push({k:'again',p:p.id,b:m.b});
       if(m.b==='broyhan')s.q.push({k:'other',p:p.id,c:p.cellar.length-1});break;
     case 'ship':takeShip(s,p,m.src);break;
     case 'dock':s.slots[m.s].ship=Object.assign({},t.ship,{load:[]});say(s,{k:'dock',p:p.id,s:m.s,line:t.ship.line});break;
     case 'good':gain(s,p,m.g==='grain'?1:0,m.g==='hops'?1:0,'bergen');break;
-    case 'cellar':{say(s,{k:'cellar',p:p.id});s.q.push({k:'pilot',p:p.id});
+    case 'cellar':{say(s,{k:'cellar',p:p.id});s.q.push({k:'pilot',p:p.id},{k:'buy',p:p.id});   // the last two steps: a full cellar may buy a recipe, then the pilot moves
       for(let i=p.line.length-1;i>=0;i--)if(TILES[p.line[i]])s.q.push({k:'line',p:p.id,b:p.line[i]});
       s.q.push({k:'age',p:p.id,n:DIALS.startAge});break;}
     case 'up':turnUp(s,p,m.c,1);if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;

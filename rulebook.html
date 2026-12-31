@@ -287,7 +287,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <div class="hd">
       <div><b>2&ndash;4</b> players</div>
       <div><b>60&ndash;90</b> minutes</div>
-      <div><b>about 15</b> turns each</div>
+      <div><b>about 20</b> turns each</div>
       <div>Brew the beer, fill the Ships, and open offices across the Hanse.</div>
     </div>
   </div>
@@ -372,7 +372,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <tr><td>Bock</td><td>strong beer</td><td>2<span class="cube g"></span> 3<span class="cube h"></span></td><td class="n">3</td><td class="n">5</td><td>&middot;</td></tr>
       <tr><td>Jopenbier</td><td>masterpiece</td><td>3<span class="cube g"></span> 3<span class="cube h"></span></td><td class="n">1</td><td class="n">6</td><td>At age 6, serve it at Build for a feast tile</td></tr>
     </table>
-    <p class="lead" style="margin:0">Learn a <b>recipe</b> by raising a building on your 2nd or 3rd home site (&sect;11), or for <b>2 grain 1 hop</b> as a cask you pay for fills your last cellar space. <b>Strong beers</b> need a town recipe first. <b>One Jopenbier</b> each, once you own a strong recipe: it needs no card, and never goes to a Ship or a Tavern.</p>
+    <p class="lead" style="margin:0">Learn a <b>recipe</b> by raising a building on your 2nd or 3rd home site (&sect;11), or for <b>2 grain 1 hop</b> on a Cellar visit with all 3 cellar spaces filled. <b>Strong beers</b> need a town recipe first. <b>One Jopenbier</b> each, once you own a strong recipe: it needs no card, and never goes to a Ship or a Tavern.</p>
   </div>
   </div>
   <div class="pfoot"><span>Brew</span><span>The player aid carries the turn, the beers and the score.</span><span>1</span></div>
@@ -387,12 +387,12 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="cols2" style="gap:0 .28in">
         <div>
           <ol class="steps">
-            <li><span><span class="sh">Move</span> your worker to <b>any other space</b>. You may not stay.
-              Rivals standing there do not matter.</span></li>
+            <li><span><span class="sh">Move</span> your worker to a space <b>beside its own</b>, never across the
+              corner. Rivals there do not matter. Your first move: any space.</span></li>
             <li><span><span class="sh">Act.</span> Do that space&rsquo;s action, if you can and want to.</span></li>
-            <li><span><span class="sh">Slot.</span> Use <b>one</b> of that space&rsquo;s two slots, or none.</span></li>
+            <li><span><span class="sh">Slot.</span> Use <b>one</b> of that space&rsquo;s two slots, or none. With a building and a Ship there, still one.</span></li>
           </ol>
-          <div class="note"><span class="nl">Always in that order</span>The action comes first, then the slot. A Ship
+          <div class="note"><span class="nl">Two choices, in that order</span>The action, then one slot. Only bonuses and the Cellar add more. A Ship
             you just docked beside the Harbor can be loaded in the same turn.</div>
           <h3 class="sub">A slot gives one of these</h3>
           <ul class="tight">
@@ -406,7 +406,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
         <div class="wmap"><div class="wharf" style="width:3.4in">
           <div class="cell void"></div><div class="cell slot">2 grain</div><div class="cell slot">2 grain</div><div class="cell void"></div>
           <div class="cell slot">2 hops</div>
-          <div class="cell st"><img class="wi" src="art/icons/station-brew.png" alt=""><span class="sl">Brew</span><span class="sa">1, or 2 the same</span></div>
+          <div class="cell st"><img class="wi" src="art/icons/station-brew.png" alt=""><span class="sl">Brew</span><span class="sa">1 beer</span></div>
           <div class="cell st"><img class="wi" src="art/icons/station-harbor.png" alt=""><span class="sl">Harbor</span><span class="sa">bring in a Ship</span></div>
           <div class="cell slot">2 hops</div>
           <div class="cell slot on">2 grain</div>
@@ -424,8 +424,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="cols2" style="gap:0 .28in">
         <div>
           <h3 class="sub" style="margin-top:0"><img class="ic b" src="art/icons/station-brew.png" alt=""> Brew</h3>
-          <p>Brew <b>1 beer, or 2 of the same beer</b>. For each: pay its cost, put its tile in a free cellar space, and set one of your
-            free dice on it at the beer&rsquo;s start age. You need its recipe. If a cask you paid for fills your last cellar space, you may pay for a recipe (&sect;5).</p>
+          <p>Brew <b>1 beer</b>: pay its cost, put its tile in a free cellar space, and set one of your
+            free dice on it at the beer&rsquo;s start age. You need its recipe.</p>
           <h3 class="sub"><img class="ic b" src="art/icons/station-harbor.png" alt=""> Harbor</h3>
           <p>If the port has room, choose a Ship: <b>either face-up Ship</b>, the <b>top of the deck</b> (its back shows the line), or the
             <b>charter</b> if it is beside the board. <b>Only one Ship may be docked for each line.</b> <b>Take its cargo</b>, dock it beside <b>any slot without a Ship</b>, and refill the two face-up Ships.
@@ -436,7 +436,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <p>Raise the <b>face-up building</b> of a line where you have a standing office (&sect;11), or <b>hold a feast</b>: serve your Jopenbier at age 6 and take the best feast tile left.</p>
           <h3 class="sub"><img class="ic b" src="art/icons/station-age-2.png" alt=""> Cellar</h3>
           <p>Run your <b>cellar line from left to right</b>. <b>Age 2</b> comes first: two steps up, on one die or
-            two. A die never goes past the age its beer can reach. Then each home building once.</p>
+            two. A die never goes past the age its beer can reach. Then each home building once.
+            Then, if all 3 of your cellar spaces are filled, you may pay 2 grain and 1 hop for a recipe (&sect;5).</p>
           <p>The last step is <b>the pilot, which steps clockwise</b> (&sect;9). You may skip any step but this one.</p>
         </div>
       </div>
@@ -452,8 +453,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             the Ship is full.</div>
           <div class="exs"><b>A rival loads the last berth.</b> The Ship sails at once, and the rival stands your office up
             and gives your die back. The rival keeps the Ship for 2★, and may raise a Bergen building at once for its grain alone, but passes.</div>
-          <div class="exs"><b>Your next turn.</b> You go to <b>Build</b>. Your office in Ribe lets you raise the face-up Bergen building, a Weigh house.
-            You put it on the Wharf for 3 grain and 1 hop and take a <b>3★</b> token. At home it would have cost 2 and 1, and earned you a recipe.</div>
+          <div class="exs"><b>Two turns later</b>, by way of Brew, you reach <b>Build</b>. Your office in Ribe lets you raise the face-up Bergen building, a Weigh house.
+            You put it on the Wharf for 3 grain and 1 hop and take a <b>3★</b> token. At home: 2 and 1, and a recipe.</div>
           <div class="exs done"><b>Slot.</b> One Ship is docked, so 2 hops cost you <b>1 grain</b>. Every office on the Bergen line, yours and your
             rivals&rsquo;, is now worth 1★ more.</div>
         </div>

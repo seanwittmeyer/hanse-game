@@ -1,6 +1,6 @@
 // match.js — AI seats against each other on engine.js, seats rotated, with what the games looked like.
 // Usage: node playtests/match.js <games> <tier,tier,...>     e.g. match.js 12 cellarmaster,trader,trader
-// Env: MS=<search ms per big choice> · ITERS=<cap> · SEED=<n> · BREWTWO=0
+// Env: MS=<search ms per big choice> · ITERS=<cap> · SEED=<n>
 'use strict';
 const E=require('../engine.js'),AI=require('../ai.js'),{LN,TOWNS,TILES,DIALS}=E.D;
 const N=+process.argv[2]||6,seats=(process.argv[3]||'trader,trader,trader').split(','),n=seats.length;
@@ -8,7 +8,7 @@ const o={};if(process.env.MS)o.ms=+process.env.MS;if(process.env.ITERS)o.iters=+
 const agg={games:0,rounds:0,by:{},vis:{brew:0,harbor:0,build:0,cellar:0},idle:0,turns:0,full:0,early:0,empty:0,home:0,wharf:0,prest:0,far:0,off:0,leads:0,feast:0,beers:{},first:0,parts:{},stuck:0,uses:{},dry:0,jam:0,builds:0,under:0,won:0,took:0};
 for(let g=0;g<N;g++){
   const rot=seats.map((_,i)=>seats[(i+g)%n]);
-  const s=E.newGame({seed:(+process.env.SEED||1)*1000+g,players:rot.map(t=>({name:t,ai:t})),brewTwo:process.env.BREWTWO!=='0'});
+  const s=E.newGame({seed:(+process.env.SEED||1)*1000+g,players:rot.map(t=>({name:t,ai:t}))});
   let k=0;const dry={};
   while(!s.over){const t=E.top(s),l=E.legal(s);const m=l.length===1?l[0]:AI.decide(s,s.players[t.p].ai,o);if(m.k==='skip'&&t.k==='act')agg.idle++;if(t.k==='win'){agg.won++;if(m.k==='raise')agg.took++;}
     if(t.k==='move'&&LN.some(x=>s.stacks[x].length&&E.lineCount(s.players[t.p],x))){agg.builds++;const q=s.players[t.p];if(LN.every(x=>{const f=E.faceUp(s,x);return !f||!E.lineCount(q,x)||(!E.wharfSlots(s,f).length&&(q.line.includes(f)||q.line.length>=DIALS.siteCost.length));}))agg.jam++;}

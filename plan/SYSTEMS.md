@@ -4,7 +4,9 @@
 
 ## The loop
 
-Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **offices** open, and whoever filled it may raise a building at once → **Build** raises the face-up building of a line you have an office on, on the Wharf (line value for everyone, a slot effect) or at home (your cellar line, and a **recipe**) → better goods, ageing and loading. The Ship track is the clock.
+A turn is one step along the Wharf, the space's action, and one slot. The Cellar, where the whole home line runs, is the one space that does more.
+
+Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **offices** open, and whoever filled it may raise a building at once → **Build** raises the face-up building of a line you have an office on, on the Wharf (line value for everyone, a slot effect) or at home (your cellar line, and a **recipe**; a full cellar can buy another there) → better goods, ageing and loading. The Ship track is the clock.
 
 ## Change this, check that
 
@@ -21,10 +23,12 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | **No buildings in hand** | the face-up building of each line · standing offices, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 4 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
 | **Points for a building** | Wharf against home, where a recipe comes with it. If home pays as much, almost nobody builds on the Wharf and line value fades |
 | **Office rows and ages** | how many spaces a row has · offices on their side, which fill a space · a full town closing the rest of its line · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
-| **Where recipes come from**: home sites 2 and 3, and a full cellar for 2 grain 1 hop | the cost of the sites · why anyone builds on the Wharf · prestige buildings, which take a site and bring a recipe too · brewing two at once · free Gruit, which does not count · the price printed above the last cask · the 2 grain for none, at home only · four piles of seven, one always strong · copies of each · the next pile when one runs out · which beers are ready · the Great cellar's goal · 4 players |
+| **Where recipes come from**: home sites 2 and 3, and a full cellar for 2 grain 1 hop | the cost of the sites · why anyone builds on the Wharf · prestige buildings, which take a site and bring a recipe too · how often a cellar is full, free Gruit too · its place in the cellar line, after the buildings and before the pilot · the price printed above the last cask · the 2 grain for none, at home only · four piles of seven, one always strong · copies of each · the next pile when one runs out · which beers are ready · the Great cellar's goal · 4 players |
 | **Prestige: goals, one each, count** | home sites · far cities, which need one · goods · filling Ships · Guildhall and leading a line |
 | **A Ship that leaves part full** | dice coming home · offices on their side · the Ship track · Keut and Gose, which already paid |
-| **Brew two of the same** | trips to Brew · goods · dice and cellar room · game length. One switch: `brewTwo` |
+| **One beer a visit to Brew** | trips to Brew · goods · dice and cellar room · how often a cellar is full · game length |
+| **Moving only to a space beside yours** | which two spaces follow each one, `BESIDE` · turns where neither has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there next · Brew to the Cellar, two turns · the guided opening |
+| **Two choices a turn** | any effect that adds a decision outside the Cellar · a slot with a building and a Ship, which gives one of them · bonuses, the only extras: beer tricks, a filled Ship, a recipe for building at home |
 | **A beer** | its tile, its recipe card, the aid, the rulebook table · its step · `STEPV` and `weight` in `ai.js` |
 | **A basic building** | its line's stack · both sides · no two the same · the Wharf slot it covers · `tileMoves` and `useTile` in `engine.js` |
 

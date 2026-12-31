@@ -37,7 +37,7 @@ A small sample: it says the search beats the Trader, not by how much. No person 
 - **`playtests/verify.js`** — the rule battery. Seconds, always.
 - **`playtests/match.js <games> <tier,tier,…>`** — seats against each other, rotated, with what the
   games looked like. `MS=` sets the search's time for every choice, `ITERS=` caps its playouts,
-  `BREWTWO=0` turns the setup switch off, `SEED=` moves to other games.
+  `SEED=` moves to other games.
 - **`playtests/ui-game.js [players]`** — a whole game through the real page.
 - **`playtests/render-check.js`** — every page loads without an error.
 

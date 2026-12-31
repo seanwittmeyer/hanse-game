@@ -16,7 +16,6 @@ const DIALS={
   grainSlot:2,               // grain taken at a grain slot
   hopsSlot:2,                // hops bought at a hops slot
   hopPrice:[1,1,2,3,3],      // grain, by the number of Ships docked now (0, 1, 2, 3, 4)
-  brewTwo:true,              // one visit to Brew may fill two cask spaces with the same beer
   // --- ships ---
   shipsEnd:{2:7,3:10,4:13},
   portRoom:{2:2,3:3,4:3},
@@ -38,7 +37,7 @@ const DIALS={
   officePts:1,farPts:5,farCounts:2, // a far city counts as two offices
   leadAt:3,leadPts:3,
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
-  cellarRecipe:[2,1],        // grain, hops: a recipe, bought as a cask you pay for fills your last cellar space
+  cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
   recipeCopies:n=>Math.max(2,n-1),recipeNone:2, // none to take: this much grain instead
   feast:[9,6,4,2],
   maxRound:60
@@ -95,12 +94,14 @@ const PRESTIGE={
 const SHIPS=[[2,3,0,[2,2,1,1]],[2,0,2,[1,1,2,2]],[3,5,0,[1,1,2,2]],[3,0,3,[2,2,1,1]]];
 // the four spaces and the eight slots, clockwise from the top left: which space a slot flanks, what it prints
 const SPACES=['brew','harbor','build','cellar'];
+// the 2 by 2 of the Wharf: a worker steps to a space beside its own, never to the one across the corner
+const BESIDE={brew:['harbor','build'],harbor:['brew','cellar'],build:['brew','cellar'],cellar:['harbor','build']};
 const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
 // how every game opens: who you are, what you build, how you win
 const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. In Hamburg, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
-const D={STORY,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,
+const D={STORY,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

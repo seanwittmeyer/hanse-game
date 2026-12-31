@@ -17,6 +17,7 @@
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
 - As you load, you place an office on its side. On its side it waits for a Ship; standing, it is open. Whoever fills the Ship does all the moving.
+- A worker moves only to a space beside its own. One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
 - One docked Ship a line. Owning a recipe is enough for the next step. A first player marker, the tankard.
 - The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
@@ -39,7 +40,8 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
-| 1 | One visit to Brew may brew 2 of the same beer | You asked for less brewing, and it was the only change that cut the trips | One beer a visit. **There is a switch on the setup screen**, so you can feel both | `brewTwo` |
+| 1 | The first move of the game may be to any space | The worker comes on from off the board, and it lets players start apart | All start on one space | `BESIDE`, and `move` in `engine.js` |
+| 1b | At Build, turning a stack first is still free. It is the one step outside the Cellar that is neither the action, the slot nor a bonus | Without it a building nobody wants blocks its line | Turning a stack **is** the action, or costs 1 grain | `under` in `engine.js` |
 | 2 | A Wharf building pays 3★ at once, a home one 1★ | When home paid more, almost nobody built on the Wharf and lines stayed worthless | 1, 2, 3★ by home site | `wharfPts`, `homePts` |
 | 3 | The key to a far city is your prestige building. It needs no office on a line, only its own goal | It is the hard-won one | Any building at home | `targets` in `engine.js` |
 | 4 | An office scores 1★ even with no building on its line | At nothing, players held back their beer and games ran a third longer | 0★ until someone builds | `officePts` |
@@ -53,7 +55,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | H | An office on its side fills its space until its Ship leaves | You can see on the board what is taken |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer, and one always a strong beer | The craft never stops, and neither step can be shut to you |
 | 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, at Build or as you fill a Ship. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
-| 6b | Filling your last cellar space with a cask **you pay for** lets you buy a recipe for 2 grain and 1 hop. A free Gruit does not count | The same price as home site 2. At 2 grain one player often took every pile; at 3 and 2 it was seldom used. Counting free Gruit changed nothing, and would stop a Cellar visit for a choice |
+| 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |
 | 6c | If neither face-up Ship can dock, both go under the deck and two more come out | Otherwise a quarter of Harbor visits had no face-up Ship to take |
 | 6d | The Great cellar asks for a cask aged 3, not a strong recipe | A strong recipe now takes your last home site, or a full cellar: the building would have come too late |
 | 6e | The Guild house at home gives 1 grain or 1 hop, no longer a recipe | A recipe every Cellar visit would have made the other two ways pointless. **The other way**: keep it as a place to buy one. It added a little with 2 players |

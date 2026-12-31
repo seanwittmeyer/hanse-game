@@ -58,7 +58,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 | Verb | Means | Banned |
 |---|---|---|
-| **move** | take your worker to another space; the pilot moves too | walk |
+| **move** | take your worker to a space **beside** its own; the pilot moves too | walk |
 | **gain / pay** | goods in and out: *Gain 2 grain*, *pay 1 grain: 2 hops* | source, collect, spend |
 | **swap** | goods for goods, at the Exchange | trade |
 | **brew** | pay a beer's cost and set a die on its tile. Prints **Brew** | make |
@@ -74,7 +74,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
-| **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop as a cask you pay for fills your cellar. You need to **own** a town recipe for a strong beer | buy |
+| **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 

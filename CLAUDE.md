@@ -161,7 +161,7 @@ eight places around them · *lines*, *towns*, *far cities*, *offices* · *the ce
 
 - **`node playtests/verify.js`** — the rule battery; seconds; always after a change to the rules.
 - **`node playtests/match.js <games> <tier,tier,…>`** — AI seats against each other on `engine.js`, and
-  what the games looked like. Env: `MS=` · `ITERS=` · `BREWTWO=0` · `SEED=`.
+  what the games looked like. Env: `MS=` · `ITERS=` · `SEED=`.
 - **`node playtests/render-check.js`** — the pages loaded headless, failing on any page error;
   **`node playtests/ui-game.js [players]`** — one whole game through the real page. **`node playtests/learn-check.js [shots folder]`** — clicks
   through the guided opening, then plays on. A rules change can break its script: the battery says at which step, and its

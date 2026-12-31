@@ -15,11 +15,11 @@
 |               |                                                                                   |
 |---------------|-----------------------------------------------------------------------------------|
 |**Players**    |2–4                                                                                 |
-|**Length**     |about 15 turns each between computer players · 60 to 90 minutes is a guess until the table |
+|**Length**     |about 20 turns each between computer players · 60 to 90 minutes is a guess until the table |
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.4 “Your Own Turn”** — `play.html`, KEY `hanse-v94a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.5 “Two Choices”** — `play.html`, KEY `hanse-v95a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,10 +84,10 @@ and **the shared Wharf as the price list** (what stands there sets what every of
 
 ---
 
-## 6. The current architecture — v9.3 “Under Sail”
+## 6. The current architecture — v9.5 “Two Choices”
 
-**In one breath.** Move your worker to another of four spaces, do its one action, then use one of
-its two slots. **Brew** sets a die on a beer tile. The **Cellar** runs your line of buildings, which
+**In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
+its two slots. **Brew** sets one die on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2, which turns dice up, and ends by moving the pilot. A **slot** gives a good, a building's effect, or a **load**: a
 cask goes onto a shared Ship and places an office on its side in a town. When the Ship is **full** it sails at
 once, every office aboard opens, and whoever filled it may raise a building of its line there and then,
@@ -98,14 +98,16 @@ in time, and those open nothing. After a set number of Ships the game ends.
 
 **The shape, system by system:**
 
-- **The turn** — one action and one slot, always in that order. The spaces say one thing each; all
-  the variety is in the slots, and the players build it.
+- **The turn** — one action and one slot, always in that order, and nothing more unless a bonus is set off. The spaces
+  say one thing each; all the variety is in the slots, and the players build it. The Cellar is the exception, where your engine runs.
+- **The walk** — the four spaces are a ring, and a worker takes one step. From Brew the Cellar is two turns off, by way of
+  the Harbor or Build, so where you stand is a plan.
 - **The goods** — grain and hops, from slots and cargo. They pay for beer and for buildings. Hops
   cost as much grain as there are Ships docked, so a busy port is a dear one.
 - **The die is the cask** — it starts at the beer's start age and rises to its limit, and the age is
   what a town asks for. It always comes home. Six dice are a limit, never a budget.
-- **The craft** — house, town, strong, masterpiece. You learn a beer by building at home, or by
-  filling your cellar and paying for the recipe. Better beer is how you go further. The card is the proof: owning a town
+- **The craft** — house, town, strong, masterpiece. You learn a beer by building at home, or on a
+  Cellar visit with every cellar space filled, for a price. Better beer is how you go further. The card is the proof: owning a town
   recipe opens the strong ones, owning a strong one opens the masterpiece.
 - **The four lines** — near, middle, far. Each town has rows of office spaces that taper as they ask for
   older beer: 4, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
@@ -131,11 +133,11 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (190 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (193 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
-  buildings used. `MS=` caps the search's thinking time, `BREWTWO=0` turns the switch off, `SEED=`.
+  buildings used. `MS=` caps the search's thinking time, `SEED=`.
 - **`playtests/render-check.js`** loads the pages headless and fails on any page error.
   **`playtests/ui-game.js [players]`** plays a whole game through the real page.
 - After any rules change: bump the save `KEY`, run the battery and a few matches, then the render
@@ -194,6 +196,30 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.5 — Two Choices (2026-12-31, designer-asked — `KEY hanse-v95a`)
+
+**What was asked.** *"the original intent was that you move to an adjacent spot. that means you can't move from brew to
+cellar... i don't want a game where you always go to the same space."* *"I want to limit the turn to two actions except where
+bonuses trigger and the cellar which is the special place your engine shines."* *"lets only allow brewing one beer per brew
+as well. make it more intentional."*
+
+**One step along the Wharf.** A worker moves to a space beside its own. Brew and the Cellar are two turns apart, and so are the
+Harbor and Build. The first move of the game, from off the board, may be to any space.
+
+**One beer a visit.** The switch for brewing two is gone. A free Gruit is still a bonus.
+
+**Two choices a turn.** The action, then one slot. A slot with both a building and a Ship gives one of them.
+
+**The bought recipe moved to the Cellar.** It used to come while brewing, a third choice in one turn. It is now a step of the
+cellar line, after your buildings and before the pilot, whenever all three spaces are filled: any cask counts, 2 grain 1 hop.
+
+**What it did, between computer players.** Brew stays at about a third of all turns: a step along the ring does not cut it, since
+every space is beside a neighbour of Brew's. Going to Brew every second turn got more common, 12% of turns to about 20%, because one
+beer a visit needs more visits. Games are 3 to 5 rounds longer. Points and strong beer went up with them.
+
+**Tried and left out.** Buying the recipe before the home buildings: used less. At 3 grain 1 hop: less again. A mark on the Ship
+track after which everybody may brew two, and brewing two as a power of a prestige building or a line's token: §10.
 
 ### v9.4 — Your Own Turn (2026-12-31, designer-asked — `KEY hanse-v94a`)
 
@@ -359,37 +385,47 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.4 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.5 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**Figures**, from v9.4. The Trader against itself, 40 to 72 games a count, two of the same beer allowed. The Trader
+**Figures**, from v9.5. The Trader against itself, 72 games a count. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
 | | 2 | 3 | 4 |
 |---|---|---|---|
-| Rounds | 15.0 | 17.8 | 17.1 |
-| Points a player | 33 | 38 | 35 |
-| Ships full · part full, a game | 6.7 · 0.4 | 9.2 · 1.0 | 12.1 · 1.3 |
-| Round of the first recipe · the second | 3 · 7 | 3 · 6 | 3 · 6 |
-| Recipes a player: at home · from a full cellar | 1.7 · 0.1 | 1.8 · 0.7 | 1.8 · 0.8 |
-| Strong beers brewed a game | 0.5 | 1.6 | 1.9 |
-| Offices a player | 5.8 | 5.7 | 5.8 |
-| Buildings raised a player: Wharf · home · prestige | 2.6 · 1.4 · 0.3 | 2.4 · 1.4 · 0.3 | 1.7 · 1.5 · 0.3 |
-| Line stacks that run out, of 4 | 0.6 | 2.1 | 2.5 |
-| Stacks turned a game | 3.9 | 4.2 | 3.7 |
-| Wins of the first seat | 28% | 24% | 28% |
+| Rounds | 20.2 | 21.3 | 20.6 |
+| Points a player | 39 | 38 | 35 |
+| Turns at Brew · Harbor · Build · Cellar, % | 33 · 25 · 23 · 18 | 35 · 27 · 22 · 17 | 34 · 28 · 21 · 17 |
+| Turns at Brew two turns after Brew, % | 18 | 20 | 20 |
+| Ships full · part full, a game | 6.5 · 0.7 | 9.2 · 1.0 | 12.0 · 1.3 |
+| Round of the first recipe · the second | 2 · 8 | 4 · 8 | 4 · 8 |
+| Recipes a game · of them bought at the Cellar | 4.0 · 0.3 | 7.0 · 1.4 | 9.6 · 2.0 |
+| Strong beers brewed a game | 0.9 | 2.1 | 2.6 |
+| Offices a player | 5.5 | 5.7 | 5.7 |
+| Buildings raised a game: Wharf · home · prestige | 6.5 · 3.4 · 0.3 | 7.2 · 5.2 · 0.4 | 6.9 · 7.0 · 0.7 |
+| Wins of the first seat | 29% | 29% | 28% |
 
 No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
 measured again since the hand went away: `AUTOMA.md`.
 
+**Tried on v9.5, not built.** (1) *Fewer Ships*, 6 · 9 · 12 to end the game instead of 7 · 10 · 13: 17.0, 19.2 and 18.5 rounds, a third to
+half fewer strong beers. The smallest change that shortens the game. (2) *Two of the same beer after a mark on the Ship
+track*, 3, 4 or 6 Ships before the end: Brew's share does not move. The mark at 4 saves about a round; at 6 it saves one to three and costs
+strong beer. (3) *The same as a power* of a prestige building or a line's token: no effect that shows. (4) *A step across the corner for 1 grain*: Brew every second turn falls back to 12%.
+
 **Watch at the table:**
+
+- **Is the game too long now?** If it is, fewer Ships is the first thing to try.
+- **Is a turn ever half empty?** With one step to take, neither space beside you has a useful action on 9 to 14% of turns, most often a
+  full port on one side and nothing to pay for on the other. The slot still pays.
+- **Does Brew still pull too hard?** A third of all turns. Is going back every second turn a choice, or a rut?
 
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
 - **Is a recipe worth a home site?** Home pays 1★ against 3★ on the Wharf, and the recipe is the rest of the price. The third
   site has to carry a recipe, a prestige building or both. Watch whether players hold it back or fill it at once.
-- **Does anyone fill a cellar for the recipe with 2 players?** The computer players rarely do: one game in four. If people don't
+- **Does anyone buy a recipe at the Cellar with 2 players?** The computer players rarely do: one game in three. If people don't
   either, the Guild house is the next thing to try.
 - **Is owning every recipe a plan?** A computer player told to chase recipes lost points by it, so it is not a machine.
 - **Are the town beers different enough?** All four reach age 3, the first row of a middle town, and no further. They differ in
@@ -399,10 +435,10 @@ measured again since the hand went away: `AUTOMA.md`.
 - **Far cities stay shut.** About one office in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.
 - **The rows seldom bite** with 2 players. Do they with 4?
-- **The Cellar is the quiet space**, at about 21% of turns. That was asked for; check that it isn't dull.
+- **The Cellar is the quiet space**, at about 17% of turns, and it is where the engine runs. That was asked for; check that it isn't dull.
 - **Young beer clogs a cellar.** Gruit and Hopped stop opening offices once the near towns are past their
   first and second rows. Three of them leave only filling berths, or a Tavern.
-- **Strong beer is still uncommon**, one or two casks a game, and with 2 players almost none. A feast is held in about half the games with 3 or 4.
+- **Strong beer is still uncommon**, two or three casks a game, and with 2 players about one. A feast is held in about half the games with 3 or 4.
 - **With 2 players** some Ships wait for one rival who has no reason to come.
 - **Guesses:** every beer, building and power is a first design.
 
