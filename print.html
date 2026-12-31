@@ -264,7 +264,7 @@ function aidFaces(){
     +ip(LU('flask-conical'),'<b>Brew</b>: 1 beer, or 2 of the same')
     +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship')
     +ip(LU('hammer'),'<b>Build</b>: raise the face-up building of a line you have an office on (you may put one under its stack first), or a feast')
-    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then the pilot steps ('+slash(DIALS.pilotSteps)+' for '+NP.join(' / ')+' players)')
+    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then '+LU('move-pilot')+' '+slash(DIALS.pilotSteps)+' for '+NP.join(' / ')+' players')
     +'<h5>'+LU('building-2')+'A slot gives one of these</h5>'
     +ln('· the <b>good</b> printed there: '+DIALS.grainSlot+G+', or '+DIALS.hopsSlot+H+' at the hop price')
     +ln('· the <b>building</b> there: its wharf side, whoever raised it')
@@ -275,7 +275,7 @@ function aidFaces(){
     +ln('· An office may go to a town where you have one, or the next town along')
     +ln('· <b>First office in a town</b>: as the Ship sails, take a recipe, or '+DIALS.recipeNone+G+' if none fits')
     +ln('· <b>Fill the last berth</b>: keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
-    +ln('· <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
+    +ln('· '+LU('waves')+' <b>The pilot reaches a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no offices')
     +'<h5>'+LU('hammer')+'Building</h5>'
     +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s offices +1★ each')
     +ip(LU('beer'),'<b>Home</b> '+S.slice(1).map(x=>c(x[0],x[1])).join(', then ')+': '+DIALS.homePts+'★, runs at the Cellar')

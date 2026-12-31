@@ -26,7 +26,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'star-minus1':'star-minus1','star-minus2':'star-minus2','star-minus3':'star-minus3',
   'star-1':'star-1','star-2':'star-2','star-3':'star-3','star-4':'star-4','star-5':'star-5','star-6':'star-6',
   'swap-dice':'swap-dice','venture-build':'venture-build',redeal:'redeal',truck:'cart',crown:'hall',
-  compass:'chart',waves:'current',closure:'closure',factor:'factor',kontorhaus:'kontorhaus',post:'post',mail:'mail',
+  compass:'chart',waves:'pilot','move-pilot':'move-pilot',closure:'closure',factor:'factor',kontorhaus:'kontorhaus',post:'post',mail:'mail',
   'die-plus1':'die-plus1','die-plus2':'die-plus2','die-plus3':'die-plus3','die-minus1':'die-minus1'};
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
 const LU=(n,cls)=>ICON_ART[n]?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+ICON_ART[n]+'.png" alt="">':LUX(n,cls);
@@ -54,7 +54,7 @@ const TILE_LOOK={
   chandlery:{art:'building-hopex.png',A:'hops',B:'hops'},
   tavern:{art:'building-festkeller.png',A:'beer',B:'beer'},
   weigh:{art:'building-weighhouse.png',A:'package-plus',B:'package-plus'},
-  pilothouse:{art:'building-missionq.png',A:'waves',B:'waves'},
+  pilothouse:{art:'building-missionq.png',A:'move-pilot',B:'move-pilot'},
   shipyard:{art:'building-richberth.png',A:'sailboat',B:'sailboat'},
   granary:{art:'building-granary.png',A:'grain',B:'grain'},
   exchange:{art:'building-exchange.png',A:'coins',B:'coins'},

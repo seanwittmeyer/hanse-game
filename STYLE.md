@@ -42,7 +42,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | the charter | the one Ship that sails any line: 2 berths, no cargo | | · no | wild Ship |
 | the port | all docked Ships together | | · no | harbor (lower case) |
 | the hop price | the number of Ships docked now, at least 1, at most 3 grain | hops | · no | market |
-| the pilot | the pawn that walks the slots and sends Ships away | | · no | timer |
+| the pilot | the pawn that walks the slots and sends Ships away; its icon with an arrow means *the pilot steps* | `pilot` · `move-pilot` | · no | timer |
 | the Ship track | counts Ships that have sailed or left with beer, from the space for your player count to **End** | sail | · no | |
 | basic building | a two-sided tile of one line: wharf side, home side | building | basic buildings · no | Venture, Work |
 | prestige building | a one-sided tile with a goal and a power, 5★ | hall | prestige buildings · no | level 2 |

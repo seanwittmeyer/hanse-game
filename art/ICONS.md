@@ -27,7 +27,8 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `station-brew` · `station-harbor` · `build` · `station-age-2` | `flask-conical` · `ship` · `hammer` · `age-2` | the four spaces: Brew · Harbor · Build · Cellar |
 | `station-age` | `hourglass` | ageing |
 | `bonus-load` | `package-plus` | load a cask |
-| `wharf` · `current` | `anchor` · `waves` | the Wharf · the sea |
+| `wharf` | `anchor` | the Wharf |
+| `pilot` · `move-pilot` | `waves` · `move-pilot` | the pilot · the pilot steps: the end of the cellar line, the Pilot house, the player aid |
 | `redeal` | `redeal` | swap, turn over |
 
 Every other file in `art/icons/` is on disk and mapped or free, but no face calls it. The archived builds
