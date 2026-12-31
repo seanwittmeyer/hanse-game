@@ -141,7 +141,9 @@ function tok(d){const art={wheat:'grain',sprout:'hops'}[d.ic];   // the big .7in
 function disc(c,ic){return '<div class="disc" style="--c:'+c+'">'+LU(ic||'circle')+'</div>';}
 function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?'<span>'+d.nm+'</span>':'')+'</div>';}
 // a LINE TOKEN: whoever leads the line holds it
-function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'★</span></div>';}
+// a power as icons: > an arrow, slot a grain slot, a name its icon, anything else a word or a number
+const powerRow=t=>t.split(' ').map(w=>w==='>'?'<i></i>':w==='slot'?'<em>'+LU('grain')+'</em>':/^(hops|grain|building-2|sail|ship)$/.test(w)?LU(w):'<b'+(w==='choice'?' class="w"':'')+'>'+w.replace('-','\u2212')+'</b>').join('');
+function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'"><div class="kt1">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'<u>★</u></span></div><div class="kt2">'+powerRow(F.LINES[l].show)+'</div></div>';}
 // the PILOT pawn
 function pilotTok(){return '<span class="pilotpawn">'+LU('waves')+'</span>';}
 
@@ -361,7 +363,8 @@ var HC_CSS='/* Brew — the shared CARD component styles (injected by components
 var HC_CSS5="\n/* ===== THE POST TILE DISC (1.1in) and the CONTRACT CARD ===== */\n\
 .ptdisc{width:1.1in;height:1.1in;border-radius:50%;background:#2f4858;color:#f3e9d2;position:relative;\n\
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.02in;text-align:center;\n\
-  box-shadow:inset 0 0 0 .035in rgba(243,233,210,.55);padding:.06in}\n\
+  padding:.06in}\n\
+.ptdisc::after{content:'';position:absolute;inset:.06in;border:.02in solid rgba(243,233,210,.5);border-radius:50%}\n\
 .ptdisc .pt-ic svg,.ptdisc .pt-ic .ic{width:.32in;height:.32in;stroke-width:2}\n\
 .ptdisc .pt-nm{font-variant:small-caps;font-weight:bold;font-size:.105in;line-height:1.05}\n\
 .ctrcard .c-strip .c-cost{font-size:.13in;font-weight:700;display:inline-flex;align-items:center;gap:.04in}\n\
@@ -516,8 +519,9 @@ var HC_CSS4=''
 +'.btile.kbt .btFC{padding-top:.06in;gap:.02in}.btile.kbt .bt-cond{max-width:.64in;font-size:.12in;white-space:normal;line-height:1.1}.btile.kbt .ac,.btile.kbt .ac svg,.btile.kbt .ac .ic{width:.44in;height:.44in}'   // the condition line wraps in the band left of the die seat; the action icon sits below the seat
 +'.stile .st-chit{display:inline-flex;align-items:center;gap:.04in;border:2px dashed rgba(255,255,255,.8);border-radius:.05in;padding:.01in .05in}'
 
-+'.kchit{width:.75in;height:.75in;border-radius:50%;background:var(--c,#6f6253);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1;box-shadow:inset 0 0 0 .04in rgba(0,0,0,.35);text-shadow:0 1px 2px rgba(0,0,0,.5)}'
-+'.kchit img.ai,.kchit .ic{width:.42in;height:.42in;margin-bottom:-.03in}.kchit span{font-variant:small-caps;font-weight:bold;font-size:.09in}'
++'.kchit{width:1.14in;height:.94in;border-radius:.18in;background:var(--c,#6f6253);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in;line-height:1;box-shadow:inset 0 0 0 .03in #fff5;font-family:Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}'
++'.kt1,.kt2{display:flex;align-items:center;justify-content:center;gap:.02in;white-space:nowrap}.kt1 span{font-weight:bold;font-size:.25in}.kt1 u{text-decoration:none;color:#ffd75e;font-size:.21in}.kt1 img.ai,.kt1 .ic{width:.44in;height:.44in;margin:0}'
++'.kt2{height:.28in;font-size:.17in;gap:.012in}.kt2 img.ai,.kt2 .ic{width:.235in;height:.235in;margin:0;flex:none}.kt2 .w{font-size:.1in;margin-left:-.015in}.kt2 i{flex:none;border:.05in solid transparent;border-left:.075in solid #fff4d8;border-right:0}.kt2 em{display:grid;place-items:center;width:.28in;height:.28in;border-radius:.04in;background:#f3e6c4}'
 +'.stile .st-hop{position:absolute;right:.05in;bottom:.05in;display:inline-flex;align-items:center;gap:.01in;height:.2in;padding:0 .04in;border-radius:.04in;background:rgba(0,0,0,.5);font-size:.12in;font-weight:900}'
 +'.stile .st-hop img.ai,.stile .st-hop .ic{width:.15in;height:.15in}';
 var HC_CSS6=''
@@ -533,15 +537,17 @@ var HC_CSS6=''
 +'.gseat .gs-t{display:flex;flex-direction:column;align-items:center;line-height:1}.gseat .gs-t b{font-size:.5in}'
 +'.gseat .gs-c{display:inline-flex;align-items:center;gap:.03in;font-size:.15in;font-weight:bold;margin-top:.04in}'
 +'.gseat .gs-c img.ai{width:.24in;height:.24in}.gseat .gs-c .ic{width:.19in;height:.19in;color:#ffe08a}'
+/* names are set in Pirata One, rules text in Georgia */
++'@font-face{font-family:"Pirata One";src:url(art/fonts/pirata-one.woff2) format("woff2");font-display:block}'
 /* the recipe card in its carved frame */
 +'.rco{position:relative;width:1.85in;height:2.55in;overflow:hidden;border-radius:.07in;background:#3c2414;color:#2b2018;font-family:Georgia,serif;line-height:normal}.rco>*{position:absolute}.rco .fr{inset:0;width:100%;height:100%;pointer-events:none}'
 +'.rco .win{left:.13in;top:.13in;width:1.59in;height:1.62in;overflow:hidden;background:#efe5cd}.rco .win img{position:absolute;left:-.18in;top:-.16in;width:1.95in;height:auto}'
 +'.rco .stp{left:0;right:0;top:.31in;text-align:center;font:small-caps bold .14in/1 Georgia,serif;color:#fff;text-shadow:0 0 .03in #1d120a,0 0 .05in #1d120a,0 .01in .02in #1d120a}'
-+'.rco .tag{left:50%;transform:translateX(-50%);bottom:.87in;max-width:1.46in;white-space:nowrap;display:flex;align-items:center;gap:.05in;margin:0;padding:.025in .09in .025in .05in;background:#f6ecd2;color:#2b2018;border-radius:.05in;font:bold .125in/1.1 Georgia,serif;box-shadow:0 .015in .04in #0009}.rco .tag.lg{white-space:normal;width:1.3in}.rco .tag img.ai{width:.27in;height:.27in;flex:0 0 auto;margin:0}'
++'.rco .tag{left:50%;transform:translateX(-50%);bottom:.87in;max-width:1.46in;white-space:nowrap;display:flex;align-items:center;gap:.05in;margin:0;padding:.025in .09in .025in .05in;background:#f6ecd2;color:#2b2018;border-radius:.05in;font:bold .11in/1.15 Georgia,serif;box-shadow:0 .015in .04in #0009}.rco .tag.lg{white-space:normal;width:1.3in}.rco .tag img.ai{width:.27in;height:.27in;flex:0 0 auto;margin:0}'
 +'.rco .ft{left:.17in;right:.17in;top:1.79in;height:.57in;display:block;padding:0}'
-+'.rco .nm{position:absolute;left:0;right:0;top:0;height:.29in;border-radius:.04in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .012in #c9a45c,0 0 0 .022in #3a2412;color:#fff;text-shadow:0 .01in .03in #000a;display:flex;align-items:center;justify-content:center;gap:.04in;font:small-caps bold .23in/.24in Georgia,serif}'
-+'.rco .ln{position:absolute;left:0;right:0;top:.305in;height:.26in;display:flex;align-items:center;justify-content:center;gap:.07in;font:bold .23in/1 Georgia,serif}'
-+'.rco .ln .gc{display:inline-flex;align-items:center;gap:.01in;color:#2b2018}.rco .ln .gc img.ai{width:.27in;height:.27in}.rco .nm img.q{width:.27in;height:.27in}.rco .ln svg{width:.09in;height:.11in}.rco .ln img.d{width:.24in;height:.24in}'
++'.rco .nm{position:absolute;left:0;right:0;top:0;height:.29in;border-radius:.04in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .012in #c9a45c,0 0 0 .022in #3a2412;color:#fff;text-shadow:0 .01in .03in #000a;display:flex;align-items:center;justify-content:center;gap:.06in;font:.2in/.29in "Pirata One",Georgia,serif;letter-spacing:.014in}'
++'.rco .ln{position:absolute;left:0;right:0;top:.305in;height:.26in;display:flex;align-items:center;justify-content:center;gap:.07in;font:bold .2in/1 Georgia,serif}'
++'.rco .ln .gc{display:inline-flex;align-items:center;gap:.01in;color:#2b2018}.rco .ln .gc img.ai{width:.27in;height:.27in}.rco .nm img.q{width:.24in;height:.24in}.rco .ln svg{width:.09in;height:.11in}.rco .ln img.d{width:.24in;height:.24in}'
 /* the pilot */
 +'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
 +'.pilotpawn img.ai{width:26px;height:26px}';

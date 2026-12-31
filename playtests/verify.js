@@ -18,7 +18,7 @@ const done=s=>{const p=E.top(s).p;while(!s.over&&E.top(s)&&!(E.top(s).k==='move'
 const rich=(s,i)=>{s.players[i||0].grain=20;s.players[i||0].hops=20;return s.players[i||0];};
 
 group('setup');
-for(const n of [2,3,4,5]){const s=E.newGame({players:seats(n),seed:n});
+for(const n of [2,3,4]){const s=E.newGame({players:seats(n),seed:n});
   t(n+'p port, pilot, face up',E.docked(s)===1&&!!s.slots[0].ship&&s.pilot===4&&s.show.length===2);
   t(n+'p ships',s.deck.length+3===(n===2?12:24)&&(n>2||s.deck.every(x=>x.b===2)));
   t(n+'p prestige and recipes',s.prestige.length===Math.min(5,n+1)&&E.LEARN.every(b=>s.row.includes(b)?s.recs[b]===Math.max(2,n-1):s.wait.includes(b))&&s.row.length===4&&s.wait.length===3&&s.row.some(b=>BEERS[b].step==='town'));
@@ -34,7 +34,7 @@ group('a turn');
   go(s,{k:'move',to:'harbor'});t('rivals may share a space',s.players[1].at==='harbor');done(s);go(s,{k:'move',to:'brew'});done(s);t('never stay',E.legal(s).length===3&&!can(s,{to:'harbor'}));}
 
 group('hop price');
-{const s=table(5),p=s.players[0];[1,1,2,3,3].forEach((c,n)=>{s.slots.forEach((x,i)=>x.ship=i<n?ship('london',2):null);t(n+' docked costs '+c,E.hopPrice(s,p)===c);});
+{const s=table(4),p=s.players[0];[1,1,2,3,3].forEach((c,n)=>{s.slots.forEach((x,i)=>x.ship=i<n?ship('london',2):null);t(n+' docked costs '+c,E.hopPrice(s,p)===c);});
   s.tokens.london=0;t('London: 1 less',E.hopPrice(s,p)===2);s.slots.forEach(x=>x.ship=null);t('never below 1',E.hopPrice(s,p)===1);
   s.tokens={};p.line.push('counting');for(let i=0;i<4;i++)s.slots[i].ship=ship('riga',2);t('Counting house: always 1',E.hopPrice(s,p)===1);}
 
@@ -89,10 +89,10 @@ group('where an office may go');
   p.off={};p.rows={};s.slots[0].ship=ship('riga',2,[{p:0,b:'gruit',d:1,t:'rostock',w:0,r:null}]);t('a laid first office waits',T('riga')==='');put(p,'rostock',1);s.slots[0].ship.load[0].w=1;t('a laid one fills its row',T('riga')==='rostock:3 danzig:3');
   p.off={};p.rows={};put(p,'ribe',1);p.line=['overseas'];t('Bergen has no middle town',T('bergen')==='ribe:2 bergen:5');p.off={};p.rows={};put(p,'kampen',1);t('Overseas hall skips the middle',T('london').includes('london:5'));
   p.line=['guildhall'];t('Guildhall: later offices 1 younger',T('london')==='kampen:1 bruges:3');}
-{const s=table(5),[a,b,c,d]=s.players,T=(p,l)=>E.targets(s,p,l).map(x=>x.join(':')).join(' '),fill=(q,t,m)=>{q.rows[t]=m;q.off[t]=[0,1,1,2,1,2,2,3][m];};
-  s.players.forEach(q=>fill(q,'kampen',1));t('five spaces in a near town’s first row',T(a,'london')==='kampen:2 bruges:3');
+{const s=table(4),[a,b,c,d]=s.players,T=(p,l)=>E.targets(s,p,l).map(x=>x.join(':')).join(' '),fill=(q,t,m)=>{q.rows[t]=m;q.off[t]=[0,1,1,2,1,2,2,3][m];};
+  s.players.forEach(q=>fill(q,'kampen',1));t('four spaces in a near town’s first row',T(a,'london')==='kampen:2 bruges:3');
   fill(b,'kampen',3);fill(c,'kampen',3);fill(d,'kampen',3);t('its second row holds 3, then the third asks 3',T(a,'london')==='kampen:3 bruges:3');fill(b,'kampen',7);fill(c,'kampen',7);t('a full town takes no more',T(a,'london')==='bruges:3');
-  fill(b,'bruges',1);fill(c,'bruges',1);fill(d,'bruges',1);t('a full row sends a first office to the next',T(a,'london')==='bruges:4');s.slots[0].ship=ship('london',2,[{p:4,b:'bock',d:5,t:'bruges',w:1,r:null}]);fill(b,'bruges',3);t('laid offices fill their space',T(a,'london')==='bruges:5');
+  fill(b,'bruges',1);fill(c,'bruges',1);fill(d,'bruges',1);t('a full row sends a first office to the next',T(a,'london')==='bruges:4');s.slots[0].ship=ship('london',2,[{p:3,b:'bock',d:5,t:'bruges',w:1,r:null}]);fill(b,'bruges',3);t('laid offices fill their space',T(a,'london')==='bruges:5');
   a.line=['quay'];fill(a,'bruges',4);fill(b,'london',1);t('two spaces in a far city',T(a,'london')==='london:5');fill(c,'london',1);t('then none',T(a,'london')==='');}
 
 group('loading and sailing');
@@ -140,7 +140,7 @@ group('end and score');
   z.players[1].off={ribe:19};z.players[1].grain=0;t('ties go to more offices',E.ranking(z)[0].id===1);}
 
 group('whole games, random moves');
-{let n=0,ended=0,inv=0;for(const np of [2,3,4,5])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
+{let n=0,ended=0,inv=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;E.apply(s,l[E.rnd(R)*l.length|0]);
       for(const p of s.players){let ab=0;s.slots.forEach(x=>x.ship&&x.ship.load.forEach(c=>{if(c.p===p.id)ab++;}));if(ab!==p.aboard||p.cellar.length>3||ab+p.cellar.length>6||p.grain<0||p.hops<0||p.cellar.some(c=>c.d<1||c.d>BEERS[c.b].max))inv++;}
       if(E.docked(s)>DIALS.portRoom[np])inv++;if(s.row.length!==4||LN.some(l=>s.stacks[l].some(k=>TILES[k].line!==l)))inv++;for(const t in D.TOWNS)D.SPOTS[D.TOWNS[t].kind].forEach((cap,r)=>{let c=0;s.players.forEach(p=>{if((p.rows[t]||0)>>r&1)c++;});s.slots.forEach(x=>x.ship&&x.ship.load.forEach(l=>{if(l.t===t&&l.w===r)c++;}));if(c>cap)inv++;});

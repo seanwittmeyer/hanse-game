@@ -1,7 +1,7 @@
-// Brew, the merchant brewers of the Hanse — THE BOARDS. The one board and the five player boards, drawn in inches from
+// Brew, the merchant brewers of the Hanse — THE BOARDS. The one board and the four player boards, drawn in inches from
 // geom.js and rules-data.js. play.html and print.html both draw with this file, so the table and the kit are the same board.
-// The painting is one picture in two sizes: art/board/board.webp for the screen (200 dpi) and board-print.webp for the
-// print kit (300 dpi). Replace both together and nothing else changes. A page asks for the print size with BOARD_PAINTING.
+// The painting is one picture in two sizes: art/board/board.webp for the screen (200 dpi, cut to the board) and
+// board-print.webp for the print kit (300 dpi, .12 in of spare all round). Replace both together and nothing else changes.
 (function(){
 'use strict';
 const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
@@ -23,14 +23,15 @@ const LAST=Math.max(...Object.values(DIALS.shipsEnd));
 // ---- the one board. L is the live table, or nothing for the printed board:
 //   at(kind,value) the class and attributes of a place · pawns(space) · slot(i) {tile,ship,pilot,wait} · rows(town) the offices
 //   in each row [[{c,laid}]] · token(line) · stack(line) {tile,n} · track, the marker's space · feast, the tiles left · hop, the price now
-function mainBoard(L){
+//   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
+function mainBoard(L,b){b=b||0;
   const at=L&&L.at||none;let H='';const put=(...x)=>{H+=box(...x);};
   // the painting and the sea lanes
-  let sv='<image href="'+PAINTING+'" x="0" y="0" width="27" height="16" preserveAspectRatio="none"/>';
+  const X=b?.12:0;let sv='<image href="'+PAINTING+'" x="'+-X+'" y="'+-X+'" width="'+(28+2*X)+'" height="'+(16+2*X)+'" preserveAspectRatio="none"/>';
   LN.forEach(l=>{const p=g.routes[l].join(''),q='<path d="'+p+'" fill="none" stroke-linecap="round" stroke="';
     sv+=q+'#dcc79a" stroke-opacity=".5" stroke-width=".3"/>'+q+'#14323c" stroke-opacity=".82" stroke-width=".25"/>'+q+C(l)+'" stroke-width=".13"/>'+q+'#fff" stroke-opacity=".5" stroke-width=".025"/>';});
   for(const t in g.towns){const v=g.towns[t].port;sv+='<circle cx="'+v[0]+'" cy="'+v[1]+'" r=".2" fill="#f3e9d2" stroke="#2b2018" stroke-width=".05"/><circle cx="'+v[0]+'" cy="'+v[1]+'" r=".1" fill="'+C(D.lineOf[t])+'"/>';}
-  H+='<svg class="paint" viewBox="0 0 27 16">'+sv+'</svg>';
+  H+='<svg class="paint" viewBox="'+-b+' '+-b+' '+(28+2*b)+' '+(16+2*b)+'" style="left:'+-b+'in;top:'+-b+'in;width:'+(28+2*b)+'in;height:'+(16+2*b)+'in">'+sv+'</svg>';
   // the wharf: four spaces, and one ribbon a space that reads building / load
   for(const k in g.spaces){const r=g.spaces[k],R=k==='harbor'||k==='cellar',low=k==='build'||k==='cellar',G=at('space',k);
     put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png">'+ic(SPACE_LOOK[k][1],1.25,'position:absolute;top:.5in;filter:drop-shadow(0 .03in .06in #0009);'+(R?'left:.3in':'right:.3in'))+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir'),'',G);
@@ -65,28 +66,31 @@ function mainBoard(L){
     const tk=F&&L&&L.token?L.token(l):null;
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
-      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):DIALS.leadAt+ic('kontorhaus',.32))+'</span><div>'+row(AGES.far[0],0)+'<p>'+LINES[l].power+'</p></div></div>'
+      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.34)+'</span>')+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the Ship track: every player count starts on its own space, and every game ends on the last
-  const man='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#2b2018"/></svg>',mark=L&&L.track!=null?L.track:-1;
-  put(g.track,Array.from({length:LAST+1},(_,i)=>{const s=START[i],z=i===LAST;return '<span class="'+(z?'z':s?'e':'p')+'">'+(z?'End':s?s+man:'')+(i===mark?ic('sail',.78,'position:absolute;z-index:2;filter:drop-shadow(0 .02in .04in #000) drop-shadow(0 0 .02in #000)'):'')+'</span>';}).join(''),'tr','',at('track'));
+  const man='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>',mark=L&&L.track!=null?L.track:-1;
+  put(g.track,'','','',at('track'));
+  {const BX=1.15,BW=(15.72-BX)/(LAST+1);for(let i=0;i<=LAST;i++){const t=i===LAST?'End':START[i];   // a space is a bay of the jetty, between two posts
+    if(t&&i!==mark)put([BX+i*BW+.05,14.62,BW-.1,.68],t+(i===LAST?'':man),'bay','pointer-events:none');
+    if(i===mark)put([BX+i*BW+BW/2-.42,14.55,.84,.84],ic('sail',.84,'filter:drop-shadow(0 .03in .04in #000c)'),'','pointer-events:none');}}
   // the oak beams: how a Ship, a prestige building and a recipe are gained
   const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],'<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>'),
-    tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55'),xl=.525,xr=27-.525;
+    tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
-  plate(xr,.1,1.4);put2(xr,.38,.52,ic('build',.52));tri(xr,.74);put2(xr-.17,1.12,.6,ic('hall',.6));tx(xr+.13,1.36,.2,'−',.24);put2(xr+.25,1.2,.4,ic('goods',.4));
+{const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
   {const y=g.icons.recipe[1];plate(xr,y,2.18);put2(xr-.18,y+.34,.5,ic('kontorhaus',.5));tx(xr+.21,y+.36,.45,'1st',.23);tri(xr,y+.7);put2(xr,y+1.13,.72,ic('recipe',.72));
    put([xr-.46,y+1.53,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.93,.3,'+',.3);put2(xr+.02,y+1.93,.44,ic('grain',.44));tx(xr+.3,y+1.93,.3,DIALS.recipeNone,.28);}
-  put([g.notch.prestige[0][0],.405,2.66,.3],'4 or 5 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
+  put([g.notch.prestige[4][0],.405,2.66,.3],'4 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
   // the building stacks, face up beside their line
   for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
     if(x.tile)put([r[0]+g.gap,r[1]+g.gap,2.5,1.32],HC.buildingTile(x.tile,'A')+(x.n>1?'<span class="cnt up">×'+x.n+'</span>':''),'pc'+(x.n>1?' pile':''),'',at('stack',l));}
   const clip=g.outline.replace(/A[^A-Z]*|[\d.]+/g,m=>m[0]==='A'?'A'+m.slice(1).trim().split(/\s+/).map((v,i)=>i>1&&i<5?v:(v*96).toFixed(1)).join(' '):(m*96).toFixed(1));
-  return '<div class="mb"><div class="mbin" style="clip-path:path(\''+clip+'\')">'+H+'</div></div>';
+  return '<div class="mb"><div class="mbin" style="'+(b?'overflow:visible':'clip-path:path(\''+clip+'\')')+'">'+H+'</div></div>';
 }
 // ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes; each {html,at,n}
-const STAGE={x:2.36,y:1.14,w:31.02,h:17.24};
+const STAGE={x:2.36,y:1.14,w:32.02,h:17.24};
 function table(L){
   let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',x.at);};
   g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));
@@ -105,17 +109,17 @@ const HOUSES=[
  {k:'a',nm:'Lübeck',front:'M0 .95H.18V.6H.38V.25H.56V-.1H.7V-.4H1.02V-.1H1.16V.25H1.34V.6H1.54V.95H1.72V1.7',post:(x,w)=>'V1.02H'+(x+.09)+'V.8H'+(x+w-.09)+'V1.02H'+(x+w)},
  {k:'c',nm:'Bruges',front:'M0 -.35H.3V-.12H.56V-.35H1V-.12H1.16V-.35H1.72V1.7',post:(x,w)=>'V.82H'+(x+.12)+'V.96H'+(x+w-.12)+'V.82H'+(x+w)},
  {k:'b',nm:'Brunswick',front:'M0 1C.3 .72 .55 .2 .76 -.32Q.86 -.5 .96 -.32C1.17 .2 1.42 .72 1.72 1V1.7',post:(x,w)=>'V1.05C'+x+' .72 '+(x+w)+' .72 '+(x+w)+' 1.05'},
- {k:'d',nm:'Bergen',front:'M0 1.12L.24 .78V.42L.8 -.36Q.86 -.44 .92 -.36L1.48 .42V.78L1.72 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'},
- {k:'e',nm:'Novgorod',front:'M0 .98C0 .7 .2 .55 .42 .55V.38C.42 .16 .55 .08 .66 .06V-.04C.55 -.1 .55 -.26 .68 -.32C.78 -.36 .83 -.39 .86 -.44C.89 -.39 .94 -.36 1.04 -.32C1.17 -.26 1.17 -.1 1.06 -.04V.06C1.17 .08 1.3 .16 1.3 .38V.55C1.52 .55 1.72 .7 1.72 .98V1.7',post:(x,w)=>'V1.06C'+x+' .87 '+(x+w/2-.04)+' .87 '+(x+w/2)+' .71C'+(x+w/2+.04)+' .87 '+(x+w)+' .87 '+(x+w)+' 1.06'}];
+ {k:'d',nm:'Bergen',front:'M0 1.12L.24 .78V.42L.8 -.36Q.86 -.44 .92 -.36L1.48 .42V.78L1.72 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'}];
 HOUSES.forEach(v=>{v.out=v.front+[[4.38,.4],[7.44,.4],[10.5,.5]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('').replace(/V1\.7$/,'')+'V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';});
 const notch='<rect x="'+NX+'" y="'+(PH-ND)+'" width="2.01" height="3" fill="#000"/>';
 // one of its two layers, as cut: 'lo' the plain card under the wells, 'hi' the painted one with the wells cut through
 // where the knife goes round each of the two layers
 const cut=(i,which)=>which==='lo'?HOUSES[i].out.replace(/V1\.7(?=\D|$)/g,'V1.25')+'M'+NX+' '+PH+'V'+(PH-ND)+'h2.01V'+PH:HOUSES[i].out+PB.wells.join('').replace('M'+NX+' 5','M'+NX+' '+PH).replace(/V5Z$/,'V'+PH);
-function layer(i,which,pc){const v=HOUSES[i],id='pb'+i+which;
-  return '<svg width="1152" height="547.2" viewBox="-.5 -.6 12 5.7" style="display:block"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1" y="-1" width="13" height="8"><path d="'+v.out+'" fill="#fff"/>'
-    +(which==='lo'?PB.shelf.map(r=>'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#fff"/>').join('')+notch:PB.wells.map(p=>'<path d="'+p+'" fill="#000"/>').join(''))+'</mask></defs><g mask="url(#'+id+')">'
-    +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
+// b: the print bleed in inches; the ink then runs that far past every cut, and the painting comes from its own file with the bleed on it
+function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?' stroke="#fff" stroke-width="'+2*b+'" stroke-linejoin="round"':'';
+  return '<svg width="1152" height="547.2" viewBox="-.5 -.6 12 5.7" style="display:block"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1" y="-1" width="13" height="8"><path d="'+(b?cut(i,which).split('M')[1].replace(/^/,'M'):v.out)+'" fill="#fff"'+out+'/>'
+    +(which==='lo'?b?'':PB.shelf.map(r=>'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#fff"/>').join('')+notch:PB.wells.map(p=>'<path d="'+p+'" fill="#000"'+out+'/>').join(''))+'</mask></defs><g mask="url(#'+id+')">'
+    +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':b?'<image href="'+A+'player-'+v.k+'-bleed.webp" x="-.1" y="'+(TOP-.1)+'" width="11.2" height="'+(PH-TOP+.2)+'" preserveAspectRatio="none"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
 // what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
   if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];p(x,y,'<div class="cost2">'+(c[0]||c[1]?ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]:'<span>start</span>')+'</div>','z-index:4');});
@@ -145,28 +149,28 @@ function playerBoard(d,L){
 function cask(b,d,pc){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(b)+'</div><div class="die4" style="position:absolute;left:.18in;top:.265in;background:'+pc+'">'+d+'</div></div>';}
 
 const css=`
-.mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:27in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
-.mb .paint{position:absolute;left:0;top:0;width:27in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
-.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.12in;font:small-caps bold .3in Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .ir b{right:.16in}.mb .il b{left:.16in}
+.mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
+.mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
+.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.1in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .ir b{right:.16in}.mb .il b{left:.16in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
 .mb .pl{border-radius:50%;background:#e8c87a40;color:#ffe08a;display:flex;align-items:center;justify-content:center;z-index:4}.mb .pl.w{background:#1d120ab0}.mb .pl b{font:bold .3in/1 Georgia,serif}
 .mb .pilot{width:.62in;height:.62in;border-radius:50%;background:#e8c87a;border:.045in solid #2b2018;box-shadow:0 .04in .08in #000a;display:flex;align-items:center;justify-content:center}
 .pawn4{border-radius:50%;border:.035in solid #fff;box-shadow:0 .03in .06in #000a}
-.mb .hh{border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3020,#1f130b);border:.05in solid #c9a45c;box-shadow:0 0 0 .02in #3a2412,inset 0 0 0 .02in #1b110a,0 .04in .09in #000a;color:#fff;font:small-caps bold .25in Georgia,serif;display:flex;align-items:center;justify-content:center}
+.mb .hh{border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3020,#1f130b);border:.05in solid #c9a45c;box-shadow:0 0 0 .02in #3a2412,inset 0 0 0 .02in #1b110a,0 .04in .09in #000a;color:#fff;font:.33in "Pirata One",Georgia,serif;display:flex;align-items:center;justify-content:center}
 .mb .bx{border-radius:.1in;display:flex;align-items:center;justify-content:center;gap:.08in;color:#f4ead0;font:small-caps bold .2in Georgia,serif;text-align:center}
-.mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .27in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
-.mb .tr{display:flex;align-items:center;justify-content:space-between}.mb .tr span{position:relative;border-radius:50%;display:flex;align-items:center;justify-content:center;font:bold .32in/1 Georgia,serif}.mb .tr .p{width:.46in;height:.46in;background:#1d120a9c}.mb .tr .e{gap:.05in;background:#f3e9d2;color:#2b2018;width:.78in;height:.78in}.mb .tr .e svg{width:.2in;height:.24in}.mb .tr .z{width:.92in;height:.92in;background:#b8860b;color:#fff;font:small-caps bold .32in/1 Georgia,serif}
+.mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .28in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
+.mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}
 .mb .cn{display:flex;align-items:center;justify-content:center}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
 .fn{position:absolute;left:0;right:0;bottom:.07in;text-align:center;font:bold .24in/1 Georgia,serif;color:#fff;text-shadow:0 0 .04in #000,0 .01in .03in #000,0 0 .02in #000}.fn i{font-style:normal;color:#ffd75e;font-size:.2in}.fn.off{opacity:.6;bottom:.3in}
 .platter{position:relative;width:.86in;height:.86in}.platter img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
 .mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
 .mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:6.6%;height:34%;background-repeat:no-repeat;background-color:#efe5cd}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:41.4%;bottom:6.4%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
-.mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:small-caps bold .25in/.31in Georgia,serif;display:flex;align-items:center;gap:.06in;white-space:nowrap}
+.mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:.235in/.32in "Pirata One",Georgia,serif;letter-spacing:.014in;display:flex;align-items:center;gap:.06in;white-space:nowrap}
 .mb .ot .rows{left:0;right:0;top:42.6%;bottom:6.4%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .155in}.mb .ot .row>img{margin-right:.05in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.4in;height:.385in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
-.mb .ot .key{right:.2in;top:.58in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.16in;display:flex;align-items:center;gap:.1in}.mb .ot .pw .row{padding:0}.mb .ot .pw p{margin:.05in 0 0;font:bold .15in/1.15 Georgia,serif;color:#fff;text-shadow:0 .01in .03in #000}
-.mb .seat{flex:none;width:.86in;height:.86in;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.22in;color:#fff}
+.mb .ot .key{right:.2in;top:.58in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.1in;display:flex;align-items:center;gap:.07in}.mb .ot .pw .row{padding:0}
+.mb .seat{flex:none;margin-left:auto;width:1.14in;height:.94in;border-radius:.18in;background:#1d120a66;box-shadow:inset 0 .02in .06in #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold .26in/1 Georgia,serif;color:#fff}.mb .seat>span{display:flex;align-items:center;gap:.04in}
 .mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
 .pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Georgia,serif}
 .die4{width:.47in;height:.47in;border-radius:.07in;color:#fff;font:bold .3in/.47in Georgia,serif;text-align:center;box-shadow:inset 0 0 0 .015in #fff5,0 .03in .05in #0008}

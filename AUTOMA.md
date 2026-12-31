@@ -3,7 +3,7 @@
 *The AI seats in `play.html` and the harnesses that gate them, as they stand. The history lives in
 `DESIGN.md`.*
 
-Any seat may be a person or an AI, in any mix, 2 to 5 players. **No tier cheats**: no bonus goods, no
+Any seat may be a person or an AI, in any mix, 2 to 4 players. **No tier cheats**: no bonus goods, no
 extra moves, and none sees the order of the Ship deck, of the recipes waiting or of the building stacks below the face-up tile. All of them play
 `engine.js` through the same `legal` and `apply` as a person does. The code is `ai.js`.
 

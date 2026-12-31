@@ -10,9 +10,10 @@
 - Only a full Ship opens offices. Beer on a Ship that leaves part full gives a minor benefit.
 - Sailed Ships end the game. Leading a line gives a power and 3★. Each line has its own first town.
 - A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn.
-- One board, 686 × 406 mm, six panels, in the painted coast look, with the ornate city panels and recipe cards.
-- Up to 5 players. Office spaces taper: 5, 3, 2 in near towns, 3, 2, 1 in middle ones, 2 in far cities.
+- One board, 711 × 406 mm, six panels, in the painted coast look, with the ornate city panels and recipe cards.
+- Up to 4 players. Office spaces taper: 4, 3, 2 in near towns (you set 5, 3, 2 for five players; see 32), 3, 2, 1 in middle ones, 2 in far cities.
 - Four recipes in play each game, any mix.
+- The power of leading a line is shown on the leader's token.
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
@@ -49,15 +50,15 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | H | A laid office fills its space until its Ship leaves | You can see on the board what is taken |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer | The craft never stops, and you can't be shut out of the first step |
 | 6 | You pick the recipe as you load, and it waits under the cask | Picking it when the Ship sails would be a decision on a rival's turn |
-| 7 | Copies of each recipe: one fewer than the players, at least 2. If there is none to take, gain 2 grain | With 2 copies and 5 players someone could be shut out of town beers for good |
+| 7 | Copies of each recipe: one fewer than the players, at least 2. If there is none to take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
 | 10 | The feast is a Build action | Actions sit only on spaces and buildings |
 | 11 | The action always comes before the slot | One order to learn, and you can dock a Ship and load it in the same turn |
 | 12 | Using the Cellar moves the pilot: 1 step, or 2 with 2 players | Brewing or docking sent far more Ships off early |
 | 13 | A Ship docked on the pilot's own slot waits a full lap | So docking there is never pointless |
-| 14 | Ships to end the game 7 / 10 / 13 / 16, port 2 / 3 / 3 / 4, no 3-berth Ships with 2 players | From the pacing tests |
-| 15 | The starting buildings not kept are shuffled back in before the line stacks are made | With 5 players the leftovers were too few |
+| 14 | Ships to end the game 7 / 10 / 13, port 2 / 3 / 3, no 3-berth Ships with 2 players | From the pacing tests |
+| 15 | The starting buildings not kept are shuffled back in before the line stacks are made | With many players the leftovers were too few |
 | 16 | Six Ships a line, each line with its own mix of cargo | 24 Ships of four kinds do not divide evenly |
 | 17 | Buildings may cover every printed good | It cannot lock: cargo still pays and the pilot always frees the port |
 | 18 | No limit on goods buildings at home | The old limit existed because the line ran every time you brewed |
@@ -80,7 +81,10 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 26 | Send to Studio works, but the score categories are new | v9 scores different things, so averages do not mix with v8.2 |
 | 27 | The Riga Ships still carry the painting of Bruges, and most buildings borrow older paintings | They wait for their own. The briefs are in `art/PROMPTS.md` |
 | 28 | In the app the board fills the width; your own player board sits large below it, your rivals smaller beside it, and the log beside your recipes | You asked for the full width. Click a rival's board to see it large |
-| 29 | The kit prints the board in one piece, 27 × 16 in, with fold lines, and each player board in two layers | It matches the size you chose. The layers make the wells for dice and tiles |
+| 29 | The kit prints the board in one piece, 28 × 16 in, with fold lines, and each player board in two layers | It matches the size you chose. The layers make the wells for dice and tiles |
+| 32 | The first row of a near town has 4 spaces, not 5 | With 4 players and one office a row each, a fifth could never fill |
+| 33 | An unclaimed line token waits on its far city | Everyone sees it is still free, and what it asks |
+| 34 | Player aids are cut cards on the card sheet, 3.56 × 8.1 in | They print with the recipes, so nothing is left on letter paper |
 | 30 | The rulebook says "space" where the old one said "station" | It is the word you use |
 | 31 | The rulebook calls it about 15 turns each, 60 to 90 minutes | The turns are measured on computer players. The minutes are a guess |
 

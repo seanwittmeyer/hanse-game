@@ -275,7 +275,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 // glowing piece is one of the engine's legal moves.
 //==================================================================
 const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SPACES,SPACE_NM,SLOTS,LN,BN}=MBD;
-const COLORS=['#7c2128','#274b5c','#4a6b3a','#b8860b','#5b3a8e'];   // seats 1-5
+const COLORS=['#7c2128','#274b5c','#4a6b3a','#b8860b'];   // seats 1-4
 const CNAMES=['Sean','Olli','Adaline','Jillian','Guest'];
 
 // the icon glossary — ONE-LINE REMINDERS, never lessons; the rulebook teaches
@@ -311,7 +311,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v91a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v92a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -323,7 +323,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v9.1 “One Board” · '+KEY;
+const APP_VERSION='v9.2 “Four Brewers” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -482,7 +482,7 @@ function closeSetup(){const m=document.getElementById('setup');if(m)m.classList.
 function openSetup(){
   aiCancel();
   const m=document.getElementById('setup');m.classList.remove('hidden');
-  let pc='';for(let n=2;n<=5;n++)pc+='<button onclick="pickCount('+n+')" id="pc'+n+'">'+n+' players</button>';
+  let pc='';for(let n=2;n<=4;n++)pc+='<button onclick="pickCount('+n+')" id="pc'+n+'">'+n+' players</button>';
   document.getElementById('pcount').innerHTML=pc;pickCount(setupN);
 }
 let setupN=2;
@@ -492,7 +492,7 @@ const SETUP_OPTS=[['human','Human'],['apprentice','AI · Apprentice'],['trader',
 function pickCount(n){
   const keep=[];for(let i=0;i<5;i++){const nm=document.getElementById('nm'+i),ai=document.getElementById('ai'+i);
     keep[i]={nm:nm?nm.value:null,ai:ai?ai.value:null};}
-  setupN=n;for(let i=2;i<=5;i++)document.getElementById('pc'+i).classList.toggle('primary',i===n);
+  setupN=n;for(let i=2;i<=4;i++)document.getElementById('pc'+i).classList.toggle('primary',i===n);
   let h='<p class="note" style="margin:0 0 4px">Each seat: a name and who plays it.</p>';
   for(let i=0;i<n;i++){const sel=(keep[i]&&keep[i].ai!=null)?keep[i].ai:(SETUP_DEF[i]||'trader');
     h+='<div style="margin:4px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
@@ -909,7 +909,7 @@ function renderTable(){
     ships:[top?{html:HC.shipBack(top.line),n:S.deck.length,at:place(hit('ship','deck'),'The top of the deck: a Ship for <b>'+LINES[top.line].nm+'</b>. Its berths and cargo are hidden. '+S.deck.length+' left.')}:null,
       ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),'A Ship for <b>'+LINES[x.line].nm+'</b>: '+x.b+' berths. Whoever brings it in takes '+costIcons(x.g,x.h)+'.','show:'+i)}:null;}),
       S.charterOut?null:{html:HC.shipTile({line:null,b:DIALS.charterBerths,ch:1}),at:place(hit('charter'),'The charter: '+DIALS.charterBerths+' berths, any line you name, no cargo.')}],
-    prestige:Array(5-S.prestige.length).fill(null).concat(S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),tileTip(k),'tile:'+k)}))),
+    prestige:S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),tileTip(k),'tile:'+k)})),
     recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b)+' '+S.recs[b]+' left.','recipe:'+b)}:null)}));}
 
 //==================================================================
@@ -928,7 +928,7 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
     +chip('★ '+sc.total,p.name+': offices '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', Ships '+sc.ships+', feast '+sc.feast)
     +chip(LU('kontorhaus')+' '+E.pieces(p),plural(E.pieces(p),'office')+' open')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,plural(p.aboard,'cask')+' aboard Ships'):'')
     +(p.filled?chip(LU('sail')+' '+p.filled,plural(p.filled,'Ship')+' filled, '+DIALS.fillPts+'★ each'):'')
-    +led.map(l=>chip(crest(l)+' '+DIALS.leadPts+'★','Leads '+LINES[l].nm+': '+LINES[l].power)).join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
+    +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr('Leads '+LINES[l].nm+': '+LINES[l].power)+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
 function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.filter(p=>p!==me),R=document.getElementById('rivals');
   paint(document.getElementById('mine'),houseHtml(me,true));

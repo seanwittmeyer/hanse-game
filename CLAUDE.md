@@ -143,7 +143,7 @@ and no rulings.** A comment says what the code does; the story is `DESIGN.md`'s 
 
 ## 7 · What the game is
 
-*Brew*, subtitle *The Merchant Brewers of the Hanse* — a 2–5 player medieval-Hanseatic brewing euro, c. 1350, Hamburg;
+*Brew*, subtitle *The Merchant Brewers of the Hanse* — a 2–4 player medieval-Hanseatic brewing euro, c. 1350, Hamburg;
 medium weight, for players who like Lacerda and want it faster and lighter; print-and-play. You are a
 merchant brewer, and **beer is the means to building a trading house**. At **the Wharf** you move to one of
 four spaces (Brew · Harbor · Build · Cellar), do its action, then use one of its two slots. A cask is a die

@@ -13,14 +13,14 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | **Costs in grain and hops** (beer, sites, wharf) | goods in slots · Ship cargo · the hop price · Granary, Hop yard, Exchange, Chandlery, Guild house · the Riga and London powers · prestige buildings, which pay the same site costs · the site costs printed on the player boards · a building raised by filling a Ship, grain only |
 | **The hop price** (Ships docked) | room in the port · Harbor · the charter and Shipyard · the pilot · every strong beer · sites 2 and 3 · Counting house · London |
 | **Room in the port, pilot steps** | how long a Ship waits · part-full Ships · the hop price · who can load · an all-covered Wharf, where the pilot is what frees the port |
-| **Ships that end the game** | the deck (5 players use up to 22 of 24) · line stacks · turns · whether Jopenbier can age in time · the track's four starts and one End, printed on the board |
+| **Ships that end the game** | the deck (4 players use about 19 of 24) · line stacks · turns · whether Jopenbier can age in time · the track's three starts and one End, printed on the board |
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player deck, which leaves out the 3-berth Ships |
 | **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot · why anyone visits the Cellar |
 | **Line value** | who builds on whose line · line stacks · town and far city points · what each slot stops printing · the AI's `officeWorth` |
-| **No buildings in hand** | the face-up building of each line · standing offices, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 5 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
+| **No buildings in hand** | the face-up building of each line · standing offices, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 4 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
 | **Points for a building** | Wharf against home. If home pays as much, almost nobody builds on the Wharf and line value fades |
 | **Office rows and ages** | how many spaces a row has · laid offices, which fill a space · a full town closing the rest of its line · recipes for first offices · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
-| **The recipe choice** | four piles of seven · copies of each · the next pile when one runs out · which beers are ready · Guild house · 5 players · first offices |
+| **The recipe choice** | four piles of seven · copies of each · the next pile when one runs out · which beers are ready · Guild house · 4 players · first offices |
 | **Prestige: goals, one each, count** | home sites · far cities, which need one · goods · filling Ships · Guildhall and leading a line |
 | **A Ship that leaves part full** | dice coming home · offices on their side · recipes under casks · the Ship track · Keut and Gose, which already paid |
 | **Brew two of the same** | trips to Brew · goods · dice and cellar room · game length. One switch: `brewTwo` |

@@ -36,7 +36,7 @@ use many of them, so do not delete one.
 ## The larger art the pages load (in `art/`, not `art/icons/`)
 
 `board/` (the one board and everything on it: the painting `board`, the city panels, `frame-*` for panels and recipe
-cards, `ribbon`, `hop-price`, `feast-*`, the five player boards `player-*`, and `in-play`, the picture in the rulebook) ·
+cards, `ribbon`, `hop-price`, `feast-*`, the four player boards `player-*`, `*-bleed` for the same art with 2 mm to spare for the print kit, and `in-play`, the picture in the rulebook) ·
 `logo` · `brewhouse` (the ageing ground) · `favicon`. `boards.js` draws with all of `board/`. The tile art is mapped in
 `components.js`: `BEER_LOOK` and the `cask-<beer>` files, the lines' `wharf-<town>` paintings on the Ships and `ship-back`,
 and a painting for each building. The Riga Ships borrow

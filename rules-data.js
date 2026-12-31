@@ -18,9 +18,9 @@ const DIALS={
   hopPrice:[1,1,2,3,3],      // grain, by the number of Ships docked now (0, 1, 2, 3, 4)
   brewTwo:true,              // one visit to Brew may fill two cask spaces with the same beer
   // --- ships ---
-  shipsEnd:{2:7,3:10,4:13,5:16},
-  portRoom:{2:2,3:3,4:3,5:4},
-  pilotSteps:{2:2,3:1,4:1,5:1},
+  shipsEnd:{2:7,3:10,4:13},
+  portRoom:{2:2,3:3,4:3},
+  pilotSteps:{2:2,3:1,4:1},
   show:2,                    // Ships face up
   fillPts:2,                 // points to the player who fills a Ship
   failGrain:2,               // the minor benefit: grain for each cask on a Ship that left part full
@@ -44,10 +44,10 @@ const DIALS={
   maxRound:60
 };
 const LINES={
-  london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
-  bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],power:'Take 1 more good when you bring in a Ship',icon:'goods'},
-  riga:{nm:'Riga',c:'#97567f',towns:['rostock','danzig','riga'],power:'Take 1 more grain at a grain slot',icon:'grain'},
-  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],power:'Choose from 1 more building when you fill a Ship',icon:'building'}
+  london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],show:'hops -1 grain',power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
+  bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],show:'ship > +1 grain / hops',power:'Take 1 more good when you bring in a Ship',icon:'goods'},
+  riga:{nm:'Riga',c:'#97567f',towns:['rostock','danzig','riga'],show:'slot > +1 grain',power:'Take 1 more grain at a grain slot',icon:'grain'},
+  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],show:'sail > +1 building-2 choice',power:'When you fill a Ship, choose from 1 more building',icon:'building'}
 };
 const TOWNS={
   kampen:{nm:'Kampen',kind:'near'},ribe:{nm:'Ribe',kind:'near'},rostock:{nm:'Rostock',kind:'near'},luebeck:{nm:'Lübeck',kind:'near'},
@@ -55,7 +55,7 @@ const TOWNS={
   london:{nm:'London',kind:'far'},bergen:{nm:'Bergen',kind:'far'},riga:{nm:'Riga',kind:'far'},novgorod:{nm:'Novgorod',kind:'far'}
 };
 const AGES={near:[1,2,3],middle:[3,4,5],far:[5]};   // the age each row of office spaces asks
-const SPOTS={near:[5,3,2],middle:[3,2,1],far:[2]};  // how many offices each row holds, one a player
+const SPOTS={near:[4,3,2],middle:[3,2,1],far:[2]};  // how many offices each row holds, one a player
 // step: house (from the start) · town (learned) · strong (learned, after a town beer) · master (after a strong beer)
 const BEERS={
   gruit:    {nm:'Gruit',step:'house',g:1,h:0,start:1,max:1},

@@ -25,11 +25,11 @@
   /* ====== PAGE = US Letter LANDSCAPE, FULL PAPER (11×8.5in; content inset .3in) ======
      The sheet div IS the paper: an exported sheet PNG scaled to exactly 11×8.5 is at true size and
      registers with the cut-lines PDF (@page margin 0 — the same coordinate space edge to edge). */
-  @media print{ @page{size:letter landscape;margin:0} }
+  /* the unnamed page is the widest one: a browser shrinks everything if a sheet is wider than that */
+  @media print{ @page{size:24in 18in;margin:0} @page letter{size:11in 8.5in;margin:0} .page{page:letter} }
   .page{width:11in;height:8.5in;background:#fff;margin:14px auto;box-shadow:0 3px 14px rgba(0,0,0,.25);position:relative;overflow:hidden}
-  /* LARGE-FORMAT sheets (laser cutter / plotter) are 22in wide but each is trimmed to its own content HEIGHT so we
-     don't run blank media — render() emits one named @page + .lgNN rule per distinct height into <style id=dynpage>. */
-  @media print{.no-print{display:none} body{background:#fff} .page{margin:0;box-shadow:none;break-after:page}
+  /* The big sheets carry their own size: render() writes one named @page and class per size into <style id=dynpage>. */
+  @media print{.no-print{display:none!important} body{background:#fff} .page{margin:0;box-shadow:none;break-after:page}
     body.solo .page{display:none} body.solo .page.soloed{display:block}}
   /* every printed piece sits in an absolutely positioned .it box (inches) — layout is identical in
      ART and CUT layers; the CUT layer only hides the art and reveals the cut strokes in the overlay svg */
@@ -42,33 +42,27 @@
   .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
   .ov .cuts{display:none}
   body.cut .ov .cuts,body.both .ov .cuts{display:block}   /* CUT shows guides only (art hidden); BOTH overlays guides ON the art */
-  /* card sheets are cut with a paper cutter, not the laser — their cut lines print WITH the art */
-  .ov .cuts.always{display:block}
   .dl{position:absolute;top:.32in;right:.45in;z-index:6;display:flex;gap:4px}
   .dl button{font-size:.7rem;background:var(--sea);color:#fff;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;font-family:inherit;opacity:.85}
   /* (the card-face CSS — casks · ships · Public Works · private and Kontor building tiles · specialists · recipes · tokens · the player board — lives in components.js, the shared library) */
-  /* ====== 1.5mm BLEED on the plotter TILES (print-kit only — play.html keeps true tiles) ======
-     The packed box = the tile + 1.5mm bleed all round; adjacent bleeds TOUCH (1.5+1.5 = the 3mm cut
-     gap), so the sheet interior is solid ink and a laser misaligned by <1.5mm still delivers on colour.
-     Only the tile's BACKGROUND COLOUR and ART layers extend outward — the content never moves, and the
-     cut rrect stays on the tile's true edge. (.059in = 1.5mm ÷ SCALE at the native SCALE 1.0 — these
-     rules live in native units and MUST retune with TILE_BLEED_N if SCALE ever changes.) */
+  /* ====== 2 mm BLEED (print kit only; the app keeps true tiles) ======
+     A packed box is the piece plus 2 mm all round. Only its colour and art reach into that band; the
+     content never moves and the cut stays on the piece's true edge. Neighbouring bands touch, so cut
+     lines lie 4 mm apart. */
   .bl{position:relative;width:100%;height:100%;overflow:hidden}
-  /* z-index:0 makes each tile its OWN stacking context — without it the ::before bleed band
-     (z-index:-1) paints BEHIND the .page's white background and never shows (without it the
-     table's print had white channels between tiles; the art-layer extensions are real elements
-     and always painted, which is why the ships looked right while the flat bands vanished). */
-  .bl>.ctile,.bl>.btile,.bl>.stile,.bl>.icard{position:absolute;left:.059in;top:.059in;overflow:visible;border-radius:0;z-index:0}
-  .bl>.ctile::before,.bl>.btile::before,.bl>.stile::before,.bl>.icard::before{content:"";position:absolute;inset:-.059in;background:var(--c,#33445a);z-index:-1}
-  .bl>.btile>.artbg,.bl>.stile>.artbg,.bl>.stile>.st-wash,.bl>.icard>.artbg{inset:-.059in}
-  .bl>.ctile>.ct-art{left:-.059in;top:-.059in;bottom:-.059in}
-  .bl>.ctB>.ct-art{left:auto;right:-.059in}
-  .bl>.btile>.bt-foot{margin:0 -.059in -.059in;padding-left:.159in;padding-right:.159in;padding-bottom:.129in}   /* the foot colour bleeds down & sideways; its content keeps its .1in/.07in insets */
-  .bl>.icard>.ic-foot{margin:0 -.059in -.059in;padding-left:.229in;padding-right:.229in;padding-bottom:.209in}   /* the Specialist foot gradient rides OVER its art — it must bleed too (the art alone bleeds beige) */
-  /* ====================== PLAYER AID CARD (double-sided: A = a turn · B = icon reference) ======================
-     Two sheets (FRONT / BACK). Every card on a sheet is IDENTICAL, on a centred & symmetric 2×2 grid, so the
-     outlines register under EITHER duplex flip edge — "front aligns with back" holds regardless of the printer.
-     (Flip on the SHORT edge keeps the back upright.) 5.2×4.4in card. */
+  /* z-index:0 makes each piece its own stacking context, or its ::before band would paint behind the page */
+  .bl>.ctile,.bl>.btile,.bl>.stile,.bl>.icard,.bl>.kchit,.bl>.rco{position:absolute;left:.08in;top:.08in;overflow:visible;border-radius:0;z-index:0}
+  .bl>.ctile::before,.bl>.btile::before,.bl>.stile::before,.bl>.kchit::before,.bl>.icard::before{content:"";position:absolute;inset:-.08in;background:var(--c,#33445a);z-index:-1}
+  .bl>.aidc{position:absolute;inset:0;background:#f7efdc;padding:.18in}
+  .rnd{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--c)}   /* a round piece, centred on its colour, which runs past the cut */
+  .rnd>*{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .bl>.btile>.artbg,.bl>.stile>.artbg,.bl>.stile>.st-wash,.bl>.icard>.artbg{inset:-.08in}
+  .bl>.rco>.fr{inset:-.08in;width:calc(100% + .16in);height:calc(100% + .16in)}   /* the recipe frame has its own art with the bleed painted on */
+  .bl>.ctile>.ct-art{left:-.08in;top:-.08in;bottom:-.08in}
+  .bl>.ctB>.ct-art{left:auto;right:-.08in}
+  .bl>.btile>.bt-foot{margin:0 -.08in -.08in;padding-left:.18in;padding-right:.18in;padding-bottom:.15in}   /* the foot colour bleeds down & sideways; its content keeps its .1in/.07in insets */
+  .bl>.icard>.ic-foot{margin:0 -.08in -.08in;padding-left:.25in;padding-right:.25in;padding-bottom:.23in}   /* the Specialist foot gradient rides OVER its art — it must bleed too (the art alone bleeds beige) */
+  /* ====================== PLAYER AID CARD, two sides ====================== */
   .aid{width:100%;height:100%;background:#f7efdc;color:var(--ink);border:1.4px solid var(--ink);border-radius:.07in;
     padding:.055in .075in;display:flex;flex-direction:column;overflow:hidden;font-size:.105in;line-height:1.34;letter-spacing:-.008em}
   .aid .ic,.aid svg{width:.115in;height:.115in;vertical-align:-.015in;flex:0 0 auto}
@@ -158,8 +152,6 @@
   .aid.a3 .leg2{display:block;columns:2;column-gap:.16in;margin-top:.02in}
   .aid.a3 .leg2 h5{break-inside:avoid}
   .aid.a3 .leg2 .lr{break-inside:avoid}
-  .invbleed{width:.95in;height:.95in;border-radius:50%;background:#7c2128;display:flex;align-items:center;justify-content:center}
-  .invbleed.chitbleed{background:var(--c,#6f6253)}
   /* ====================== CHECKLIST ====================== */
   .check{position:absolute;left:.35in;top:.38in;width:9.7in;height:7.42in;font-size:.094in;display:flex;flex-direction:column;gap:.05in}
   .check h2{margin:0;font-variant:small-caps;color:var(--red);font-size:.2in;border-bottom:2px solid var(--gold);padding-bottom:.03in}
@@ -188,8 +180,7 @@
   .exp-thumb{box-shadow:0 2px 8px rgba(0,0,0,.25);overflow:hidden;background:#cdbfa0;border-radius:3px}
   .exp-dl{cursor:pointer;border:none;border-radius:5px;padding:4px 12px;background:var(--sea);color:#fff;font-family:inherit;font-size:.78rem}
   .exp-fn{font-size:.6rem;color:var(--ink2);font-family:ui-monospace,Menlo,monospace;text-align:center;word-break:break-all;line-height:1.2}
-  .turnb{position:absolute;left:0;top:0;transform-origin:0 0;transform:translate(16in,0) rotate(90deg);width:27in;height:16in}   /* the board stands on end, to fit a 22 in roll */
-  .half{position:relative;transform-origin:0 0;transform:translate(5.27in,0) rotate(90deg);width:11in;height:5.27in}
+  .turnb{position:absolute;left:-12in;top:0;transform-origin:0 0;transform:translate(28in,0) rotate(90deg);width:28in;height:16in}   /* the board stands on end, to fit the roll. Before it turns it lies 28 in wide: shifted left so it stays on the page, or a browser shrinks every sheet to fit it */
   .fold{stroke:#0a6fb8;stroke-width:.012;stroke-dasharray:.12 .08}
 </style>
 <style id="dynpage"></style>
@@ -202,10 +193,9 @@
   <span id="hnav"><!-- the shared site nav (nav.js) — one roster for all four pages --></span>
   <select id="vsel" class="bsel" onchange="setView(this.value)" title="View">
     <option value="all">All sheets</option>
-    <option value="boards">Boards</option>
-    <option value="tiles">Beer &amp; Ship tiles (plotter)</option>
-    <option value="bits">Building tiles &amp; tokens (plotter)</option>
-    <option value="cards">Recipe cards / player aids</option>
+    <option value="boards">Main board</option>
+    <option value="punch">Punchboard sheets</option>
+    <option value="cards">Card sheets</option>
     <option value="png">PNG Export</option>
     <option value="list">Checklist</option>
   </select>
@@ -229,8 +219,8 @@
 //==================================================================
 const {LU,LUX,cost,ART_ON,slug,artLayer,ART_DIR,GOODS,STEP_NM,SHIP_H,buildingTile,prestigeTile,beerTile,recipeCard,shipTile,shipBack,tok,lineToken,lineC}=HC,{feastTile}=BRD;   // the shared card library
 const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,LN,BN}=MBD;
-const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'},{nm:'Violet',c:'#5b3a8e'}];
-const NP=[2,3,4,5];
+const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'}];
+const NP=[2,3,4];
 const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8,charterTok:4};   // copies of each
 const LEARNED=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
 const slash=o=>NP.map(n=>o[n]).join(' / ');
@@ -239,18 +229,14 @@ const slash=o=>NP.map(n=>o[n]).join(' / ');
 // GEOMETRY — one coordinate system (inches) drives the HTML layout,
 // the cut overlay, and the SVG export, so the layers always align.
 //==================================================================
-// GLOBAL COMPONENT SCALE — every component renders at its NATIVE design size, then a render-time
-// transform scales it (and its footprint on the sheet) by SCALE; one number scales the whole kit.
-const SCALE=1.0;   // native print; one number scales text+art together
 const PG={w:11,h:8.5,y0:0.75,yMax:7.92};   // FULL letter paper (landscape); content keeps the old .3in inset — physical positions unchanged
-// LARGE-FORMAT (22″-wide) plotter sheets — each TRIMMED to its own content height so we don't run blank media.
-// (render() emits a named @page + .lgNN rule per distinct height — see lgClass / the dynpage stylesheet.)
-const BOARD_GEO={w:22,h:28.4,y0:.7,yMax:28},HOUSE_GEO={w:22,h:12.4,y0:.7,yMax:12};   // the board standing on end · two player boards, each in two layers
-const TOK_GEO   ={w:22,h:6.0,  y0:0.45,yMax:5.75};   // the TOKENS sheet — goods + discs/cubes/markers, single-sided cut circles
-// NATIVE component sizes (in) — the design size each piece renders at; packRun scales the FOOTPRINT by SCALE and
-// the render wrapper scales the CONTENT to match.
-const SIZE={caskc:[2.4,1],shipc:[2.5,3],bld:[2.5,1.32],tok:[0.95,0.95],chit:[0.95,0.95],pd:[1.2,1.2],ft:[1,1],card:[1.85,2.55]};
-const CUTR={tok:0.35,chit:0.375,pd:0.55,ft:0.43};   // round pieces: the cut radius
+const BOARD_GEO={w:22,h:29.4,y0:.7,yMax:28.7};   // the main board, alone, standing on end
+// THE BIG SHEETS: 24 in wide for a 24 in printer, everything printed inside 23 in. As long as they need, up to 18 in,
+// so each fits a laser bed under 20 in.
+const SHEET={w:24,max:18,x0:.5,x1:23.5,top:.42,foot:.4};
+const BLEED=.08;   // 2 mm of art past every cut
+// the pieces, as cut: [width, height, corner radius]; a round piece is [diameter]
+const SIZE={caskc:[2.4,1,.09],shipc:[2.5,3,.09],bld:[2.5,1.32,.09],line:[1.14,.94,.18],card:[1.85,2.55,.07],aid:[3.56,8.1,.09],tok:[.7],pd:[1.1],ft:[.86]};
 
 let MODE='full', VIEW='all', LAYER='art';
 const cnt=n=>MODE==='proof'?1:n;
@@ -260,17 +246,14 @@ function setLayer(l){LAYER=l;['art','cut','both'].forEach(x=>document.getElement
   document.body.classList.toggle('cut',l==='cut');document.body.classList.toggle('both',l==='both');}   // pure CSS — layout never changes between layers
 
 
-// ---- PLAYER AID — a LETTER TRI-FOLD: one 8.5×11 sheet per player in three tall panels; TWO straight
-// cuts at the printed lines yield three double-sided panels. Duplex: the BACK sheet lays its panels in
-// MIRRORED order, so a short-edge flip registers every front with its back even when the printer drifts.
+// ---- THE PLAYER AID: one card a player, printed on both sides
 const AID_CHIP=(ic,nm,sub)=>'<span class="dch">'+LU(ic)+'<b>'+nm+'</b>'+(sub?'<span class="ds">'+sub+'</span>':'')+'</span>';
 const AID_ARR='<span class="darr">\u2192</span>';
 function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="ahd"><span class="abi">'+LU(ic)+'</span>'
   +'<div class="at">'+title+'</div><div class="as">Brew</div></div>'
   +body+'</div>';}
-function aid3Panels(){
-  // ONE COMPLETE AID PER PANEL: three identical aids — two cuts → three double-sided player aids.
+function aidFaces(){
   const G=LU('wheat','gi'), H=LU('sprout','hi'), c=(g,h)=>(g?g+G:'')+(h?' '+h+H:'');
   const st=(n,t)=>'<div class="step"><span class="sn">'+n+'</span><span class="sx">'+t+'</span></div>', ln=t=>'<div class="ln">'+t+'</div>',ip=(i,t)=>'<div class="ln ip">'+i+'<span>'+t+'</span></div>';
   const S=DIALS.siteCost,W=DIALS.wharfCost;
@@ -281,7 +264,7 @@ function aid3Panels(){
     +ip(LU('flask-conical'),'<b>Brew</b>: 1 beer, or 2 of the same')
     +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship')
     +ip(LU('hammer'),'<b>Build</b>: raise the face-up building of a line you have an office on (you may put one under its stack first), or a feast')
-    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then the pilot steps ('+slash(DIALS.pilotSteps)+' for 2 / 3 / 4 / 5 players)')
+    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then the pilot steps ('+slash(DIALS.pilotSteps)+' for '+NP.join(' / ')+' players)')
     +'<h5>'+LU('building-2')+'A slot gives one of these</h5>'
     +ln('· the <b>good</b> printed there: '+DIALS.grainSlot+G+', or '+DIALS.hopsSlot+H+' at the hop price')
     +ln('· the <b>building</b> there: its wharf side, whoever raised it')
@@ -308,166 +291,72 @@ function aid3Panels(){
     +BN.map(b=>{const B=BEERS[b];return '<tr><td class="kn">'+B.nm+'</td><td>'+c(B.g,B.h)+'</td><td>'+B.start+'–'+B.max+'</td><td>'+(B.tk||'')+'</td></tr>';}).join('')+'</table>'
     +ln('Broyhan’s trick fires as you brew it; the others as you load. Strong beers need a town beer brewed first, Jopenbier a strong one')
     +'<h5>'+LU('star')+'End and score</h5>'
-    +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> (2 / 3 / 4 / 5 players): finish the round')
+    +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> ('+NP.join(' / ')+' players): finish the round')
     +ln('<b>Line value</b> = buildings of that line on the wharf')
     +ln('Office '+DIALS.officePts+'★ + line value · far city '+DIALS.farPts+'★ + twice that')
     +ln('Line token '+DIALS.leadPts+'★ · wharf building '+DIALS.wharfPts+'★ · home '+DIALS.homePts+'★ · prestige '+DIALS.prestigePts+'★ · Ship filled '+DIALS.fillPts+'★ · feast '+DIALS.feast.join(', ')+'★')
     +ln('Tie: more offices, then more grain and hops'));
-  return {front:[front,front,front],back:[back,back,back]};   // identical panels — any duplex flip registers
+  return {front,back};
 }
 //==================================================================
-// PAGINATION — deterministic sheets of absolutely positioned items
+// THE SHEETS — absolutely positioned items and their cuts, both from one box, so they cannot drift apart
 //==================================================================
-function newPage(pages,section,label,geo){const p={section,label,items:[],cuts:[],circles:[],geo:geo||PG};pages.push(p);return p;}
-function packRun(pages,section,label,kind,htmlList,famTag,famPages,geo){
-  // pack same-size items in gapless rows; rows flow page to page (one unbroken grid). geo = page geometry (default PG; tiles use TILE_GEO)
-  const G=geo||PG;
-  const [nw,nh]=SIZE[kind];const w=+(nw*SCALE).toFixed(4),h=+(nh*SCALE).toFixed(4);   // footprint = native × SCALE
-  const cols=Math.floor((G.w-0.4)/w);const x0=+( (G.w-cols*w)/2 ).toFixed(4);
-  // continue the previous run only if it's the SAME section, SAME page size (geo), AND was itself packed by packRun
-  // (_kind set) — so a run never spills onto a mirror-BACKS page or a board page that shares the section.
-  let pg=pages.length&&pages[pages.length-1].section===section&&(pages[pages.length-1].geo||PG)===G&&pages[pages.length-1]._kind?pages[pages.length-1]:newPage(pages,section,label,G);
-  let cx=pg._cx!==undefined?pg._cx:x0, cy=pg._cy!==undefined?pg._cy:G.y0, rh=pg._rh||0;
-  if(pg._kind&&pg._kind!==kind){cx=x0;cy=cy+rh;rh=0;}   // a new size always starts a fresh row
-  htmlList.forEach(html=>{
-    if(cx+w>x0+cols*w+0.001){cx=x0;cy+=h;}
-    if(cy+h>G.yMax){pg._cx=undefined;pg=newPage(pages,section,label,G);cx=x0;cy=G.y0;}
-    pg.items.push({x:cx,y:cy,w,h,nat:[nw,nh],html});   // nat = native size; the renderer scales content → footprint
-    if(CUTR[kind])pg.circles.push({cx:cx+w/2,cy:cy+h/2,r:+(CUTR[kind]*SCALE).toFixed(4)});
-    else addRectCut(pg,cx,cy,w,h);
-    if(kind==='frame'){   // owner RINGS: also cut the interior hole (sized to a building tile, so the ring frames it)
-      const hw=+(SIZE.bld[0]*SCALE).toFixed(4),hh=+(SIZE.bld[1]*SCALE).toFixed(4),ix=+((w-hw)/2).toFixed(4),iy=+((h-hh)/2).toFixed(4);
-      if(ix>0.02)addRectCut(pg,+(cx+ix).toFixed(4),+(cy+iy).toFixed(4),hw,hh);}
-    if(famTag)(famPages[famTag]=famPages[famTag]||new Set()).add(pages.indexOf(pg));
-    cx+=w;rh=h;
-  });
-  pg._cx=cx;pg._cy=cy;pg._rh=rh;pg._kind=kind;
+function newPage(pages,section,label,geo){const p={section,label,items:[],rrects:[],circles:[],paths:[],geo:geo||PG};pages.push(p);return p;}
+// one piece ready to pack: its box is the piece as cut plus the bleed all round
+function piece(kind,html,x){const [w,h,r]=SIZE[kind],B=2*BLEED;return Object.assign({w:w+B,h:(h||w)+B,r,round:!h,html},x);}
+// lay pieces out on big sheets, as high and then as far left as they fit. A kind stays together: it goes to a sheet
+// that already holds some of it, or to the last one.
+// The boxes touch, so the bleeds fill the gap between two cuts. A piece with a back gets it on a mirrored sheet.
+function packSheets(pages,section,label,list,famPages){
+  const S=SHEET,made=[],e=1e-6;
+  const spot=(p,w,h)=>{let best=null;[S.x0].concat(p.map(q=>q.x+q.w)).forEach(x=>{if(x+w>S.x1+e)return;
+    let y=S.top;p.forEach(q=>{if(q.x<x+w-e&&q.x+q.w>x+e)y=Math.max(y,q.y+q.h);});
+    if(y+h<=S.max-S.foot+e&&(!best||y<best[1]-.2||(y<best[1]+.2&&x<best[0])))best=[x,y];});return best;};
+  list.forEach(it=>{let p=made.find((q,i)=>(i===made.length-1||q.some(o=>o.fam===it.fam))&&spot(q,it.w,it.h));if(!p)made.push(p=[]);
+    const at=spot(p,it.w,it.h);if(!at){console.warn('too big for a sheet: '+it.fam);return;}p.push(Object.assign({},it,{x:at[0],y:at[1]}));});
+  const cut=(pg,q,x)=>{if(q.path)pg.paths.push([q.path,'matrix(1,0,0,1,'+(x+q.ox).toFixed(4)+','+(q.y+q.oy).toFixed(4)+')']);
+    else if(q.round)pg.circles.push({cx:x+q.w/2,cy:q.y+q.h/2,r:q.w/2-BLEED});
+    else pg.rrects.push({x:x+BLEED,y:q.y+BLEED,w:q.w-2*BLEED,h:q.h-2*BLEED,r:q.r});};
+  made.forEach((p,i)=>{const geo={w:S.w,h:+(Math.max(...p.map(q=>q.y+q.h))+S.foot).toFixed(2)},n=made.length>1?' '+(i+1)+' of '+made.length:'',two=p.some(q=>q.back);
+    const side=(t,k)=>{const pg=newPage(pages,section,label+n+t,geo);p.forEach(q=>{if(!q[k])return;const x=k==='back'?S.w-q.x-q.w:q.x;
+      pg.items.push({x,y:q.y,w:q.w,h:q.h,html:q[k]});cut(pg,q,x);if(q.fam)(famPages[q.fam]=famPages[q.fam]||new Set()).add(pages.indexOf(pg));});};
+    side(two?' · fronts':'','html');if(two)side(' · backs, mirrored left to right: glue to the other face, cut once','back');});
 }
-function addRectCut(pg,x,y,w,h){  // dedupe shared edges → each grid line cuts ONCE
-  const seg=(x1,y1,x2,y2)=>{const k=[x1,y1,x2,y2].map(v=>v.toFixed(3)).join(',');
-    if(!pg._segs)pg._segs={};if(pg._segs[k])return;pg._segs[k]=1;pg.cuts.push([x1,y1,x2,y2]);};
-  seg(x,y,x+w,y);seg(x,y+h,x+w,y+h);seg(x,y,x,y+h);seg(x+w,y,x+w,y+h);
-}
-// pack same-size items (a single kind) into a sub-rectangle [x0,y0]→[x1,y1] of an EXISTING page — used to tuck the
-// small TOKENS into the empty corners of the main board sheet. Rows flow within the box; round tokens get a cut circle.
-function packRegion(pages,pg,kind,htmlList,x0,y0,x1,y1,famTag,famPages,bleed){
-  // bleed=true packs like packSpaced: box = tile + 1.5mm bleed/side (.bl wrapper extends the
-  // colours), boxes touch (bleeds = the 3mm cut gap), each piece cut on its own rounded rect
-  const [nw0,nh0]=SIZE[kind];
-  const nw=bleed?+(nw0+2*TILE_BLEED_N).toFixed(3):nw0, nh=bleed?+(nh0+2*TILE_BLEED_N).toFixed(3):nh0;
-  const w=+(nw*SCALE).toFixed(4),h=+(nh*SCALE).toFixed(4);
-  const cols=Math.max(1,Math.floor((x1-x0)/w));let cx=x0,cy=y0,n=0,over=0;
-  htmlList.forEach(html=>{
-    if(n&&n%cols===0){cx=x0;cy=+(cy+h).toFixed(4);}
-    if(cy+h>y1+0.01)over++;
-    pg.items.push({x:+cx.toFixed(4),y:+cy.toFixed(4),w,h,nat:[nw,nh],html:bleed?'<div class="bl">'+html+'</div>':html});
-    if(kind==='tok'||kind==='disc'||kind==='wtok')pg.circles.push({cx:+(cx+w/2).toFixed(4),cy:+(cy+h/2).toFixed(4),r:+(CUTR[kind]*SCALE).toFixed(4)});
-    else if(bleed)(pg.rrects=pg.rrects||[]).push({x:+(cx+TILE_BLEED).toFixed(3),y:+(cy+TILE_BLEED).toFixed(3),w:+(w-2*TILE_BLEED).toFixed(3),h:+(h-2*TILE_BLEED).toFixed(3),r:TILE_CUT_R});
-    else addRectCut(pg,cx,cy,w,h);
-    cx=+(cx+w).toFixed(4);n++;
-  });
-  if(famTag)(famPages[famTag]=famPages[famTag]||new Set()).add(pages.indexOf(pg));
-  if(over)console.warn('packRegion '+kind+': '+over+' items overflow the box bottom ('+y1+')');
-}
-// ---- SPACED tile sheets — casks · ships · buildings are laser-cut TILES on the 22″ plotter:
-// one FAMILY per call → ONE fronts sheet (22in wide, height fitted to the content) + its BACKS sheet (the
-// LEFT↔RIGHT mirror — flip / mount around chipboard, cut the sandwich once). EVERY piece is cut on its OWN
-// ROUNDED-RECT path — one joined laser line whose radius matches the tile art's .09in corner (× SCALE) —
-// and carries a 1.5mm BLEED all round (the .bl wrapper extends the colours/art past the cut; the content
-// never moves). Adjacent bleed boxes TOUCH: 1.5 + 1.5mm of bleed IS the 3mm gap between cut lines, so the
-// sheet interior is solid ink and a slightly misaligned laser still delivers on colour.
-// runs = [{kind, items:[{html,back,fam}]}] (two footprints — the Cog/Hulk carriers — pack as consecutive runs).
-const TILE_CUT_R=+(0.09*SCALE).toFixed(3), TILE_MAX_H=15, TILE_W=22;
-const TILE_BLEED=0.059, TILE_BLEED_N=+(0.059/SCALE).toFixed(3);   // 1.5mm print bleed per side · its native size (1.5mm ÷ SCALE)
-function packSpaced(pages,section,label,runs,famPages){
-  // the runs FLOW as one
-  // continuous stream — a new run continues the current row while width remains, and each
-  // row advances by its TALLEST tile. Mixed heights in a row cut fine (every tile carries
-  // its own rounded-rect path; side bleeds still touch along the shared edges). The backs
-  // sheet mirrors per item, so duplex registration is unaffected.
-  const B=TILE_BLEED,W=TILE_W;const items=[];
-  let cx=0.4, cy=0.45, rh=0;
-  runs.forEach(run=>{
-    if(!run.items.length)return;
-    const [nw0,nh0]=SIZE[run.kind];
-    const nw=+(nw0+2*TILE_BLEED_N).toFixed(3),nh=+(nh0+2*TILE_BLEED_N).toFixed(3);   // the packed box = tile + bleed
-    const w=+(nw*SCALE).toFixed(3),h=+(nh*SCALE).toFixed(3);
-    run.items.forEach(it=>{
-      if(cx+w>W-0.4+0.001){cx=0.4;cy=+(cy+rh).toFixed(3);rh=0;}   // wrap: the row closes at its tallest tile
-      items.push({x:+cx.toFixed(3),y:cy,w,h,nat:[nw,nh],
-        html:'<div class="bl">'+it.html+'</div>',back:it.back?'<div class="bl">'+it.back+'</div>':null,fam:it.fam});
-      cx=+(cx+w).toFixed(3);rh=Math.max(rh,h);
-    });
-  });
-  cy=+(cy+rh).toFixed(3);
-  const H=+(cy+0.45).toFixed(2);
-  if(H>TILE_MAX_H)console.warn('packSpaced: "'+label+'" exceeds the '+TILE_MAX_H+'in laser bed ('+H+'in)');
-  const geo={w:W,h:H,y0:0.45,yMax:+(H-0.28).toFixed(2)};
-  const cut=it=>({x:+(it.x+B).toFixed(3),y:+(it.y+B).toFixed(3),w:+(it.w-2*B).toFixed(3),h:+(it.h-2*B).toFixed(3),r:TILE_CUT_R});   // the cut hugs the TILE edge, inset past the bleed
-  const fp=newPage(pages,section,label,geo);
-  items.forEach(it=>{fp.items.push({x:it.x,y:it.y,w:it.w,h:it.h,nat:it.nat,html:it.html});
-    (fp.rrects=fp.rrects||[]).push(cut(it));
-    if(it.fam)(famPages[it.fam]=famPages[it.fam]||new Set()).add(pages.indexOf(fp));});
-  if(items.some(it=>it.back)){
-    const bp=newPage(pages,section,label.replace(' fronts','')+' — backs (the horizontal mirror: flip left↔right / mount around chipboard, cut once)',geo);
-    items.forEach(it=>{if(!it.back)return;const mx=+(W-it.x-it.w).toFixed(3);
-      bp.items.push({x:mx,y:it.y,w:it.w,h:it.h,nat:it.nat,html:it.back});
-      (bp.rrects=bp.rrects||[]).push(cut({x:mx,y:it.y,w:it.w,h:it.h}));});
-    (famPages['Card/tile backs']=famPages['Card/tile backs']||new Set()).add(pages.indexOf(bp));
-  }
-}
-// THE BOARD — one piece, 27 × 16 in, standing on end; the knife follows its outline and the six panels fold on the dashed lines
+// THE BOARD — one piece, 28 × 16 in, standing on end; the knife follows its outline and the six panels fold on the dashed lines
 function boardSheet(pages){
-  const G=BOARD_GEO,x=3,y=.7,pg=newPage(pages,'boards','The board · 27 × 16 in, six panels · cut the solid line, fold the dashed ones',G);
-  pg.items.push({x,y,w:16,h:27,html:'<div class="turnb">'+BRD.mainBoard()+'</div>'});
+  const G=BOARD_GEO,x=3,y=.7,pg=newPage(pages,'boards','The board · 28 × 16 in, six panels · cut the solid line, fold the dashed ones',G);
+  pg.items.push({x,y,w:16,h:28,html:'<div class="turnb">'+BRD.mainBoard(null,BLEED)+'</div>'});
   pg.cutPath=BRD.OUTLINE;pg.cutXform='matrix(0,1,-1,0,'+(x+16)+','+y+')';pg.noPng=true;
-  pg.folds=[[x+8,y,x+8,y+27],[x,y+9,x+16,y+9],[x,y+18,x+16,y+18]];
+  pg.folds=[[x+8,y,x+8,y+28]].concat(GEOM.folds.x.map(f=>[x,y+f,x+16,y+f]));
 }
 // THE PLAYER BOARDS — two layers each: glue the top one, with its wells cut out, onto the plain one
-function houseSheets(pages){
-  const ps=PLAYERS.slice(0,cnt(PLAYERS.length));
-  for(let i=0;i<ps.length;i+=2){const two=ps.slice(i,i+2),pg=newPage(pages,'boards','Player boards · '+two.map(p=>p.nm).join(' + ')+' · each a top layer with wells and a base to glue it on',HOUSE_GEO);pg.noPng=true;pg.paths=[];
-    two.forEach((p,k)=>['hi','lo'].forEach((w,n)=>{const x=+(.42+(k*2+n)*5.32).toFixed(3),y=.7;
-      pg.items.push({x,y,w:5.27,h:11,html:'<div class="half pb4"><div style="position:absolute;left:0;top:.5in"><div class="i" style="left:-.5in;top:-.6in">'+BRD.layer(i+k,w,p.c)+'</div>'+BRD.prints(w)+'</div></div>'});
-      pg.paths.push([BRD.cut(i+k,w),'matrix(0,1,-1,0,'+(x+5.27-.5).toFixed(3)+','+y+')']);}));}
-}
+function houseLayers(){const o=[],B=BLEED,P=BRD.PB;
+  PLAYERS.slice(0,cnt(PLAYERS.length)).forEach((p,i)=>['hi','lo'].forEach(w=>o.push({w:P.W+2*B,h:P.H-P.top+2*B,ox:B,oy:B-P.top,path:BRD.cut(i,w),fam:'Player boards',
+    html:'<div class="pb4" style="position:absolute;left:'+B+'in;top:'+(B-P.top)+'in"><div class="i" style="left:-.5in;top:-.6in">'+BRD.layer(i,w,p.c,B)+'</div>'+BRD.prints(w)+'</div>'})));
+  return o;}
+const bl=h=>'<div class="bl">'+h+'</div>',rnd=(h,c)=>'<div class="rnd" style="--c:'+c+'">'+h+'</div>';
 const ptTok=(nm,n)=>'<div class="ptdisc"><span class="pt-ic">'+LU('building-2')+'</span><span class="pt-nm">'+nm+'</span><b class="ft-n">'+n+'★</b></div>';
-// the PLAYER AID tri-fold sheets: ONE full-bleed letter sheet each (front + mirrored back),
-// three panels per sheet, TWO printed cut lines at the thirds (paper-cutter grey — the
-// cards convention). Unscaled like the checklist: the sheet IS the component.
-function aidTrifoldSheets(pages){
-  const W=+(PG.w/3).toFixed(4), panels=aid3Panels();
-  const mk=(label,list)=>{const pg=newPage(pages,'cards',label);
-    list.forEach((html,i)=>pg.items.push({x:+(i*W+0.14).toFixed(3),y:0.3,w:+(W-0.28).toFixed(3),h:7.9,html}));
-    pg.cuts.push([W,0.12,W,8.38],[+(2*W).toFixed(4),0.12,+(2*W).toFixed(4),8.38]);
-    return pg;};
-  mk('Player aid — fronts ×3 (identical panels · two cuts at the lines → three complete aids per sheet · print the pair twice for four or five players)',panels.front);
-  mk('Player aid — backs ×3 (identical panels — any duplex flip registers)',panels.back);
-}
+const cardBl=b=>bl(recipeCard(b).replace('frame-recipe.webp','frame-recipe-bleed.webp'));
 function buildPages(){
   const pages=[],famPages={},rep=(n,f)=>Array.from({length:cnt(n)},(_,i)=>f(i));
   // --- BOARDS ---
   boardSheet(pages);
-  houseSheets(pages);
-  // --- TILES: 22-wide plotter sheets, mounted on chipboard; CARDS: letter cardstock; TOKENS: a trimmed single-sided sheet
-  packSpaced(pages,'tiles','Beer tiles — single-faced (the start age in the die seat · the age it can reach · the trick)',
-    [{kind:'caskc',items:[].concat(...BN.map(b=>rep(PER.beer,()=>({fam:'Beer tiles',html:beerTile(b)}))))}],famPages);
-  const ships=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>rep(c[li],()=>ships.push({fam:'Ships',html:shipTile({line:l,b,g,h}),back:shipBack(l)}))));
-  ships.push({fam:'Ships',html:shipTile({b:DIALS.charterBerths,ch:1}),back:shipBack(null)});
-  packSpaced(pages,'tiles','Ship tile fronts — six a line, and the charter · double-sided',[{kind:'shipc',items:ships}],famPages);
-  packSpaced(pages,'bits','Basic building fronts — the wharf side; the home side on the back · double-sided',
-    [{kind:'bld',items:[].concat(...Object.keys(TILES).map(k=>rep(PER.building,()=>({fam:'Basic buildings',html:buildingTile(k,'A'),back:buildingTile(k,'B')}))))}],famPages);
-  packSpaced(pages,'bits','Prestige buildings — single-faced',[{kind:'bld',items:Object.keys(PRESTIGE).map(k=>({fam:'Prestige buildings',html:prestigeTile(k)}))}],famPages);
-  // --- TOKENS ---
-  const TL='Tokens (single-sided · cut circles) — goods · line tokens · points · feast tiles';
-  packRun(pages,'bits',TL,'tok',[].concat(...GOODS.map(d=>rep(d.n,()=>tok(d)))),'Goods tokens',famPages,TOK_GEO);
-  packRun(pages,'bits',TL,'chit',LN.map(l=>'<div class="invbleed chitbleed" style="--c:'+lineC(l)+'">'+lineToken(l)+'</div>'),'Line tokens',famPages,TOK_GEO);
-  packRun(pages,'bits',TL,'pd',rep(PER.wharfTok,()=>ptTok('Wharf',DIALS.wharfPts)).concat(rep(PER.charterTok,()=>ptTok('Charter',DIALS.fillPts))),'Point tokens',famPages,TOK_GEO);
-  packRun(pages,'bits',TL,'ft',DIALS.feast.map(n=>feastTile(n)),'Feast tiles',famPages,TOK_GEO);
+  // --- PUNCHBOARD, printed on one side ---
+  const T=(kind,fam,html,back)=>piece(kind,html,{fam,back}),PT='#2f4858';
+  packSheets(pages,'punch','Punchboard, one side',[].concat(houseLayers(),
+    ...BN.map(b=>rep(PER.beer,()=>T('caskc','Beer tiles',bl(beerTile(b))))),
+    rep(PER.wharfTok,()=>T('pd','Point tokens',rnd(ptTok('Wharf',DIALS.wharfPts),PT))),
+    Object.keys(PRESTIGE).map(k=>T('bld','Prestige buildings',bl(prestigeTile(k)))),LN.map(l=>T('line','Line tokens',bl(lineToken(l)))),DIALS.feast.map(n=>T('ft','Feast tiles',rnd(feastTile(n),'#4a2c17'))),
+    rep(PER.charterTok,()=>T('pd','Point tokens',rnd(ptTok('Charter',DIALS.fillPts),PT))),
+    ...GOODS.map(d=>rep(d.n,()=>T('tok','Goods tokens',rnd(tok(d),d.c))))),famPages);
+  // --- PUNCHBOARD, printed on both sides ---
+  const ships=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>rep(c[li],()=>ships.push(T('shipc','Ships',bl(shipTile({line:l,b,g,h})),bl(shipBack(l)))))));
+  ships.push(T('shipc','Ships',bl(shipTile({b:DIALS.charterBerths,ch:1})),bl(shipBack(null))));
+  packSheets(pages,'punch','Punchboard, two sides',ships.concat(...Object.keys(TILES).map(k=>rep(PER.building,()=>T('bld','Basic buildings',bl(buildingTile(k,'A')),bl(buildingTile(k,'B')))))),famPages);
   // --- CARDS ---
-  packRun(pages,'cards','Recipe cards — single-faced','card',[].concat(...DIALS.startRecipes.map(b=>rep(PLAYERS.length,()=>recipeCard(b))),...LEARNED.map(b=>rep(PER.recipe,()=>recipeCard(b)))),'Recipe cards',famPages);
-  aidTrifoldSheets(pages);
-  pages.filter(p=>p.section==='cards').forEach(p=>p.papercut=true);
+  const A=aidFaces(),aid=h=>bl('<div class="aidc">'+h+'</div>');
+  packSheets(pages,'cards','Cards',rep(PLAYERS.length,()=>T('aid','Player aids',aid(A.front),aid(A.back))).concat(
+    ...DIALS.startRecipes.map(b=>rep(PLAYERS.length,()=>T('card','Recipe cards',cardBl(b)))),...LEARNED.map(b=>rep(PER.recipe,()=>T('card','Recipe cards',cardBl(b))))),famPages);
   // --- CHECKLIST (always last; carries no cuts) ---
   const pg=newPage(pages,'list','Component checklist');
   pages.forEach((p,i)=>p.no=i+1);
@@ -486,54 +375,53 @@ function checklist(pages,famPages){
   const T=title=>'<table><tr><th></th><th>'+title+'</th><th>qty</th></tr>';
   const P=PLAYERS.length,nS=LN.length*SHIPS.reduce((a,s)=>a+s[3][0],0);
   return '<div class="check"><h2>What’s in the box</h2><div class="cols2">'
-  +T('Boards')+R('The board','686 × 406 mm, six panels: the Wharf on the left, the four lines out of Hamburg on the right',1)
-    +R('Player boards','Two layers each: wells for casks, dice, offices and goods; Age 2 and three home sites',P)+'</table>'
+  +T('Boards')+R('The board',GEOM.mm.join(' × ')+' mm, six panels: the Wharf on the left, the four lines out of Hamburg on the right',1)
+    +R('Player boards','Two layers each: wells for casks, dice, offices and goods; Age 2 and three home sites',P,'Player boards')+'</table>'
   +T('Tiles (chipboard)')+R('Beer tiles',BN.map(b=>BEERS[b].nm).join(' · ')+', '+PER.beer+' of each',BN.length*PER.beer,'Beer tiles')
     +R('Ships','Six a line: '+SHIPS.map(s=>s[0]+' berths with '+(s[1]?s[1]+' grain':s[2]+' hops')).join(' · '),nS,'Ships')+R('The charter','Two berths, any line, no cargo',1)
     +R('Basic buildings',Object.keys(TILES).map(k=>TILES[k].nm).join(' · ')+', '+PER.building+' of each. Wharf side and home side',Object.keys(TILES).length*PER.building,'Basic buildings')
     +R('Prestige buildings',Object.keys(PRESTIGE).map(k=>PRESTIGE[k].nm).join(' · '),Object.keys(PRESTIGE).length,'Prestige buildings')+'</table>'
   +T('Cards (cardstock)')+R('Recipes, house beers',DIALS.startRecipes.map(b=>BEERS[b].nm).join(' · ')+', one of each a player',P*DIALS.startRecipes.length,'Recipe cards')
     +R('Recipes to learn',LEARNED.map(b=>BEERS[b].nm).join(' · ')+', '+PER.recipe+' of each',LEARNED.length*PER.recipe,'Recipe cards')
-    +R('Player aids','Three identical aids a sheet: print the sheet twice',P)+'</table>'
-  +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★',LN.length,'Line tokens')
+    +R('Player aids','Two sides: the turn, and the lines and score',P,'Player aids')+'</table>'
+  +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+'★ and the power of leading',LN.length,'Line tokens')
     +R('Wharf tokens',DIALS.wharfPts+'★, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Charter tokens',DIALS.fillPts+'★, for filling the charter',PER.charterTok,'Point tokens')
     +R('Feast tiles',DIALS.feast.join(' · ')+'★',DIALS.feast.length,'Feast tiles')+'</table>'
   +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Offices, small wooden houses',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)
     +R('Worker pawns','one a player',P)+R('The pilot','one pawn',1)+R('A marker','for the Ship track',1)+'</table></div>'
-  +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> Mount boards and tiles on chipboard and cut along the Cut layer. Print cards on cardstock. Double-sided tiles have a mirrored sheet of backs: glue it to the other face, then cut once. Print at 100%, never “fit to page”.</p></div>';}
+  +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> The big sheets are 24 in wide and under 20 in long, and nothing prints outside 23 in. The art runs 2 mm past every cut. Mount punchboard sheets on chipboard and print cards on cardstock, then cut along the Cut layer. A sheet with two sides has a mirrored sheet of backs: glue it to the other face, then cut once. Print at 100%, never “fit to page”.</p></div>';}
 
 //==================================================================
 // OVERLAY SVG — registration marks (both layers) + cut lines (CUT)
 //==================================================================
-function regmarkSvg(g){g=g||PG;const m=0.15;const regs=[[m,m],[g.w-m,m],[m,g.h-m],[g.w-m,g.h-m]];let s='';regs.forEach(([x,y])=>{
+const side=g=>g.w===SHEET.w?SHEET.x0:0;   // the big sheets keep their marks inside the 23 in too
+function regmarkSvg(g){g=g||PG;const m=0.17,s0=side(g);const regs=[[s0+m,m],[g.w-s0-m,m],[s0+m,g.h-m],[g.w-s0-m,g.h-m]];let s='';regs.forEach(([x,y])=>{
   s+='<line x1="'+(x-0.15)+'" y1="'+y+'" x2="'+(x+0.15)+'" y2="'+y+'" stroke="#000" stroke-width="0.012" fill="none"/>'
     +'<line x1="'+x+'" y1="'+(y-0.15)+'" x2="'+x+'" y2="'+(y+0.15)+'" stroke="#000" stroke-width="0.012" fill="none"/>'
     +'<circle cx="'+x+'" cy="'+y+'" r="0.07" stroke="#000" stroke-width="0.012" fill="none"/>';});
   return s;}
 function marksSvg(pg){  // ONE fragment shared by the on-page overlay and BOTH SVG exports → guaranteed alignment
   const g=pg.geo||PG;
-  const bx2=+(g.w-0.5).toFixed(2), bx1=+(bx2-3).toFixed(2), bxm=+((bx1+bx2)/2-0.32).toFixed(2);  // a 3.00in scale-check bar at the top-right of any page size
+  const bx2=+(g.w-0.5-side(g)).toFixed(2), bx1=+(bx2-3).toFixed(2), bxm=+((bx1+bx2)/2-0.32).toFixed(2);  // a 3.00in scale-check bar at the top-right of any page size
   return regmarkSvg(g)
-    +'<text x="0.45" y="0.22" font-size="0.11" font-family="Georgia,serif" fill="#000">Brew · S'+pg.no+' · '+MODE+' · '+esc(pg.label)+'</text>'
+    +'<text x="'+(.45+side(g))+'" y="0.22" font-size="0.11" font-family="Georgia,serif" fill="#000">Brew · S'+pg.no+' · '+MODE+' · '+esc(pg.label)+'</text>'
     +'<line x1="'+bx1+'" y1="0.16" x2="'+bx2+'" y2="0.16" stroke="#000" stroke-width="0.014"/>'
     +'<line x1="'+bx1+'" y1="0.1" x2="'+bx1+'" y2="0.22" stroke="#000" stroke-width="0.014"/>'
     +'<line x1="'+bx2+'" y1="0.1" x2="'+bx2+'" y2="0.22" stroke="#000" stroke-width="0.014"/>'
     +'<text x="'+bxm+'" y="0.12" font-size="0.09" font-family="Georgia,serif" fill="#000">3.00 in</text>';}
 function cutsSvg(pg){
-  const cc=pg.papercut?'#888':'#f00';   // paper-cutter guides print grey with the art; laser cuts are red
+  const cc='#f00';
   let s='';
-  pg.cuts.forEach(c=>{s+='<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
   pg.circles.forEach(c=>{s+='<circle cx="'+c.cx+'" cy="'+c.cy+'" r="'+c.r+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
-  const rrs=(pg.rrects||[]).concat(pg.rrect?[pg.rrect]:[]);
-  rrs.forEach(r=>{s+='<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" rx="'+r.r+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
-  (pg.paths||[]).forEach(p=>{s+='<path d="'+p[0]+'" transform="'+p[1]+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
+  pg.rrects.forEach(r=>{s+='<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" rx="'+r.r+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
+  pg.paths.forEach(p=>{s+='<path d="'+p[0]+'" transform="'+p[1]+'" stroke="'+cc+'" stroke-width="0.008" fill="none"/>';});
   (pg.folds||[]).forEach(c=>{s+='<line class="fold" x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'"/>';});
   if(pg.cutPath)s+='<path d="'+pg.cutPath+'"'+(pg.cutXform?' transform="'+pg.cutXform+'"':'')+' stroke="'+cc+'" stroke-width="0.008" fill="none"/>';
   return s;}
 function overlaySvg(pg){const g=pg.geo||PG;
   return '<svg class="ov" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+g.w+' '+g.h+'">'
     +'<g class="marks">'+marksSvg(pg)+'</g>'
-    +'<g class="cuts'+(pg.papercut?' always':'')+'">'+cutsSvg(pg)+'</g></svg>';}
+    +'<g class="cuts">'+cutsSvg(pg)+'</g></svg>';}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 
 //==================================================================
@@ -562,7 +450,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 //==================================================================
 const PNG_SCALE=6;   // ⚙ a 2″ card → 1152px, a 2.5″ card → 1440px — both ≥ the 1024² source art (no soft upscaling)
 const SHEET_DPI=410; // ⚙ full-sheet PNG export resolution. 410 ≈ the source art's native density (1024px ÷ 2.5in) → no
-                     // data loss; a 22×15 sheet → ~9020×6150px. Lower it (≈300) for smaller files if a browser struggles.
+                     // data loss; a 24×18 sheet → ~9840×7380px. Lower it (≈300) for smaller files if a browser struggles.
 let EXPORT=[];   // current export registry (index = onclick handle)
 function exportItems(){
   const it=[],B=(type,name,side,w,h,html,x)=>it.push(Object.assign({type,name,side,w,h,html},x||{}));
@@ -571,10 +459,10 @@ function exportItems(){
   B('ship','charter','front',2.5,3,shipTile({b:DIALS.charterBerths,ch:1}));
   Object.keys(TILES).forEach(k=>{B('building',slug(TILES[k].nm),'wharf',2.5,1.32,buildingTile(k,'A'));B('building',slug(TILES[k].nm),'home',2.5,1.32,buildingTile(k,'B'));});
   Object.keys(PRESTIGE).forEach(k=>B('prestige',slug(PRESTIGE[k].nm),'',2.5,1.32,prestigeTile(k)));
-  LN.forEach(l=>B('token','line-'+l,'',.75,.75,lineToken(l)));DIALS.feast.forEach(n=>B('token','feast-'+n,'',.86,.86,feastTile(n)));
+  LN.forEach(l=>B('token','line-'+l,'',1.14,.94,lineToken(l)));DIALS.feast.forEach(n=>B('token','feast-'+n,'',.86,.86,feastTile(n)));
   B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));B('token','charter','',1.1,1.1,ptTok('Charter',DIALS.fillPts));
   BN.filter(b=>BEERS[b].step!=='master').forEach(b=>B('recipe',b,'',1.85,2.55,recipeCard(b)));
-  {const p3=aid3Panels(),W=+(11/3-0.28).toFixed(3);B('aid','panel','front',W,7.9,p3.front[0]);B('aid','panel','back',W,7.9,p3.back[0]);}
+  {const A=aidFaces();B('aid','card','front',3.4,7.9,A.front);B('aid','card','back',3.4,7.9,A.back);}
   return it;
 }
 const fname=it=>it.type+'-'+it.name+(it.side?'-'+it.side:'')+'.png';
@@ -667,6 +555,13 @@ function bakeArt(root,scale){
     el.appendChild(cv);
   });
 }
+// a drawing that holds a painting (a player board layer) becomes one bitmap: html2canvas drops both the painting and its mask
+async function bakeSvg(root,scale){for(const sv of root.querySelectorAll('svg')){const ims=[...sv.querySelectorAll('image')];if(!ims.length&&!sv.querySelector('mask'))continue;
+  const w=sv.width.baseVal.value,h=sv.height.baseVal.value,c=sv.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  for(const im of c.querySelectorAll('image')){const b=await (await fetch(im.getAttribute('href'))).blob();im.setAttribute('href',await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b);}));}
+  const im=new Image(),u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:'image/svg+xml'}));im.src=u;await im.decode();
+  const cv=document.createElement('canvas');cv.width=Math.round(w*scale);cv.height=Math.round(h*scale);cv.style.cssText='display:block;width:'+w+'px;height:'+h+'px';
+  cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);sv.replaceWith(cv);}}
 function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
 async function canvasOf(it){
@@ -698,7 +593,7 @@ async function sheetPNG(no,btn){
   const t0=btn&&btn.textContent;if(btn){btn.textContent='rendering…';btn.disabled=true;}
   const geo=pg.geo||PG,scale=SHEET_DPI/96;
   const host=document.createElement('div');host.style.cssText='position:fixed;left:-99999px;top:0';
-  const page=document.createElement('div');page.className='page'+(geo.w>11?' '+lgClass(geo.h):'');
+  const page=document.createElement('div');page.className='page'+(geo.w>11?' '+lgClass(geo):'');
   page.style.cssText='width:'+geo.w+'in;height:'+geo.h+'in;margin:0;box-shadow:none;background:#fff';
   page.innerHTML=pg.items.map(itDiv).join('');
   host.appendChild(page);document.body.appendChild(host);
@@ -707,7 +602,7 @@ async function sheetPNG(no,btn){
     await Promise.all([...page.querySelectorAll('img')].map(im=>(im.complete&&im.naturalWidth)?Promise.resolve()
       :new Promise(res=>{im.addEventListener('load',res,{once:true});im.addEventListener('error',res,{once:true});})));
     await new Promise(r=>setTimeout(r,40));
-    bakeArt(page,scale);
+    await bakeSvg(page,scale);bakeArt(page,scale);
     const W=page.offsetWidth,H=page.offsetHeight;
     const canvas=await html2canvas(page,{scale,backgroundColor:'#fff',useCORS:true,logging:false,width:W,height:H,windowWidth:W,windowHeight:H});
     const blob=await canvasBlob(canvas);saveBlob(blob,'sheet-S'+no+'-'+slug(pg.label).slice(0,40)+'.png');
@@ -728,7 +623,7 @@ function expHtml(){
   const ready=(window.html2canvas&&window.JSZip);
   const types=[];EXPORT.forEach(it=>{if(!types.includes(it.type))types.push(it.type);});
   let h='<div class="exp-wrap"><div class="exp-head"><h2>'+LU('image')+' PNG Export</h2>'
-    +'<p>Download any component as a PNG, or a whole type as a <b>.zip</b>. Files are named <code>type-name-front/back.png</code> at high resolution (×'+PNG_SCALE+', ≈384 dpi). The board and the player boards come as PDF only, from their own sheets.'
+    +'<p>Download any component as a PNG, or a whole type as a <b>.zip</b>. Files are named <code>type-name-front/back.png</code> at high resolution (×'+PNG_SCALE+', ≈384 dpi). The board comes as PDF only, from its own sheet; the player boards come with their sheets.'
     +(ready?'':' <b style="color:var(--red)">⚠ export libraries not loaded.</b>')
     +' <i>Tip: this must run on the live site (https) — a local <code>file://</code> open can’t save the images (browser security).</i></p></div>';
   types.forEach(t=>{
@@ -744,18 +639,13 @@ function expHtml(){
   return h+'</div>';
 }
 
-// render one packed item: the .it box is the (scaled) footprint; the content renders at its NATIVE size inside a
-// transform:scale wrapper so the whole piece shrinks uniformly (composes with any per-component transform). nat
-// defaults to the footprint (scale 1) for unscaled items like the full-page checklist.
-function itDiv(it){const nat=it.nat||[it.w,it.h];const sc=+(it.w/nat[0]).toFixed(5);
-  const inner=(sc===1)?it.html
-    :'<div class="sc" style="transform:scale('+sc+');transform-origin:top left;width:'+nat[0]+'in;height:'+nat[1]+'in">'+it.html+'</div>';
-  return '<div class="it" style="left:'+it.x+'in;top:'+it.y+'in;width:'+it.w+'in;height:'+it.h+'in">'+inner+'</div>';}
-// each 22-wide plotter sheet is trimmed to its own height → one .lgNN class + named @page per distinct height.
-function lgClass(h){return 'lg'+String(+h).replace('.','_');}
+// one packed piece, in inches
+function itDiv(it){return '<div class="it" style="left:'+it.x+'in;top:'+it.y+'in;width:'+it.w+'in;height:'+it.h+'in">'+it.html+'</div>';}
+// one class and one named @page for each size of big sheet
+function lgClass(g){return ('lg'+g.w+'x'+g.h).replace(/\./g,'_');}
 function dynPageCss(pages){const seen={};let css='';
-  pages.forEach(p=>{const g=p.geo||PG;if(g.w<=11)return;const c=lgClass(g.h);if(seen[c])return;seen[c]=1;
-    css+='@page '+c+'{size:22in '+g.h+'in;margin:0}\n.page.'+c+'{width:22in;height:'+g.h+'in;page:'+c+'}\n';});
+  pages.forEach(p=>{const g=p.geo||PG;if(g.w<=11)return;const c=lgClass(g);if(seen[c])return;seen[c]=1;
+    css+='@page '+c+'{size:'+g.w+'in '+g.h+'in;margin:0}\n.page.'+c+'{width:'+g.w+'in;height:'+g.h+'in;page:'+c+'}\n';});
   return css;}
 let PAGES=[];
 function render(){
@@ -765,7 +655,7 @@ function render(){
   const show=PAGES.filter(p=>VIEW==='all'||p.section===VIEW);
   let h='';
   show.forEach(pg=>{
-    const G=pg.geo||PG;const cls=G.w>11?lgClass(G.h):'';   // large 22-wide sheets get their height's named @page; Letter geos stay default
+    const G=pg.geo||PG;const cls=G.w>11?lgClass(G):'';
     h+='<div class="page'+(cls?' '+cls:'')+'" id="pg'+pg.no+'">';
     pg.items.forEach(it=>{h+=itDiv(it);});
     h+=overlaySvg(pg);

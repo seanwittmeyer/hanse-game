@@ -6,8 +6,8 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **The board** | 1 | 27 × 16 in (686 × 406 mm), six panels of 9 × 8 in, folds to a standard Wingspan box | One painting. **Left, the Wharf**: four spaces in a 2×2 (Brew, Harbor over Build, Cellar), a ribbon on each reading *building / load*; eight slots, each with a printed good; a place to dock beside each slot; the pilot's eight steps; the hop price; the banquet table for the feast tiles; the Ship track, 16 steps to one End, with the start for 5, 4, 3 and 2 players. **Right, the trade map**: Hamburg, four lines, seven towns and four far cities, each a panel with its house-shaped office spaces in rows and the age each row asks; the seat for each line token with its power; a place for each line's building stack. **Edges**: 10 mm notches, four on the left for Ships, five along the top for prestige buildings (the leftmost with 4 or 5 players), four on the right for recipes. |
-| **Player boards** | 5 | 11 in wide, two layers | Each its own house front and roof: Lübeck, Bruges, Brunswick, Bergen, Novgorod. Wells for 3 casks, 6 dice, offices, grain and hops. The cellar line: Age 2, printed, then three home sites, the first marked *start*, then 2 grain 1 hop, then 3 and 2. A notch below for the recipe cards. |
+| **The board** | 1 | 28 × 16 in (711 × 406 mm), six panels of 9⅓ × 8 in | One painting. **Left, the Wharf**: four spaces in a 2×2 (Brew, Harbor over Build, Cellar), a ribbon on each reading *building / load*; eight slots, each with a printed good; a place to dock beside each slot; the pilot's eight steps; the hop price; the banquet table for the feast tiles; the Ship track, a jetty of 13 steps to one End, with the start for 4, 3 and 2 players. **Right, the trade map**: Hamburg, four lines, seven towns and four far cities, each a panel with its house-shaped office spaces in rows and the age each row asks; the seat where each line token waits, which shows the crest and the 3 offices it asks; a place for each line's building stack. **Edges**: 10 mm notches, four on the left for Ships, five along the top for prestige buildings (the rightmost with 4 players), four on the right for recipes. |
+| **Player boards** | 4 | 11 in wide, two layers | Each its own house front and roof: Lübeck, Bruges, Brunswick, Bergen. Wells for 3 casks, 6 dice, offices, grain and hops. The cellar line: Age 2, printed, then three home sites, the first marked *start*, then 2 grain 1 hop, then 3 and 2. A notch below for the recipe cards. |
 
 ## Tiles (chipboard)
 
@@ -23,16 +23,16 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **Recipes, house beers** | 10 | 1.85 × 2.55 in | Gruit and Hopped, one of each a player. |
-| **Recipes to learn** | 28 | 1.85 × 2.55 in | Seven beers, four each; four beers are in play each game. A carved frame: step and trick above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. |
-| **Player aids** | 5 | a third of a letter sheet, two sides | The turn, the spaces, a cask's way, building · the lines, the beers, the score. |
+| **Recipes, house beers** | 8 | 1.85 × 2.55 in | Gruit and Hopped, one of each a player. |
+| **Recipes to learn** | 21 | 1.85 × 2.55 in | Seven beers, three each; four beers are in play each game. A carved frame: step and trick above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. |
+| **Player aids** | 4 | 3.56 × 8.1 in, two sides | The turn, the spaces, a cask's way, building · the lines, the beers, the score. |
 
 ## Tokens
 
 | Component | Count | Notes |
 |---|---|---|
 | **Grain · hops** | 50 · 40 | cubes, or the printed tokens |
-| **Line tokens** | 4 | 3★, one a line |
+| **Line tokens** | 4 | 1.14 × 0.94 in: the line's crest, 3★, and the power of leading it in icons |
 | **Wharf tokens** | 8 | 3★, taken as you raise a building on the Wharf |
 | **Charter tokens** | 4 | 2★, for filling the charter |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
@@ -41,10 +41,14 @@
 
 | Component | Count | Notes |
 |---|---|---|
-| **Dice, 12 mm** | 30 | 6 in each of 5 colours. A die is a cask and shows its age. |
-| **Offices** | 75 | 15 in each of 5 colours. Wooden houses that lie on their side, about 0.36 in wide, to fit the house-shaped spaces. |
-| **Workers** | 5 | one a player |
+| **Dice, 12 mm** | 24 | 6 in each of 4 colours. A die is a cask and shows its age. |
+| **Offices** | 60 | 15 in each of 4 colours. Wooden houses that lie on their side, about 0.36 in wide, to fit the house-shaped spaces. |
+| **Workers** | 4 | one a player |
 | **The pilot** | 1 | one pawn |
 | **Marker** | 1 | for the Ship track |
 
-**Player colours:** Crimson · Azure · Forest · Amber · Violet. **Line colours:** London sand · Bergen teal · Riga plum · Novgorod rust. No line shares a player's colour.
+**Player colours:** Crimson · Azure · Forest · Amber. **Line colours:** London sand · Bergen teal · Riga plum · Novgorod rust. No line shares a player's colour.
+
+## The print kit
+
+The board prints alone, in one piece. Everything else fills sheets 24 in wide and at most 18 in long, with nothing outside 23 in: two of punchboard printed on one side, one of punchboard printed on both, one of cards. The art runs 2 mm past every cut, so cut lines lie 4 mm apart.

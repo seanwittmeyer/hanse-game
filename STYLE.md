@@ -74,12 +74,16 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe | buy |
-| **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building* | look, draw |
+| **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
 | **serve** | use up a cask at a Tavern or at the feast | sell |
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 
 **Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
+
+**Powers in icons.** A line token shows its power as icons, in this order: when, an arrow, what. *When* is left out where nothing else could set it off. Harbor's Ship icon is *bring in a Ship*, the sail is *fill a Ship*, a grain on a cream square is *a grain slot*.
+
+**Type.** Pirata One is for titles only: beers on recipe cards, towns, the four spaces. Everything else is Georgia.
 
 ## §3. Canonical orders (every surface, no exceptions)
 

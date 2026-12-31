@@ -14,12 +14,12 @@
 
 |               |                                                                                   |
 |---------------|-----------------------------------------------------------------------------------|
-|**Players**    |2–5                                                                                 |
+|**Players**    |2–4                                                                                 |
 |**Length**     |about 15 turns each between computer players · 60 to 90 minutes is a guess until the table |
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.1 “One Board”** — live (`play.html`, KEY `hanse-v91a`). The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.2 “Four Brewers”** — `play.html`, KEY `hanse-v92a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every of
 
 ---
 
-## 6. The current architecture — v9.1 “One Board”
+## 6. The current architecture — v9.2 “Four Brewers”
 
 **In one breath.** Move your worker to another of four spaces, do its one action, then use one of
 its two slots. **Brew** sets a die on a beer tile. The **Cellar** runs your line of buildings, which
@@ -107,8 +107,9 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **The craft** — house, town, strong, masterpiece. Your first office in a town lets you learn a
   beer, so opening offices is how you become a better brewer, and better beer is how you go further.
 - **The four lines** — near, middle, far. Each town has rows of office spaces that taper as they ask for
-  older beer: 5, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
-  you can go **deep, far or wide**, and a full row sends you up to the next. Leading a line pays 3★ and a power.
+  older beer: 4, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One office a row each, so
+  you can go **deep, far or wide**, and a full row sends you up to the next. Leading a line pays 3★ and a power, printed on
+  the token the leader holds.
 - **Four recipes in play** — dealt from seven, any mix, so each game teaches a different craft.
 - **The Ship as a contract** — shared berths, one line, cargo for whoever brings it in. Full, it pays
   everyone aboard. Part full, it pays 2 grain a cask. This is where the players need each other.
@@ -116,7 +117,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
   line value for everyone on that line. At home: a private step in your line and 1★.
 - **The stacks** — one a line, beside its far city, top tile face up. Everyone sees what can be built, and
   an office on the line is what lets you build it. The first building already stands in your home at setup.
-- **One board** — the Wharf on the left, the four lines on the right, 686 × 406 mm in six panels. Every
+- **One board** — the Wharf on the left, the four lines on the right, 711 × 406 mm in six panels. Every
   stack of cards or tiles that players draw from sits at a notch in its edge or beside its far city.
 - **Prestige** — a goal first, then a home site. 5★, a lasting power, and the key to a far city.
 - **The clock** — Ships that have sailed, visible on one track.
@@ -193,6 +194,27 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### v9.2 — Four Brewers (2026-12-31, designer-asked — `KEY hanse-v92a`)
+
+**What was asked.** *"make it water instead, but it should have some treatment to show it's the ship display."* On the
+Ship track: *"remove the 5 player spaces."* *"i wonder if we widen the board an inch."* On the city powers: *"boil down
+the actions to their essence and ideally replace words with icons."* On the kit: *"consolidate the prints to fill
+24x18" sheets."* By card: the game seats up to 4, and the power of a line is shown on its leader's token.
+
+**Four players.** The fifth player board, the 16-Ship game and the fourth copy of each recipe are gone. Values for 2, 3 and
+4 players did not move. The first row of a near town has 4 spaces, not 5: with one office a row each, a fifth could never fill.
+All five prestige buildings stay, for 4 players.
+
+**The board.** 28 × 16 in, so the docked Ships and the map have room. Ships lie in open water along a row of mooring posts,
+the Ship track is a jetty with a bay for each Ship, and the prestige sign sits at the head of its own beam. Titles are in
+Pirata One.
+
+**Powers.** The far cities lose their power text, which read as if it happened there. The line token carries it in icons.
+The rule is the same.
+
+**The kit.** Art and cut come from one box and cannot drift apart, 2 mm of art runs past every cut, and four big sheets and
+two of backs replace the letter pages. The board keeps its own.
+
 ### v9.1 — One Board (2026-12-30, designer-asked — `KEY hanse-v91a`)
 
 **What was asked.** *"Let's rebuild the digital play app with all of this. Board is full width."* And:
@@ -260,23 +282,23 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-30).** v9.1 is on every surface and plays from start to end with 2 to 5
+**Where the build stands (2026-12-31).** v9.2 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
 **Figures.** The Trader against itself, 40 games a count, two of the same beer allowed. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
-| | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|
-| Rounds | 14.3 | 14.8 | 13.8 | 12.9 |
-| Points a player | 34 | 39 | 36 | 35 |
-| Ships full · part full, a game | 6.6 · 0.5 | 9.4 · 0.9 | 12.4 · 1.0 | 15.0 · 1.5 |
-| Offices a player | 6.1 | 6.5 | 6.4 | 6.2 |
-| Buildings raised a player: Wharf · home · prestige | 2.3 · 0.9 · 0.4 | 2.3 · 0.9 · 0.5 | 1.8 · 0.8 · 0.5 | 1.6 · 0.8 · 0.4 |
-| Line stacks that run out, of 4 | 0.3 | 1.1 | 1.7 | 1.8 |
-| Stacks turned a game | 3.0 | 4.2 | 5.0 | 5.5 |
-| Wins of the first seat | 35% | 38% | 23% | 18% |
+| | 2 | 3 | 4 |
+|---|---|---|---|
+| Rounds | 14.3 | 14.8 | 13.8 |
+| Points a player | 34 | 39 | 36 |
+| Ships full · part full, a game | 6.6 · 0.5 | 9.4 · 0.9 | 12.4 · 1.0 |
+| Offices a player | 6.1 | 6.5 | 6.4 |
+| Buildings raised a player: Wharf · home · prestige | 2.3 · 0.9 · 0.4 | 2.3 · 0.9 · 0.5 | 1.8 · 0.8 · 0.5 |
+| Line stacks that run out, of 4 | 0.3 | 1.1 | 1.7 |
+| Stacks turned a game | 3.0 | 4.2 | 5.0 |
+| Wins of the first seat | 35% | 38% | 23% |
 
 No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
 measured again since the hand went away: `AUTOMA.md`.
@@ -285,13 +307,13 @@ measured again since the hand went away: `AUTOMA.md`.
 
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
-- **Stacks run dry** with 4 and 5 players, one or two of the four before the end. Is that a race, or a shut door?
+- **Stacks run dry** with 4 players, one or two of the four before the end. Is that a race, or a shut door?
 - **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
 - **Recipes run low.** By the last rounds most of the seven piles can be gone, and a first office pays 2 grain
   instead. Check whether that feels like a race or a letdown.
 - **Far cities stay shut.** About one office in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.
-- **The rows seldom bite** with 2 players. Do they with 4 and 5?
+- **The rows seldom bite** with 2 players. Do they with 4?
 - **The Cellar is the quiet space**, at 15 to 17% of turns. That was asked for; check that it isn't dull.
 - **Young beer clogs a cellar.** Gruit and Hopped stop opening offices once the near towns are past their
   first and second rows. Three of them leave only filling berths, or a Tavern.

@@ -2,25 +2,25 @@
 
 *The rules of the live build (`play.html`, KEY `hanse-v91a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
-**2 to 5 players · c. 1350 · Hamburg.** You are a merchant brewer building a trading house. You brew beer and ship it, and each cask can open an office in a town of the Hanse. Offices are worth more when buildings of their trade line stand on the Wharf at home. The player with the most ★ wins.
+**2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer building a trading house. You brew beer and ship it, and each cask can open an office in a town of the Hanse. Offices are worth more when buildings of their trade line stand on the Wharf at home. The player with the most ★ wins.
 
 ## 1. Setup
 
 By number of players:
 
-| | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|
-| Ships that end the game | 7 | 10 | 13 | 16 |
-| Ships the port can hold | 2 | 3 | 3 | 4 |
-| Pilot steps for each Cellar visit | 2 | 1 | 1 | 1 |
-| Prestige buildings on show | 3 | 4 | 5 | 5 |
-| Copies of each recipe to learn | 2 | 2 | 3 | 4 |
+| | 2 | 3 | 4 |
+|---|---|---|---|
+| Ships that end the game | 7 | 10 | 13 |
+| Ships the port can hold | 2 | 3 | 3 |
+| Pilot steps for each Cellar visit | 2 | 1 | 1 |
+| Prestige buildings on show | 3 | 4 | 5 |
+| Copies of each recipe to learn | 2 | 2 | 3 |
 
 - **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space. Clockwise from the top left they print: 1 Brew, grain · 2 Harbor, grain · 3 Harbor, hops · 4 Cellar, hops · 5 Cellar, grain · 6 Build, hops · 7 Build, grain · 8 Brew, hops.
 - **The board** holds the Wharf on the left and the trade map on the right. Put the marker on the **Ship track** at the space for your number of players.
 - **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The deck, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
 - **Basic buildings**: shuffle the 24. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack for each line beside that line's far city, 4 tiles of that line, or fewer if fewer are left, and turn the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
-- **Prestige buildings**: lay out the number above, face up at the notches along the top. Nothing refills them.
+- **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
 - **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait face down in order. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer.
 - **Feast tiles**: 9, 6, 4 and 2★, on the banquet table.
 - **Each player** takes a worker (off the board), 6 dice, 15 offices, 3 grain, 1 hop, the Gruit and Hopped recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
@@ -86,7 +86,7 @@ Move a cask from your cellar to a free berth. **Choose its office now**: lay one
 
 | | 1st row | 2nd row | 3rd row |
 |---|---|---|---|
-| Near town | 5 spaces at age 1 | 3 at age 2 | 2 at age 3 |
+| Near town | 4 spaces at age 1 | 3 at age 2 | 2 at age 3 |
 | Middle town | 3 spaces at age 3 | 2 at age 4 | 1 at age 5 |
 | Far city | 2 spaces at age 5 | | |
 
@@ -146,12 +146,12 @@ Move a cask from your cellar to a free berth. **Choose its office now**: lay one
 
 ## 7. Leading a line
 
-The first player with 3 offices on a line takes its token. A far city counts as 2. Later, a player with more takes it from the holder; a tie changes nothing. If two players get there on one Ship, more offices wins, then the cask loaded first. While you hold it, it is worth 3★ and gives a power:
+The first player with 3 offices on a line takes its token. A far city counts as 2. Later, a player with more takes it from the holder; a tie changes nothing. If two players get there on one Ship, more offices wins, then the cask loaded first. While you hold it, it is worth 3★ and gives the power printed on it. Until someone leads the line, the token waits on its far city; then it lies in front of the leader. The power works anywhere, not only on that line:
 
 - **London**: hops cost you 1 grain less, never below 1.
 - **Bergen**: gain 1 more good, grain or hop, when you bring in a Ship.
 - **Riga**: gain 1 more grain at a printed grain slot.
-- **Novgorod**: choose from 1 more building when you fill a Ship.
+- **Novgorod**: when you fill a Ship, choose from 1 more building.
 
 ## 8. The end and the score
 
