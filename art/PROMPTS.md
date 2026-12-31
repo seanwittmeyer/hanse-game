@@ -282,7 +282,7 @@ Nothing here blocks play: every piece has a stand-in. Use the working templates 
   Cold cellar. The mapping is in `components.js`; look at each before painting a new one.
 - **Prestige buildings** — Guildhall · Counting house · Great cellar · Overseas hall · Long quay. They should read
   as grander than the basic ones: full façades, evening light.
-- **Two icons** — the pilot (a pawn with a lantern) and the charter (a Ship with a blank banner).
+- **One icon** — the charter (a Ship with a blank banner).
 
 ## Queued (2026-09-21 — v8.2: the Bruges Road, the post tiles, the contracts)
 

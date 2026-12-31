@@ -7,6 +7,7 @@
 const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
+const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
 const none=()=>({c:'',a:''});
 // an office: a small house in its player's colour; laid on its side while it waits on a Ship
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
@@ -46,7 +47,7 @@ function mainBoard(L,b){b=b||0;
     put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
     if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',Gs);
     put(b,turned(x.tile?HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
-    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('current',.44)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sail',.36,'opacity:.8'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
+    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sail',.36,'opacity:.8'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
   put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
   // the feast table
   const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
@@ -70,10 +71,10 @@ function mainBoard(L,b){b=b||0;
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the Ship track: every player count starts on its own space, and every game ends on the last
-  const man='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>',mark=L&&L.track!=null?L.track:-1;
+  const mark=L&&L.track!=null?L.track:-1;
   put(g.track,'','','',at('track'));
   {const BX=1.15,BW=(15.72-BX)/(LAST+1);for(let i=0;i<=LAST;i++){const t=i===LAST?'End':START[i];   // a space is a bay of the jetty, between two posts
-    if(t&&i!==mark)put([BX+i*BW+.05,14.62,BW-.1,.68],t+(i===LAST?'':man),'bay','pointer-events:none');
+    if(t&&i!==mark)put([BX+i*BW+.05,14.62,BW-.1,.68],t+(i===LAST?'':MAN),'bay','pointer-events:none');
     if(i===mark)put([BX+i*BW+BW/2-.42,14.55,.84,.84],ic('sail',.84,'filter:drop-shadow(0 .03in .04in #000c)'),'','pointer-events:none');}}
   // the oak beams: how a Ship, a prestige building and a recipe are gained
   const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],'<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>'),
@@ -98,19 +99,19 @@ function table(L){
 function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><b class="fn">'+n+'<i>★</i></b></div>';}
 
 // ==== THE PLAYER BOARD: the gabled street, 11 in wide. Two layers of card: the top one is cut away wherever a piece sits.
-const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.72,4.78,7.84],
+const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.5,4.46,7.42],
   rr=(x,y,w,h,r)=>'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+r+'h'+-(w-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+-r+'v'+-(h-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+-r+'Z';
-const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.93]),age:[.86,1.62],cask:CK.map(x=>[x+q,3.76]),
+const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.93]),age:[.75,1.62],pilot:[10.52,1.19],end:10.08,cask:CK.map(x=>[x+q,3.76]),
   dice:[0,1,2,3,4,5].map(i=>[.38+i*.62,2.33]),off:[4.3,2.22,2.85,.8],grain:[7.35,2.22,1.6,.8],hops:[9.12,2.22,1.55,.8],card:NX+q,
   shelf:SITE.map(x=>[x-.05,1.25,T+.1,.5]),
   wells:CK.map(x=>'M'+x+' 4.75V3.68C'+x+' 3.2 '+(x+.75)+' 3.17 '+(x+1.28)+' 3.17S'+(x+2.56)+' 3.2 '+(x+2.56)+' 3.68V4.75Z')
     .concat([0,1,2,3,4,5].map(i=>rr(.38+i*.62,2.33,.55,.55,.09)),[[4.3,2.22,2.85,.8],[7.35,2.22,1.6,.8],[9.12,2.22,1.55,.8]].map(r=>rr(...r,.2)),['M'+NX+' 5V'+(PH-ND+.08)+'a.08 .08 0 0 1 .08 -.08h1.85a.08 .08 0 0 1 .08 .08V5Z'])};
 const HOUSES=[
- {k:'a',nm:'Lübeck',front:'M0 .95H.18V.6H.38V.25H.56V-.1H.7V-.4H1.02V-.1H1.16V.25H1.34V.6H1.54V.95H1.72V1.7',post:(x,w)=>'V1.02H'+(x+.09)+'V.8H'+(x+w-.09)+'V1.02H'+(x+w)},
- {k:'c',nm:'Bruges',front:'M0 -.35H.3V-.12H.56V-.35H1V-.12H1.16V-.35H1.72V1.7',post:(x,w)=>'V.82H'+(x+.12)+'V.96H'+(x+w-.12)+'V.82H'+(x+w)},
- {k:'b',nm:'Brunswick',front:'M0 1C.3 .72 .55 .2 .76 -.32Q.86 -.5 .96 -.32C1.17 .2 1.42 .72 1.72 1V1.7',post:(x,w)=>'V1.05C'+x+' .72 '+(x+w)+' .72 '+(x+w)+' 1.05'},
- {k:'d',nm:'Bergen',front:'M0 1.12L.24 .78V.42L.8 -.36Q.86 -.44 .92 -.36L1.48 .42V.78L1.72 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'}];
-HOUSES.forEach(v=>{v.out=v.front+[[4.38,.4],[7.44,.4],[10.5,.5]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('').replace(/V1\.7$/,'')+'V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';});
+ {k:'a',nm:'Lübeck',end:'V.65H10.245V.395H10.39V.13H10.7V.395H10.845V.65H11',front:'M0 .95H.157V.6H.331V.25H.488V-.1H.61V-.4H.89V-.1H1.012V.25H1.169V.6H1.343V.95H1.5V1.7',post:(x,w)=>'V1.02H'+(x+.07)+'V.8H'+(x+w-.07)+'V1.02H'+(x+w)},
+ {k:'c',nm:'Bruges',end:'V.26H10.275V.43H10.445V.26H10.64V.43H10.815V.26H11',front:'M0 -.35H.262V-.12H.488V-.35H.872V-.12H1.012V-.35H1.5V1.7',post:(x,w)=>'V.82H'+(x+.09)+'V.96H'+(x+w-.09)+'V.82H'+(x+w)},
+ {k:'b',nm:'Brunswick',end:'V.98L10.51 .15Q10.585 .05 10.67 .15L11 .74',front:'M0 1C.262 .72 .48 .2 .663 -.32Q.75 -.5 .837 -.32C1.02 .2 1.238 .72 1.5 1V1.7',post:(x,w)=>'V1.05C'+x+' .72 '+(x+w)+' .72 '+(x+w)+' 1.05'},
+ {k:'d',nm:'Bergen',end:'V.78L10.565 -.23Q10.597 -.29 10.629 -.23L11 .54',front:'M0 1.12L.209 .78V.42L.698 -.36Q.75 -.44 .802 -.36L1.291 .42V.78L1.5 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'}];
+HOUSES.forEach(v=>{v.out=v.front+[[4.16,.3],[7.12,.3]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('')+'H'+PB.end+v.end+'V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';});
 const notch='<rect x="'+NX+'" y="'+(PH-ND)+'" width="2.01" height="3" fill="#000"/>';
 // one of its two layers, as cut: 'lo' the plain card under the wells, 'hi' the painted one with the wells cut through
 // where the knife goes round each of the two layers
@@ -123,7 +124,11 @@ function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?
 // what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
   if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];p(x,y,'<div class="cost2">'+(c[0]||c[1]?ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]:'<span>start</span>')+'</div>','z-index:4');});
-    p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');}
+    p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
+    // the line ends in the turret on the right: the pilot steps, so many slots for so many players
+    p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
+    p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
+    [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
   if(which!=='hi'){PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
     [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
@@ -174,7 +179,7 @@ const css=`
 .mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
 .pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Georgia,serif}
 .die4{width:.47in;height:.47in;border-radius:.07in;color:#fff;font:bold .3in/.47in Georgia,serif;text-align:center;box-shadow:inset 0 0 0 .015in #fff5,0 .03in .05in #0008}
-.pb4 .cost2{display:flex;gap:.06in;align-items:center;color:#fff;font:bold .24in Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000;transform:translate(-50%,-50%);background:#1d120a99;border-radius:.2in;padding:0 .14in 0 .08in;white-space:nowrap}.pb4 .cost2 span{font:small-caps bold .22in/.34in Georgia,serif;padding-left:.06in}
+.pb4 .pst{width:.8in;display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.09in;row-gap:.03in;align-items:center;color:#fff;font:bold .19in/1 Georgia,serif;background:#1d120ab0;border-radius:.12in;padding:.05in .05in}.pb4 .pst span{font-size:.15in;color:#fff4d8;text-align:right;white-space:nowrap}.pb4 .pst svg{width:.11in;height:.13in;margin-left:.02in;vertical-align:-.01in}.pb4 .cost2{display:flex;gap:.06in;align-items:center;color:#fff;font:bold .24in Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000;transform:translate(-50%,-50%);background:#1d120a99;border-radius:.2in;padding:0 .14in 0 .08in;white-space:nowrap}.pb4 .cost2 span{font:small-caps bold .22in/.34in Georgia,serif;padding-left:.06in}
 .mb .pile>.cnt.up,.cnt.up{right:auto;bottom:auto;left:1.02in;top:-.13in}
 .pb4 .num4{display:flex;align-items:center;justify-content:center;color:#fff;font:bold .36in/1 Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000}.pb4 .hot{border-radius:.08in}
 .ck4{position:relative;width:2.4in;height:1in}.ck4in{width:2.4in;height:1in}
