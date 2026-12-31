@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.5 “Two Choices”** — `play.html`, KEY `hanse-v95a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.6 “No Bounty”** — `play.html`, KEY `hanse-v96a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every of
 
 ---
 
-## 6. The current architecture — v9.5 “Two Choices”
+## 6. The current architecture — v9.6 “No Bounty”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one die on a beer tile. The **Cellar** runs your line of buildings, which
@@ -133,7 +133,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (193 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (194 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -196,6 +196,23 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.6 — No Bounty (2026-12-31, designer-chosen — `KEY hanse-v96a`)
+
+**The choice.** Asked whether to reward the first cask on a Ship as well as the last, the designer chose *no stars for either*.
+
+**Why it was asked.** The last cask took 2★ and a cheap building, the first took nothing, so whoever opened a Ship set a rival up. Between Traders the
+second player won 66% of 2-player games, in v9.3 already. Guildmasters saw it coming, left Ships empty, and dragged their games to 46 rounds.
+
+**What changed.** Filling a Ship scores nothing. The reward is the building, for grain alone. Everyone aboard still opens an office.
+
+**What followed.** The 2★ came off the Ship cards, and the charter tokens are gone. The filler keeps the Ship only because the Long quay asks
+for 3 filled, and something on the table has to show it. A charter goes back, so it no longer counts for that.
+
+**What it did.** Traders win evenly with 2 players, and Guildmasters' games fell to 29 rounds over 8 games. Twice as many Ships leave part full.
+
+**Not chosen.** 1★ for the first cask and 1★ for the last: the shortest games, 24 rounds between Guildmasters. 2 grain for the first cask: 39 and
+62%. The first Ship beside the Cellar: even between Traders, but Guildmasters still stalled.
 
 ### v9.5 — Two Choices (2026-12-31, designer-asked — `KEY hanse-v95a`)
 
@@ -385,26 +402,26 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.5 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.6 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**Figures**, from v9.5. The Trader against itself, 72 games a count. The Trader
+**Figures**, from v9.6. The Trader against itself, 72 games a count. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
 
 | | 2 | 3 | 4 |
 |---|---|---|---|
-| Rounds | 20.2 | 21.3 | 20.6 |
-| Points a player | 39 | 38 | 35 |
-| Turns at Brew · Harbor · Build · Cellar, % | 33 · 25 · 23 · 18 | 35 · 27 · 22 · 17 | 34 · 28 · 21 · 17 |
-| Turns at Brew two turns after Brew, % | 18 | 20 | 20 |
-| Ships full · part full, a game | 6.5 · 0.7 | 9.2 · 1.0 | 12.0 · 1.3 |
-| Round of the first recipe · the second | 2 · 8 | 4 · 8 | 4 · 8 |
-| Recipes a game · of them bought at the Cellar | 4.0 · 0.3 | 7.0 · 1.4 | 9.6 · 2.0 |
-| Strong beers brewed a game | 0.9 | 2.1 | 2.6 |
-| Offices a player | 5.5 | 5.7 | 5.7 |
-| Buildings raised a game: Wharf · home · prestige | 6.5 · 3.4 · 0.3 | 7.2 · 5.2 · 0.4 | 6.9 · 7.0 · 0.7 |
-| Wins by turn order, first to last, % (240 games) | 35 · 65 | 31 · 45 · 23 | 25 · 40 · 20 · 15 |
+| Rounds | 20.7 | 22.4 | 21.4 |
+| Points a player | 31 | 33 | 30 |
+| Turns at Brew · Harbor · Build · Cellar, % | 33 · 25 · 24 · 19 | 34 · 25 · 24 · 17 | 34 · 27 · 21 · 17 |
+| Turns at Brew two turns after Brew, % | 18 | 19 | 20 |
+| Ships full · part full, a game | 5.8 · 1.5 | 8.3 · 2.3 | 10.9 · 2.6 |
+| Round of the first recipe · the second | 3 · 7 | 4 · 7 | 4 · 8 |
+| Recipes a game · of them bought at the Cellar | 4.1 · 0.4 | 7.7 · 1.9 | 10.0 · 2.4 |
+| Strong beers brewed a game | 0.9 | 2.3 | 2.8 |
+| Offices a player | 5.0 | 5.6 | 5.7 |
+| Buildings raised a game: Wharf · home · prestige | 6.6 · 3.6 · 0.1 | 7.3 · 5.5 · 0.3 | 7.2 · 6.9 · 0.6 |
+| Wins by turn order, first to last, % (240 games) | 50 · 50 | 39 · 43 · 19 | 33 · 33 · 18 · 16 |
 
 No game failed to finish. Home counts leave out the starting building. How strong the search tiers are: `AUTOMA.md`.
 
@@ -415,18 +432,13 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 
 **Watch at the table:**
 
-- **Who opens a Ship?** The first cask aboard gets nothing at once; the last takes 2★ and a cheap building. That is why going second wins between
-  Traders with 2 players, 66% of 1,000 games: the starting player opens the Ship beside Brew and the second fills it, nine games in ten. It is
-  not new. v9.3 had it at 70%, and no single newer rule changes it much. Guildmasters see it coming and share wins evenly, 9 and 11 of 20, but by
-  leaving Ships empty: their games ran 46 rounds, and in v9.3 all four reached the 60-round cap. **Tried, not built**, with 2 players: 1★ for the first cask aboard
-  and 1★ for the last, in place of 2★ for the last. Traders 46 and 54%, 19 rounds; Guildmasters 3 and 5 of 8, 24 rounds. Nothing for the last cask: even
-  wins, 21 and 29 rounds. 2 grain for the first: 39 and 62%. The first Ship beside the Cellar: Traders 52 and 48%, but Guildmasters still stalled, 48 rounds.
-- **The last seat falls behind** between Traders: 20% of wins with 3 players, 16% with 4. The 1★ and 1★ rule makes it 24% and 18%.
+- **Who opens a Ship, and who bothers to fill one?** The last cask no longer scores, so opening a Ship helps a rival less, but more Ships leave part
+  full: about 2 a game with 3 or 4 players. Watch whether that feels like a loss worth avoiding or like bad luck.
+- **The last seat falls behind** between Traders: 19% of wins with 3 players, 16% with 4.
 - **Is the game too long now?** If it is, fewer Ships is the first thing to try.
 - **Is a turn ever half empty?** With one step to take, neither space beside you has a useful action on 9 to 14% of turns, most often a
   full port on one side and nothing to pay for on the other. The slot still pays.
 - **Does Brew still pull too hard?** A third of all turns. Is going back every second turn a choice, or a rut?
-
 - **Does raising on a full Ship feel like a reward?** The computer players take it nearly every time. If it is
   automatic, the choice may be too cheap.
 - **Is a recipe worth a home site?** Home pays 1★ against 3★ on the Wharf, and the recipe is the rest of the price. The third

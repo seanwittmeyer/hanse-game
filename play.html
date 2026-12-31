@@ -330,7 +330,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v95a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v96a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -342,7 +342,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v9.5 “Two Choices” · '+KEY;
+const APP_VERSION='v9.6 “No Bounty” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -377,7 +377,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'fresh':return 'Neither face-up Ship could dock, so the next ones are laid out';
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
-    case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it: <b>+'+DIALS.fillPts+'★</b>';
+    case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it.';
     case 'office':return P+' opens an '+LU('kontorhaus')+' office in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('waves')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
@@ -630,9 +630,9 @@ function renderScore(){
   lr=(lr||'<tr><td colspan="3" class="note">leading no line</td></tr>')+row('<b>Line tokens</b>','',sc.leads);
   const pr=p.line.filter(k=>PRESTIGE[k]).map(tnm).join(', ');
   const br=row(LU('building-2')+' Basic buildings','3★ on the wharf, 1★ at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
-  const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('crown')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
+  const xr=row(LU('crown')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
   document.getElementById('scorecard').innerHTML='<button class="modal-x" onclick="closeScore()" aria-label="Close" title="Close">×</button>'
-    +'<h2>★ Score breakdown</h2>'+tabs+T('Offices — each is worth more for every building of its line on the wharf',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
+    +'<h2>★ Score breakdown</h2>'+tabs+T('Offices — each is worth more for every building of its line on the wharf',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('The feast',xr)
     +'<div class="asec" style="font-size:1.15rem"><b>Total '+sc.total+'★</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: offices ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
 }
 function hideOver(){document.getElementById('over').classList.add('hidden');render();}
@@ -641,8 +641,8 @@ function gameOver(){
   aiCancel();UI.hold=null;undoStack=[];
   if(!S.endedAt){S.endedAt=new Date().toISOString();save();}
   const {rows,same}=finalRows(),win=rows[0],N=v=>v||'·';
-  let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Offices</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Ships</th><th>Feast</th><th>Total</th></tr>';
-  rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td><span class="pawn" style="background:'+r.p.color+';display:inline-block;vertical-align:middle"></span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.ships)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
+  let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Offices</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Feast</th><th>Total</th></tr>';
+  rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td><span class="pawn" style="background:'+r.p.color+';display:inline-block;vertical-align:middle"></span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
   h+='</table><p class="note">A tie goes to the player with more offices, then more grain and hops.</p>'
     +'<button onclick="hideOver()">⚓ View the final board</button> <button onclick="openStudio()">⇪ Send to Studio'+(S.studioSent?' ✓':'')+'</button> <button class="primary" onclick="newGame()">New Game</button>';
   document.getElementById('overcard').innerHTML=h;document.getElementById('over').classList.remove('hidden');
@@ -733,7 +733,7 @@ function studioPayload(){
     players:rows.map(r=>{const p=r.p,sc=r.sc;
       // a flat {category: number}; the keys stay stable game to game and sum to the total
       const seat={name:p.name,is_winner:same(r,win),
-        scores:{'Offices':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Ships filled':sc.ships,'Feast':sc.feast}};
+        scores:{'Offices':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Feast':sc.feast}};
       if(p.ai){seat.is_ai=true;seat.ai_model=String(p.ai).toLowerCase();seat.notes=aiLabel(p)+' AI';}
       return seat;}),
   };
@@ -993,9 +993,9 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="The first player marker: a round starts here.">'+HC.firstTok()+'</span>':'')
-    +chip('★ '+sc.total,p.name+': offices '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', Ships '+sc.ships+', feast '+sc.feast)
+    +chip('★ '+sc.total,p.name+': offices '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', feast '+sc.feast)
     +chip(LU('kontorhaus')+' '+E.pieces(p),plural(E.pieces(p),'office')+' open')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,plural(p.aboard,'cask')+' aboard Ships'):'')
-    +(p.filled?chip(LU('sail')+' '+p.filled,plural(p.filled,'Ship')+' filled, '+DIALS.fillPts+'★ each'):'')
+    +(p.filled?chip(LU('sail')+' '+p.filled,plural(p.filled,'Ship')+' filled and kept'):'')
     +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr('Leads '+LINES[l].nm+': '+LINES[l].power)+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
 function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.filter(p=>p!==me),R=document.getElementById('rivals');
@@ -1019,7 +1019,7 @@ function renderAid(){
       +row('coins','The good printed there','2 grain, or 2 hops at the hop price: Ships docked, 1 to 3 grain')+row('building-2','The building there','its wharf side, free, whoever raised it')
       +row('package-plus','A load','1 cask onto the Ship docked there')+'</div></div>'
     +'<div class="asec"><b>A cask’s way</b><div class="alife">'+stp('flask-conical','Brew')+ARR+stp('hourglass','Age')+ARR+stp('package-plus','Load: pick the office')+ARR+stp('sail','Full, it sails')+ARR+stp('kontorhaus','Offices open')+'</div>'
-      +row('building-2','Fill the last berth','stand up every office aboard and give the dice back. Keep the Ship ('+DIALS.fillPts+'★), and you may raise a building of its line at once, for its grain only: a better beer chooses from more')
+      +row('building-2','Fill the last berth','stand up every office aboard and give the dice back. You may raise a building of its line at once, for its grain only: a better beer chooses from more')
       +row('waves','The pilot reaches a Ship','it leaves part full: 2 grain a cask, no offices')+'</div>'
     +'<div class="asec"><b>Building</b>'
       +row('building-2','The face-up building of a line','you need an open office on that line. First you may put one face-up building under its stack')
@@ -1031,7 +1031,7 @@ function renderAid(){
       +'<div class="subnote">one office a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one office each, counted as two</div></div>'
     +'<div class="asec"><b>Beers</b><table class="atable"><tr><th></th><th>Cost</th><th>Age</th><th>Trick</th></tr>'+beers+'</table></div>'
     +'<div class="asec"><b>End &amp; score</b>'+row('sail',DIALS.shipsEnd[n]+' Ships sailed','finish the round')
-      +row('star','Office 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · Ship filled 2 · feast 9, 6, 4, 2')+'</div>'
+      +row('star','Office 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · feast 9, 6, 4, 2')+'</div>'
     +'<div style="text-align:center;margin-top:12px"><button class="primary" onclick="toggleAid()">Close</button></div>';
 }
 //==================================================================

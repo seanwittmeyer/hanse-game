@@ -33,6 +33,8 @@ group('a turn');
   t('then its two slots',can(s,{k:'grain',s:1})&&can(s,{k:'hops',s:2})&&E.legal(s).length===3);go(s,{k:'grain'});t('one slot, then the next player',s.turn===1&&s.players[0].grain===5);
   go(s,{k:'move',to:'harbor'});t('rivals may share a space',s.players[1].at==='harbor');done(s);go(s,{k:'move',to:'brew'});done(s);t('never stay',E.legal(s).length===2&&!can(s,{to:'harbor'}));}
 
+{const s=table(2),p=s.players[0];s.slots[0].ship=Object.assign(ship('bergen',1),{ch:1});p.cellar=[{b:'gruit',d:1}];go(s,{k:'move',to:'brew'});go(s,{k:'skip'});go(s,{k:'load',s:0});t('a charter goes back, and is not kept',p.filled===0&&s.sailed===1&&!s.charterOut);}
+
 group('hop price');
 {const s=table(4),p=s.players[0];[1,1,2,3,3].forEach((c,n)=>{s.slots.forEach((x,i)=>x.ship=i<n?ship('london',2):null);t(n+' docked costs '+c,E.hopPrice(s,p)===c);});
   s.tokens.london=0;t('London: 1 less',E.hopPrice(s,p)===2);s.slots.forEach(x=>x.ship=null);t('never below 1',E.hopPrice(s,p)===1);
@@ -105,9 +107,9 @@ group('where an office may go');
 group('loading and sailing');
 {let s=table(3),p=s.players[0];s.slots[1].ship=ship('bergen',2);p.cellar=[{b:'hopped',d:1}];go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});t('an office or just the berth',can(s,{k:'load',t:'ribe'})&&can(s,{k:'load',t:null}));go(s,{k:'load',t:'ribe'});
   t('loading gives no recipe yet',E.top(s).k==='move'&&E.actor(s)===1&&p.recipes.length===2&&!p.off.ribe);
-  const q=s.players[1];q.cellar=[{b:'gose',d:1}];s.stacks.bergen=['weigh','pilothouse','shipyard'];q.grain=9;go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});go(s,{k:'load',t:null});
+  const q=s.players[1];q.cellar=[{b:'gose',d:1}];s.stacks.bergen=['weigh','pilothouse','shipyard'];q.grain=9;const qs=E.score(s,q.id).total;go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});go(s,{k:'load',t:null});
   t('full: sails at once',!s.slots[1].ship&&s.sailed===1&&p.off.ribe===1&&p.aboard===0&&!q.off.ribe);
-  t('a rival’s first office earns no recipe and asks nothing of them',s.turn===1&&E.actor(s)===1&&p.recipes.length===2);t('2 points for filling',q.pts.ships===2&&q.filled===1);t('Gose gave 1 hop',q.hops===2);
+  t('a rival’s first office earns no recipe and asks nothing of them',s.turn===1&&E.actor(s)===1&&p.recipes.length===2);t('filling scores nothing, and the Ship is kept',E.score(s,q.id).total===qs&&q.filled===1);t('Gose gave 1 hop',q.hops===2);
   t('a town beer looks at 2',E.top(s).k==='win'&&[...new Set(E.legal(s).filter(m=>m.t).map(m=>m.t))].join()==='shipyard,pilothouse');
   t('no office needed, grain only',!E.lineCount(q,'bergen'));const hp=q.hops,gr=q.grain;go(s,{k:'raise',t:'pilothouse',at:3});t('raised at once: 3 grain, no hop',q.grain===gr-3&&q.hops===hp&&s.slots[3].tile==='pilothouse'&&q.pts.build===3);t('the face-up one stays',s.stacks.bergen.join()==='weigh,shipyard');}
 {const win=(m,st,n)=>{const s=table(3),p=s.players[0];p.grain=9;s.stacks.riga=st;p.at='harbor';s.q=[{k:'slot',p:0},{k:'win',p:0,line:'riga',n}];go(s,m);return s;};
@@ -138,7 +140,7 @@ group('loading and sailing');
 
 group('the pilot reaches a Ship');
 {let s=table(3),p=s.players[0];s.recs.keut=1;p.aboard=1;s.slots[5].ship=ship('riga',2,[{p:0,b:'gruit',d:1,t:'rostock',w:0}]);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});
-  t('2 grain a cask, no office',p.grain===5&&!p.off.rostock&&p.aboard===0);t('and no recipe',p.recipes.length===2&&s.recs.keut===1);t('counts on the track',s.sailed===1&&!p.pts.ships);
+  t('2 grain a cask, no office',p.grain===5&&!p.off.rostock&&p.aboard===0);t('and no recipe',p.recipes.length===2&&s.recs.keut===1);t('counts on the track',s.sailed===1&&!p.filled);
   s=table(3);s.slots[5].ship=ship('riga',2);const d=s.deck.length;go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});t('an empty one does not, and goes under the deck',s.sailed===0&&s.deck.length===d+1&&s.deck[0].line==='riga');
   s=table(3);s.slots[4].ship=ship('riga',2);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});t('safe at the pilot’s own slot',!!s.slots[4].ship);}
 

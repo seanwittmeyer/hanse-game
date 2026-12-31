@@ -22,7 +22,7 @@ function newGame(opts){
     slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,charterOut:false,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
-      at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,filled:0,jop:0,feast:0,pts:{ships:0,build:0},turns:0}))};
+      at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,filled:0,jop:0,feast:0,pts:{build:0},turns:0}))};
   LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>{if(n===2&&b>2)return;for(let i=0;i<c[li];i++)s.deck.push({line:l,b,g,h});}));   // 2 players: the two-berth Ships only
   shuffle(s,s.deck);
   // two starting buildings each come off the shuffled set; the stacks are made once everyone has kept one
@@ -49,7 +49,7 @@ function clone(s){
     q:s.q.map(t=>t.opts?Object.assign({},t,{opts:t.opts.slice()}):Object.assign({},t)),ev:null,
     players:s.players.map(p=>({id:p.id,name:p.name,color:p.color,ai:p.ai,grain:p.grain,hops:p.hops,at:p.at,cellar:p.cellar.map(c=>({b:c.b,d:c.d})),
       line:p.line.slice(),recipes:p.recipes.slice(),off:Object.assign({},p.off),rows:Object.assign({},p.rows),aboard:p.aboard,filled:p.filled,
-      jop:p.jop,feast:p.feast,pts:{ships:p.pts.ships,build:p.pts.build},turns:p.turns}))};
+      jop:p.jop,feast:p.feast,pts:{build:p.pts.build},turns:p.turns}))};
   for(const l of LN)o.stacks[l]=s.stacks[l].slice();
   return o;
 }
@@ -227,7 +227,7 @@ function sailFull(s,i){
     if(l.t){p.off[l.t]=(p.off[l.t]||0)+1;p.rows[l.t]=(p.rows[l.t]||0)|1<<l.w;say(s,{k:'office',p:p.id,t:l.t,n:p.off[l.t]});}}
   for(const l of h.load){const n=lineCount(s.players[l.p],h.line),w=s.tokens[h.line];
     if(w===undefined?n>=DIALS.leadAt:(w!==l.p&&n>lineCount(s.players[w],h.line))){s.tokens[h.line]=l.p;say(s,{k:'lead',p:l.p,line:h.line,from:w});}}
-  f.filled++;f.pts.ships+=DIALS.fillPts;
+  if(!h.ch)f.filled++;                                   // the filler keeps the Ship; a charter goes back
   if(has(f,'quay'))gain(s,f,3,0,'quay');
   const st=s.stacks[h.line],n=Math.min(st.length,DIALS.search[BEERS[by.b].step]+(leads(s,f,'novgorod')?1:0));
   if(n)s.q.push({k:'win',p:f.id,line:h.line,n});
@@ -323,10 +323,10 @@ function endTurn(s){
 
 // ---- scoring ----
 function score(s,pid){
-  const p=s.players[pid],r={offices:0,lines:0,leads:0,ships:p.pts.ships,build:p.pts.build,prestige:DIALS.prestigePts*prestiges(p),feast:p.feast,total:0};
+  const p=s.players[pid],r={offices:0,lines:0,leads:0,build:p.pts.build,prestige:DIALS.prestigePts*prestiges(p),feast:p.feast,total:0};
   for(const l of LN){const v=lineValue(s,l);let n=0;for(const t of LINES[l].towns){const k=p.off[t]||0;if(!k)continue;r.offices+=TOWNS[t].kind==='far'?DIALS.farPts:k*DIALS.officePts;}
     n=lineCount(p,l);r.lines+=n*v;if(s.tokens[l]===pid)r.leads+=DIALS.leadPts;}
-  r.total=r.offices+r.lines+r.leads+r.ships+r.build+r.prestige+r.feast;return r;
+  r.total=r.offices+r.lines+r.leads+r.build+r.prestige+r.feast;return r;
 }
 // best first: points, then offices, then goods; still level is shared
 function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,off:pieces(p),goods:p.grain+p.hops})).sort((a,b)=>b.total-a.total||b.off-a.off||b.goods-a.goods);}
