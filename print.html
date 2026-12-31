@@ -356,7 +356,7 @@ function buildPages(){
   // --- CARDS ---
   const A=aidFaces(),aid=h=>bl('<div class="aidc">'+h+'</div>');
   packSheets(pages,'cards','Cards',rep(PLAYERS.length,()=>T('aid','Player aids',aid(A.front),aid(A.back))).concat(
-    ...DIALS.startRecipes.map(b=>rep(PLAYERS.length,()=>T('card','Recipe cards',cardBl(b)))),...LEARNED.map(b=>rep(PER.recipe,()=>T('card','Recipe cards',cardBl(b))))),famPages);
+    ...DIALS.startRecipes.map(b=>rep(PLAYERS.length,()=>T('card','Recipe cards',cardBl(b),cardBl(b)))),...LEARNED.map(b=>rep(PER.recipe,()=>T('card','Recipe cards',cardBl(b),cardBl(b))))),famPages);
   // --- CHECKLIST (always last; carries no cuts) ---
   const pg=newPage(pages,'list','Component checklist');
   pages.forEach((p,i)=>p.no=i+1);
@@ -389,7 +389,7 @@ function checklist(pages,famPages){
     +R('Feast tiles',DIALS.feast.join(' · ')+'★',DIALS.feast.length,'Feast tiles')+'</table>'
   +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Offices, small wooden houses',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)
     +R('Worker pawns','one a player',P)+R('The pilot','one pawn',1)+R('A marker','for the Ship track',1)+'</table></div>'
-  +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> The big sheets are 24 in wide and under 20 in long, and nothing prints outside 23 in. The art runs 2 mm past every cut. Mount punchboard sheets on chipboard and print cards on cardstock, then cut along the Cut layer. A sheet with two sides has a mirrored sheet of backs: glue it to the other face, then cut once. Print at 100%, never “fit to page”.</p></div>';}
+  +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> The big sheets are 24 in wide and under 20 in long, and nothing prints outside 23 in. The art runs 2 mm past every cut. Mount punchboard sheets on chipboard and print cards on cardstock, then cut along the Cut layer. A sheet with two sides has a mirrored sheet of backs: glue it to the other face, then cut once. Recipes print the same on both sides. Print at 100%, never “fit to page”.</p></div>';}
 
 //==================================================================
 // OVERLAY SVG — registration marks (both layers) + cut lines (CUT)

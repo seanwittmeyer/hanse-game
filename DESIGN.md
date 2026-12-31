@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.2 “Four Brewers”** — `play.html`, KEY `hanse-v92a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.2 “Four Brewers”** — `play.html`, KEY `hanse-v92b`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -194,7 +194,7 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
-### v9.2 — Four Brewers (2026-12-31, designer-asked — `KEY hanse-v92a`)
+### v9.2 — Four Brewers (2026-12-31, designer-asked — `KEY hanse-v92b`)
 
 **What was asked.** *"make it water instead, but it should have some treatment to show it's the ship display."* On the
 Ship track: *"remove the 5 player spaces."* *"i wonder if we widen the board an inch."* On the city powers: *"boil down
@@ -214,6 +214,9 @@ The rule is the same.
 
 **The kit.** Art and cut come from one box and cannot drift apart, 2 mm of art runs past every cut, and four big sheets and
 two of backs replace the letter pages. The board keeps its own.
+
+**Two-sided recipes.** *"the cards should have a back side with the same content."* A recipe reads the same on both sides, so
+nothing can wait face down: the three recipes not dealt stand in a pile in the order dealt, and anyone may see what comes next.
 
 ### v9.1 — One Board (2026-12-30, designer-asked — `KEY hanse-v91a`)
 

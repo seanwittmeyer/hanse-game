@@ -4,7 +4,7 @@
 `DESIGN.md`.*
 
 Any seat may be a person or an AI, in any mix, 2 to 4 players. **No tier cheats**: no bonus goods, no
-extra moves, and none sees the order of the Ship deck, of the recipes waiting or of the building stacks below the face-up tile. All of them play
+extra moves, and none sees the order of the Ship deck or of the building stacks below the face-up tile. All of them play
 `engine.js` through the same `legal` and `apply` as a person does. The code is `ai.js`.
 
 ## The four tiers

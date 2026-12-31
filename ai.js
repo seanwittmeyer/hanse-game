@@ -3,8 +3,8 @@
 //   trader        looks through its whole turn and keeps the best position it can see
 //   guildmaster   Monte Carlo tree search, about a second a decision
 //   cellarmaster  the same search with more time
-// The search never peeks: before every playout it reshuffles what no player can see (the Ship deck, the
-// recipes waiting, and the building stacks below the face-up tile). In the page it runs in a worker, so the table stays live while it thinks.
+// The search never peeks: before every playout it reshuffles what no player can see (the Ship deck, and
+// the building stacks below the face-up tile). In the page it runs in a worker, so the table stays live while it thinks.
 (function(root){
 'use strict';
 const inNode=typeof module!=='undefined'&&module.exports;

@@ -23,8 +23,8 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **Recipes, house beers** | 8 | 1.85 × 2.55 in | Gruit and Hopped, one of each a player. |
-| **Recipes to learn** | 21 | 1.85 × 2.55 in | Seven beers, three each; four beers are in play each game. A carved frame: step and trick above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. |
+| **Recipes, house beers** | 8 | 1.85 × 2.55 in, the same on both sides | Gruit and Hopped, one of each a player. |
+| **Recipes to learn** | 21 | 1.85 × 2.55 in, the same on both sides | Seven beers, three each; four beers are in play each game. A carved frame: step and trick above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. |
 | **Player aids** | 4 | 3.56 × 8.1 in, two sides | The turn, the spaces, a cask's way, building · the lines, the beers, the score. |
 
 ## Tokens
@@ -51,4 +51,4 @@
 
 ## The print kit
 
-The board prints alone, in one piece. Everything else fills sheets 24 in wide and at most 18 in long, with nothing outside 23 in: two of punchboard printed on one side, one of punchboard printed on both, one of cards. The art runs 2 mm past every cut, so cut lines lie 4 mm apart.
+The board prints alone, in one piece. Everything else fills sheets 24 in wide and at most 18 in long, with nothing outside 23 in: two of punchboard printed on one side, one of punchboard printed on both, one of cards, also printed on both. Each two-sided sheet has a mirrored sheet of backs. The art runs 2 mm past every cut, so cut lines lie 4 mm apart.

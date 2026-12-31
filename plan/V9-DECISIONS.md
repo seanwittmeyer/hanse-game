@@ -85,6 +85,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 32 | The first row of a near town has 4 spaces, not 5 | With 4 players and one office a row each, a fifth could never fill |
 | 33 | An unclaimed line token waits on its far city | Everyone sees it is still free, and what it asks |
 | 34 | Player aids are cut cards on the card sheet, 3.56 × 8.1 in | They print with the recipes, so nothing is left on letter paper |
+| 35 | The 3 recipes not dealt wait in a pile in the order dealt, and anyone may see what comes next | Recipes read the same on both sides, so they cannot wait face down |
 | 30 | The rulebook says "space" where the old one said "station" | It is the word you use |
 | 31 | The rulebook calls it about 15 turns each, 60 to 90 minutes | The turns are measured on computer players. The minutes are a guess |
 

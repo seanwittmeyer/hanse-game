@@ -311,7 +311,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v92a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v92b';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -910,7 +910,7 @@ function renderTable(){
       ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),'A Ship for <b>'+LINES[x.line].nm+'</b>: '+x.b+' berths. Whoever brings it in takes '+costIcons(x.g,x.h)+'.','show:'+i)}:null;}),
       S.charterOut?null:{html:HC.shipTile({line:null,b:DIALS.charterBerths,ch:1}),at:place(hit('charter'),'The charter: '+DIALS.charterBerths+' berths, any line you name, no cargo.')}],
     prestige:S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),tileTip(k),'tile:'+k)})),
-    recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b)+' '+S.recs[b]+' left.','recipe:'+b)}:null)}));}
+    recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b)+' '+S.recs[b]+' left.'+(S.wait.length?' Next to come: '+BEERS[S.wait[0]].nm+'.':''),'recipe:'+b)}:null)}));}
 
 //==================================================================
 // THE HOUSES — the player boards: the one you are looking at large, the others beside it

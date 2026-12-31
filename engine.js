@@ -52,9 +52,9 @@ function clone(s){
   for(const l of LN)o.stacks[l]=s.stacks[l].slice();
   return o;
 }
-// hidden from every player: the order of the Ship deck, of the recipes waiting, and of the building stacks
+// hidden from every player: the order of the Ship deck, and of the building stacks
 // below the face-up tile (and below the tiles a player is choosing from)
-function reshuffle(s,seed){s.rng=seed|0;shuffle(s,s.deck);shuffle(s,s.wait);const t=top(s);
+function reshuffle(s,seed){s.rng=seed|0;shuffle(s,s.deck);const t=top(s);
   for(const l of LN){const st=s.stacks[l],n=Math.max(1,t&&t.k==='win'&&t.line===l?t.n:1),up=st.splice(Math.max(0,st.length-n));shuffle(s,st);st.push.apply(st,up);}
   return s;}
 
