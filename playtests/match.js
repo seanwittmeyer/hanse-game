@@ -16,7 +16,7 @@ for(let g=0;g<N;g++){
   if(s.round>=DIALS.maxRound)agg.stuck++;
   for(const e of s.ev){if(e.k==='move')agg.vis[e.to]++,agg.turns++;if(e.k==='sail')agg.full++;if(e.k==='early')agg.early++;if(e.k==='empty')agg.empty++;
     if(e.k==='raise'){if(!TILES[e.t])agg.prest++;else if(e.at==='home')agg.home++;else agg.wharf++;}if(e.k==='brew'&&!e.free)agg.beers[e.b]=(agg.beers[e.b]||0)+1;if(e.k==='feast')agg.feast++;if(e.k==='use')agg.uses[e.t+e.side]=(agg.uses[e.t+e.side]||0)+1;}
-  const r=E.ranking(s);agg.games++;agg.rounds+=s.round;if(r[0].id===0)agg.first++;
+  const r=E.ranking(s);agg.games++;agg.rounds+=s.round;if(r[0].id===s.first)agg.first++;
   s.players.forEach(p=>{const b=agg.by[p.ai]=agg.by[p.ai]||{seats:0,wins:0,pts:0};b.seats++;const c=E.score(s,p.id);b.pts+=c.total;if(r[0].id===p.id)b.wins++;
     for(const x in c)agg.parts[x]=(agg.parts[x]||0)+c[x];agg.off+=E.pieces(p);for(const t in p.off)if(TOWNS[t].kind==='far')agg.far++;});
   agg.dry+=Object.keys(dry).length;for(const e of s.ev)if(e.k==='under')agg.under++;

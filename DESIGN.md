@@ -404,7 +404,7 @@ looks one turn ahead, so read these as clues to pace and to what it finds easy, 
 | Strong beers brewed a game | 0.9 | 2.1 | 2.6 |
 | Offices a player | 5.5 | 5.7 | 5.7 |
 | Buildings raised a game: Wharf · home · prestige | 6.5 · 3.4 · 0.3 | 7.2 · 5.2 · 0.4 | 6.9 · 7.0 · 0.7 |
-| Wins of the first seat | 29% | 29% | 28% |
+| Wins by turn order, first to last, % (240 games) | 35 · 65 | 31 · 45 · 23 | 25 · 40 · 20 · 15 |
 
 No game failed to finish. Home counts leave out the starting building. How strong the search tiers are has not been
 measured again since the hand went away: `AUTOMA.md`.
@@ -416,6 +416,9 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 
 **Watch at the table:**
 
+- **Does going second win?** The computer's second player wins 65% with 2 players, 45% with 3 and 40% with 4. One or two extra grain for the
+  starting player did not mend it. Leaving out the first docked Ship evened 3 players, and did nothing with 2. The cause is not known. It may be the
+  one-turn view: the first loads a berth, the second fills it. Note at the table who went first and who won.
 - **Is the game too long now?** If it is, fewer Ships is the first thing to try.
 - **Is a turn ever half empty?** With one step to take, neither space beside you has a useful action on 9 to 14% of turns, most often a
   full port on one side and nothing to pay for on the other. The slot still pays.
