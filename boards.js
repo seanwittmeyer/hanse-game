@@ -4,7 +4,7 @@
 // board-print.webp for the print kit (300 dpi, .12 in of spare all round). Replace both together and nothing else changes.
 (function(){
 'use strict';
-const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,BESIDE,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
+const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
@@ -40,16 +40,15 @@ function mainBoard(L,b){b=b||0;
   H+='<svg class="paint" viewBox="'+-b+' '+-b+' '+(28+2*b)+' '+(16+2*b)+'" style="left:'+-b+'in;top:'+-b+'in;width:'+(28+2*b)+'in;height:'+(16+2*b)+'in">'+sv+'</svg>';
   // the wharf: four spaces, and one ribbon a space that reads building / load
   for(const k in g.spaces){const r=g.spaces[k],R=k==='harbor'||k==='cellar',low=k==='build'||k==='cellar',G=at('space',k);
-    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png">'+ic(SPACE_LOOK[k][1],1.25,'position:absolute;top:'+(low?.74:.5)+'in;filter:drop-shadow(0 .03in .06in #0009);'+(R?'left:.3in':'right:.3in'))+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir')+(low?'':' up'),'',G);
+    // the ribbon's end of the space is darkened under the ribbon and the icon beside it; the name is in the corner across from the ribbon
+    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png"><i class="gr"></i>'+ic(SPACE_LOOK[k][1],1.14,'position:absolute;'+(low?'bottom':'top')+':.17in;'+(R?'right':'left')+':.78in;filter:drop-shadow(0 .03in .06in #0009)')+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir')+(low?' up':''),'',G);
     put(r,'','fb','border-width:.115in;border-image:url('+A+'frame-wide.webp) 58 / .115in stretch');
     const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
-    if(k==='build')put([r[0]+.95,r[1]+1.72,1.3,.36],ic('grain',.36)+DIALS.wharfCost[0]+'&nbsp;'+ic('hops',.36)+DIALS.wharfCost[1],'bp');   // what a building on the Wharf costs
-    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+.89+[-.47,.47,-.9,.9][i],r[1]+(low?.02:1.66),.72,.8],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none'));}   // either side of the arrow
-  // a worker steps to a space beside its own: a mark across each side two spaces share
-  for(const k in BESIDE)BESIDE[k].forEach(n=>{const a=g.spaces[k],b=g.spaces[n],h=a[1]===b[1],x=(a[0]+b[0]+a[2])/2,y=(a[1]+b[1]+a[3])/2;
-    if(k<n)put([x-.27,y-.17,.54,.34],MOVE(h?0:90),'','z-index:4;pointer-events:none;filter:drop-shadow(0 .02in .03in #000a)');});
+    if(k==='build')put([r[0]+1.8,r[1]+1.5,.56,.8],'<span>'+DIALS.wharfCost[0]+ic('grain',.34)+'</span><span>'+DIALS.wharfCost[1]+ic('hops',.34)+'</span>','bp');   // what a building on the Wharf costs
+    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],[1.72,1],[1.2,1.08]][i],w=.66,h=.73;   // clear of the name and the icon
+      put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none');});}
   // the eight slots, each with its quay for a Ship and its place for the pilot
   g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
     put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
@@ -165,8 +164,8 @@ function cask(b,d,pc){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(
 const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
 .mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
-.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.1in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .sp.up b{bottom:auto;top:.15in}.mb .ir b{right:.16in}.mb .il b{left:.16in}
-.mb .bp{display:flex;align-items:center;justify-content:center;gap:.02in;border-radius:.2in;background:#1d120ab8;color:#fff;font:bold .26in/1 Georgia,serif;z-index:4;pointer-events:none}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.05in}
+.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp .gr{position:absolute;inset:0;background:linear-gradient(#170d05e0,#170d0599 28%,#170d0500 58%)}.mb .sp.up .gr{transform:scaleY(-1)}.mb .sp b{position:absolute;bottom:.27in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 0 .03in #000,0 .015in .07in #000,0 0 .14in #000a}.mb .sp.up b{bottom:auto;top:.27in}.mb .ir b{right:.3in}.mb .il b{left:.3in}
+.mb .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05in;text-shadow:0 0 .05in #000;color:#fff;font:bold .26in/1 Georgia,serif;z-index:4;pointer-events:none}.mb .bp span{display:flex;align-items:center;gap:.03in}.mb .bp .ic{position:static;margin:0}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.05in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
