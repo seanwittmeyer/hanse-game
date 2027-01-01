@@ -194,6 +194,14 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Costs wear their number, and the Ship track leaves the board (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** *"Use the icons with the values on the icon as an overlay, not broken out like this."*
+
+- A cost is one icon for each good with its number on the corner, as a gain is: building tiles, recipe cards, towns, home sites, the Build space, the hop
+  price, the rulebook's tables and the app. What stands left of a gold arrow is paid. A player's own supply in the app stays a count beside its icon.
+- The painting lost the jetty that carried the Ship track. The sea and the shore run through to the bottom edge.
+
 ### One layout for every building (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 *"The buildings redesign lost some of the clarity i had designed into the previous iterations. Title in the top left, cost top right, benefit bottom left, reward bottom right. Bottom right in
@@ -283,7 +291,7 @@ gives nothing instead. Between Traders the length and the points barely move (§
 then it is a modifier."* And: *"make a new icon for the taphouse piece so it looks like a meeple and not a pentagon shape."*
 
 - Every gain is one icon with its number on the corner: points, grain, hops, and the basket for goods you choose. A plus or a minus changes something else:
-  a Ship's cargo, a slot's grain, a cost, a die. A cost keeps its number beside the icon, so paying and gaining look different.
+  a Ship's cargo, a slot's grain, a cost, a die. A cost carries its number the same way; the gold arrow says which side is paid.
 - The taphouse is a wooden house with a chimney, eaves and a door: plain wood as an icon, the player's color on the board. The market stall means opening one.
 - The cellar line has the open cellar as its icon. A Ship that leaves part full has the pilot's lantern aboard.
 
@@ -456,7 +464,7 @@ the actions to their essence and ideally replace words with icons."* On the kit:
 All five prestige buildings stay, for 4 players.
 
 **The board.** 28 × 16 in, so the docked Ships and the map have room. Ships lie in open water along a row of mooring posts,
-the Ship track is a jetty with a bay for each Ship, and the prestige sign sits at the head of its own beam. Titles are in
+and the prestige sign sits at the head of its own beam. Titles are in
 Pirata One.
 
 **Powers.** The far cities lose their power text, which read as if it happened there. The line token carries it in icons.

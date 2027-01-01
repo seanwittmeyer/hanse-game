@@ -62,6 +62,7 @@ body{margin:0; color:var(--ink); background:#6f665a;
 .ic{width:1em; height:1em; object-fit:contain; vertical-align:-.15em; display:inline-block}
 .ic.b{width:1.35em; height:1.35em; vertical-align:-.32em}
 .gd{width:1.35em; height:1.35em; object-fit:contain; vertical-align:-.24em; margin:-.2em -.08em; display:inline-block}
+.gd.n{width:2.3em; height:2.3em; vertical-align:middle; margin:-.7em .05em -.6em}
 
 /* ---- page furniture ---------------------------------------------------- */
 .phead{display:flex; align-items:baseline; gap:.1in; border-bottom:2.2pt solid var(--gold);
@@ -360,16 +361,16 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <h2 class="sec"><span class="num">5</span>The Ten Beers</h2>
     <table class="beers">
       <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ages to</th><th>Trick</th></tr>
-      <tr><td>Gruit</td><td>house beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
-      <tr><td>Hopped</td><td>house beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
-      <tr><td>Broyhan</td><td>town beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 2<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, turn another of your dice up 1</td></tr>
-      <tr><td>Keut</td><td>town beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 2 grain</td></tr>
-      <tr><td>Gose</td><td>town beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 1 hop</td></tr>
-      <tr><td>Duckstein</td><td>town beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">2</td><td>As you load it, it counts as 1 older</td></tr>
-      <tr><td>Zerbster</td><td>strong beer</td><td> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, brew a free Gruit</td></tr>
-      <tr><td>Mumme</td><td>strong beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, you may load 1 more cask onto the same Ship</td></tr>
-      <tr><td>Bock</td><td>strong beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">3</td><td class="n">5</td><td>&middot;</td></tr>
-      <tr><td>Jopenbier</td><td>masterpiece</td><td>3<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">6</td><td>As you load it, its own bonus</td></tr>
+      <tr><td>Gruit</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
+      <tr><td>Hopped</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
+      <tr><td>Broyhan</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, turn another of your dice up 1</td></tr>
+      <tr><td>Keut</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 2 grain</td></tr>
+      <tr><td>Gose</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 1 hop</td></tr>
+      <tr><td>Duckstein</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>As you load it, it counts as 1 older</td></tr>
+      <tr><td>Zerbster</td><td>strong beer</td><td> <img class="gd n" src="art/icons/hops-3.png" alt="3 hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, brew a free Gruit</td></tr>
+      <tr><td>Mumme</td><td>strong beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-3.png" alt="3 hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, you may load 1 more cask onto the same Ship</td></tr>
+      <tr><td>Bock</td><td>strong beer</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"> <img class="gd n" src="art/icons/hops-3.png" alt="3 hops"></td><td class="n">3</td><td class="n">5</td><td>&middot;</td></tr>
+      <tr><td>Jopenbier</td><td>masterpiece</td><td><img class="gd n" src="art/icons/grain-3.png" alt="3 grain"> <img class="gd n" src="art/icons/hops-3.png" alt="3 hops"></td><td class="n">1</td><td class="n">6</td><td>As you load it, its own bonus</td></tr>
     </table>
     <p class="lead" style="margin:0">Learn a <b>recipe</b> by raising a building on your 2nd or 3rd home site (&sect;12), by opening a taphouse in some towns (&sect;9), or for <b>2 grain 1 hop</b> on a Cellar visit with all 3 cellar spaces filled. <b>Strong beers</b> need a town recipe first, and the <b>Jopenbier</b> a strong one (&sect;11).</p>
   </div>
@@ -505,17 +506,17 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
         <div>
           <table class="vt2">
             <tr><th>Line</th><th>Town</th><th>Price to open</th><th>Reward</th></tr>
-            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-london.png" alt=""> <b>London</b></td><td>Kampen</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a recipe</td></tr>
-            <tr><td>Bruges</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"> 2<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a building</td></tr>
-            <tr><td><b>London</b></td><td>3<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a building</td></tr>
-            <tr><td rowspan="2"><img class="ic b" src="art/icons/kontor-bergen.png" alt=""> <b>Bergen</b></td><td>Ribe</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td>a building</td></tr>
-            <tr><td><b>Bergen</b></td><td>5<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a building</td></tr>
-            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-riga.png" alt=""> <b>Riga</b></td><td>Rostock</td><td>3<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td>a building</td></tr>
-            <tr><td>Danzig</td><td>4<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td>a recipe</td></tr>
-            <tr><td><b>Riga</b></td><td>6<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td>a building</td></tr>
-            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-novgorod.png" alt=""> <b>Novgorod</b></td><td>Lübeck</td><td>1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a recipe</td></tr>
-            <tr><td>Visby</td><td>3<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a building</td></tr>
-            <tr><td><b>Novgorod</b></td><td>4<img class="gd" src="art/icons/grain.png" alt=" grain"> 2<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td>a building</td></tr>
+            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-london.png" alt=""> <b>London</b></td><td>Kampen</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td>a recipe</td></tr>
+            <tr><td>Bruges</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td>a building</td></tr>
+            <tr><td><b>London</b></td><td><img class="gd n" src="art/icons/grain-3.png" alt="3 grain"> <img class="gd n" src="art/icons/hops-3.png" alt="3 hops"></td><td>a building</td></tr>
+            <tr><td rowspan="2"><img class="ic b" src="art/icons/kontor-bergen.png" alt=""> <b>Bergen</b></td><td>Ribe</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"></td><td>a building</td></tr>
+            <tr><td><b>Bergen</b></td><td><img class="gd n" src="art/icons/grain-5.png" alt="5 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td>a building</td></tr>
+            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-riga.png" alt=""> <b>Riga</b></td><td>Rostock</td><td><img class="gd n" src="art/icons/grain-3.png" alt="3 grain"></td><td>a building</td></tr>
+            <tr><td>Danzig</td><td><img class="gd n" src="art/icons/grain-4.png" alt="4 grain"></td><td>a recipe</td></tr>
+            <tr><td><b>Riga</b></td><td><img class="gd n" src="art/icons/grain-6.png" alt="6 grain"></td><td>a building</td></tr>
+            <tr><td rowspan="3"><img class="ic b" src="art/icons/kontor-novgorod.png" alt=""> <b>Novgorod</b></td><td>Lübeck</td><td><img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td>a recipe</td></tr>
+            <tr><td>Visby</td><td><img class="gd n" src="art/icons/grain-3.png" alt="3 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td>a building</td></tr>
+            <tr><td><b>Novgorod</b></td><td><img class="gd n" src="art/icons/grain-4.png" alt="4 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td>a building</td></tr>
           </table>
           <div class="note"><span class="nl">The far cities</span>are in bold. Each also asks for an open taphouse in the town before it and a <b>prestige building</b>: your own, or any on the Wharf. You may have one taphouse in each.</div>
           <div class="note"><span class="nl">Tricks</span>Most beers have a trick that happens as you load them. A Duckstein counts as 1 older than its die.</div>

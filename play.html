@@ -326,7 +326,7 @@ const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the 
   const i=m?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+m+'.png" alt="">'
           :'<i data-lucide="'+n+'"'+(cls?' class="ic '+cls+'"':' class="ic"')+'></i>';
   return ICONTIP[n]?'<span class="iw" data-tip="@'+n+'">'+i+'</span>':i;};
-const Gi=n=>LU('grain','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('hops','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
+const Gi=n=>n===undefined?LU('grain','i-grain'):won('grain',n,'grain'), Hi=n=>n===undefined?LU('hops','i-hops'):won('hops',n,+n===1?'hop':'hops');
 function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'cellar'};
@@ -362,7 +362,7 @@ function snapshot(){undoStack.push({S:JSON.stringify(S),UI:JSON.stringify(UI),ta
 function doUndo(){if(!undoStack.length)return;aiCancel();const u=undoStack.pop();S=JSON.parse(u.S);UI=JSON.parse(u.UI);activeTab=u.tab;save();render();}
 
 function attr(s){return String(s).replace(/"/g,'&quot;');}
-// what a player gains: one icon with the number on its corner, and the same in words for the copied log. Costs keep the number beside the icon
+// what a player gains or pays: one icon with the number on its corner, and the same in words for the copied log
 const won=(n,k,w)=>HC.ICON_ART[n+'-'+k]?'<span class="won">'+LU(n+'-'+k)+'<span class="say">'+k+' '+w+'</span></span>':LU(n)+'<b>'+k+'</b>';
 const wonStar=n=>won('star',n,n===1?'point':'points'),wonGoods=(g,h)=>[g&&won('grain',g,'grain'),h&&won('hops',h,h===1?'hop':'hops')].filter(Boolean).join(' ');
 function costIcons(g,h){return ((g?Gi(g):'')+(g&&h?' ':'')+(h?Hi(h):''))||'free';}
@@ -877,7 +877,7 @@ function renderBar(){
   const p=cur(),W=document.getElementById('wholbl'),A=document.getElementById('acts'),Pr=document.getElementById('prompt');
   W.textContent=p.name+(p.ai?' · AI':'');W.style.background=p.color;W.style.color='#fff';
   const free=freeDice(p);
-  document.getElementById('barres').innerHTML='<span class="chip">'+Gi(p.grain)+'</span><span class="chip">'+Hi(p.hops)+'</span>'
+  document.getElementById('barres').innerHTML='<span class="chip">'+LU('grain')+'<b>'+p.grain+'</b></span><span class="chip">'+LU('hops')+'<b>'+p.hops+'</b></span>'
     +'<span class="chip" data-tip="You have '+(free===1?'1 die':free+' dice')+' free to brew with.">'+LU('dices')+' <b>'+free+'</b><span class="note">/'+DIALS.dice+'</span></span>'
     +'<span class="chip" data-tip="You pay '+E.hopPrice(S,p)+' grain for '+DIALS.hopsSlot+' hops now.">'+wonGoods(0,DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
     +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">'+LU('star')+' <b>'+E.score(S,p.id).total+'</b></span>';

@@ -23,7 +23,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `taphouse` · `taphouse-3` | `taphouse` · — | the wooden taphouse piece, the same render as `art/board/taphouse-1..4.webp` · three of them on a line |
 | `land-die` | the same | a die lands in its town and waits |
 | `open-taphouse` | `market` | open a taphouse: pay the town, take the die back, stand the house up |
-| `grain-N` · `hops-N` · `goods-N` | `grain-N` · `hops-N` | gain that much; goods is your choice of the two |
+| `grain-N` · `hops-N` · `goods-N` | `grain-N` · `hops-N` | gain or pay that much; goods is your choice of the two |
 | `goods-plus1` · `grain-plus1` · `grain-minus1` | — | add to another gain, or take off a cost |
 | `presence` | `map-pin` | leading a line |
 | `building` | `building-2` | a basic building |

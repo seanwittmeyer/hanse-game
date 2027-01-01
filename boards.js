@@ -5,6 +5,7 @@
 (function(){
 'use strict';
 const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
+const cost=(c,s)=>(c[0]?ic('grain-'+c[0],s):'')+(c[1]?ic('hops-'+c[1],s):'');   // what a player pays: the number is on the icon
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
@@ -46,7 +47,7 @@ function mainBoard(L,b){b=b||0;
     const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
-    if(k==='build')put([r[0]+1.8,r[1]+1.5,.56,.8],'<span>'+DIALS.wharfCost[0]+ic('grain',.34)+'</span><span>'+DIALS.wharfCost[1]+ic('hops',.34)+'</span>','bp');   // what a building on the Wharf costs
+    if(k==='build')put([r[0]+1.8,r[1]+1.45,.6,.95],cost(DIALS.wharfCost,.5),'bp');   // what a building on the Wharf costs
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],[1.72,1],[1.2,1.08]][i],w=.66,h=.73;   // clear of the name and the icon
       put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none');});}
   // the eight slots, each with its quay for a Ship and its place for the pilot
@@ -66,14 +67,14 @@ function mainBoard(L,b){b=b||0;
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
    cell(.075,.09,.44,.14,ic('hops-'+DIALS.hopsSlot,.36));
-   [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
+   [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,ic('grain-'+n,.56),L&&L.hop===n?'now':'');
      if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks
   for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.3,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
     const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?o.die?'<div class="die4" style="background:'+o.c+'">'+o.die+'</div>':house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;
     // under the name, what opening a taphouse here costs and brings; at the corner, what the town itself is worth
-    const T=TOWNS[t],bar='<div class="bar">'+T.cost.map((n,i)=>n?'<b>'+n+'</b>'+ic(i?'hops':'grain',.34):'').join('')+STEP+ic(T.gift==='recipe'?'learn':'building',.42)+'</div>',
+    const T=TOWNS[t],bar='<div class="bar">'+cost(T.cost,.5)+STEP+ic(T.gift==='recipe'?'learn':'building',.42)+'</div>',
       worth=F?ic('star-'+DIALS.farPts,.5):k==='middle'?ic('star-plus'+(DIALS.midPts-DIALS.officePts),.44):'';
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp)"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+T.nm+'</div>'+bar+(worth?'<span class="key">'+worth+'</span>':'')
@@ -127,7 +128,7 @@ function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?
     +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':b?'<image href="'+A+'player-'+v.k+'-bleed.webp" x="-.1" y="'+(TOP-.1)+'" width="11.2" height="'+(PH-TOP+.2)+'" preserveAspectRatio="none"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
 // what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
-  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]+STEP+ic('learn',.46)+'</div>','z-index:4');});
+  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+cost(c,.5)+STEP+ic('learn',.46)+'</div>','z-index:4');});
     p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     // the line ends in the turret on the right: the pilot steps, so many slots for so many players
     p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');

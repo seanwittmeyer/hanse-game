@@ -105,9 +105,8 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | a book with a quill | learn a recipe; the plain book is the recipe itself |
 | a roast chicken and a beer | take the best feast tile left |
 | a wooden worker with an arrow | move your worker |
-| a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
+| a number on an icon's corner | you gain that much, you pay that much, or you need that many. What is left of a gold arrow is paid. Never a loose number beside an icon |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
-| a number beside grain or hops | you pay that much |
 | the basket | grain or hops, as you choose |
 | four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
 | a house on the middle of three stops · an arc over it | a taphouse in a middle town · skip the middle town |

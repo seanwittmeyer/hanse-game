@@ -13,7 +13,6 @@ g.slots=[[a,cy-far-B,S,B,0,a,cy-out-SH,a-k,cy-m],[b,cy-far-B,S,B,0,b,cy-out-SH,b
  [cx-far-B,b-cx+cy,B,S,-90,cx-out-SH,b-cx+cy,cx-m,cy+h+k],[cx-far-B,a-cx+cy,B,S,-90,cx-out-SH,a-cx+cy,cx-m,cy-h-k]]
  .map(v=>({rect:v.slice(0,4),turn:v[4],ship:[v[5],v[6],v[4]?SH:SW,v[4]?SW:SH],pilot:[v[7],v[8],.31]}));
 g.deck=[cx-out,cy-out,2*out,2*out];g.arm=h+.12;                // the quay: a cross inside this square, arms this wide each way from the centre
-g.jetty=[1.15,14.55,15.09,1.25];
 g.table=[11.35,11.35,2.6,2.6];g.feast=[[.3,.29],[.703,.29],[.3,.703],[.703,.703]].map(p=>[g.table[0]+p[0]*2.6,g.table[1]+p[1]*2.6]);g.feastR=.43; // the banquet table and its four platters
 g.hopkey=[1.7,11.5,3.2,2.4];g.title=[1.95,.95,2.7,1.27]; // the framed hop price in the bottom left corner; the logo with open water round it
 // ---- notches: 10 mm deep, as tall as the piece that sits in them, centred on the edge

@@ -87,7 +87,7 @@ const JOPEN={
 // shows: what the face prints, in icons. > is the arrow, what sets it off or costs on its left; b where the home side differs
 const TILES={
   hopyard:   {nm:'Hop yard',line:'london',A:'Gain 2 hops',B:'Gain 1 hop',a:'hops-2',b:'hops-1'},
-  chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops',a:'1 grain > hops-2'},
+  chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops',a:'grain-1 > hops-2'},
   tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop',a:'serve > grain-2 hops-2',b:'serve > grain-1 hops-1'},
   weigh:     {nm:'Weigh house',line:'bergen',A:'Load 1 on any Ship',B:'Load 1 on any Ship',a:'bonus-load kontor'},
   pilothouse:{nm:'Pilot house',line:'bergen',A:'the pilot moves 1',B:'the pilot moves 1',a:'move-pilot'},
@@ -104,7 +104,7 @@ for(const k of Object.keys(TILES)){const t=TILES[k],b=x=>x&&x+' hops-'+DIALS.lin
   TILES[k+'2']=Object.assign({},t,{base:k,nm:LINES[t.line].nm+' '+t.nm.toLowerCase(),A:t.A+', and 1 hop',B:t.B+', and 1 hop',a:b(t.a),b:b(t.b)});delete t.line;}
 const PRESTIGE={
   guildhall:{nm:'Guildhall',need:'4 taphouses on one line',power:'later taphouses in a town ask 1 less',goal:'house-line',show:'taphouse taphouse > die-minus1'},
-  counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain',goal:'house-lines',show:'1 grain > hops-2'},
+  counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain',goal:'house-lines',show:'grain-1 > hops-2'},
   great:    {nm:'Great cellar',need:'a cask aged 3',power:'your beers start 1 older',goal:'cask die-3',show:'station-brew > die-plus1'},
   overseas: {nm:'Overseas hall',need:'a taphouse in a middle town',power:'skip a middle town to its far city',goal:'house-middle',show:'house-skip'},
   quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship',goal:'sail-3',show:'sail > grain-3'}
