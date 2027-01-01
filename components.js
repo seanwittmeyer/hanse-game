@@ -46,7 +46,7 @@ const LINE_LOOK={
   novgorod:{art:'wharf-novgorod.png'}};
 if(F)for(const l in LINE_LOOK)LINE_LOOK[l].c=F.LINES[l].c;
 const lineC=l=>(LINE_LOOK[l]||{}).c||'#6f6253';
-// ---- the painting of each building ----
+// ---- the painting of each building; a line building has its own, the same house larger and at dusk (art/dusk-<its basic building>.webp) ----
 const TILE_LOOK={hopyard:'building-hopyard.png',chandlery:'building-hopex.png',tavern:'building-festkeller.png',weigh:'building-weighhouse.png',pilothouse:'building-missionq.png',shipyard:'building-richberth.png',
   granary:'building-granary.png',exchange:'building-exchange.png',racking:'building-racking.png',kiln:'building-maltkiln.png',cold:'private-coldstore.png',guild:'building-hansediet.png'};
 const PRESTIGE_LOOK={guildhall:'private-guildhall.png',counting:'private-kaufhaus.png',great:'venture-age-l2.png',overseas:'building-ch_bergen.png',quay:'private-shipping.png'};
@@ -88,7 +88,7 @@ const bface=(o,ring)=>'<div class="btile" style="--c:'+o.c+ringOf(ring)+'">'+art
 // a BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone, B joins its owner's cellar line and prints no cost,
 // since the home site does. A line building wears its trade line's colour and crest, and on the wharf it lifts that line's taphouses; a basic one wears neither.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',w=F.DIALS.wharfCost;
-  return bface({c:t.line?lineC(t.line):'#2e2721',art:TILE_LOOK[t.base||k],crest:t.line&&'kontor-'+t.line,nm:t.base?t.nm.replace(' ','<br>'):t.nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
+  return bface({c:t.line?lineC(t.line):'#2e2721',art:t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:t.base?t.nm.replace(' ','<br>'):t.nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
     pts:(A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0)},ring);}
 // a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet stands where the others print their cost
 function prestigeTile(k,ring){const t=F.PRESTIGE[k];

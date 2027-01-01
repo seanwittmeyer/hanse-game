@@ -216,7 +216,8 @@ A free Gruit is a mug with its name on a banner, since the numbered cask now onl
 *"The buildings redesign lost some of the clarity i had designed into the previous iterations. Title in the top left, cost top right, benefit bottom left, reward bottom right. Bottom right in
 a frame. The gradient on the bottom should be subtle enough to read the icons … The shield can be in the top left corner."* All three kinds now follow it. A basic building has no shield and no
 line color; a line building has both. The reward frame holds one icon, the building's own
-points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. The home side prints no cost, because the home site does, and a prestige building prints
+points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. Each line building has
+its own painting, the same trade in a larger house at dusk, so the two kinds are told apart across the table. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
 
 ### v10.1 — On the Ring (2027-01-01, designer-ruled — `KEY hanse-v101a`)
