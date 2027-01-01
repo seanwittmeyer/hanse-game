@@ -28,7 +28,7 @@ function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&
 
 // ---- the one board. L is the live table, or nothing for the printed board:
 //   at(kind,value) the class and attributes of a place · pawns(space) the seats there · slot(i) {tile,ship,pilot,wait} · rows(town) what stands in
-//   each row [[{c,die}]]: a taphouse or a die · ring(town) [{c,die}], the dice on its ring, whose casks are aboard · token(line) · stack(line) {tile,n} · feast, the tiles left · hop, the price now
+//   each row [[{c,die}]]: a taphouse or a die · ring(town) [{c,die}], the dice on its ring, whose casks are aboard · token(line) · stack(line) {tile,n} · feast, the tiles left · hop, the price now · track, {n,of}: the Ships that sailed full, of how many
 //   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
 function mainBoard(L,b){b=b||0;
   const at=L&&L.at||none;let H='';const put=(...x)=>{H+=box(...x);};
@@ -63,6 +63,12 @@ function mainBoard(L,b){b=b||0;
   DIALS.feast.forEach((n,i)=>{const [x,y]=g.feast[i],r=g.feastR,on=L&&L.feast&&L.feast.includes(n);
     put([x-r,y-r,2*r,2*r],on?feastTile(n):'<span class="fn off">'+ic('star-'+n,.5)+'</span>','','pointer-events:none');});
   // the hop price: three harbours filling up, a price under each
+  // the Ship track on the jetty: the first bay says what it counts, each player count starts on its own space, and every game ends on the last
+  {const [X,Y,W,Q]=g.track,N=Math.max(...Object.values(DIALS.track)),bw=W/(N+2),by=i=>X+bw*i,mark=L&&L.track?N-L.track.of+Math.min(L.track.n,L.track.of):-1;
+   put(g.track,'','','',at('track'));put([by(0),Y,bw,Q],ic('sail',.78),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');
+   for(let i=0;i<=N;i++){const who=Object.keys(DIALS.track).find(k=>N-DIALS.track[k]===i),t=i===N?'End':who?who+MAN:'';
+    if(t&&i!==mark)put([by(i+1)+.05,Y+.08,bw-.1,.68],t,'bay','pointer-events:none');
+    if(i===mark)put([by(i+1),Y,bw,Q],ic('ship',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');}}
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
    cell(.075,.09,.44,.14,ic('hops-'+DIALS.hopsSlot,.36));
@@ -177,7 +183,7 @@ const css=`
 .mb .bx{border-radius:.1in;display:flex;align-items:center;justify-content:center;gap:.08in;color:#f4ead0;font:small-caps bold .2in Georgia,serif;text-align:center}
 .mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .28in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
 .mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}
-.mb .cn{display:flex;align-items:center;justify-content:center}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
+.mb .cn{display:flex;align-items:center;justify-content:center}.mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
 .fn{position:absolute;left:0;right:0;bottom:.02in;text-align:center;line-height:0}.fn.off{opacity:.6;bottom:.18in}
 .platter{position:relative;width:.86in;height:.86in}.platter>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
 .mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .st .die4,.mb .st .of{z-index:1}.pb4 .of{width:.36in;height:.36in}

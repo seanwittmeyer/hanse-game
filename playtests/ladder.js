@@ -11,7 +11,7 @@ for(let g=sh;g<N;g+=of){
   const s=E.newGame({seed:(lv==='mix'?9:+lv)*10000+g,players:seats.map(l=>({name:'L'+l,ai:'x'}))}),H=seats.map(()=>({})),opt=[];
   let idle=0;const t0=Date.now(),late=[];
   while(!s.over){const l=E.legal(s);let m=l[0];const t=E.top(s);
-    if(l.length>1){opt.push(l.length);if(s.deck.length*3<=E.D.DIALS.shipStack[n])late.push(l.length);m=AI.searchOn(H[t.p],s,AI.LADDER[seats[t.p]-1]);}
+    if(l.length>1){opt.push(l.length);if((E.D.DIALS.track[n]-s.full)*3<=E.D.DIALS.track[n])late.push(l.length);m=AI.searchOn(H[t.p],s,AI.LADDER[seats[t.p]-1]);}
     if(t.k==='act'&&m.k==='skip')idle++;
     H.forEach(h=>{if(h.T)AI.step(h,m);});E.apply(s,m);}
   const r=E.ranking(s),P=s.players.map(p=>({l:seats[p.id],c:E.score(s,p.id),win:r[0].id===p.id,first:p.id===s.first,off:E.pieces(p),far:Object.keys(p.off).filter(t=>TOWNS[t].kind==='far').length,mid:Object.keys(p.off).filter(t=>TOWNS[t].kind==='middle').length,

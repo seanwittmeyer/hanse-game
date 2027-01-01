@@ -17,7 +17,7 @@ const DIALS={
   hopsSlot:2,                // hops bought at a hops slot
   hopPrice:[1,1,2,3,3],      // grain, by the number of Ships docked now (0, 1, 2, 3, 4)
   // --- ships ---
-  shipStack:{2:5,3:8,4:11}, // Ships in the stack as the game begins; when the last one leaves it, finish the round
+  track:{2:5,3:8,4:12},     // Ships that sail full before the end; then finish the round and play one more
   portRoom:{2:2,3:3,4:3},
   pilotSteps:{2:2,3:1,4:1},
   show:2,                    // Ships face up
@@ -119,7 +119,7 @@ const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
 // how every game opens: who you are, what you build, how you win
-const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has come in, the greatest trading house, with the most points, wins.';
+const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most points, wins.';
 // the player aid, for the app and the printed card: [icon, action, conditions, cost, benefit]. An empty cell stays empty; what every row shares is said once in `notes`; what a piece prints is left out
 const AID={turn:'On your turn, move your worker to a space beside its own. Take the action there, and then use one of its two slots.',
  cols:['Conditions','Cost','Benefit'],
@@ -152,7 +152,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   'You have '+DIALS.dice+' dice. A die is busy in your cellar, aboard a Ship or in a town until you open its taphouse.',
   'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one.',
-  'Keep each Ship that you fill, and put any other Ship that leaves in the box. When the last Ship comes off the stack, finish the round. More open taphouses break a tie.']};
+  'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the marker reaches the end of the Ship track, finish the round and play one more. More open taphouses break a tie.']};
 const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));

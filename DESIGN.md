@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.1 “On the Ring”** — `play.html`, KEY `hanse-v101a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.2 “Full Sail”** — `play.html`, KEY `hanse-v102a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.1 “On the Ring”
+## 6. The current architecture — v10.2 “Full Sail”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -94,7 +94,7 @@ once and the dice **land**: they move from the rings into their towns, where the
 town's price, the die comes home, and the town gives you a building or a recipe. Or you draw 2 buildings and raise 1, or raise a prestige building. For 2 grain
 you build a second time. A building goes on the **Wharf**, where everyone may use it, or **home**,
 where it joins your cellar line. A **line building** on the Wharf also lifts every open taphouse on its line. The **pilot** sends off Ships that are not full
-in time. When the last Ship leaves the stack, the round is finished and the game is over.
+in time. When enough Ships have sailed full, the round is finished and one more is played.
 
 **The shape, system by system:**
 
@@ -118,7 +118,8 @@ in time. When the last Ship leaves the stack, the round is finished and the game
 - **The stacks** — one beside each far city, 3 basic buildings over that line's 3 line buildings, the top tile face up. An open taphouse on the line lets you
   draw there, so to lift a line you first have to trade on it.
 - **One board** — the Wharf on the left, the four lines on the right, 711 × 406 mm in six panels.
-- **The clock** — the Ship stack. Every Ship that leaves, full or not, is out of the game.
+- **The clock** — the Ship track: 5, 8 or 12 Ships that sail full, with 2, 3 or 4 players. A Ship sent off early goes under the stack and counts for nothing. So the
+  end comes from an act that pays somebody.
 - **The score** — read off the table: open taphouses, what stands on the Wharf, tokens, tiles.
 
 ---
@@ -219,6 +220,18 @@ line color; a line building has both. The reward frame holds one icon, the build
 points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. Each line building has
 its own painting, the same trade in a larger house at dusk, so the two kinds are told apart across the table. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.2 — Full Sail (2027-01-01, designer-ruled — `KEY hanse-v102a`)
+
+**What was ruled.** On the game ending with the Ship stack: *"players may choose not to commission a ship at the end to prolong a game, and it means the last ships are
+unlikely to set sail... I liked it being tied to sailed ships, which means the game ends (or is triggered) on an action benefitting players. We probably want an
+end trigger plus play the rest of the round and one more round."* Then, by card: 5, 8 and 12.
+
+**The rule.** The Ship track is back on its jetty. The marker moves when a Ship sails full, a charter included. At the last space the round is finished and one more
+is played. A Ship the pilot sends off goes under the stack, so the stack can't run out.
+
+**Tested before it went in**, 20 games a count between Merchants: 25, 26 and 27 rounds, the longest 37. Of the last three Ships brought in, 62%, 47% and 37% sailed full,
+against 30%, 19% and 33% under the old ending. A player who stalled when behind or rushed when ahead won no more often.
 
 ### v10.1 — On the Ring (2027-01-01, designer-ruled — `KEY hanse-v101a`)
 
@@ -567,11 +580,11 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-01).** v10.1 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-01).** v10.2 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
-**Figures for v10.0.** Twenty games of the Merchant, the fourth level of `playtests/ladder.js`, which searches ahead. These are clues from computer
+**Figures for v10.0**, which ended with the Ship stack; v10.2's pace is in its log entry. Twenty games of the Merchant, the fourth level of `playtests/ladder.js`, which searches ahead. These are clues from computer
 players, and the counts are small:
 
 | | 2 (7 games) | 3 (8 games) | 4 (5 games) |
@@ -585,7 +598,7 @@ players, and the counts are small:
 | Ships full · part full · empty, a game | 3.1 · 1.0 · 2.6 | 7.9 · 2.4 · 2.5 | 12.4 · 2.2 · 3.8 |
 | Building stacks empty at the end, of 4 | 1.0 | 2.3 | 2.6 |
 
-Every game ends, because a Ship that leaves empty now uses up the stack too. **Watch:** two-player games are thin. They swing from 12 rounds to 30, and
+**Watch:** two-player games are thin, and
 about four Ships in ten leave empty. Far cities are still rare. Turns at Build are now as common as turns at Brew (28% each). **Going second helps with two:** the second player won 38 of 60
 games between Traders and all 7 between Merchants.
 
@@ -630,7 +643,8 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 
 **Watch at the table:**
 
-- **Do two players still leave Ships empty?** The game can no longer hang on it, because an empty Ship also leaves the stack. But a good part of the Ships still go out empty.
+- **Do two players still leave Ships empty?** The game no longer hangs on it, but about one Ship in three still goes out empty.
+- **Does the first player win too seldom?** In tests of the new ending they won 13 of 68 two-player games, 5 of 20 with three and 3 of 20 with four.
 - **Do 4 dice pinch in the right way?** Running short should feel like a plan gone one step too far, never like a lost turn.
 - **Is a second Build a real choice?** Searching players buy it about twice a game each.
 - **Is a Build turn too long?** Open, draw, place, take a recipe, build again, then a slot. Watch the others wait.

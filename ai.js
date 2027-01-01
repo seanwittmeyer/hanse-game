@@ -14,7 +14,7 @@ const TIERS={apprentice:{nm:'Apprentice',d:'plays by feel'},trader:{nm:'Trader',
   guildmaster:{nm:'Guildmaster',d:'Monte Carlo search, about 3 seconds a turn',ms:1000},cellarmaster:{nm:'Cellarmaster',d:'Monte Carlo search, about 7 seconds a turn',ms:2500}};
 
 const STEPV={house:0,town:1,strong:2,master:3};
-const left=s=>s.ending?0:Math.min(1,s.deck.length/DIALS.shipStack[s.np]);   // how much of the game is still to come
+const left=s=>s.ending?(s.round<s.lastRound?.1:0):1-s.full/DIALS.track[s.np];   // how much of the game is still to come
 // what a taphouse in town t is worth to player p
 function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff==null?left(s):ff;
   let x=E.townPts(t)+v;

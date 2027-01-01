@@ -6,7 +6,7 @@
 
 A turn is one step along the Wharf, the space's action, and one slot. The Cellar, where the whole home line runs, is the one space that does more.
 
-Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), which names the town → a full Ship **sails** and its dice **land** → at **Build** you **open** a taphouse: the town's price, the die back, and a building or a recipe → or you draw 2 buildings from a stack your taphouse reaches and raise 1, on the Wharf (a slot effect for everyone, line value from a line building) or at home (your cellar line, and a **recipe**) → better goods, ageing and loading. Dice are the brake: 4, and each one abroad waits for a Build. The Ship stack is the clock.
+Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), which names the town → a full Ship **sails** and its dice **land** → at **Build** you **open** a taphouse: the town's price, the die back, and a building or a recipe → or you draw 2 buildings from a stack your taphouse reaches and raise 1, on the Wharf (a slot effect for everyone, line value from a line building) or at home (your cellar line, and a **recipe**) → better goods, ageing and loading. Dice are the brake: 4, and each one abroad waits for a Build. Ships that sail full are the clock.
 
 ## Change this, check that
 
@@ -19,7 +19,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | **The hop price** (Ships docked) | room in the port · Harbor · the charter and Shipyard · the pilot · every strong beer · sites 2 and 3 · Counting house · London |
 | **One docked Ship a line** | which Ship the dice on a line’s rings belong to · Harbor choices, and the rule for when neither face-up Ship can dock · the charter and Shipyard · room in the port |
 | **Room in the port, pilot steps** | how long a Ship waits · part-full Ships · the hop price · who can load · an all-covered Wharf, where the pilot is what frees the port |
-| **The Ship stack** | its size by number of players · every Ship that leaves is out of the game · Ships that leave empty, which also use up the stack · turns · whether Jopenbier can age in time · the last dice, which need a Build before the end |
+| **The Ship track** | its spaces by number of players · the charter counts, Ships sent off early don't and go under the stack · the last round and one more, so equal turns · turns · whether Jopenbier can age in time · the last dice, which need a Build before the end |
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player Ships, which leaves out the 3-berth Ships |
 | **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot, its printed last step · why anyone visits the Cellar |
 | **Line value** | only line buildings give it, 3 a line · where they lie in the stacks · who builds on whose line · town and far city points · the AI's `officeWorth` |
@@ -31,7 +31,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | **Where recipes come from**: home sites 2 and 3, three towns, and a full cellar for 2 grain 1 hop | the cost of the sites · why anyone builds on the Wharf · prestige buildings, which take a site and bring a recipe too · a Jopenbier tile lying on the next site · how often a cellar is full, free Gruit too · its place in the cellar line, after the buildings and before the pilot · the price printed above the last cask · four piles of seven, one always strong · copies of each · the next pile when one runs out · which beers are ready · the Great cellar's goal · 4 players |
 | **Prestige: goals, one each, count** | home sites · far cities, which need one · on the Wharf its power and the key are everyone's, its points the builder's · goods · filling Ships · Guildhall and leading a line |
 | **What filling a Ship gives** | nothing but the landing, and a step to the Long quay · who will open a Ship · turn order with 2 players · part-full Ships · game length |
-| **A Ship that leaves part full** | dice coming home from the rings and the Ship · the Ship stack · Keut and Gose, which already paid |
+| **A Ship that leaves part full** | dice coming home from the rings and the Ship · the Ship goes under the stack and the track stands still · Keut and Gose, which already paid |
 | **One beer a visit to Brew** | trips to Brew · goods · dice and cellar room · how often a cellar is full · game length |
 | **Moving only to a space beside yours** | which two spaces follow each one, `BESIDE` · turns where neither has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there next · Brew to the Cellar, two turns · the guided opening |
 | **Two choices a turn** | any effect that adds a decision outside the Cellar · a slot with a building and a Ship, which gives one of them · the good and the building of one slot · bonuses, the only extras: beer tricks, a town's reward, a recipe for building at home, a second Build for 2 grain |

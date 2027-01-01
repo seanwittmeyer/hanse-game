@@ -24,7 +24,7 @@ function deal(E,colors){
   const all=E.ships(s);   // every Ship of a two-player game, shuffled
   const take=([l,g,h])=>all.splice(all.findIndex(x=>x.line===l&&x.g===g&&x.h===h),1)[0];
   s.slots[DIALS.firstShip].ship=Object.assign(take(PORT),{ch:0,load:[]});
-  s.show=SHOW.map(take);const nx=NEXT.map(take);s.deck=all.slice(0,DIALS.shipStack[2]-nx.length).concat(nx.reverse());
+  s.show=SHOW.map(take);const nx=NEXT.map(take);s.deck=all.concat(nx.reverse());
   s.row=ROW.slice();s.wait=WAIT.slice();s.recs={};ROW.forEach(b=>s.recs[b]=DIALS.recipeCopies(2));
   s.prestige=PRES.slice();
   {const b=Object.keys(TILES).filter(k=>!TILES[k].base);s.box=b.concat(b);}PICKS.forEach(a=>a.forEach(k=>s.box.splice(s.box.indexOf(k),1)));
@@ -102,7 +102,7 @@ const TURNS=[
   {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Riga granary</b>.'},
   {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
 ];
-const END={t:"The game is yours",x:"The game ends when the last Ship in the stack comes in. The most points wins."};
+const END={t:"The game is yours",x:"The game ends one round after the marker fills the Ship track. The most points wins."};
 // one flat list; each step knows its player and its turn
 const STEPS=[];let k=0;TURNS.forEach(T=>{if(!T.head)k++;T.steps.forEach((x,i)=>STEPS.push(Object.assign({p:T.p,head:T.head||'Turn '+k+' of '+(TURNS.length-2)},x)));});
 const fits=(m,want)=>Object.keys(want).every(q=>m[q]===want[q]);

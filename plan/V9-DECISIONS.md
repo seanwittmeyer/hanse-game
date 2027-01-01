@@ -11,7 +11,7 @@
 - You choose the town, a closer one or a farther one that you can reach with the beer. A middle town adds 2★ to its taphouse, and a far city more.
 - At Build, 2 grain buys a second Build.
 - Buildings come in three kinds. Basic ones belong to no line. Medium ones belong to a line, lie under the basic ones, may stand over one, and are what makes a taphouse score more. Prestige ones may stand over anything. Nothing is built over at home. Buildings give goods along with their benefit.
-- The game ends when the Ship deck is empty. Leading a line gives a power and 3★. Each line has its own first town.
+- Ships that sail full end the game: finish the round and play one more, with 5, 8 or 12 spaces on the track. Leading a line gives a power and 3★. Each line has its own first town.
 - A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn.
 - One board, 711 × 406 mm, six panels, in the painted coast look, with the ornate city panels and recipe cards.
 - Up to 4 players. Taphouse spaces taper: 4, 3, 2 in near towns (you set 5, 3, 2 for five players; see 32), 3, 2, 1 in middle ones, 2 in far cities.
@@ -48,7 +48,7 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T9 | Four stacks, one beside each far city: 3 generic basic buildings on top, that line's 3 line buildings beneath. An open taphouse on the line lets you draw there | It keeps your "medium under basic in each stack". To lift a line, you first have to trade on it | One shared stack of basic ones, open to all | `stackDeal` |
 | T10 | A slot gives its good first, and then its building. Hops there still cost the hop price | This is how buildings give goods, for every slot alike, and it speeds up as the Wharf fills | Print goods on each building | `engine.js` |
 | T11 | Prestige on the Wharf gives its power and the key to the far cities to **everyone**, and 5★ to its builder. At home both are yours alone | A reason for each side, as with other buildings | Power for the builder only | `has`, `farKey` in `engine.js` |
-| T12 | The Ship stack is 5, 8 or 11, besides the 2 face up and the one in port. Every Ship that leaves is out of the game, even an empty one. The Ship track is gone | The game can't hang on Ships nobody fills | Longer or shorter stacks | `shipStack` |
+| T12 | The charter counts on the Ship track. A Ship that leaves part full or empty goes under the stack | The stack never runs out, so the end needs no second rule. In 80 searched games none got stuck | A charter that doesn't count | `sailFull`, `sendOff` in `engine.js` |
 | T13 | Whoever fills a Ship keeps it, for the Long quay's goal only. The charter doesn't count | You took the points off setting sail | A small good for the last cask | `engine.js` |
 | T14 | Novgorod's power: draw 1 more building each time you draw | Its old power was about filling Ships | | `LINES` |
 | T15 | Buying a recipe with a full cellar stays | You said it is a good thing | | |

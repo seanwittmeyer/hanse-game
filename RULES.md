@@ -1,8 +1,8 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v101a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v102a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
-**2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has come in, the greatest trading house, with the most ★, wins.
+**2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
 ## 1. Setup
 
@@ -10,7 +10,7 @@ By number of players:
 
 | | 2 | 3 | 4 |
 |---|---|---|---|
-| Ships in the stack, besides the 2 face up and the one in port | 5 | 8 | 11 |
+| Spaces on the Ship track: Ships that sail full before the end | 5 | 8 | 12 |
 | Ships the port can hold | 2 | 3 | 3 |
 | Pilot steps for each Cellar visit | 2 | 1 | 1 |
 | Prestige buildings on show | 3 | 4 | 5 |
@@ -18,7 +18,7 @@ By number of players:
 
 - **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space. Clockwise from the top left they print: 1 Brew, grain · 2 Harbor, grain · 3 Harbor, hops · 4 Cellar, hops · 5 Cellar, grain · 6 Build, hops · 7 Build, grain · 8 Brew, hops.
 - **The board** holds the Wharf on the left and the trade map on the right.
-- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. Deal the **stack** face down, with the number of Ships above, and put the rest in the box. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
+- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The rest are the **stack**, face down. Put the marker on the space of the **Ship track** that shows your number of players. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
 - **Basic buildings**: shuffle the 24. Keep the 12 line buildings apart. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack beside each far city: that line's 3 **line buildings**, shuffled, and 3 basic buildings on top of them. Turn the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
 - **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
 - **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer. If none of them is a strong beer, put the last one at the end of the waiting pile and lay out the next instead.
@@ -127,7 +127,8 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 **A full Ship sails at once.** The player who filled the last berth does all of this. **Nobody else chooses or does anything until their own turn.**
 
 1. **The dice land.** Move each die on the line’s rings into its town, in the lowest row where its owner has nothing and a space is free. If two dice want the same space, you choose which goes first, as long as each finds a space. The die keeps its number and waits there. Give back a die that is still aboard. The beer tiles go back to the supply.
-2. **The player who filled the Ship keeps it.** It is worth no points; it counts toward the Long quay. A charter goes back beside the board and counts for nothing.
+2. **The player who filled the Ship keeps it.** It is worth no points; it counts toward the Long quay. A charter goes back beside the board and doesn't count for the quay.
+3. **Move the marker one space along the Ship track**, for a charter too. Only a Ship that sails full moves it.
 
 **A waiting die is not yet a taphouse.** It scores nothing, it does not count for leading a line, and you can’t go past its town.
 
@@ -155,7 +156,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
 
 - Whoever moved the pilot gives each owner 2 grain a cask, and their dice back from the line’s rings and the Ship. The beer is gone.
-- The Ship goes to the box, a charter beside the board.
+- The Ship goes under the stack, a charter beside the board. It doesn't move the marker on the Ship track.
 - A Ship docked where the pilot already stands is safe until the pilot comes round again.
 
 ## 6. Buildings
@@ -203,7 +204,7 @@ The first player with 3 open taphouses on a line takes its token. Later, a playe
 
 ## 8. The end and the score
 
-When the last Ship leaves the stack, to be docked or to lie face up, finish the round: play on until the turn would come back to the first player marker, so that everyone has had the same number of turns. Ships still docked and dice still waiting in towns pay nothing.
+When a Ship sails full and the marker reaches the last space of the Ship track, finish the round, then play **one more full round**. Stop when the turn would come back to the first player marker, so that everyone has had the same number of turns. A Ship that sails after that changes nothing about the end. Ships still docked and dice still waiting in towns pay nothing.
 
 **Line value** is the number of line buildings of that line on the Wharf. It counts for everyone with open taphouses on that line.
 

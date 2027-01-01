@@ -48,7 +48,8 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | the hop price | the number of Ships docked now, at least 1, at most 3 grain | hops | · no | market |
 | first player marker | the tankard that stays all game with the player who goes first | `first-player` | · no | start token |
 | the pilot | the pawn that walks the slots and sends Ships away; its icon with an arrow means *the pilot steps* | `pilot` · `move-pilot` | · no | timer |
-| the Ship stack | the face-down Ships; the game ends with the round in which the last one leaves it | | · no | deck |
+| the Ship stack | the face-down Ships; one that leaves before it is full goes back under it | | · no | deck |
+| the Ship track | the spaces on the jetty, where the marker counts the Ships that sail full; its end brings the last round and one more | `sail` · `ship` | · no | round track |
 | basic building | a two-sided tile that belongs to no line: wharf side, home side | building | basic buildings · no | Venture, Work |
 | line building | the better twin of a basic building, in one line's colour and with its shield: 1 hop and 1★ more, and on the Wharf it lifts its line. It lies under the basic ones in its stack and may stand over one on the Wharf. Named after its line: *Riga granary* | building | line buildings · no | medium, brick, level 2 |
 | prestige building | a one-sided tile with a goal and a power, 5★; at home for its owner, on the Wharf for everyone | hall | prestige buildings · no | level 2 |

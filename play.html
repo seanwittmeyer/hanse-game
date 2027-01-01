@@ -338,7 +338,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v101a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v102a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -350,7 +350,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v10.1 “On the Ring” · '+KEY;
+const APP_VERSION='v10.2 “Full Sail” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -407,7 +407,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'feast':return P+' builds over the Jopenbier and holds a '+LU('feast')+' feast for '+wonStar(e.v);
     case 'flip':return P+' turns the '+LU('quality-6')+' <b>Jopenbier</b> tile over at home';
     case 'jopstar':return P+' gains '+wonStar(DIALS.jopenPts)+' from the Jopenbier';
-    case 'ending':return '<b style="color:var(--red)">The last Ship has come off the stack. Finish the round.</b>';
+    case 'ending':return '<b style="color:var(--red)">The Ship track is full. Finish this round and play one more.</b>';
     case 'over':return '<b>The game is over.</b>';}
   return '';}
 const BIG_NEWS=['sail','land','early','office','learn','lead','raise','feast','ending'];
@@ -584,7 +584,7 @@ function startGame(){
   S=E.newGame({players:pl});S.log=[];learnUrl(false);S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
   UI=freshUI();undoStack=[];activeTab=Math.max(0,pl.findIndex(p=>!p.ai));
   document.getElementById('setup').classList.add('hidden');document.getElementById('over').classList.add('hidden');
-  S.log.unshift('<div>New game, '+setupN+' players'+(pl.some(p=>p.ai)?'. AI seats: '+pl.filter(p=>p.ai).map(p=>p.name+' ('+AI_TIERS[p.ai]+')').join(', '):'')+'. The game ends when the last of the '+S.deck.length+' Ships in the stack comes in.</div>');
+  S.log.unshift('<div>New game, '+setupN+' players'+(pl.some(p=>p.ai)?'. AI seats: '+pl.filter(p=>p.ai).map(p=>p.name+' ('+AI_TIERS[p.ai]+')').join(', '):'')+'. When '+DIALS.track[setupN]+' Ships have sailed full, finish the round and play one more.</div>');
   drain();UI.since=[];save();render();maybeRunAI();
 }
 
@@ -598,7 +598,7 @@ function startLearn(){aiCancel();
   S=MBL.deal(E,COLORS);S.log=[];S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
   UI=freshUI();undoStack=[];activeTab=0;learnUrl(true);
   ['setup','over'].forEach(x=>document.getElementById(x).classList.add('hidden'));
-  S.log.unshift('<div>A guided opening, 2 players: the table is dealt and the first ten turns are scripted. The game ends when the last Ship in the stack comes in.</div>');
+  S.log.unshift('<div>A guided opening, 2 players: the table is dealt and the first ten turns are scripted. When '+DIALS.track[2]+' Ships have sailed full, finish the round and play one more.</div>');
   drain();UI.since=[];save();render();window.scrollTo(0,0);}
 function learnNext(){S.learn.n++;save();render();}
 function learnLeave(){S.learn.back=S.learn.n;S.learn.n=MBL.STEPS.length;UI.sel={};save();render();}
@@ -751,7 +751,7 @@ function safeJson(o){try{return JSON.stringify(o);}catch(e){return '[unserializa
 function diagText(){
   const L=['=== Brew, the merchant brewers of the Hanse — diagnostic ===','build: '+APP_VERSION,'captured: '+new Date().toISOString()];
   if(!S){L.push('(no game in progress)');return L.join('\n');}
-  L.push('players: '+S.np+'  ·  round '+S.round+'  ·  Ships left '+S.deck.length+', sailed '+S.sailed+'  ·  ending '+S.ending+'  ·  over '+S.over);
+  L.push('players: '+S.np+'  ·  round '+S.round+'  ·  Ships sailed full '+S.full+'/'+DIALS.track[S.np]+'  ·  ending '+S.ending+'  ·  over '+S.over);
   L.push('to decide: '+(task()?S.players[E.actor(S)].name+' / '+safeJson(E.top(S)):'—')+'  ·  UI '+safeJson(UI.sel)+'  ·  AI speed '+aiSpeed());
   L.push('','--- score'+(S.over?' (final)':' (so far)')+' ---');
   finalRows().rows.forEach(r=>L.push('  '+r.p.name+(r.p.ai?' ('+aiLabel(r.p)+' AI)':'')+' '+safeJson(r.sc)));
@@ -860,7 +860,7 @@ function render(){
   refreshMoves();
   renderBar();renderTable();renderHouses();renderAiSpeed();renderChoice();renderCoach();fitAll();
   document.getElementById('log').innerHTML=S.log.slice(0,140).join('');
-  document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+S.round)+(S.ending&&!S.over?' · final':'');
+  document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+S.round)+(S.ending&&!S.over?(S.round<S.lastRound?' · one more round':' · last round'):'');
   refreshIcons();
 }
 // the board takes the window's whole width (and pans sideways on a phone); each player board fills its column
@@ -1013,6 +1013,7 @@ function tableAt(kind,v){
     case 'token':return place(null,tokenTip(v));
     case 'stack':{const k=E.faceUp(S,v);return place(hit('stack',v),k?raiseTip(k):'',k?'tile:'+k:'');}
     case 'feast':return place(null,pop('The feast','',{need:'to raise a building over your Jopenbier tile.',get:S.feast.length?points(Math.max(...S.feast))+'.':''}));
+    case 'track':return place(null,pop('Ship track',S.full+' of '+DIALS.track[S.np],{more:'The marker moves when a Ship sails full. At the end, finish the round and play one more.'}));
     case 'hop':return place(null,pop('Hop price','',{more:DIALS.hopsSlot+' hops cost '+E.hopPrice(S,you())+' grain now.'}));
     }
   return {c:'',a:''};}
@@ -1025,8 +1026,8 @@ function renderTable(){
     slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
     stack:l=>({tile:E.faceUp(S,l),n:S.stacks[l].length}),
-    feast:S.feast,hop:DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,E.docked(S))],
-    ships:[top?{html:HC.shipBack(top.line),n:S.deck.length,at:place(hit('ship','deck'),pop('Top of the deck',plural(S.deck.length,'Ship')+' left',{more:'The next Ship sails for '+LINES[top.line].nm+'. The game ends when the last one comes in.'}))}:null,
+    track:{n:S.full,of:DIALS.track[S.np]},feast:S.feast,hop:DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,E.docked(S))],
+    ships:[top?{html:HC.shipBack(top.line),n:S.deck.length,at:place(hit('ship','deck'),pop('Top of the deck',plural(S.deck.length,'Ship')+' left',{more:'The next Ship sails for '+LINES[top.line].nm+'.'}))}:null,
       ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),newShipTip(x),'show:'+i)}:null;}),
       S.charterOut?null:{html:HC.shipTile({line:null,b:DIALS.charterBerths,ch:1}),at:place(hit('charter'),pop('The charter',DIALS.charterBerths+' berths',{more:'It sails for any line you choose and brings no cargo.'}))}],
     prestige:S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),prestigeTip(k),'tile:'+k)})),

@@ -20,7 +20,7 @@ const rich=(s,i)=>{s.players[i||0].grain=20;s.players[i||0].hops=20;return s.pla
 group('setup');
 for(const n of [2,3,4]){const s=E.newGame({players:seats(n),seed:n});
   t(n+'p port, pilot, face up',E.docked(s)===1&&!!s.slots[0].ship&&s.pilot===4&&s.show.length===2);
-  t(n+'p ships',s.deck.length===DIALS.shipStack[n]&&(n>2||s.deck.every(x=>x.b===2)));
+  t(n+'p ships',s.deck.length===(n>2?21:9)&&(n>2||s.deck.every(x=>x.b===2)));
   t(n+'p prestige and recipes',s.prestige.length===Math.min(5,n+1)&&E.LEARN.every(b=>s.row.includes(b)?s.recs[b]===Math.max(2,n-1):s.wait.includes(b))&&s.row.length===4&&s.wait.length===3&&s.row.some(b=>BEERS[b].step==='town'));
   t(n+'p players',s.players.every(p=>p.grain===3&&p.hops===1&&p.recipes.join()==='gruit,hopped'&&!p.line.length));
   t(n+'p two different tiles to pick from',s.q.every(q=>q.opts.length===2&&q.opts[0]!==q.opts[1]));
@@ -163,7 +163,7 @@ group('the Jopenbier');
 group('the pilot reaches a Ship');
 {let s=table(3),p=s.players[0];s.recs.keut=1;p.aboard=1;s.slots[5].ship=ship('riga',2,[{p:0,b:'gruit',d:1,t:'rostock',w:0}]);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});
   t('2 grain a cask, no taphouse',p.grain===5&&!p.off.rostock&&p.aboard===0);t('and no recipe',p.recipes.length===2&&s.recs.keut===1);t('its die is back',E.dice(p)===4&&!p.land.length);
-  s=table(3);s.slots[5].ship=ship('riga',2);const d=s.deck.length;go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});t('an empty one goes to the box too',!s.slots[5].ship&&s.deck.length===d);
+  s=table(3);s.slots[5].ship=ship('riga',2);const d=s.deck.length;go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});t('an empty one goes under the stack, and the track stands still',!s.slots[5].ship&&s.deck.length===d+1&&s.deck[0].line==='riga'&&s.full===0);
   s=table(3);s.slots[4].ship=ship('riga',2);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});t('safe at the pilot’s own slot',!!s.slots[4].ship);}
 
 group('leading a line');
@@ -182,8 +182,10 @@ group('building effects');
   s=table(3);p=s.players[0];p.grain=5;s.q=[{k:'line',p:0,b:'guild'}];go(s,{k:'use',to:'hops'});t('Guild house at home',p.grain===5&&p.hops===2&&p.recipes.length===2);}
 
 group('end and score');
-{const s=table(3);s.deck=[ship('bergen',2)];s.show=[ship('riga',2),ship('riga',3)];s.players[0].at='harbor';s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'ship',src:0});
-  t('the last Ship off the stack',s.ending&&!s.over&&!s.deck.length);for(let i=0;i<60&&!s.over;i++)go(s,E.legal(s).find(m=>m.k==='skip')||E.legal(s)[0]);t('equal turns',s.over&&s.players[1].turns===s.players[2].turns&&s.players[0].turns===s.players[1].turns);
+for(const ch of [0,1]){const s=table(3),p=s.players[0],r=s.round;s.full=DIALS.track[3]-1;s.slots[1].ship=Object.assign(ship('bergen',2,[{p:0,b:'gruit',d:1,t:null}]),{ch});p.aboard=1;p.cellar=[{b:'hopped',d:1}];
+  go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});const m=E.legal(s).find(x=>x.k==='load'&&x.t==='ribe');t((ch?'a charter':'a Ship')+' that sails full fills the track',!!m&&(go(s,m),s.ending&&!s.over&&s.full===DIALS.track[3]&&s.lastRound===r+1));
+  for(let i=0;i<200&&!s.over;i++)go(s,E.legal(s).find(x=>x.k==='skip')||E.legal(s)[0]);t('the round is finished and one more played, equal turns',s.over&&s.round===r+1&&s.players[0].turns===2&&s.players.every(x=>x.turns===2));}
+{
   const z=table(3),p=z.players[0];p.off={kampen:2,bruges:1,london:1,ribe:1};z.slots[0].tile='hopyard2';z.slots[1].tile='tavern2';z.slots[2].tile='granary';p.land=[{t:'ribe',w:1,d:2}];const r=E.score(z,0);t('taphouses '+r.offices+' and lines '+r.lines+', a waiting die nothing',r.offices===11&&r.lines===8&&r.total===19);
   z.players[1].off={ribe:19};z.players[1].grain=0;t('ties go to more taphouses',E.ranking(z)[0].id===1);}
 
@@ -195,7 +197,7 @@ group('the guided opening');
   t('a step says one short thing',L.STEPS.every(x=>x.read||(x.x||'').replace(/<[^>]*>/g,'').length<=80));
   t('the recipes taken can be paid for: '+took.join(', '),took.join()==='1/1 of 0 1/0,2/0 of 1 2/1');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
-  t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===DIALS.shipStack[2]-2);
+  t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===7);
   t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='cellar'&&!s.slots[3].ship&&s.slots[2].ship.line==='bergen'&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&a.land[0].w!==undefined&&s.slots[6].tile==='granary'&&a.line.join()==='kiln,exchange'&&b.line.join()==='cold,granary2'&&a.recipes.join()==='gruit,hopped,duckstein'&&b.recipes.join()==='gruit,hopped,gose');}
 
 group('the icon glossary');

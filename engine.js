@@ -23,7 +23,7 @@ function ships(s){const o=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>{if(s
 function newGame(opts){
   const n=opts.players.length;
   const s={np:n,rng:(opts.seed==null?Math.random()*4294967296:opts.seed)|0,round:1,first:0,turn:0,phase:'setup',ending:false,over:false,
-    slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,charterOut:false,
+    slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,full:0,lastRound:0,charterOut:false,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],jopen:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
       at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,land:[],pub:[],halls:0,filled:0,jop:null,jopAt:null,feast:0,pts:{build:0},turns:0}))};
@@ -38,7 +38,6 @@ function newGame(opts){
   s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));
   s.prestige=shuffle(s,Object.keys(PRESTIGE)).slice(0,DIALS.prestigeDeal(n));
   s.jopen=shuffle(s,Object.keys(JOPEN)).slice(0,DIALS.jopenShow(n));
-  s.deck.length=DIALS.shipStack[n]+DIALS.show+1;
   const c=s.deck.pop();s.slots[DIALS.firstShip].ship={line:c.line,b:c.b,g:c.g,h:c.h,ch:0,load:[]};s.pilot=DIALS.firstPilot;
   while(s.show.length<DIALS.show)s.show.push(s.deck.pop());
   for(let i=n-1;i>=0;i--){const j=(s.first+i)%n;s.q.push({k:'pick',p:j,opts:deal[j]});}
@@ -49,7 +48,7 @@ function newGame(opts){
 function clone(s){
   const o={np:s.np,rng:s.rng,round:s.round,first:s.first,turn:s.turn,phase:s.phase,ending:s.ending,over:s.over,
     slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w}))}:null})),
-    box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,charterOut:s.charterOut,
+    box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,full:s.full,lastRound:s.lastRound,charterOut:s.charterOut,
     tokens:Object.assign({},s.tokens),row:s.row.slice(),recs:Object.assign({},s.recs),wait:s.wait.slice(),feast:s.feast.slice(),prestige:s.prestige.slice(),jopen:s.jopen.slice(),
     q:s.q.map(t=>t.opts?Object.assign({},t,{opts:t.opts.slice()}):Object.assign({},t)),ev:null,
     players:s.players.map(p=>({id:p.id,name:p.name,color:p.color,ai:p.ai,grain:p.grain,hops:p.hops,at:p.at,cellar:p.cellar.map(c=>({b:c.b,d:c.d})),
@@ -238,15 +237,16 @@ function doLoad(s,p,m){
 }
 function putBack(s,i){const h=s.slots[i].ship;s.slots[i].ship=null;if(h.ch)s.charterOut=false;return h;}
 function sailFull(s,i){
-  const h=putBack(s,i),by=h.load[h.load.length-1],f=s.players[by.p];s.sailed++;
+  const h=putBack(s,i),by=h.load[h.load.length-1],f=s.players[by.p];s.sailed++;s.full++;
   say(s,{k:'sail',line:h.line,p:f.id,s:i});
   for(const l of h.load){const p=s.players[l.p];p.aboard--;
     if(l.t){p.land.push({t:l.t,w:l.w,d:l.d});say(s,{k:'land',p:p.id,t:l.t,d:l.d});}}   // the die waits in the town
   if(!h.ch)f.filled++;   // the filler keeps the Ship; the charter goes back beside the board
   if(has(f,'quay'))gain(s,f,3,0,'quay');
+  if(s.full>=DIALS.track[s.np]&&!s.ending){s.ending=true;s.lastRound=s.round+1;say(s,{k:'ending',p:f.id});}   // the track is full: this round, and one more
 }
 function sendOff(s,i){                                   // the pilot reaches a Ship that is not full
-  const h=putBack(s,i);
+  const h=putBack(s,i);if(!h.ch)s.deck.unshift({line:h.line,b:h.b,g:h.g,h:h.h});   // under the stack
   if(!h.load.length){say(s,{k:'empty',line:h.line});return;}
   s.sailed++;say(s,{k:'early',line:h.line,n:h.load.length,b:h.b});
   for(const l of h.load){const p=s.players[l.p];p.aboard--;gain(s,p,DIALS.failGrain,0,'early');}
@@ -257,7 +257,6 @@ function takeShip(s,p,src){
   if(typeof src==='number'){c=s.show[src];if(s.deck.length)s.show[src]=s.deck.pop();else s.show.splice(src,1);}
   else if(src==='deck')c=s.deck.pop();
   else {c={line:src,b:DIALS.charterBerths,g:0,h:0,ch:1};s.charterOut=true;}
-  if(!s.deck.length&&!s.ending){s.ending=true;say(s,{k:'ending'});}   // the last Ship has left the stack
   say(s,{k:'ship',p:p.id,line:c.line,b:c.b,ch:c.ch||0,src});
   s.q.push({k:'dock',p:p.id,ship:{line:c.line,b:c.b,g:c.g,h:c.h,ch:c.ch||0}});
   if(c.g||c.h)gain(s,p,c.g,c.h,'cargo');
@@ -344,7 +343,7 @@ function endTurn(s){
     for(const l of LN)s.stacks[l].unshift.apply(s.stacks[l],shuffle(s,Object.keys(TILES).filter(k=>isLine(k)&&TILES[k].line===l)));
     s.box=[];s.phase='play';s.turn=s.first;say(s,{k:'begin'});}
   else{s.players[s.turn].turns++;s.turn=(s.turn+1)%s.np;
-    if(s.turn===s.first){if(s.ending||s.round>=DIALS.maxRound){s.over=true;s.phase='over';say(s,{k:'over'});return;}s.round++;}}
+    if(s.turn===s.first){if(s.ending&&s.round>=s.lastRound||s.round>=DIALS.maxRound){s.over=true;s.phase='over';say(s,{k:'over'});return;}s.round++;}}
   s.q.push({k:'move',p:s.turn});
 }
 

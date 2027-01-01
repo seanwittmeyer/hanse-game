@@ -14,7 +14,7 @@ g.slots=[[a,cy-far-B,S,B,0,a,cy-out-SH,a-k,cy-m],[b,cy-far-B,S,B,0,b,cy-out-SH,b
  .map(v=>({rect:v.slice(0,4),turn:v[4],ship:[v[5],v[6],v[4]?SH:SW,v[4]?SW:SH],pilot:[v[7],v[8],.31]}));
 g.deck=[cx-out,cy-out,2*out,2*out];g.arm=h+.12;                // the quay: a cross inside this square, arms this wide each way from the centre
 g.table=[11.35,11.35,2.6,2.6];g.feast=[[.3,.29],[.703,.29],[.3,.703],[.703,.703]].map(p=>[g.table[0]+p[0]*2.6,g.table[1]+p[1]*2.6]);g.feastR=.43; // the banquet table and its four platters
-g.hopkey=[1.7,11.5,3.2,2.4];g.title=[1.95,.95,2.7,1.27]; // the framed hop price in the bottom left corner; the logo with open water round it
+g.hopkey=[1.7,11.5,3.2,2.4];g.title=[1.95,.95,2.7,1.27];g.track=[1.15,14.55,14.57,.84]; // the framed hop price in the bottom left corner; the logo with open water round it
 // ---- notches: 10 mm deep, as tall as the piece that sits in them, centred on the edge
 const nd=.394,col=(n,len,tabs)=>{const t=n*len+tabs.reduce((s,x)=>s+x,0);let y=(H-t)/2;return Array.from({length:n},(_,i)=>{const v=y;y+=len+(tabs[i]||0);return [v,len]})};
 g.notch={depth:nd,ships:col(4,SH+2*gp,[.394,.394,.394]).map(([y,l])=>[y+.5,l]),recipes:col(4,2.55+2*gp,[.394,.394,.394]).map(([y,l])=>[y-.401,l])};
