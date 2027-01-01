@@ -109,6 +109,7 @@
      carries ~15%/side transparent sticker margin, so the img boxes oversize past the glyph slots
      with negative margins — the visible sticker fills the slot and line metrics never grow */
   .aid img.ai{width:.19in;height:.19in;margin:-.05in -.008in;vertical-align:-.05in}
+  .aid.a3 img.ai.gd.ic{margin:-.05in -.03in -.05in -.03in;vertical-align:-.005in}
   .aid h5 img.ai{width:.21in;height:.21in;margin:-.05in 0;vertical-align:-.055in}
   .aid .lr .lic{flex:0 0 .26in;height:.15in}
   .aid .lr .lic img.ai{width:.27in;height:.27in;margin:-.055in -.02in}
@@ -254,7 +255,7 @@ function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="at">'+title+'</div><div class="as">Brew</div></div>'
   +body+'</div>';}
 function aidFaces(){
-  const G=LU('wheat','gi'), H=LU('sprout','hi'), c=(g,h)=>'<span style="white-space:nowrap">'+(g?g+G:'')+(h?' '+h+H:'')+'</span>';
+  const G=LU('grain','gd'), H=LU('hops','gd'), c=(g,h)=>'<span style="white-space:nowrap">'+(g?g+G:'')+(h?' '+h+H:'')+'</span>';
   const st=(n,t)=>'<div class="step"><span class="sn">'+n+'</span><span class="sx">'+t+'</span></div>', ln=t=>'<div class="ln">'+t+'</div>',ip=(i,t)=>'<div class="ln ip">'+i+'<span>'+t+'</span></div>';
   const S=DIALS.siteCost,W=DIALS.wharfCost;
   const front=aid3('front','beer','Player Aid',

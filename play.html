@@ -315,7 +315,7 @@ const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the 
   const i=m?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+m+'.png" alt="">'
           :'<i data-lucide="'+n+'"'+(cls?' class="ic '+cls+'"':' class="ic"')+'></i>';
   return ICONTIP[n]?'<span class="iw" data-tip="'+attr(ICONTIP[n])+'">'+i+'</span>':i;};
-const Gi=n=>LU('wheat','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('sprout','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
+const Gi=n=>LU('grain','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('hops','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
 function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'hourglass'};

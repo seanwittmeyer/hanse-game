@@ -58,13 +58,10 @@ body{margin:0; color:var(--ink); background:#6f665a;
 .topbar .pbtn:hover{background:var(--gold2)}
 .topbar .pbtn:focus-visible{outline:2px solid #fff; outline-offset:2px}
 
-/* ---- icons & goods cubes ---------------------------------------------- */
+/* ---- icons & goods --------------------------------------------------- */
 .ic{width:1em; height:1em; object-fit:contain; vertical-align:-.15em; display:inline-block}
 .ic.b{width:1.35em; height:1.35em; vertical-align:-.32em}
-.cube{display:inline-block; width:.62em; height:.62em; border-radius:.1em; vertical-align:.01em;
-  border:.5pt solid rgba(0,0,0,.4); margin:0 .06em}
-.cube.g{background:var(--grain)} .cube.h{background:var(--hops)}
-b .cube, strong .cube{margin-left:.08em}
+.gd{width:1.35em; height:1.35em; object-fit:contain; vertical-align:-.24em; margin:-.2em -.08em; display:inline-block}
 
 /* ---- page furniture ---------------------------------------------------- */
 .phead{display:flex; align-items:baseline; gap:.1in; border-bottom:2.2pt solid var(--gold);
@@ -322,8 +319,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <li><b>15 taphouses</b>. A taphouse that has opened stays where it is.</li>
           <li>A <b>player board</b>: 3 cellar spaces, and your <b>cellar line</b>. The line starts with <b>Age 2</b>,
             already printed, and has 3 home sites for buildings.</li>
-          <li>The <b>Gruit</b> and <b>Hopped</b> recipes, <b>3 grain <span class="cube g"></span></b> and
-            <b>1 hop <span class="cube h"></span></b>.</li>
+          <li>The <b>Gruit</b> and <b>Hopped</b> recipes, <b>3 grain <img class="gd" src="art/icons/grain.png" alt=" grain"></b> and
+            <b>1 hop <img class="gd" src="art/icons/hops.png" alt=" hops"></b>.</li>
           <li><b>1 basic building</b> of the 2 you are dealt, already on your first home site.</li>
           <li>A worker, which starts off the board.</li>
         </ul>
@@ -361,16 +358,16 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <h2 class="sec"><span class="num">5</span>The Ten Beers</h2>
     <table class="beers">
       <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ages to</th><th>Trick</th></tr>
-      <tr><td>Gruit</td><td>house beer</td><td>1<span class="cube g"></span></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
-      <tr><td>Hopped</td><td>house beer</td><td>1<span class="cube g"></span> 1<span class="cube h"></span></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
-      <tr><td>Broyhan</td><td>town beer</td><td>1<span class="cube g"></span> 2<span class="cube h"></span></td><td class="n">2</td><td class="n">3</td><td>As you brew it, turn another of your dice up 1</td></tr>
-      <tr><td>Keut</td><td>town beer</td><td>2<span class="cube g"></span> 1<span class="cube h"></span></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 2 grain</td></tr>
-      <tr><td>Gose</td><td>town beer</td><td>2<span class="cube g"></span></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 1 hop</td></tr>
-      <tr><td>Duckstein</td><td>town beer</td><td>1<span class="cube g"></span> 1<span class="cube h"></span></td><td class="n">1</td><td class="n">2</td><td>As you load it, it counts as 1 older</td></tr>
-      <tr><td>Zerbster</td><td>strong beer</td><td> 3<span class="cube h"></span></td><td class="n">1</td><td class="n">5</td><td>As you load it, brew a free Gruit</td></tr>
-      <tr><td>Mumme</td><td>strong beer</td><td>1<span class="cube g"></span> 3<span class="cube h"></span></td><td class="n">1</td><td class="n">5</td><td>As you load it, you may load 1 more cask onto the same Ship</td></tr>
-      <tr><td>Bock</td><td>strong beer</td><td>2<span class="cube g"></span> 3<span class="cube h"></span></td><td class="n">3</td><td class="n">5</td><td>&middot;</td></tr>
-      <tr><td>Jopenbier</td><td>masterpiece</td><td>3<span class="cube g"></span> 3<span class="cube h"></span></td><td class="n">1</td><td class="n">6</td><td>At age 6, serve it at Build for a feast tile</td></tr>
+      <tr><td>Gruit</td><td>house beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
+      <tr><td>Hopped</td><td>house beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
+      <tr><td>Broyhan</td><td>town beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 2<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, turn another of your dice up 1</td></tr>
+      <tr><td>Keut</td><td>town beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 2 grain</td></tr>
+      <tr><td>Gose</td><td>town beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 1 hop</td></tr>
+      <tr><td>Duckstein</td><td>town beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 1<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">2</td><td>As you load it, it counts as 1 older</td></tr>
+      <tr><td>Zerbster</td><td>strong beer</td><td> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, brew a free Gruit</td></tr>
+      <tr><td>Mumme</td><td>strong beer</td><td>1<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">5</td><td>As you load it, you may load 1 more cask onto the same Ship</td></tr>
+      <tr><td>Bock</td><td>strong beer</td><td>2<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">3</td><td class="n">5</td><td>&middot;</td></tr>
+      <tr><td>Jopenbier</td><td>masterpiece</td><td>3<img class="gd" src="art/icons/grain.png" alt=" grain"> 3<img class="gd" src="art/icons/hops.png" alt=" hops"></td><td class="n">1</td><td class="n">6</td><td>At age 6, serve it at Build for a feast tile</td></tr>
     </table>
     <p class="lead" style="margin:0">Learn a <b>recipe</b> by raising a building on your 2nd or 3rd home site (&sect;11), or for <b>2 grain 1 hop</b> on a Cellar visit with all 3 cellar spaces filled. <b>Strong beers</b> need a town recipe first. <b>One Jopenbier</b> each, once you own a strong recipe: it needs no card, and never goes to a Ship or a Market hall.</p>
   </div>
