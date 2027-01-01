@@ -6,7 +6,7 @@
 
 A turn is one step along the Wharf, the space's action, and one slot. The Cellar, where the whole home line runs, is the one space that does more.
 
-Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **taphouses** open, and whoever filled it may raise a building at once → **Build** raises the face-up building of a line you have a taphouse on, on the Wharf (line value for everyone, a slot effect) or at home (your cellar line, and a **recipe**; a full cellar can buy another there) → better goods, ageing and loading. The Ship track is the clock.
+Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → a full Ship **sails** → **taphouses** open, and whoever filled it may raise a building at once → **Build** draws 2 buildings from a line you have a taphouse on and raises 1, on the Wharf (line value for everyone, a slot effect) or at home (your cellar line, and a **recipe**; a full cellar can buy another there) → better goods, ageing and loading. The Ship track is the clock.
 
 ## Change this, check that
 
@@ -20,7 +20,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player deck, which leaves out the 3-berth Ships |
 | **The Cellar runs the line** | Age 2 · the order of home buildings · every home effect · the pilot, its printed last step · why anyone visits the Cellar |
 | **Line value** | who builds on whose line · line stacks · town and far city points · what each slot stops printing · the AI's `officeWorth` |
-| **No buildings in hand** | the face-up building of each line · standing taphouses, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 4 players · turning a stack, which is what stops a blocked face-up building from blocking the line |
+| **No buildings in hand** | the stack of each line, its top tile face up · drawing 2 and taking 1 at Build, and 1, 2 or 3 when you fill a Ship · the rest going to the bottom · standing taphouses, which open a line to you · who fills a Ship and with what beer · Novgorod's power · home sites, one of which is filled from the start · how fast stacks run out, above all with 4 players |
 | **Points for a building** | Wharf against home, where a recipe comes with it. If home pays as much, almost nobody builds on the Wharf and line value fades |
 | **Taphouse rows and ages** | how many spaces a row has · taphouses on their side, which fill a space · a full town closing the rest of its line · beer limits · Duckstein, Great cellar, Guildhall · the use of Age 2 and Cold cellar |
 | **Where recipes come from**: home sites 2 and 3, and a full cellar for 2 grain 1 hop | the cost of the sites · why anyone builds on the Wharf · prestige buildings, which take a site and bring a recipe too · how often a cellar is full, free Gruit too · its place in the cellar line, after the buildings and before the pilot · the price printed above the last cask · four piles of seven, one always strong · copies of each · the next pile when one runs out · which beers are ready · the Great cellar's goal · 4 players |

@@ -69,7 +69,7 @@ function weight(s,p,m,t){
     case 'ship':{if(m.src==='deck')return .5;if(typeof m.src==='string')return .3+lineWish(s,p,m.src)*.5;const x=s.show[m.src];return 1+(x.g*.22+x.h*.35)+lineWish(s,p,x.line)-(x.b>2?.3:0);}
     case 'dock':{const d=(m.s-s.pilot+8)%8;const sp=D.SLOTS[m.s].sp;return (d===0?1:.3+d*.16)*(sp===p.at?.6:1);}
     case 'raise':return PRESTIGE[m.t]?6:m.at==='home'?2.6*f+.4:1.2+E.lineCount(p,TILES[m.t].line)*.9-rivalGain(s,p,TILES[m.t].line);
-    case 'under':return E.canHome(p)||E.wharfSlots(s).length?.12:.7;
+    case 'draw':return Math.max(E.canHome(p)?2.6*f+.4:0,E.wharfSlots(s).length?1.2+E.lineCount(p,m.l)*.9-rivalGain(s,p,m.l):0,.1);
     case 'feast':return 20;
     case 'grain':return p.grain<3?2:p.grain<6?1:.3;
     case 'hops':return p.hops<2?2.2:p.hops<4?1:.2;

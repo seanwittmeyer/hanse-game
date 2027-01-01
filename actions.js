@@ -32,7 +32,7 @@ const BASIC=[
  {nm:'Ships and the Wharf',of:[
   {id:'step',nm:'Move your worker',show:'line-user-round',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
-  {id:'turn',nm:'Turn a stack',icon:'turn-stack',show:'turn-stack',get:'You put one face-up building under its stack and turn up the next.',need:'You have a taphouse on that line.',at:'You may do this once on each visit to the Build space.'}]},
+  {id:'draw',nm:'Draw buildings',show:'2 building > 1 building',need:'You have a taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space. When you fill a Ship, its beer says how many you draw.'}]},
  {nm:'Taphouses',of:[
   {id:'place',nm:'Place a taphouse',show:'cask > mark-waiting',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have a taphouse there. A far city also asks for your prestige building.',get:'You lay a taphouse on its side in the lowest row that is free to you.',at:'You do this as you load a cask.'},
   {id:'open',nm:'Open a taphouse',icon:'station-market',show:'mark-waiting > taphouse',get:'You stand the taphouse up.',at:'This happens when its Ship sails full.'}]}];
@@ -47,11 +47,11 @@ const COMPLEX=[
    ['station-market','Every player with a cask aboard gets their die back and {open}.'],
    ['taphouse-'+D.leadAt+' > star-'+D.leadPts,'If a player is the first with '+D.leadAt+' taphouses on the line, or now has more than its leader, they take the line’s token.'],
    ['sail > star-'+D.fillPts,'You keep the Ship. If it is the charter, you take a token instead.'],
-   ['grain > building','You may {raise} of that line and pay only the grain. A house beer offers you the top building of the stack, a town beer the top '+D.search.town+' and a strong beer the top '+D.search.strong+'.'],
+   ['grain > building','You may {raise} of that line and pay only the grain. With a house beer you draw '+D.search.house+' building, with a town beer '+D.search.town+' and with a strong beer '+D.search.strong+', and you take 1.'],
    ['ship +1','You move the marker on the Ship track by 1. At the end of the track, everyone finishes the round and the game is over.']],by:'The player who filled the Ship makes every choice. The other players receive what is theirs and choose nothing.',
-   more:'The Novgorod token offers one more building in step 4. The Long quay adds 3 grain for each Ship you fill.'},
+   more:'The Novgorod token lets you draw one more building in step 4. The Long quay adds 3 grain for each Ship you fill.'},
  {id:'raise',nm:'Raise a building',icon:'build',sub:'You do this at the Build space, or when you fill a Ship.',steps:[
-   ['building / hall','You choose the face-up building of a line where you have a taphouse, or a prestige building whose goal you have met. You may own one prestige building. When you fill a Ship, you choose from its line instead.'],
+   ['building / hall','You {draw} and take 1, or you choose a prestige building whose goal you have met. You may own one prestige building. When you fill a Ship, you draw from its line instead.'],
    ['mark-down','You choose where it goes: a slot without a building, or your next home site. A prestige building goes only at home.'],
    [line(D.wharfCost)+' / '+line(D.siteCost[1])+' / '+line(D.siteCost[2]),'You pay '+cost(D.wharfCost)+' on the Wharf, '+cost(D.siteCost[1])+' on your second home site, or '+cost(D.siteCost[2])+' on your third.'],
    ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. On the Wharf it also makes every taphouse on its line worth 1 point more, for every player.'],

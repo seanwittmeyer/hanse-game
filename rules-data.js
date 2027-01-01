@@ -31,7 +31,8 @@ const DIALS={
   homePts:1,wharfPts:3,prestigePts:5,
   prestigeEach:1,            // prestige buildings a player may own
   stackDeal:4,               // tiles dealt to each trade line's stack
-  search:{house:1,town:2,strong:3},  // buildings to choose from by the beer that fills the Ship: the face-up one, then the next in the stack
+  buildDraw:2,               // buildings drawn from a stack at Build, to take 1
+  search:{house:1,town:2,strong:3},  // buildings drawn by the beer that fills the Ship, to take 1
   prestigeDeal:n=>Math.min(5,n+1),
   // --- taphouses ---
   officePts:1,farPts:5,
@@ -125,11 +126,11 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['taphouse','Each taphouse in a town','','','Score '+DIALS.officePts+' point, and 1 more for each Wharf building of its line.'],
    ['taphouse','Each taphouse in a far city','','','Score '+DIALS.farPts+' points, and 1 more for each Wharf building of its line.']]]],
  notes:[
-  'At Build, you may raise buildings only from lines where you have a taphouse. You may first put one of their face-up buildings under its stack.',
+  'At Build, choose a line where you have a taphouse. Draw the top '+DIALS.buildDraw+' buildings of its stack, raise 1 and put the other at the bottom.',
   'A taphouse lies on its side until its Ship sails full. It counts for nothing until it stands.',
   'You may have one taphouse in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one. A strong beer recipe also lets you brew one Jopenbier, for '+BEERS.jopenbier.g+' grain and '+BEERS.jopenbier.h+' hops. It starts at age '+BEERS.jopenbier.start+' and can’t be loaded.',
-  'If you fill a Ship with a town beer, choose from the top '+DIALS.search.town+' buildings. With a strong beer, choose from the top '+DIALS.search.strong+'.',
+  'If you fill a Ship with a town beer, draw '+DIALS.search.town+' buildings and take 1. With a strong beer, draw '+DIALS.search.strong+' and take 1.',
   'The Ship marker moves when a Ship leaves with beer aboard. When it reaches End, finish the round. If players tie, the one with more taphouses wins.']};
 const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};

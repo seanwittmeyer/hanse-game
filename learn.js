@@ -61,7 +61,8 @@ const TURNS=[
   {m:{k:'raise',t:'granary',at:7},t:'Raise a building',x:'Only the player who loads the last cask may do this.',go:'Click the <b>Granary’s Wharf side</b>, then the glowing slot beside <b>Brew</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
-  {m:{k:'raise',t:'exchange',at:'home'},t:'Raise a building at home',go:'Click the <b>Exchange</b> beside Riga, then <b>At home</b>.'},
+  {m:{k:'draw',l:'riga'},t:'Draw 2 buildings',x:'You may draw from any line where you have a taphouse.',go:'Click the <b>stack</b> beside Riga.'},
+  {m:{k:'raise',t:'exchange',at:'home'},t:'Take 1 of them',x:'The other one goes to the bottom of the stack.',go:'Click the <b>Exchange’s home side</b>.'},
   {m:{k:'learn',b:'gose'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Gose</b>.'},
   {m:{k:'grain',s:6},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
  // ---- round 3
@@ -87,7 +88,8 @@ const TURNS=[
  // ---- round 5
  {p:0,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
-  {m:{k:'raise',t:'granary',at:'home'},t:'Raise a building at home',go:'Click the <b>Granary</b> beside Riga, then <b>At home</b>.'},
+  {m:{k:'draw',l:'riga'},t:'Draw 2 buildings',go:'Click the <b>stack</b> beside Riga.'},
+  {m:{k:'raise',t:'granary',at:'home'},t:'Take 1 of them',go:'Click the <b>Granary’s home side</b>.'},
   {m:{k:'learn',b:'duckstein'},t:'Take a recipe',go:'Click <b>Duckstein</b>.'},
   {m:{k:'grain',s:6},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
  {p:1,steps:[

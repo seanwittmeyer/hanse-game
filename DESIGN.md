@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.8 “Plain Sight”** — `play.html`, KEY `hanse-v98a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.9 “Draw Two”** — `play.html`, KEY `hanse-v99a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,14 +84,14 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v9.8 “Plain Sight”
+## 6. The current architecture — v9.9 “Draw Two”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one die on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2, which turns dice up, and ends by moving the pilot. A **slot** gives a good, a building's effect, or a **load**: a
 cask goes onto a shared Ship and places a taphouse on its side in a town. When the Ship is **full** it sails at
 once, every taphouse aboard opens, and whoever filled it may raise a building of its line there and then,
-for grain alone. At **Build** you raise the face-up building of a line where you have a taphouse. A building goes on the
+for grain alone. At **Build** you draw 2 buildings from a line where you have a taphouse and raise 1. A building goes on the
 **Wharf**, where everyone may use it and every taphouse on its line is worth 1★ more, or **home**,
 where it joins your cellar line. The **pilot** walks the slots and sends off Ships that are not full
 in time, and those open nothing. After a set number of Ships the game ends.
@@ -196,6 +196,18 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.9 — Draw Two (2027-01-01, designer-ruled — `KEY hanse-v99a`)
+
+**What was ruled.** On putting a face-up building under its stack before you build: *"this is an odd rule, just make it draw 2 take 1, which is a common game rule."*
+
+**The rule.** At Build, choose one line where you have a taphouse, draw the top 2 buildings of its stack, raise 1 and put the other at the bottom. The
+top tile stays face up, so you know one of the two before you go. You draw only if you can pay, and then you must raise one; every basic building costs the same.
+
+**Filling a Ship follows it.** You draw 1, 2 or 3 by the beer, take 1, and everything you leave goes to the bottom. Before, the face-up tile stayed.
+That left two endings for the same act, so the co-designer made them one.
+
+**Between Traders**, 72 games a count, nothing else moves: 21.3, 21.4 and 20.7 rounds, 39, 37 and 35 points, and 1.4, 2.6 and 3.2 of the four stacks run out.
 
 ### The wharf spaces, laid out again (2027-01-01, designer-asked — no rules change, same `KEY`)
 
@@ -477,7 +489,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.8 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.9 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
@@ -527,7 +539,7 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 - **Are the town beers different enough?** All four reach age 3, the first row of a middle town, and no further. They differ in
   cost, in a step or two of ageing and in a small trick, so the pick is mostly about what you hold that turn.
 - **Stacks run dry** with 3 or 4 players, three of the four before the end, faster now that a second of the same building may go up. Is that a race, or a shut door?
-- **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
+- **Is draw 2, take 1 a quick choice?** Two buildings, two sides each. Watch how long people read them.
 - **Far cities stay shut.** About one taphouse in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.
 - **The rows seldom bite** with 2 players. Do they with 4?

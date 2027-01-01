@@ -71,7 +71,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **sail** | a full Ship goes, and every taphouse aboard opens | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
 | **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
-| **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
+| **draw 2, take 1** | draw the top 2 buildings of a stack, raise one, put the other at the bottom | cycle, refresh, search |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
@@ -93,7 +93,6 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | a wooden house | a taphouse: the piece itself |
 | the market stall | open a taphouse |
 | a tapped cask and a tankard | serve a cask |
-| a stack of tiles, the top one lifted | turn a stack |
 | a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
 | a number beside grain or hops | you pay that much |

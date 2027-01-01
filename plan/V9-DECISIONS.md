@@ -33,8 +33,8 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
-| A | The top building of each line's stack is face up. At Build you raise one from a line **where you have a taphouse** | The choice sits on the board where everyone sees it, and a taphouse now leads to a building | Any line, taphouse or not | `raiseMoves` in `engine.js` |
-| B | Once a visit to Build you may first put one face-up building under its stack | Otherwise a building nobody wants blocks its line | Pay a grain to turn it | same |
+| A | The top building of each line's stack is face up. At Build you draw from a line **where you have a taphouse** | The choice sits on the board where everyone sees it, and a taphouse now leads to a building | Any line, taphouse or not | `raiseMoves` in `engine.js` |
+| B | At Build you draw the top 2 buildings of one stack, raise 1 and put the other at the bottom. **Draw 2, take 1 is your ruling.** Mine: the face-up tile is one of the two, you must raise one of them, and filling a Ship now works the same way, with everything you leave going to the bottom | One rule for every draw. You always know half of what you will see | Both tiles hidden, so the face-up tile goes | `buildMoves` and `tidy` in `engine.js` |
 | C | Filling a Ship lets you raise one of its line **at once, for its grain only**, with no taphouse needed. Better beer offers more to choose from | It keeps the reward for the last berth, with nothing left to hold | Free, or full price | same |
 | D | If you raise nothing then, you keep nothing for later | A voucher would be a hand again | A token worth 1 hop off | same |
 | E | Your starting building, one of two, already **stands on your first home site** | Everyone's cellar line differs from the first turn | Everyone starts with Age 2 only | `endTurn` in `engine.js` |

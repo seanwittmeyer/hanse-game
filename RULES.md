@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v98a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v99a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
 
@@ -108,7 +108,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 1. Stand up every taphouse of the casks aboard, and give each owner their dice back. A taphouse on its side is always waiting for a Ship; a standing one is always open.
 2. Check who leads the line (§7).
-3. You keep the Ship (1★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No taphouse on the line is needed. A house beer offers the face-up building. A town beer offers that one or the next in the stack; a strong beer, that one or the next two. Put the ones you looked at and left under the stack; the face-up one stays if you did not take it. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 1★ token instead of the Ship.
+3. You keep the Ship (1★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No taphouse on the line is needed. Draw from the top of that line’s stack by the beer you loaded last: 1 building for a house beer, 2 for a town beer, 3 for a strong beer. Raise one and put the rest at the bottom. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 1★ token instead of the Ship.
 4. Move the Ship track on 1.
 
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
@@ -121,7 +121,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 ## 6. Buildings
 
-**Which basic building.** At Build you may raise the **face-up building of any line where you have a standing taphouse**. First, once a visit, you may put one such face-up building under its stack and turn up the next. When a stack's top tile leaves, turn up the next. A line whose stack is empty has no more buildings.
+**Which basic building.** At Build, choose **one line where you have a standing taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building. If one is left in the stack, draw that one. Then turn up the new top tile. A line whose stack is empty has no more buildings.
 
 - **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token.
 - **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★.

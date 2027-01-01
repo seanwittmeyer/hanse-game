@@ -56,7 +56,7 @@ function clone(s){
 // hidden from every player: the order of the Ship deck, and of the building stacks
 // below the face-up tile (and below the tiles a player is choosing from)
 function reshuffle(s,seed){s.rng=seed|0;shuffle(s,s.deck);const t=top(s);
-  for(const l of LN){const st=s.stacks[l],n=Math.max(1,t&&t.k==='win'&&t.line===l?t.n:1),up=st.splice(Math.max(0,st.length-n));shuffle(s,st);st.push.apply(st,up);}
+  for(const l of LN){const st=s.stacks[l],n=Math.max(1,t&&(t.k==='win'||t.k==='take')&&t.line===l?t.n:1),up=st.splice(Math.max(0,st.length-n));shuffle(s,st);st.push.apply(st,up);}
   return s;}
 
 // ---- reading the table ----
@@ -152,10 +152,9 @@ function tileMoves(s,p,t,side){
   }
   return [];
 }
-function buildMoves(s,p,turned){
+function buildMoves(s,p){
   const o=[];
-  if(!turned)for(const l of LN)if(s.stacks[l].length>1&&lineCount(p,l)>0)o.push({k:'under',l});   // once a visit, one face-up building may go under its stack first
-  for(const l of LN){const t=faceUp(s,l);if(t&&lineCount(p,l)>0)o.push.apply(o,raiseMoves(s,p,t));}   // the face-up building of a line you have a taphouse on
+  for(const l of LN){const t=faceUp(s,l);if(t&&lineCount(p,l)>0&&raiseMoves(s,p,t).length)o.push({k:'draw',l});}   // draw from a line you have a taphouse on, if you can pay for what you take
   if(prestiges(p)<DIALS.prestigeEach)s.prestige.forEach(t=>{if(met(p,t)&&canHome(p))o.push({k:'raise',t,at:'home'});});
   if(p.cellar.some(c=>c.b==='jopenbier'&&c.d>=BEERS.jopenbier.max))o.push({k:'feast'});
   return o;
@@ -178,7 +177,7 @@ function legal(s){
     case 'pick':return t.opts.map(x=>({k:'keep',t:x}));
     case 'move':return (p.at?BESIDE[p.at]:SPACES).map(x=>({k:'move',to:x}));
     case 'act':{let o;
-      if(p.at==='brew')o=brewMoves(p);else if(p.at==='harbor')o=shipMoves(s);else if(p.at==='build')o=buildMoves(s,p,t.u);else o=[{k:'cellar'}];
+      if(p.at==='brew')o=brewMoves(p);else if(p.at==='harbor')o=shipMoves(s);else if(p.at==='build')o=buildMoves(s,p);else o=[{k:'cellar'}];
       return o.concat(SKIP);}
     case 'slot':return slotMoves(s,p).concat(SKIP);
     case 'line':{const b=t.b;return tileMoves(s,p,b,'B').concat(SKIP);}
@@ -190,7 +189,7 @@ function legal(s){
     case 'buy':return (p.cellar.length===DIALS.cellar&&pays(p,DIALS.cellarRecipe)?learnable(s,p).map(b=>({k:'learn',b})):[]).concat(SKIP);
     case 'recipe':return learnable(s,p).map(b=>({k:'learn',b}));
     case 'more':{const o=s.slots[t.s].ship?loadMoves(s,p,t.s):[];return o.length?o.concat(SKIP):o;}
-    case 'win':{const st=s.stacks[t.line],o=[];new Set(st.slice(st.length-t.n).reverse()).forEach(x=>o.push.apply(o,raiseMoves(s,p,x,true)));return o.concat(SKIP);}
+    case 'take':case 'win':{const st=s.stacks[t.line],o=[],won=t.k==='win';new Set(st.slice(st.length-t.n).reverse()).forEach(x=>o.push.apply(o,raiseMoves(s,p,x,won)));return won?o.concat(SKIP):o;}
   }
   return [];
 }
@@ -198,9 +197,8 @@ const learnable=(s,p)=>s.row.filter(b=>s.recs[b]>0&&!p.recipes.includes(b)&&craf
 
 // one recipe leaves its pile; an empty pile makes way for the next one waiting
 function takeRecipe(s,b){if(--s.recs[b]>0||!s.wait.length)return;const n=s.wait.shift();s.row[s.row.indexOf(b)]=n;delete s.recs[b];s.recs[n]=DIALS.recipeCopies(s.np);say(s,{k:'pile',b,n});}
-// the buildings looked at and left go under the stack; the face-up one stays unless it was raised
-function tidy(s,t,raised){const st=s.stacks[t.line],seen=st.splice(st.length-t.n),up=seen[seen.length-1];if(raised)seen.splice(seen.lastIndexOf(raised),1);
-  if(raised===up){st.unshift.apply(st,seen);return;}seen.pop();st.unshift.apply(st,seen);st.push(up);}
+// the buildings drawn and not raised go to the bottom of the stack
+function tidy(s,t,raised){const st=s.stacks[t.line],seen=st.splice(st.length-t.n);if(raised)seen.splice(seen.lastIndexOf(raised),1);st.unshift.apply(st,seen);}
 
 // ---- what a move does ----
 function doBrew(s,p,b,free){const B=BEERS[b];if(!free){p.grain-=B.g;p.hops-=B.h;}
@@ -283,10 +281,10 @@ function apply(s,m){
     case 'up':turnUp(s,p,m.c,1);if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;
     case 'raise':{
       const won=t.k==='win',c=costOf(p,m.at==='home',won);p.grain-=c[0];p.hops-=c[1];
-      if(PRESTIGE[m.t])s.prestige.splice(s.prestige.indexOf(m.t),1);else{if(won)tidy(s,t,m.t);else s.stacks[TILES[m.t].line].pop();p.pts.build+=m.at==='home'?DIALS.homePts:DIALS.wharfPts;}
+      if(PRESTIGE[m.t])s.prestige.splice(s.prestige.indexOf(m.t),1);else{tidy(s,t,m.t);p.pts.build+=m.at==='home'?DIALS.homePts:DIALS.wharfPts;}
       if(m.at==='home'){p.line.push(m.t);s.q.push({k:'recipe',p:p.id,t:m.t});}else s.slots[m.at].tile=m.t;   // a building raised at home brings a recipe
       say(s,{k:'raise',p:p.id,t:m.t,at:m.at});break;}
-    case 'under':{const st=s.stacks[m.l],b=st.pop();st.unshift(b);say(s,{k:'under',p:p.id,t:b,line:m.l});s.q.push({k:'act',p:p.id,u:1});break;}
+    case 'draw':{const n=Math.min(DIALS.buildDraw,s.stacks[m.l].length);say(s,{k:'draw',p:p.id,line:m.l,n});s.q.push({k:'take',p:p.id,line:m.l,n});break;}
     case 'feast':{const i=p.cellar.findIndex(c=>c.b==='jopenbier');p.cellar.splice(i,1);const v=s.feast.shift()||0;p.feast+=v;say(s,{k:'feast',p:p.id,v});break;}
     case 'grain':gain(s,p,DIALS.grainSlot+(leads(s,p,'riga')?1:0),0,'slot');break;
     case 'hops':{const c=hopPrice(s,p);p.grain-=c;p.hops+=DIALS.hopsSlot;say(s,{k:'buy',p:p.id,c});break;}

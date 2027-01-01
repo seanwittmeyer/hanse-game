@@ -151,8 +151,8 @@ medium weight, for players who like Lacerda and want it faster and lighter; prin
 merchant brewer, and **beer is the means to building a trading house**. At **the Wharf** you move to one of
 four spaces (Brew · Harbor · Build · Cellar), do its action, then use one of its two slots. A cask is a die
 that ages; loaded onto a shared Ship it places a **taphouse** on its side in a town on one of four lines. **Only a full
-Ship opens its taphouses**, and whoever fills it may raise one of its line at once, for grain alone. At Build you raise the face-up building
-of a line where you have a taphouse; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
+Ship opens its taphouses**, and whoever fills it may raise one of its line at once, for grain alone. At Build you draw 2 buildings
+from a line where you have a taphouse and raise 1; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
 its line's value, at home it joins your cellar line. The rules: `RULES.md`. The shape and the state of
 play: `DESIGN.md` §6 and §10.
 
