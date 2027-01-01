@@ -75,7 +75,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
-| **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
+| **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: the sail, an arrow, two buildings with a slash | look, draw |
 | **serve** | use up a cask at a Market hall or at the feast | sell |
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
@@ -84,7 +84,20 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 **Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow between two spaces of the Wharf is *a worker may move here*.
 
-**Powers in icons.** A line token shows its power as icons, in this order: when, an arrow, what. *When* is left out where nothing else could set it off. Harbor's Ship icon is *bring in a Ship*, the sail is *fill a Ship*, a grain on a cream square is *a grain slot*.
+**Faces in icons.** A building, beer, Ship or token prints its name and icons, never a sentence, and nothing that a common rule already says. The order is: what sets it off, or what
+you pay, an arrow, what you get. What sets it off is left out where nothing else could. The lines are `a`, `b`, `goal` and `show` in `rules-data.js`.
+
+| Sign | Says |
+|---|---|
+| the kettle · the crane · Harbor's Ship · the sail | as you brew · as you load · as you bring in a Ship · as you fill a Ship |
+| a plain house | a taphouse, in the shape of its piece; the painted one stands for it in running text |
+| four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
+| a house on the middle of three stops · an arc over it | a taphouse in a middle town · skip the middle town |
+| the cup | a prestige building, and nothing else. A feast is its platter |
+| four crests | any line |
+| a grain on a cream square | a grain slot |
+| a slash · a double arrow on a tile | or · swap, either way |
+| a small player figure | the number of players it is for |
 
 **Type.** Pirata One is for titles only: beers on recipe cards, towns, the four spaces. Everything else is Georgia.
 

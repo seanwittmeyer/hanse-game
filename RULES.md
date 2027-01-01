@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v97a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v98a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
 
@@ -68,7 +68,7 @@ A slot with both a building and a Ship still gives only one: the building or the
 
 - A cask is a die on a beer tile. You have 3 cellar spaces and 6 dice; dice aboard Ships are not free.
 - **You learn a recipe in two ways.** Each time, choose a face-up one that you do not have and are ready for.
-  - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, gain 2 grain.
+  - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, you get nothing else.
   - **Keep a full cellar.** On a Cellar visit, after your buildings and before the pilot, if all 3 of your cellar spaces are filled, you may pay **2 grain and 1 hop** for a recipe. Any cask counts, and you may do it on every such visit.
 - You are always ready for a town beer. You are ready for a **strong beer** once you own a town beer recipe.
 - Each player may brew **one Jopenbier**, once they own a strong beer recipe. It needs no recipe of its own. It never boards a Ship and is never served at a Market hall.
@@ -123,8 +123,8 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 **Which basic building.** At Build you may raise the **face-up building of any line where you have a standing taphouse**. First, once a visit, you may put one such face-up building under its stack and turn up the next. When a stack's top tile leaves, turn up the next. A line whose stack is empty has no more buildings.
 
-- **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token. No two the same on the Wharf.
-- **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★. No two the same in one home.
+- **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token.
+- **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★.
 - **Raising a building on your second or third home site also earns a recipe** (§3), basic or prestige, at Build or as you fill a Ship. Pay first, then take it. The starting building and buildings on the Wharf earn none.
 - **Prestige**: meet its goal, pay for your next empty home site, and put it there. It needs no taphouse. One each. It scores 5★, its power always works, and it is not a step in your cellar line.
 
@@ -145,7 +145,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 | Prestige building | Goal | Power |
 |---|---|---|
-| Guildhall | 4 taphouses on one line, a far city counting as 2 | Your second and later taphouses in a town ask for beer 1 younger |
+| Guildhall | 4 taphouses on one line | Your second and later taphouses in a town ask for beer 1 younger |
 | Counting house | A taphouse on all 4 lines | 2 hops always cost you 1 grain |
 | Great cellar | A cask aged 3 or more in your cellar | Your beers start 1 older, up to their limit |
 | Overseas hall | A taphouse in a middle town | You may skip the middle town on the way to a far city. You still need the near town |
@@ -153,7 +153,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 ## 7. Leading a line
 
-The first player with 3 taphouses on a line takes its token. A far city counts as 2. Later, a player with more takes it from the holder; a tie changes nothing. If two players get there on one Ship, more taphouses wins, then the cask loaded first. While you hold it, it is worth 3★ and gives the power printed on it. Until someone leads the line, the token waits on its far city; then it lies in front of the leader. The power works anywhere, not only on that line:
+The first player with 3 taphouses on a line takes its token. Later, a player with more takes it from the holder; a tie changes nothing. If two players get there on one Ship, more taphouses wins, then the cask loaded first. While you hold it, it is worth 3★ and gives the power printed on it. Until someone leads the line, the token waits on its far city; then it lies in front of the leader. The power works anywhere, not only on that line:
 
 - **London**: hops cost you 1 grain less, never below 1.
 - **Bergen**: gain 1 more good, grain or hop, when you bring in a Ship.
@@ -169,7 +169,7 @@ When the marker reaches the end of the Ship track, finish the round: play on unt
 | | ★ |
 |---|---|
 | Each taphouse in a town | 1 + line value |
-| A taphouse in a far city | 5 + twice the line value |
+| A taphouse in a far city | 5 + line value |
 | Each line you lead | 3 |
 | Each building you raised on the Wharf (token) | 3 |
 | Each basic building at home | 1 |

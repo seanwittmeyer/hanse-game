@@ -34,19 +34,19 @@ const DIALS={
   search:{house:1,town:2,strong:3},  // buildings to choose from by the beer that fills the Ship: the face-up one, then the next in the stack
   prestigeDeal:n=>Math.min(5,n+1),
   // --- taphouses ---
-  officePts:1,farPts:5,farCounts:2, // a far city counts as two taphouses
+  officePts:1,farPts:5,
   leadAt:3,leadPts:3,
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
   cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
-  recipeCopies:n=>Math.max(2,n-1),recipeNone:2, // none to take: this much grain instead
+  recipeCopies:n=>Math.max(2,n-1),
   feast:[9,6,4,2],
   maxRound:60
 };
 const LINES={
-  london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],show:'hops -1 grain',power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
-  bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],show:'ship > +1 grain / hops',power:'Take 1 more good when you bring in a Ship',icon:'goods'},
+  london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],show:'hops −1 grain',power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
+  bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],show:'station-harbor > +1 goods',power:'Take 1 more good when you bring in a Ship',icon:'goods'},
   riga:{nm:'Riga',c:'#97567f',towns:['rostock','danzig','riga'],show:'slot > +1 grain',power:'Take 1 more grain at a grain slot',icon:'grain'},
-  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],show:'sail > +1 building-2 choice',power:'When you fill a Ship, choose from 1 more building',icon:'building'}
+  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],show:'sail > building / building',power:'When you fill a Ship, choose from 1 more building',icon:'building'}
 };
 const TOWNS={
   kampen:{nm:'Kampen',kind:'near'},ribe:{nm:'Ribe',kind:'near'},rostock:{nm:'Rostock',kind:'near'},luebeck:{nm:'Lübeck',kind:'near'},
@@ -59,36 +59,37 @@ const SPOTS={near:[4,3,2],middle:[3,2,1],far:[2]};  // how many taphouses each r
 const BEERS={
   gruit:    {nm:'Gruit',step:'house',g:1,h:0,start:1,max:1},
   hopped:   {nm:'Hopped',step:'house',g:1,h:1,start:1,max:2},
-  broyhan:  {nm:'Broyhan',step:'town',g:1,h:2,start:2,max:3,on:'brew',tk:'another die +1'},
-  keut:     {nm:'Keut',step:'town',g:2,h:1,start:1,max:3,on:'load',tk:'Gain 2 grain'},
-  gose:     {nm:'Gose',step:'town',g:2,h:0,start:1,max:3,on:'load',tk:'Gain 1 hop'},
-  duckstein:{nm:'Duckstein',step:'town',g:1,h:1,start:1,max:2,on:'load',tk:'counts 1 older'},
-  zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit'},
-  mumme:    {nm:'Mumme',step:'strong',g:1,h:3,start:1,max:5,on:'load',tk:'Load 1 more here'},
+  broyhan:  {nm:'Broyhan',step:'town',g:1,h:2,start:2,max:3,on:'brew',tk:'another die +1',show:'station-brew > die-plus1'},
+  keut:     {nm:'Keut',step:'town',g:2,h:1,start:1,max:3,on:'load',tk:'Gain 2 grain',show:'bonus-load > +2 grain'},
+  gose:     {nm:'Gose',step:'town',g:2,h:0,start:1,max:3,on:'load',tk:'Gain 1 hop',show:'bonus-load > +1 hops'},
+  duckstein:{nm:'Duckstein',step:'town',g:1,h:1,start:1,max:2,on:'load',tk:'counts 1 older',show:'bonus-load > die-plus1'},
+  zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit',show:'bonus-load > quality-1'},
+  mumme:    {nm:'Mumme',step:'strong',g:1,h:3,start:1,max:5,on:'load',tk:'Load 1 more here',show:'bonus-load > bonus-load'},
   bock:     {nm:'Bock',step:'strong',g:2,h:3,start:3,max:5},
-  jopenbier:{nm:'Jopenbier',step:'master',g:3,h:3,start:1,max:6,on:'feast',tk:'serve at 6 for a feast tile'}
+  jopenbier:{nm:'Jopenbier',step:'master',g:3,h:3,start:1,max:6,on:'feast',tk:'serve at 6 for a feast tile',show:'build die-6 > feast'}
 };
-// one tile, two sides: A stands on the wharf for everyone, B joins your own cellar line
+// one tile, two sides: A stands on the wharf for everyone, B joins your own cellar line.
+// shows: what the face prints, in icons. > is the arrow, what sets it off or costs on its left; b where the home side differs
 const TILES={
-  hopyard:   {nm:'Hop yard',line:'london',A:'Gain 2 hops',B:'Gain 1 hop'},
-  chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops'},
-  tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop'},
-  weigh:     {nm:'Weigh house',line:'bergen',A:'Load 1 on any Ship',B:'Load 1 on any Ship'},
-  pilothouse:{nm:'Pilot house',line:'bergen',A:'the pilot moves 1',B:'the pilot moves 1'},
-  shipyard:  {nm:'Shipyard',line:'bergen',A:'dock the charter',B:'dock the charter'},
-  granary:   {nm:'Granary',line:'riga',A:'Gain 3 grain',B:'Gain 1 grain'},
-  exchange:  {nm:'Exchange',line:'riga',A:'swap 2 grain and 2 hops',B:'swap 2 grain and 2 hops'},
-  racking:   {nm:'Racking house',line:'riga',A:'one die −1, another +2',B:'one die −1, another +2'},
-  kiln:      {nm:'Malt kiln',line:'novgorod',A:'Brew a free Gruit',B:'Brew a free Gruit'},
-  cold:      {nm:'Cold cellar',line:'novgorod',A:'one die +1',B:'one die +1'},
-  guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop'}
+  hopyard:   {nm:'Hop yard',line:'london',A:'Gain 2 hops',B:'Gain 1 hop',a:'+2 hops',b:'+1 hops'},
+  chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops',a:'1 grain > 2 hops'},
+  tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop',a:'cask > 2 grain 2 hops',b:'cask > 1 grain 1 hops'},
+  weigh:     {nm:'Weigh house',line:'bergen',A:'Load 1 on any Ship',B:'Load 1 on any Ship',a:'bonus-load kontor'},
+  pilothouse:{nm:'Pilot house',line:'bergen',A:'the pilot moves 1',B:'the pilot moves 1',a:'move-pilot'},
+  shipyard:  {nm:'Shipyard',line:'bergen',A:'dock the charter',B:'dock the charter',a:'ship kontor'},
+  granary:   {nm:'Granary',line:'riga',A:'Gain 3 grain',B:'Gain 1 grain',a:'+3 grain',b:'+1 grain'},
+  exchange:  {nm:'Exchange',line:'riga',A:'swap 2 grain and 2 hops',B:'swap 2 grain and 2 hops',a:'2 grain <> 2 hops'},
+  racking:   {nm:'Racking house',line:'riga',A:'one die −1, another +2',B:'one die −1, another +2',a:'die-minus1 die-plus2'},
+  kiln:      {nm:'Malt kiln',line:'novgorod',A:'Brew a free Gruit',B:'Brew a free Gruit',a:'station-brew > quality-1'},
+  cold:      {nm:'Cold cellar',line:'novgorod',A:'one die +1',B:'one die +1',a:'die-plus1'},
+  guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop',a:'+1 grain +1 hops',b:'+1 grain / hops'}
 };
 const PRESTIGE={
-  guildhall:{nm:'Guildhall',need:'4 taphouses on one line',power:'later taphouses in a town ask 1 less'},
-  counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain'},
-  great:    {nm:'Great cellar',need:'a cask aged 3',power:'your beers start 1 older'},
-  overseas: {nm:'Overseas hall',need:'a taphouse in a middle town',power:'skip a middle town to its far city'},
-  quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship'}
+  guildhall:{nm:'Guildhall',need:'4 taphouses on one line',power:'later taphouses in a town ask 1 less',goal:'house-line',show:'house house > die-minus1'},
+  counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain',goal:'house-lines',show:'1 grain > 2 hops'},
+  great:    {nm:'Great cellar',need:'a cask aged 3',power:'your beers start 1 older',goal:'cask die-3',show:'station-brew > die-plus1'},
+  overseas: {nm:'Overseas hall',need:'a taphouse in a middle town',power:'skip a middle town to its far city',goal:'house-middle',show:'house-skip'},
+  quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship',goal:'3 sail',show:'sail > +3 grain'}
 };
 // berths, grain, hops, copies on each trade line (London · Bergen · Riga · Novgorod): six a line, 24 in all
 const SHIPS=[[2,3,0,[2,2,1,1]],[2,0,2,[1,1,2,2]],[3,5,0,[1,1,2,2]],[3,0,3,[2,2,1,1]]];
@@ -107,7 +108,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
  parts:[
   ['On your space',[
    ['ship','Bring in a Ship','Each line may have one Ship docked. The port holds '+DIALS.portRoom[3]+' Ships, or '+DIALS.portRoom[2]+' with two players.','','Take its cargo and dock it.'],
-   ['building-2','Build on the Wharf','','Pay the cost on the building.','Score its points. Every taphouse on that line is now worth 1 point more.'],
+   ['building-2','Build on the Wharf','','Pay the cost on the Build space.','Score its points. Every taphouse on that line is now worth 1 point more.'],
    ['hammer','Build at home','','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
    ['crown','Build prestige','You have met its goal. You may own only one.','Pay the cost on the home site.','Learn a recipe and gain its power. You can now reach far cities.'],
    ['beer','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
@@ -122,13 +123,11 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['waves','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
   ['At the end',[
    ['kontorhaus','Each taphouse in a town','','','Score '+DIALS.officePts+' point, and 1 more for each Wharf building of its line.'],
-   ['kontorhaus','Each taphouse in a far city','','','Score '+DIALS.farPts+' points, and 2 more for each Wharf building of its line.']]]],
+   ['kontorhaus','Each taphouse in a far city','','','Score '+DIALS.farPts+' points, and 1 more for each Wharf building of its line.']]]],
  notes:[
   'At Build, you may raise buildings only from lines where you have a taphouse. You may first put one of their face-up buildings under its stack.',
-  'The Wharf can’t hold the same building twice, and neither can your home.',
   'A taphouse lies on its side until its Ship sails full. It counts for nothing until it stands.',
   'You may have one taphouse in each row of a town. Take the lowest row that is free to you.',
-  'A taphouse in a far city counts as two when you compare who leads the line.',
   'You must know a town beer before you learn a strong one. A strong beer recipe also lets you brew one Jopenbier, for '+BEERS.jopenbier.g+' grain and '+BEERS.jopenbier.h+' hops. It starts at age '+BEERS.jopenbier.start+' and can’t be loaded.',
   'If you fill a Ship with a town beer, choose from the top '+DIALS.search.town+' buildings. With a strong beer, choose from the top '+DIALS.search.strong+'.',
   'The Ship marker moves when a Ship leaves with beer aboard. When it reaches End, finish the round. If players tie, the one with more taphouses wins.']};

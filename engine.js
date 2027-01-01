@@ -67,7 +67,7 @@ const prestiges=p=>{let n=0;for(const k of p.line)if(PRESTIGE[k])n++;return n;};
 const room=p=>p.cellar.length<DIALS.cellar&&p.cellar.length+p.aboard<DIALS.dice;
 const leads=(s,p,l)=>s.tokens[l]===p.id;
 function hopPrice(s,p){if(has(p,'counting'))return 1;const c=DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,docked(s))];return Math.max(1,c-(leads(s,p,'london')?1:0));}
-function lineCount(p,l){let n=0;for(const t of LINES[l].towns)n+=(p.off[t]||0)*(TOWNS[t].kind==='far'?DIALS.farCounts:1);return n;}
+function lineCount(p,l){let n=0;for(const t of LINES[l].towns)n+=p.off[t]||0;return n;}
 const pieces=p=>{let n=0;for(const t in p.off)n+=p.off[t];return n;};
 function lineValue(s,l){let n=0;for(const x of s.slots)if(x.tile&&TILES[x.tile].line===l)n++;return n;}
 const knows=(p,step)=>p.recipes.some(b=>BEERS[b].step===step);
@@ -107,13 +107,12 @@ function met(p,k){switch(k){
 // what a building costs: at the next home site, or on the wharf; won by filling a Ship, its grain only
 const costOf=(p,home,won)=>{const c=home?DIALS.siteCost[p.line.length]:DIALS.wharfCost;return c?[c[0],won&&!DIALS.winHops?0:c[1]]:null;};
 const pays=(p,c)=>!!c&&p.grain>=c[0]&&p.hops>=c[1];
-const canHome=(p,t,won)=>pays(p,costOf(p,true,won))&&!p.line.includes(t);
+const canHome=(p,won)=>pays(p,costOf(p,true,won));
 const faceUp=(s,l)=>s.stacks[l][s.stacks[l].length-1];
 // the places one building could be raised now
-function raiseMoves(s,p,t,won){const o=[];if(canHome(p,t,won))o.push({k:'raise',t,at:'home'});
-  if(pays(p,costOf(p,false,won)))for(const i of wharfSlots(s,t))o.push({k:'raise',t,at:i});return o;}
-function wharfSlots(s,t){if(s.slots.some(x=>x.tile===t))return [];
-  const out=[];for(let i=0;i<8;i++)if(!s.slots[i].tile)out.push(i);return out;}
+function raiseMoves(s,p,t,won){const o=[];if(canHome(p,won))o.push({k:'raise',t,at:'home'});
+  if(pays(p,costOf(p,false,won)))for(const i of wharfSlots(s))o.push({k:'raise',t,at:i});return o;}
+function wharfSlots(s){const out=[];for(let i=0;i<8;i++)if(!s.slots[i].tile)out.push(i);return out;}
 
 // ---- the moves behind each printed action ----
 function brewMoves(p){const o=[];if(!room(p))return o;for(const b of BN)if((p.recipes.includes(b)||b==='jopenbier')&&brewable(p,b))o.push({k:'brew',b});return o;}
@@ -157,7 +156,7 @@ function buildMoves(s,p,turned){
   const o=[];
   if(!turned)for(const l of LN)if(s.stacks[l].length>1&&lineCount(p,l)>0)o.push({k:'under',l});   // once a visit, one face-up building may go under its stack first
   for(const l of LN){const t=faceUp(s,l);if(t&&lineCount(p,l)>0)o.push.apply(o,raiseMoves(s,p,t));}   // the face-up building of a line you have a taphouse on
-  if(prestiges(p)<DIALS.prestigeEach)s.prestige.forEach(t=>{if(met(p,t)&&canHome(p,t))o.push({k:'raise',t,at:'home'});});
+  if(prestiges(p)<DIALS.prestigeEach)s.prestige.forEach(t=>{if(met(p,t)&&canHome(p))o.push({k:'raise',t,at:'home'});});
   if(p.cellar.some(c=>c.b==='jopenbier'&&c.d>=BEERS.jopenbier.max))o.push({k:'feast'});
   return o;
 }
@@ -306,7 +305,7 @@ function settle(s){
     if(t.k==='full'){s.q.pop();const h=s.slots[t.s].ship;if(h&&h.load.length>=h.b)sailFull(s,t.s);continue;}
     if(t.k==='pilot'){s.q.pop();movePilot(s,DIALS.pilotSteps[s.np]);continue;}
     const o=legal(s);
-    if(t.k==='recipe'&&!o.length){s.q.pop();gain(s,s.players[t.p],DIALS.recipeNone,0,'norecipe');continue;}
+    if(t.k==='recipe'&&!o.length){s.q.pop();say(s,{k:'norecipe',p:t.p});continue;}
     if(!o.length||(o.length===1&&o[0].k==='skip')){s.q.pop();if(t.k==='win'){tidy(s,t);say(s,{k:'nowin',p:t.p,line:t.line});}continue;}
     if(o.length===1&&t.k==='recipe'){apply(s,o[0]);return;}
     return;

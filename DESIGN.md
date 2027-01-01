@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.7 “Full Sail”** — `play.html`, KEY `hanse-v97a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.8 “Plain Sight”** — `play.html`, KEY `hanse-v98a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v9.7 “Full Sail”
+## 6. The current architecture — v9.8 “Plain Sight”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one die on a beer tile. The **Cellar** runs your line of buildings, which
@@ -196,6 +196,22 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.8 — Plain Sight (2027-01-01, designer-asked — `KEY hanse-v98a`)
+
+**What was asked.** *"The thing i struggle with is the disconnect between what i read and what i see. if these conditions exist, they need to be
+displayed on the components and boards."* *"i don't want boards and components loaded with text, any situation should be easy enough to see in icons.
+anything that is implied shouldn't be shown."*
+
+**The faces.** Every building, beer, Ship and token says what it does in icons: what sets it off or costs, an arrow, what you get. Four things had no
+home on a piece, or a hidden one: the 3 taphouses a line token asks (the token covered them), the cost of the Jopenbier, when a beer's trick happens, and the
+prestige building a far city needs, whose cup read as a reward. The cost of a Wharf building moved from every tile to the Build space.
+
+**Three rules cut**, those no plain icon could show: *"yes, cut the small rules if they have no impact on play."* A far city is one taphouse, for leading, for the
+Guildhall and for line value. Two of the same building may stand on the Wharf, or in one home. A home building that finds no recipe to take
+gives nothing instead. Between Traders the length and the points barely move (§10), but they almost never open a far city, so the first cut is hardly tested.
+
+**Kept.** A better beer offers more buildings when it fills a Ship. It is the designer's own idea, and it is a choice players feel.
 
 ### Out of the way (2027-01-01, designer-asked — no rules change, same `KEY`)
 
@@ -439,9 +455,12 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.7 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2026-12-31).** v9.8 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
+
+**What the three cuts of v9.8 did**, 72 games a count: rounds 20.4, 21.9 and 20.6, points 36, 38 and 34, so the table below still holds, except that
+the building stacks run out faster: 1.6, 2.7 and 3.2 of the four a game.
 
 **Figures**, from v9.7. The Trader against itself, 72 games a count. The Trader
 looks one turn ahead, so read these as clues to pace and to what it finds easy, never as a verdict:
@@ -485,7 +504,7 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 - **Is owning every recipe a plan?** A computer player told to chase recipes lost points by it, so it is not a machine.
 - **Are the town beers different enough?** All four reach age 3, the first row of a middle town, and no further. They differ in
   cost, in a step or two of ageing and in a small trick, so the pick is mostly about what you hold that turn.
-- **Stacks run dry** with 3 or 4 players, two or more of the four before the end, now that home building is worth more. Is that a race, or a shut door?
+- **Stacks run dry** with 3 or 4 players, three of the four before the end, faster now that a second of the same building may go up. Is that a race, or a shut door?
 - **Is the face-up building ever nothing you want?** Turning one stack a visit is the relief.
 - **Far cities stay shut.** About one taphouse in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.

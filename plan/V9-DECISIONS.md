@@ -22,6 +22,8 @@
 - An office is now a **taphouse**: a place abroad where your beer is sold.
 - One docked Ship a line. Owning a recipe is enough for the next step. A first player marker, the tankard.
 - The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
+- The boards and pieces say what they do in icons, with no rule text and nothing that is implied.
+- Three small rules are gone: a far city counting as two taphouses, no two of the same building, and 2 grain when no recipe is left to take.
 - No hand of buildings. **How** we build without one is mine, and is the first thing below.
 - You leaned toward: line value set by buildings on the Wharf, recipes from building at home and from a full cellar ("what if", "maybe": being tried), less brewing, two-sided tiles, a timer for Ships, cargo, and the climb to Jopenbier.
 
@@ -62,7 +64,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 6d | The Great cellar asks for a cask aged 3, not a strong recipe | A strong recipe now takes your last home site, or a full cellar: the building would have come too late |
 | 6f | The Tavern is now the **Market hall** | A Tavern and a taphouse would blur. It trades a cask for grain and hops, which is what a market does |
 | 6e | The Guild house at home gives 1 grain or 1 hop, no longer a recipe | A recipe every Cellar visit would have made the other two ways pointless. **The other way**: keep it as a place to buy one. It added a little with 2 players |
-| 7 | Copies of each recipe: one fewer than the players, at least 2. If a home building brings none you can take, gain 2 grain | With 2 copies and 4 players someone could be shut out of town beers for good |
+| 7 | Copies of each recipe: one fewer than the players, at least 2. | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
 | 10 | The feast is a Build action | Actions sit only on spaces and buildings |
@@ -100,6 +102,8 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 35 | The 3 recipes not dealt wait in a pile in the order dealt, and anyone may see what comes next | Recipes read the same on both sides, so they cannot wait face down |
 | 36 | The guided opening is for 2 players, five scripted turns each, with every move chosen for you. You can leave it at any step and play on | Long enough to use all four spaces, sail two Ships and build on both sides of a tile; short enough to finish the game after it |
 | 37 | Explanations are off until asked for: click a piece, or turn on **?** in the bar | You said the text was making you unlearn the game. The other way: on for a first game |
+| 38 | With the far city counting as one, its taphouse scores 5★ plus the line value **once**, not twice | "Counts as one" then means the same for leading, for the Guildhall and for scoring |
+| 39 | The cost of a building on the Wharf is printed once, on the Build space, and no longer on every tile | It is the same for all of them |
 | 30 | The rulebook says "space" where the old one said "station" | It is the word you use |
 | 31 | The rulebook calls it about 15 turns each, 60 to 90 minutes | The turns are measured on computer players. The minutes are a guess |
 

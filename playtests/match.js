@@ -11,7 +11,7 @@ for(let g=0;g<N;g++){
   const s=E.newGame({seed:(+process.env.SEED||1)*1000+g,players:rot.map(t=>({name:t,ai:t}))});
   let k=0;const dry={};
   while(!s.over){const t=E.top(s),l=E.legal(s);const m=l.length===1?l[0]:AI.decide(s,s.players[t.p].ai,o);if(m.k==='skip'&&t.k==='act')agg.idle++;if(t.k==='win'){agg.won++;if(m.k==='raise')agg.took++;}
-    if(t.k==='move'&&LN.some(x=>s.stacks[x].length&&E.lineCount(s.players[t.p],x))){agg.builds++;const q=s.players[t.p];if(LN.every(x=>{const f=E.faceUp(s,x);return !f||!E.lineCount(q,x)||(!E.wharfSlots(s,f).length&&(q.line.includes(f)||q.line.length>=DIALS.siteCost.length));}))agg.jam++;}
+    if(t.k==='move'&&LN.some(x=>s.stacks[x].length&&E.lineCount(s.players[t.p],x))){agg.builds++;const q=s.players[t.p];if(LN.every(x=>{const f=E.faceUp(s,x);return !f||!E.lineCount(q,x)||(!E.wharfSlots(s).length&&q.line.length>=DIALS.siteCost.length);}))agg.jam++;}
     E.apply(s,m);if(s.phase==='play')for(const x of LN)if(!s.stacks[x].length)dry[x]=1;if(++k>9000){agg.stuck++;break;}}
   if(s.round>=DIALS.maxRound)agg.stuck++;
   for(const e of s.ev){if(e.k==='move')agg.vis[e.to]++,agg.turns++;if(e.k==='sail')agg.full++;if(e.k==='early')agg.early++;if(e.k==='empty')agg.empty++;

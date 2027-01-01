@@ -23,7 +23,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `kontorhaus` | `kontorhaus` | a taphouse |
 | `presence` | `map-pin` | leading a line |
 | `building` | `building-2` | a basic building |
-| `hall` | `crown` | a prestige building, and the feast |
+| `hall` | `crown` | a prestige building |
 | `recipe` | `scroll-text` | a recipe |
 | `station-brew` · `station-harbor` · `build` · `station-age-2` | `flask-conical` · `ship` · `hammer` · `age-2` | the four spaces: Brew · Harbor · Build · Cellar |
 | `station-age` | `hourglass` | ageing |

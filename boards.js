@@ -9,6 +9,7 @@ const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="widt
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
 const STEP='<svg viewBox="0 0 9 10" style="width:.13in;height:.15in;margin:0 .02in 0 .05in"><path d="M1 0l7 5-7 5z" fill="#ffe08a"/></svg>';
+const WHO=(w,h)=>MAN.replace('<svg','<svg style="width:'+w+'in;height:'+h+'in;margin-left:.03in;vertical-align:-.015in"');
 // a player's worker, standing: one painted wooden figure a seat
 const worker=i=>'<img class="wkr" alt="" src="'+A+'worker-'+(i+1)+'.webp">';
 const MOVE=t=>'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+t+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>',DOWN='<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>';   // a worker may step here, turned t degrees · for that you get
@@ -44,6 +45,7 @@ function mainBoard(L,b){b=b||0;
     const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
+    if(k==='build')put([r[0]+.95,r[1]+1.72,1.3,.36],ic('grain',.36)+DIALS.wharfCost[0]+'&nbsp;'+ic('hops',.36)+DIALS.wharfCost[1],'bp');   // what a building on the Wharf costs
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+.89+[-.47,.47,-.9,.9][i],r[1]+(low?.02:1.66),.72,.8],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none'));}   // either side of the arrow
   // a worker steps to a space beside its own: a mark across each side two spaces share
   for(const k in BESIDE)BESIDE[k].forEach(n=>{const a=g.spaces[k],b=g.spaces[n],h=a[1]===b[1],x=(a[0]+b[0]+a[2])/2,y=(a[1]+b[1]+a[3])/2;
@@ -59,22 +61,21 @@ function mainBoard(L,b){b=b||0;
   // the feast table
   const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
   put(T,'','fb','border-width:.13in;border-image:url('+A+'frame-wide.webp) 58 / .13in stretch');
-  put([T[0]+1.01,T[1]+1,.58,.58],ic('hall',.58,'filter:drop-shadow(0 .02in .03in #000a)'),'','z-index:4;pointer-events:none');
   DIALS.feast.forEach((n,i)=>{const [x,y]=g.feast[i],r=g.feastR,on=L&&L.feast&&L.feast.includes(n);
     put([x-r,y-r,2*r,2*r],on?feastTile(n):'<b class="fn off">'+n+'<i>★</i></b>','','pointer-events:none');});
   // the hop price: three harbours filling up, a price under each
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
-   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.42)+'<span style="font:small-caps bold .19in/1 Georgia,serif">cost</span>');
-   [['0–1',1],['2',2],['3+',3]].forEach(([s,n],i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
-     put([X+(u+.263)*W-.42,Y+.655*Q-.21,.42,.23],s,'hs2');});}
+   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.42));
+   [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
+     if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks
   for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.2,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
     const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
-      +(F?'<span class="key">'+ic('hall',.42)+ic('star-'+DIALS.farPts,.42)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.44)+'</span>')+'</span></div>'
+      +(F?'<span class="key">'+ic('star-'+DIALS.farPts,.46)+'</span><div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the Ship track: every player count starts on its own space, and every game ends on the last
@@ -88,9 +89,8 @@ function mainBoard(L,b){b=b||0;
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
-  {const y=g.icons.recipe[1];plate(xr,y,2.18);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('recipe',.66));
-   put([xr-.46,y+1.65,.92,.18],'none fits?','','color:#e8c87a;font:italic bold .16in/.18in Georgia,serif;text-align:center');tx(xr-.29,y+1.98,.3,'+',.3);put2(xr+.02,y+1.98,.44,ic('grain',.44));tx(xr+.3,y+1.98,.3,DIALS.recipeNone,.28);}
-  put([g.notch.prestige[4][0],.405,2.66,.3],'4 players','tx','font:small-caps bold .2in/.3in Georgia,serif');
+  {const y=g.icons.recipe[1];plate(xr,y,1.72);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('recipe',.66));}
+  put([g.notch.prestige[4][0],.405,2.66,.3],'4'+WHO(.17,.2),'tx','font:small-caps bold .2in/.3in Georgia,serif');
   // the building stacks, face up beside their line
   for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
     if(x.tile)put([r[0]+g.gap,r[1]+g.gap,2.5,1.32],HC.buildingTile(x.tile,'A')+(x.n>1?'<span class="cnt up">×'+x.n+'</span>':''),'pc'+(x.n>1?' pile':''),'',at('stack',l));}
@@ -137,9 +137,9 @@ function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="le
     p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
     [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
   if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place: the step of the cellar line before the pilot
-    p(x+1.2,y-.23,'<div class="cost2" style="font-size:.2in;gap:.035in;padding:0;background:none">'+ic('grain',.3)+c[0]+'&nbsp;'+ic('hops',.3)+c[1]+STEP+ic('recipe',.36)+STEP+ic('move-pilot',.36)+'</div>','z-index:5');
+    p(x+1.2,y-.2,'<div class="cost2" style="font-size:.26in;gap:.04in;padding:0;background:none">'+ic('grain',.38)+c[0]+'&nbsp;'+ic('hops',.38)+c[1]+STEP+ic('recipe',.42)+'</div>','z-index:5');
     PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
-    [[PB.off,'kontorhaus'],[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
+    p(PB.off[0]+PB.off[2]/2-.18,PB.off[1]+PB.off[3]/2-.18,house('#fbf1d6'),'z-index:3;opacity:.3');[[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
 // the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, offices, grain, hops, cards[] and at(kind,value)
 function playerBoard(d,L){
@@ -166,6 +166,7 @@ const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
 .mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
 .mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.1in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .sp.up b{bottom:auto;top:.15in}.mb .ir b{right:.16in}.mb .il b{left:.16in}
+.mb .bp{display:flex;align-items:center;justify-content:center;gap:.02in;border-radius:.2in;background:#1d120ab8;color:#fff;font:bold .26in/1 Georgia,serif;z-index:4;pointer-events:none}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.05in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}

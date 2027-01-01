@@ -35,11 +35,8 @@ const QI='beer', VP='star';  // quality icon (a beer = the age it can reach) · 
 // every number and printed line comes from rules-data.js; this file only draws it
 const F=(typeof window!=='undefined'&&window.MBD)||(typeof MBD!=='undefined'?MBD:null);
 
-// ---- how each beer looks: its colour and its trick's icon ----
-const BEER_LOOK={
-  gruit:{c:'#8a949c'},hopped:{c:'#c2922f'},broyhan:{c:'#b06a34',ai:'die-plus1'},keut:{c:'#9c5f2e',ai:'grain'},
-  gose:{c:'#a8873c',ai:'hops'},duckstein:{c:'#7d5a36',ai:'die-plus1'},zerbster:{c:'#5d6b3a',ai:'flask-conical'},
-  mumme:{c:'#caa12a',ai:'package-plus'},bock:{c:'#7c2128'},jopenbier:{c:'#3f2b22',ai:'crown'}};
+// ---- the colour of each beer ----
+const BEER_LOOK={gruit:'#8a949c',hopped:'#c2922f',broyhan:'#b06a34',keut:'#9c5f2e',gose:'#a8873c',duckstein:'#7d5a36',zerbster:'#5d6b3a',mumme:'#caa12a',bock:'#7c2128',jopenbier:'#3f2b22'};
 const STEP_NM={house:'house beer',town:'town beer',strong:'strong beer',master:'masterpiece'};
 // ---- the trade lines: the crest colour, the port painting on its Ships ----
 const LINE_LOOK={
@@ -48,24 +45,10 @@ const LINE_LOOK={
   novgorod:{art:'wharf-novgorod.png'}};
 if(F)for(const l in LINE_LOOK)LINE_LOOK[l].c=F.LINES[l].c;
 const lineC=l=>(LINE_LOOK[l]||{}).c||'#6f6253';
-// ---- the buildings: the painting and the icon of each side ----
-const TILE_LOOK={
-  hopyard:{art:'building-hopyard.png',A:'hops',B:'hops'},
-  chandlery:{art:'building-hopex.png',A:'hops',B:'hops'},
-  tavern:{art:'building-festkeller.png',A:'beer',B:'beer'},
-  weigh:{art:'building-weighhouse.png',A:'package-plus',B:'package-plus'},
-  pilothouse:{art:'building-missionq.png',A:'move-pilot',B:'move-pilot'},
-  shipyard:{art:'building-richberth.png',A:'sailboat',B:'sailboat'},
-  granary:{art:'building-granary.png',A:'grain',B:'grain'},
-  exchange:{art:'building-exchange.png',A:'coins',B:'coins'},
-  racking:{art:'building-racking.png',A:'swap-dice',B:'swap-dice'},
-  kiln:{art:'building-maltkiln.png',A:'flask-conical',B:'flask-conical'},
-  cold:{art:'private-coldstore.png',A:'die-plus1',B:'die-plus1'},
-  guild:{art:'building-hansediet.png',A:'coins',B:'coins'}};
-const PRESTIGE_LOOK={
-  guildhall:{art:'private-guildhall.png',ic:'die-minus1'},counting:{art:'private-kaufhaus.png',ic:'hops'},
-  great:{art:'venture-age-l2.png',ic:'die-plus1'},overseas:{art:'building-ch_bergen.png',ic:'kontorhaus'},
-  quay:{art:'private-shipping.png',ic:'grain'}};
+// ---- the painting of each building ----
+const TILE_LOOK={hopyard:'building-hopyard.png',chandlery:'building-hopex.png',tavern:'building-festkeller.png',weigh:'building-weighhouse.png',pilothouse:'building-missionq.png',shipyard:'building-richberth.png',
+  granary:'building-granary.png',exchange:'building-exchange.png',racking:'building-racking.png',kiln:'building-maltkiln.png',cold:'private-coldstore.png',guild:'building-hansediet.png'};
+const PRESTIGE_LOOK={guildhall:'private-guildhall.png',counting:'private-kaufhaus.png',great:'venture-age-l2.png',overseas:'building-ch_bergen.png',quay:'private-shipping.png'};
 const GOODS=[{ic:'wheat',nm:'Grain',c:'#9c7414',n:50},{ic:'sprout',nm:'Hops',c:'#5d7d34',n:40}];
 const DIE=n=>'<span class="diech">'+LU('dice-'+n)+'</span>';
 
@@ -78,72 +61,71 @@ const ART_ON=true, ART_DIR='art/';
 function artLayer(file){return ART_ON
   ? '<div class="artbg scrim"><img class="artbg-img" src="'+ART_DIR+file+'" alt=""></div>'
   : '<div class="artbg ph" data-art="'+ART_DIR+file+'"></div>';}
-const nmCls=nm=>'bt-nm'+(nm.length>18?' long':'');
-const stars=n=>'<span class="vt-pub vt-pts">'+LU('star-'+n,'starmark')+'</span>';
+// ---- a face in icons: what sets it off or what it costs, a gold arrow, what it does. The lines are `show`, `goal`, `a` and `b` in rules-data.js ----
+const im=(n,s)=>'<img class="fi" alt="" src="art/'+(n.includes('/')?n:'icons/'+n+'.png')+'" style="width:'+s+'in;height:'+s+'in">';
+const svg=(w,h,s,body,cls)=>'<svg class="'+(cls||'fi')+'" viewBox="0 0 '+w+' '+h+'" style="width:'+(s*w/h).toFixed(3)+'in;height:'+s.toFixed(3)+'in">'+body+'</svg>';
+const HPATH='M2 19V9L10 1l8 8v10z',INK='" stroke="#2b1a0c" stroke-width="',ROOF='M1 20V9.5L8 2l7 7.5V20z';
+const rail=(a,b,y,c)=>'<path d="M'+a+' '+y+'H'+b+INK+'7" stroke-linecap="round"/><path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="3.8" stroke-linecap="round"/>';
+const roof=(x,y)=>'<path transform="translate('+x+' '+y+')" d="'+ROOF+'" fill="#fbf1d6'+INK+'1.5"/>';
+const AR='<svg class="far" viewBox="0 0 10 12"><path d="M1.5 1L9 6 1.5 11z" fill="#ffe08a'+INK+'1"/></svg>';
+// a taphouse, in the shape of its piece · four on one line · one on each line · three towns of a line, with a taphouse in those of d
+const taphouse=s=>svg(20,20,s,'<path d="'+HPATH+'" fill="#fbf1d6'+INK+'1.3"/>');
+const row4=s=>svg(80,30,s,rail(4,75,25,'#fbf1d6')+[0,1,2,3].map(i=>roof(3+i*19,2)).join(''));
+const rows4=s=>svg(92,30,s,F.LN.map((l,i)=>rail(6+i*23,16+i*23,25,lineC(l))+roof(3+i*23,2)).join(''));
+const towns3=(s,d,skip)=>svg(70,32,s,(skip?'<path d="M14 9C24 -1 46 -1 56 9" fill="none" stroke="#ffe08a" stroke-width="3.6" stroke-dasharray="6 4"/>':'')+rail(8,62,26,'#fbf1d6')+[8,35,62].map((x,i)=>d.includes(i)?roof(x-8,7):'<circle cx="'+x+'" cy="26" r="5" fill="#8d7650'+INK+'1.6"/>').join(''));
+const SWAP='<svg class="fsw" viewBox="0 0 54 34"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a'+INK+'3" stroke-linejoin="round"/></svg>';
+const SIGN={'>':()=>AR,'<>':()=>SWAP,'/':()=>'<b class="fsl">/</b>',house:s=>taphouse(s*.82),'house-line':s=>row4(s*.95),'house-lines':s=>rows4(s*.95),'house-middle':s=>towns3(s*.95,[1]),'house-skip':s=>towns3(s*.95,[0,2],1),
+  feast:s=>im('board/feast-9.webp',s),slot:s=>'<em>'+im('grain',s*.9)+'</em>'};
+const iconLine=(t,s)=>t.split(' ').map(w=>SIGN[w]?SIGN[w](s):/^[+−\d]/.test(w)?'<b>'+w+'</b>':im(w,s)).join('');
+const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
 
 // a BASIC BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone,
-// B joins its owner's cellar line. The foot is the trade line's colour; the crest names the line.
-function buildingTile(k,side,ring){const t=F.TILES[k],L=TILE_LOOK[k],A=side!=='B';
-  return '<div class="btile btW" style="--c:'+lineC(t.line)+(ring?';box-shadow:inset 0 0 0 .055in '+ring:'')+'">'+artLayer(L.art)
-  +'<div class="bt-top vt-top"><span class="bt-crest">'+LU('kontor-'+t.line)+'</span>'
-    +'<span class="bt-tcol"><span class="'+nmCls(t.nm)+'">'+t.nm+'</span><span class="bt-trig">'+(A?'Wharf':'Cellar line')+'</span></span>'
-    +(A?'<span class="bt-cost">'+cost(F.DIALS.wharfCost[0],F.DIALS.wharfCost[1])+'</span>':'')+'</div>'
-  +'<div class="bt-foot vt2"><span class="vt-own"><span class="ac">'+LU(A?L.A:L.B)+'</span><span class="vt-txt">'+(A?t.A:t.B)+'</span></span>'
-    +stars(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div></div>';}
-// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet, the power, the points
-const PREST_FOOT='#4a3a6e';
-function prestigeTile(k,ring){const t=F.PRESTIGE[k],L=PRESTIGE_LOOK[k];
-  return '<div class="btile btW" style="--c:'+PREST_FOOT+(ring?';box-shadow:inset 0 0 0 .055in '+ring:'')+'">'+artLayer(L.art)
-  +'<div class="bt-top vt-top"><span class="bt-crest">'+LU('crown')+'</span>'
-    +'<span class="bt-tcol"><span class="'+nmCls(t.nm)+'">'+t.nm+'</span><span class="bt-trig bt-goal">'+t.need+'</span></span></div>'
-  +'<div class="bt-foot vt2"><span class="vt-own"><span class="ac">'+LU(L.ic)+'</span><span class="vt-txt">'+t.power+'</span></span>'
-    +stars(F.DIALS.prestigePts)+'</div></div>';}
+// B joins its owner's cellar line. Its foot is the trade line's colour; the crest names the line.
+function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',show=A?t.a:t.b||t.a;
+  return '<div class="btile" style="--c:'+lineC(t.line)+ringOf(ring)+'">'+artLayer(TILE_LOOK[k])+'<div class="bt-wash"></div>'
+  +'<div class="bt-head">'+im('kontor-'+t.line,.42)+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.4:.48)+'</div>'+pts(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div>';}
+// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet under its name, the power at the foot, the points
+function prestigeTile(k,ring){const t=F.PRESTIGE[k];
+  return '<div class="btile" style="--c:#4a3a6e'+ringOf(ring)+'">'+artLayer(PRESTIGE_LOOK[k])+'<div class="bt-wash"></div>'
+  +'<div class="bt-head">'+im('hall',.42)+'<span>'+t.nm+'</span></div><div class="bt-need">'+iconLine(t.goal,.4)+'</div><div class="bt-does low">'+iconLine(t.show,.48)+'</div>'+pts(F.DIALS.prestigePts)+'</div>';}
 // the GOOD printed on a wharf slot; a building raised there covers it
-function goodSeat(good){const g=good==='grain';
-  return '<div class="gseat">'+LU(g?'grain':'hops')+'<span class="gs-t"><b>'+(g?F.DIALS.grainSlot:F.DIALS.hopsSlot)+'</b>'
-    +(g?'':'<span class="gs-c">'+LU('sailboat')+' = '+LU('grain')+'</span>')+'</span></div>';}
+function goodSeat(good){return '<div class="gseat">'+im(good,.94)+'<b>'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot)+'</b></div>';}
 
 // the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age it can reach,
-// the trick sits at the foot
-function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
-  return '<div class="ctile ctB" style="--c:'+L.c+'">'
-    +'<div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
-    +'<div class="ct-seat" data-die-seat>'+LU('dice-'+B.start)+'</div>'
-    +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
-      +(B.tk?'<span class="ct-act2"><span class="ac">'+LU(L.ai)+'</span><span class="t">'+B.tk+'</span></span>':'')+'</div>'
-  +'</div>';}
+// the trick sits at the foot; the Jopenbier has no recipe card, so its cost stands here
+function beerTile(b){const B=F.BEERS[b];
+  return '<div class="ctile ctB" style="--c:'+BEER_LOOK[b]+'"><div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
+    +'<div class="ct-die">'+im('die-'+B.start,.46)+'</div><div class="ct-lines"><div>'+im('quality-'+B.max,.4)+'<span>'+B.nm+'</span></div>'
+    +(B.step==='master'?'<div>'+iconLine(B.g+' grain '+B.h+' hops',.32)+'</div>':'')+(B.show?'<div>'+iconLine(B.show,B.step==='master'?.34:.42)+'</div>':'')+'</div></div>';}
 // a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age it can reach, the cost
 // and the start age at the foot, the strip that shows when cards are fanned
-function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
-  return '<div class="rco" style="--c:'+L.c+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
-  +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' two':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
+function recipeCard(b){const B=F.BEERS[b];
+  return '<div class="rco" style="--c:'+BEER_LOOK[b]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
+  +(B.show?'<div class="tag">'+iconLine(B.show,.4)+'</div>':'')
   +'<div class="ft"><div class="nm">'+LU('quality-'+B.max,'q')+B.nm+'</div><div class="ln">'+(B.g?'<span class="gc">'+LU('grain')+B.g+'</span>':'')+(B.h?'<span class="gc">'+LU('hops')+B.h+'</span>':'')
   +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}
 
 // the SHIP TILE (2.5×3in): the port painting under the line's colour, the cargo it brings top right,
-// one 1in berth a cask; the top berth is the last to fill, and filling it sails the Ship
+// one 1in berth a cask; the top berth is the last to fill, so it prints what filling the Ship gives
 const SHIP_H=()=>3;
-function shipTile(d){const c=lineC(d.line),cap=d.b;
-  const cg=d.ch?'':'<span class="st-cost">+'+cost(d.g,d.h)+'</span>';
-  let rows='<div class="st-trig"><div class="st-toprow"><span class="st-k">'+(d.line?LU('kontor-'+d.line)+' '+F.LINES[d.line].nm:LU('kontor')+' Any line')+'</span>'
-      +'<span class="st-meta">'+(d.ch?'<span class="st-cost">Charter</span>':cg)+'</span></div>'
-    +'<div class="st-seat st-tseat"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
-      +'<span class="st-hop">+'+LU('building-2')+' '+F.DIALS.fillPts+'★</span></div></div>';
-  for(let i=cap-1;i>=1;i--)rows+='<div class="st-berth"><div class="st-seat"><span class="st-num">'+i+'</span><span class="st-ghost">'+LU(QI)+'</span></div></div>';
-  rows+='<div class="st-hold"></div>';
-  return '<div class="stile" style="--c:'+c+';height:'+SHIP_H()+'in">'+artLayer(d.line&&!d.ch?LINE_LOOK[d.line].art:'ship-back.png')+'<div class="st-wash"></div>'+rows+'</div>';}
+const shipHead=(l,cargo)=>'<div class="st-head">'+im(l?'kontor-'+l:'kontor',.38)+'<span>'+(l?F.LINES[l].nm:'')+'</span><em>'+(cargo||'')+'</em></div>';
+function shipTile(d){const ch=d.ch||!d.line;
+  let rows='<div class="st-in"><div class="st-berth last">'+im('sail',.5)+AR+'<b>'+F.DIALS.fillPts+'</b><u>★</u>'+(d.ch?'':'<i></i>'+im('grain',.4)+AR+im('building',.48))+'</div></div>';
+  for(let i=d.b-1;i>=1;i--)rows+='<div class="st-in"><div class="st-berth">'+im('cask',.62)+'</div></div>';
+  return '<div class="stile" style="--c:'+(d.line?lineC(d.line):'#5d5346')+';height:'+SHIP_H()+'in">'+artLayer(ch?'ship-back.png':LINE_LOOK[d.line].art)+'<div class="st-wash"></div>'
+    +shipHead(d.line,d.ch?'':iconLine((d.g?'+'+d.g+' grain':'')+(d.h?'+'+d.h+' hops':''),.4))+rows+'</div>';}
 // a Ship's back: the line and nothing else
 function shipBack(l){return '<div class="stile ship-back" style="--c:'+(l?lineC(l):'#33445a')+';height:'+SHIP_H()+'in">'
-  +'<div class="artbg"><img class="artbg-img" src="'+ART_DIR+'ship-back.png" alt=""></div>'
-  +(l?'<div class="st-wash"></div><div class="st-trig"><div class="st-toprow"><span class="st-k">'+LU('kontor-'+l)+' '+F.LINES[l].nm+'</span></div></div>':'')+'</div>';}
+  +'<div class="artbg"><img class="artbg-img" src="'+ART_DIR+'ship-back.png" alt=""></div>'+(l?'<div class="st-wash"></div>'+shipHead(l):'')+'</div>';}
 function tok(d){const art={wheat:'grain',sprout:'hops'}[d.ic];   // the big .7in goods tokens carry the grain/hops art
   return '<div class="tok" style="--c:'+d.c+'">'+(art?'<img class="ai" src="art/icons/'+art+'.png" alt="">':LU(d.ic))+'</div>';}
 function disc(c,ic){return '<div class="disc" style="--c:'+c+'">'+LU(ic||'circle')+'</div>';}
 function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?'<span>'+d.nm+'</span>':'')+'</div>';}
-// a LINE TOKEN: whoever leads the line holds it
-// a power as icons: > an arrow, slot a grain slot, a name its icon, anything else a word or a number
-const powerRow=t=>t.split(' ').map(w=>w==='>'?'<i></i>':w==='slot'?'<em>'+LU('grain')+'</em>':/^(hops|grain|building-2|sail|ship)$/.test(w)?LU(w):'<b'+(w==='choice'?' class="w"':'')+'>'+w.replace('-','\u2212')+'</b>').join('');
-function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'"><div class="kt1">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'<u>★</u></span></div><div class="kt2">'+powerRow(F.LINES[l].show)+'</div></div>';}
+// a LINE TOKEN: what it asks and its points, then its power, over the line's crest; whoever leads the line holds it
+function lineToken(l){const D=F.DIALS;return '<div class="kchit" style="--c:'+lineC(l)+'"><div class="kt-mark">'+im('kontor-'+l,.9)+'</div>'
+  +'<div class="kt-lead"><b>'+D.leadAt+'</b>'+taphouse(.29)+AR+'<b>'+D.leadPts+'</b><u>★</u></div><div class="kt-pow">'+iconLine(F.LINES[l].show,.3)+'</div></div>';}
+// the drawn signs, for the icon glossary
+const SIGNS={'mark-taphouse':taphouse(.6),'mark-one-line':row4(.38),'mark-all-lines':rows4(.38),'mark-middle':towns3(.38,[1]),'mark-skip':towns3(.38,[0,2],1)};
 // the PILOT pawn
 /* the first player marker: its size and its outline, in inches; the painting runs 2 mm past it */
 const FIRST={w:1.472,h:1.73,path:'M0.635 1.728L0.543 1.728L0.442 1.721L0.308 1.705L0.234 1.689L0.134 1.659L0.06 1.621L0.017 1.588L0.005 1.568L-0.002 1.545L0.005 1.457L0.032 1.398L0.039 1.365L0.026 1.235L0.058 1.1L0.087 0.647L0.07 0.515L0.105 0.377L0.1 0.342L0.072 0.257L0.073 0.222L0.092 0.181L0.159 0.111L0.223 0.082L0.284 0.035L0.378 0.001L0.408 0L0.465 0.007L0.533 0.027L0.586 0.03L0.635 0.039L0.663 0.037L0.718 0.022L0.753 0.023L0.81 0.037L0.872 0.077L0.934 0.087L0.97 0.103L0.996 0.125L1.052 0.199L1.058 0.243L1.046 0.295L1.044 0.32L1.056 0.347L1.078 0.37L1.114 0.382L1.19 0.382L1.24 0.374L1.302 0.351L1.322 0.348L1.348 0.355L1.372 0.375L1.386 0.402L1.396 0.48L1.444 0.6L1.466 0.695L1.472 0.79L1.461 0.872L1.44 0.953L1.386 1.088L1.37 1.178L1.356 1.195L1.338 1.205L1.26 1.21L1.211 1.233L1.172 1.273L1.126 1.358L1.122 1.395L1.142 1.457L1.15 1.528L1.146 1.557L1.134 1.582L1.108 1.607L1.062 1.635L0.964 1.675L0.822 1.707ZM1.17 1.06L1.196 1.051L1.22 1.033L1.248 1.004L1.268 0.973L1.302 0.888L1.314 0.833L1.318 0.785L1.308 0.678L1.298 0.635L1.282 0.6L1.262 0.573L1.238 0.551L1.211 0.539L1.178 0.535L1.128 0.542L1.094 0.563L1.072 0.598L1.064 0.645L1.088 1.008L1.1 1.032L1.118 1.05L1.142 1.06Z'};
@@ -375,91 +357,26 @@ var HC_CSS5="\n/* ===== THE POST TILE DISC (1.1in) and the CONTRACT CARD ===== *
 .ctrcard .c-strip .c-cost svg,.ctrcard .c-strip .c-cost .ic{width:.15in;height:.15in}\n\
 .ctrcard .c-costpanel .cbig{display:inline-flex;align-items:center;gap:.04in}\n\
 ";
-var HC_CSS2="\n/* ===== THE COMPONENT REFIT \u2014 cask TILES (2.5x1) \u00b7 buildings (2x1.32) \u00b7 carrier SHIPS ===== */\n/* CASK TILE: the beer art anchors the LEFT and fades into the beer's colour (a masked img over the\n   solid ground); the info rides the colour side. */\n.ctile{width:2.4in;height:1in;position:relative;overflow:hidden;color:#fff;background:var(--c,#777);border-radius:.09in;\n  display:flex;align-items:center;gap:.08in;padding:.09in .11in;text-shadow:0 1px 1.5px rgba(0,0,0,.55)}\n.ctile>*{position:relative;z-index:1}\n.ctile>.ct-art{position:absolute;left:0;top:0;bottom:0;width:1.2in;z-index:0;overflow:hidden;\n  -webkit-mask-image:linear-gradient(90deg,#000 24%,transparent 94%);mask-image:linear-gradient(90deg,#000 24%,transparent 94%)}\n.ctile>.ct-art img{position:relative;width:112%;height:152%;left:-6%;top:-26%;object-fit:cover;display:block}\n/* AGING side: two rows on the colour \u2014 Q\u00b7name\u00b7cost up top, perk + the track + the action below\n   (the track keeps right, past the art fade) */\n.ctA{flex-direction:column;justify-content:space-between;align-items:stretch;padding:.04in .09in .05in}\n.ctA .ct-hd{display:flex;align-items:center;gap:.06in;min-width:0}\n.ctA .ct-act2{justify-content:flex-end}\n.ctA .ct-act2 .ac{width:.26in;height:.26in}\n.ctA .ct-q{display:inline-flex;align-items:center;gap:.03in;font-weight:900;font-size:.24in;line-height:1;flex:0 0 auto}\n.ctA .ct-q svg,.ctA .ct-q .ic{width:.19in;height:.19in;stroke-width:2.2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.6))}\n.ctA .ct-nm{font-variant:small-caps;font-weight:bold;font-size:.17in;line-height:1;white-space:nowrap;overflow:hidden;flex:0 1 auto}\n.ctA .ct-cost{margin-left:auto;display:inline-flex;gap:.05in;font-weight:bold;font-size:.14in;align-items:center;flex:0 0 auto;background:rgba(0,0,0,.34);border-radius:.14in;padding:.025in .07in}\n.ctA .ct-cost .gc{gap:.02in;font-size:.14in}.ctA .ct-cost .gc svg,.ctA .ct-cost .gc .ic{width:.16in;height:.16in}\n.ctA .ct-bot{display:flex;align-items:center;justify-content:flex-end;gap:.06in;min-width:0}\n.ctA .ct-perk{position:absolute;left:.08in;bottom:.05in;z-index:1;max-width:.92in;font-size:.078in;font-style:italic;line-height:1.1;opacity:.95}\n.ctA .ct-perk b{font-size:.105in;font-style:normal}\n.ctA .ct-perk .ic,.ctA .ct-perk svg{width:.1in;height:.1in}\n.ctA .ct-step{width:.36in;height:.25in;border:1.9px solid rgba(255,255,255,.92);border-radius:.05in;\n  display:flex;align-items:center;justify-content:center;font-size:.15in;font-weight:bold;flex:0 0 auto;background:rgba(0,0,0,.14)}\n.ctA .ct-step.rdy{border-color:#4a6b3a;background:#4a6b3a;box-shadow:0 1px 2px rgba(0,0,0,.4)}\n.ctA .ct-step.rdy svg,.ctA .ct-step.rdy .ic{width:.19in;height:.19in;stroke-width:2.4}\n.ctA .ct-step.start{border-style:dashed}\n.ctA .ct-step.start svg,.ctA .ct-step.start .ic{width:.18in;height:.18in}\n/* WHARF side: the die seat LEFT (the Q prints IN it; the parked die covers it), name over action mid,\n   the art on the RIGHT fading leftward into the colour */\n.ctB{padding-right:.15in}\n.ctB>.ct-art{left:auto;right:0;-webkit-mask-image:linear-gradient(270deg,#000 24%,transparent 94%);mask-image:linear-gradient(270deg,#000 24%,transparent 94%)}\n.ctB .ct-seat{flex:0 0 auto;width:.56in;height:.56in;border:2px dashed rgba(255,255,255,.88);border-radius:.07in;\n  display:flex;align-items:center;justify-content:center;gap:.025in;font-weight:900;font-size:.24in;background:rgba(0,0,0,.18);position:relative}\n.ctB .ct-seat svg,.ctB .ct-seat .ic{width:.19in;height:.19in;stroke-width:2.2;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.6))}\n.ctB .ct-main{flex:1;display:flex;flex-direction:column;gap:.05in;min-width:0;max-width:1.54in}\n.ctB .ct-nm2{font-variant:small-caps;font-weight:bold;font-size:.18in;line-height:1;white-space:nowrap;overflow:hidden;text-align:left}\n.ctile .ct-act2{display:flex;align-items:center;gap:.05in;font-size:.13in;line-height:1.05;font-weight:600;min-width:0}\n.ctile .ct-act2 .ac{display:inline-flex;align-items:center;justify-content:center;width:.28in;height:.28in;border-radius:50%;background:rgba(255,255,255,.92);flex:0 0 auto}\n.ctile .ct-act2 .ac svg,.ctile .ct-act2 .ac .ic{width:.16in;height:.16in;color:#23201c;stroke-width:2.1}\n.seatdie{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}\n/* BUILDING 2x1.32 \u2014 art-forward (the reference look): big serif name over the art, ONE foot row:\n   the effect left, the cost BIG at right, in the verb colour fading up from the bottom. */\n.btile{width:2.5in;height:1.32in;position:relative;overflow:hidden;color:#fff;background:var(--c,#3a3342);\n  display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 2px rgba(0,0,0,.6);border-radius:.09in}\n.btile>*{position:relative;z-index:1}.btile>.artbg{position:absolute;inset:0;z-index:0}\n.btile .artbg.scrim::after{background:linear-gradient(180deg,rgba(0,0,0,.44),rgba(0,0,0,.04) 40%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.35))}\n.btile .bt-top{display:flex;align-items:center;gap:.06in;padding:.08in .1in 0}\n.btile .bt-ic{flex:0 0 auto;display:inline-flex}.btile .bt-ic svg,.btile .bt-ic .ic{width:.21in;height:.21in;stroke-width:1.9;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}\n.btile .bt-nm{font-variant:small-caps;font-weight:bold;font-size:.185in;line-height:1;flex:1;white-space:nowrap;overflow:hidden}\n.btile .bt-nm.long{font-size:.148in}\n.btile .bt-nm.xlong{font-size:.128in}\n.btile .bt-foot{position:relative;z-index:1;background:none;\n  padding:.12in .1in .07in;display:flex;align-items:center;gap:.07in}\n.btile .bt-foot::before{content:\"\";position:absolute;inset:0;z-index:-1;opacity:.7;\n  background:linear-gradient(to top,var(--c) 0%,var(--c) 70%,transparent 100%)}\n.btile .bt-eff{font-size:.15in;font-weight:600;line-height:1.1;flex:1;min-width:0}\n.btile .bt-eff::first-letter{text-transform:uppercase}\n.btile .bt-eff .ic,.btile .bt-eff svg{width:.15in;height:.15in;vertical-align:-.02in}\n.btile .bt-eff .g{color:#ffe08a}.btile .bt-eff .h{color:#c4e69c}\n.btile .bt-cost{flex:0 0 auto;display:inline-flex;align-items:center;font-weight:bold;font-size:.14in;background:rgba(0,0,0,.34);border-radius:.14in;padding:.025in .07in}\n.btile .bt-cost .gc{gap:.02in;font-size:.14in}.btile .bt-cost .gc svg,.btile .bt-cost .gc .ic{width:.16in;height:.16in}\n.btile .g,.stile .g,.ctile .g{color:#ffe08a}.btile .h,.stile .h,.ctile .h{color:#c4e69c}\n.btile .diech svg,.btile .diech .ic{width:.14in;height:.14in;vertical-align:-.025in}\n/* BUILDING \u2014 floor side: WILD, nothing else */\n.btF .artbg{filter:grayscale(.55) brightness(.72)}\n.btF .bt-wild{flex:1;display:flex;align-items:center;justify-content:center;gap:.08in;font-size:.24in;font-weight:900;letter-spacing:1px}\n.btF .bt-circ{display:inline-flex;align-items:center;justify-content:center;width:.34in;height:.34in;border-radius:50%;background:rgba(255,255,255,.92)}\n.btF .bt-circ svg,.btF .bt-circ .ic{width:.2in;height:.2in;color:#23201c;stroke-width:2.1}\n.btF .bt-sub{text-align:center;font-variant:small-caps;font-weight:bold;font-size:.095in;opacity:.9;padding-bottom:.07in}\n.stile{width:2.5in;flex:0 0 auto;position:relative;overflow:hidden;color:#fff;background:var(--c,#33445a);border-radius:.09in;\n  display:flex;flex-direction:column;text-shadow:0 1px 1.5px rgba(0,0,0,.55)}\n/* the hold: full-height port art under a kontor-colour wash + faint planking \u2014 the tile reads\n   as a ship of ITS port, never as blank board */\n.stile>.artbg{position:absolute;inset:0;z-index:0}\n.stile>.artbg.scrim::after{content:none}\n.stile>.artbg img{filter:saturate(1.12) contrast(1.06)}\n/* the wharf paintings carry flat cream mats top+bottom (the letterbox gotcha) — ride the art 125% tall, shifted up, so BOTH mats crop off and the dock scene reaches the tile foot (the ship back keeps the plain fill; bakeArt mirrors this window for the PNG export) */\n.stile:not(.ship-back)>.artbg img.artbg-img{height:125%;top:-13%;bottom:auto}\n.stile .st-wash{position:absolute;inset:0;z-index:0;\n  background:var(--c);\n  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 .3in,rgba(0,0,0,.3) .95in,rgba(0,0,0,.3) 100%);\n  mask-image:linear-gradient(180deg,#000 0,#000 .3in,rgba(0,0,0,.3) .95in,rgba(0,0,0,.3) 100%)}\n.stile>.st-trig,.stile>.st-berth{position:relative;z-index:1}\n/* the TRIGGER berth (top 1in): identity above, its own marked seat below \u2014 the last cask covers it and sails */\n.stile .st-trig{flex:0 0 1in;display:flex;flex-direction:column}\n.stile .st-toprow{display:flex;justify-content:space-between;align-items:center;gap:.08in;padding:.06in .1in 0;flex:0 0 auto}\n.stile .st-k{display:inline-flex;align-items:center;gap:.06in;font-variant:small-caps;font-weight:bold;font-size:.185in;min-width:0;white-space:nowrap;overflow:hidden}\n.stile .st-k svg,.stile .st-k .ic{width:.2in;height:.2in;flex:0 0 auto;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}\n.stile .st-meta{display:inline-flex;align-items:center;gap:.09in;flex:0 0 auto}\n.stile .st-gate{font-weight:900;font-size:.16in;display:inline-flex;align-items:center;gap:.02in}\n.stile .st-cost{font-weight:bold;font-size:.14in;display:inline-flex;align-items:center;background:rgba(0,0,0,.34);border-radius:.14in;padding:.025in .07in}\n.stile .st-gate svg,.stile .st-gate .ic{width:.17in;height:.17in}\n.stile .gc{display:inline-flex;align-items:center;gap:.02in;font-weight:bold}\n.stile .gc svg,.stile .gc .ic{width:.16in;height:.16in;flex:0 0 auto}\n/* the SEAT \u2014 one grammar with the die seat: dashed outline = a component parks on this footprint */\n.stile .st-seat{position:relative;flex:1;margin:.055in .07in .06in;border:2px dashed rgba(255,255,255,.72);border-radius:.07in;\n  display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.12)}\n.stile .st-berth{flex:0 0 1in;display:flex;flex-direction:column}\n.stile .st-hold{flex:1 1 auto;position:relative;z-index:0}\n.stile .st-num{position:absolute;left:.05in;top:.05in;min-width:.2in;height:.2in;padding:0 .03in;border-radius:.04in;\n  background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-size:.13in;font-weight:900}\n.stile .st-ghost{opacity:.38}.stile .st-ghost svg,.stile .st-ghost .ic{width:.3in;height:.3in}\n.stile .st-go{display:inline-flex;align-items:center;gap:.06in}\n.stile .st-go svg,.stile .st-go .ic{width:.26in;height:.26in;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}\n.stile .st-go .amp{font-family:Georgia,serif;font-weight:bold;font-size:.19in;line-height:1}\n";
-var HC_CSS3='.ctB .ct-start{display:inline-flex;align-items:center;gap:.03in;font-size:.105in;font-weight:600;opacity:.95;background:rgba(0,0,0,.28);border-radius:.1in;padding:.015in .05in;align-self:flex-start}.ctB .ct-start b{font-size:.13in}.ctB .ct-start svg,.ctB .ct-start .ic{width:.12in;height:.12in}'
+var HC_CSS2="\n/* ===== THE COMPONENT REFIT \u2014 cask TILES (2.5x1) \u00b7 buildings (2x1.32) \u00b7 carrier SHIPS ===== */\n/* CASK TILE: the beer art anchors the LEFT and fades into the beer's colour (a masked img over the\n   solid ground); the info rides the colour side. */\n.ctile{width:2.4in;height:1in;position:relative;overflow:hidden;color:#fff;background:var(--c,#777);border-radius:.09in;\n  display:flex;align-items:center;gap:.08in;padding:.09in .11in;text-shadow:0 1px 1.5px rgba(0,0,0,.55)}\n.ctile>*{position:relative;z-index:1}\n.ctile>.ct-art{position:absolute;left:0;top:0;bottom:0;width:1.2in;z-index:0;overflow:hidden;\n  -webkit-mask-image:linear-gradient(90deg,#000 24%,transparent 94%);mask-image:linear-gradient(90deg,#000 24%,transparent 94%)}\n.ctile>.ct-art img{position:relative;width:112%;height:152%;left:-6%;top:-26%;object-fit:cover;display:block}\n/* WHARF side: the die seat LEFT (the Q prints IN it; the parked die covers it), name over action mid,\n   the art on the RIGHT fading leftward into the colour */\n.ctB{padding-right:.15in}\n.ctB>.ct-art{left:auto;right:0;-webkit-mask-image:linear-gradient(270deg,#000 24%,transparent 94%);mask-image:linear-gradient(270deg,#000 24%,transparent 94%)}\n.seatdie{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}\n/* BUILDING 2x1.32 \u2014 art-forward (the reference look): big serif name over the art, ONE foot row:\n   the effect left, the cost BIG at right, in the verb colour fading up from the bottom. */\n.btile{width:2.5in;height:1.32in;position:relative;overflow:hidden;color:#fff;background:var(--c,#3a3342);\n  display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 2px rgba(0,0,0,.6);border-radius:.09in}\n.btile>*{position:relative;z-index:1}.btile>.artbg{position:absolute;inset:0;z-index:0}\n.btile .artbg.scrim::after{background:linear-gradient(180deg,rgba(0,0,0,.44),rgba(0,0,0,.04) 40%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.35))}\n.btile .g,.stile .g,.ctile .g{color:#ffe08a}.btile .h,.stile .h,.ctile .h{color:#c4e69c}\n.stile{width:2.5in;flex:0 0 auto;position:relative;overflow:hidden;color:#fff;background:var(--c,#33445a);border-radius:.09in;\n  display:flex;flex-direction:column;text-shadow:0 1px 1.5px rgba(0,0,0,.55)}\n/* the hold: full-height port art under a kontor-colour wash + faint planking \u2014 the tile reads\n   as a ship of ITS port, never as blank board */\n.stile>.artbg{position:absolute;inset:0;z-index:0}\n.stile>.artbg.scrim::after{content:none}\n.stile>.artbg img{filter:saturate(1.12) contrast(1.06)}\n/* the wharf paintings carry flat cream mats top+bottom (the letterbox gotcha) — ride the art 125% tall, shifted up, so BOTH mats crop off and the dock scene reaches the tile foot (the ship back keeps the plain fill; bakeArt mirrors this window for the PNG export) */\n.stile:not(.ship-back)>.artbg img.artbg-img{height:125%;top:-13%;bottom:auto}\n.stile .st-wash{position:absolute;inset:0;z-index:0;\n  background:var(--c);\n  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 .3in,rgba(0,0,0,.3) .95in,rgba(0,0,0,.3) 100%);\n  mask-image:linear-gradient(180deg,#000 0,#000 .3in,rgba(0,0,0,.3) .95in,rgba(0,0,0,.3) 100%)}\n.stile .gc{display:inline-flex;align-items:center;gap:.02in;font-weight:bold}\n.stile .gc svg,.stile .gc .ic{width:.16in;height:.16in;flex:0 0 auto}\n";
+var HC_CSS3=''
 /* BUILDING standard-verb chip — the cask tiles' .ac circle, same size, same grammar */
-+'.btile .bt-eff.bt-act{display:inline-flex;align-items:center;gap:.06in;font-variant:small-caps;font-weight:bold;font-size:.16in}'
-+'.btile .ac{display:inline-flex;align-items:center;justify-content:center;width:.28in;height:.28in;border-radius:50%;background:rgba(255,255,255,.92);flex:0 0 auto}'
-+'.btile .ac svg,.btile .ac .ic{width:.16in;height:.16in;color:#23201c;stroke-width:2.1}'
-
 /* ILLUSTRATED ICONS — the art <img> tracks the .ic sizing everywhere the CSS pairs "svg,.ic";
    these cover the few svg-only spots + give any unsized site a 1em fallback */
 +'img.ai{width:1em;height:1em;object-fit:contain;vertical-align:-.13em}'
 +'.tok img.ai{width:.5in;height:.5in}.disc img.ai{width:.22in;height:.22in}.wtok img.ai{width:.32in;height:.32in}'
 /* the white action circles RETIRE — a cask tile shows the bare
    action icon at the full height the circle had; a building shows it at TWICE that (unmissable) */
-+'.ctile .ct-act2 .ac{background:transparent;border-radius:0;width:.3in;height:.3in}'
-+'.ctile .ct-act2 .ac svg,.ctile .ct-act2 .ac .ic{width:.3in;height:.3in}'
-+'.ctA .ct-act2 .ac{width:.3in;height:.3in}'
-+'.btile .ac{background:transparent;border-radius:0;width:.56in;height:.56in}'
-+'.btile .ac svg,.btile .ac .ic{width:.56in;height:.56in}'
-/* the numbered QUALITY-cask marks (the number rides the icon, age-3 style) */
-+'.ctA .ct-q img.ai{width:.36in;height:.36in}'
-+'.ctB .ct-seat img.ai{width:.44in;height:.44in}'
 +'.card .c-strip .c-rung{background:none;padding:0}.card .c-strip .c-rung img.ai{width:.3in;height:.3in}'
 /* building action rows — icon hugs the text (the sticker art carries its own
    transparent margin), and the description prints sentence case, never small-caps */
-+'.btile .bt-eff.bt-act{gap:0;font-variant:normal}'
-/* the die MODIFIER marks print big inline in building effects (class dlift — print.html owns .dl) */
-+'.btile .bt-eff img.ai.dlift{width:.34in;height:.34in;vertical-align:-.12in;margin-right:.01in}'
 /* ONE consistent big icon size on building feet; the icon pulls ~1mm left,
    the text + cost BOTTOM-ALIGN beside it and long text wraps UPWARD (flex-end) */
-+'.btile .bt-foot{align-items:flex-end}'
-+'.btile .bt-eff.bt-act{align-items:flex-end}'
-+'.btile .ac{width:.5in;height:.5in;margin:0 .02in -.02in -.04in}'
-+'.btile .ac svg,.btile .ac .ic{width:.5in;height:.5in}'
-+'.btile .bt-etext{padding-bottom:.035in;min-width:0}'
-+'.btile .bt-cost{margin-bottom:.02in}'
 /* the cask tile action chip grows the same way — negative margins absorb the growth so the
    title and the start/ready line never move */
-+'.ctile .ct-act2{gap:0}'
-+'.ctile .ct-act2 .ac{width:.44in;height:.44in;margin:-.07in .025in -.07in 0}'
-+'.ctile .ct-act2 .ac svg,.ctile .ct-act2 .ac .ic{width:.44in;height:.44in}'
-+'.ctA .ct-act2 .ac{width:.44in;height:.44in}'
 /* the seat holds the START die face; the quality mark heads the title row; the
    action sits at the foot of the main column */
-+'.ctB .ct-main{justify-content:space-between;padding:.03in 0}'
-+'.ctB .ct-hd2{display:flex;align-items:center;gap:.045in;min-width:0}'
-+'.ctB .ct-hd2 img.ai{width:.4in;height:.4in;flex:0 0 auto;margin:-.03in 0}'
 /* ship tiles: the berth imagery reads at arm\'s length — bigger cask-&-sail on the
    trigger, and the waiting berths\' cask ghost prints FULL-STRENGTH (the grey-out was invisible) */
-+'.stile .st-go svg,.stile .st-go .ic{width:.42in;height:.42in}'
-+'.stile .st-ghost{opacity:1}'
-+'.stile .st-ghost svg,.stile .st-ghost .ic{width:.48in;height:.48in}'
-/* the mark's start-face chip on the building top row */
-+'.btile .bt-ms{flex:0 0 auto;display:inline-flex;align-items:center;margin-right:.02in}'
-+'.btile .vt-row{display:flex;align-items:center;width:100%}'
-+'.btile .vt-pub{position:absolute;right:-.06in;bottom:-.06in;z-index:3;display:flex;align-items:flex-start;justify-content:flex-start;width:.82in;height:.82in;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:.09in;padding:.045in 0 0 .045in;margin:0}'
-+'.btile .vt-led{border-style:dashed;align-items:center;justify-content:center;padding:0;opacity:.85}'   /* the LEDGER SEAT (unused) */
-+'.btile .vt-led svg,.btile .vt-led .ic,.btile .vt-led img.ai{width:.3in;height:.3in;opacity:.75}'
-+'.btile .vt-top{align-items:flex-start}'
-+'.btile .bt-tcol{display:flex;flex-direction:column;gap:.02in;min-width:0;flex:1}'
-+'.btile .bt-trig{font-variant:small-caps;font-weight:bold;font-size:.13in;line-height:1;opacity:.95}'
-+'.btile .vt2{align-items:center;gap:.05in;padding-right:.62in}'
-+'.btile .vt2 .vt-own{display:inline-flex;align-items:center;gap:0;min-width:0}'
-+'.btile .vt2 .ac .starmark{width:.5in!important;height:.5in!important;vertical-align:0}'
-+'.btile .vt2 .ac{margin:0;position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}'
-+'.btile .vt2 .ac svg{color:#f4ead0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}'
-+'.btile .vt2 .ac svg.h,.btile .vt2 .ac .h{color:#c4e69c}'
-+'.btile .vt2 .vt-txt{font-size:.15in;font-weight:600;line-height:1.1;margin-left:.03in;min-width:0;text-wrap:balance}'
-+'.btile .vsep{font-weight:900;font-size:.2in;line-height:1;margin:0;flex:0 0 auto}'
-+'.btile .vnum{font-weight:900;font-size:.24in;line-height:1;margin-right:.015in;text-shadow:0 1px 2px rgba(0,0,0,.7)}'
-+'.btile .vt-pub .ic,.btile .vt-pub img.ai,.btile .vt-pub svg{width:.55in;height:.55in}'
-+'.btile .vt-own{display:inline-flex;align-items:center;gap:.015in}'
-+'.btile .starmark,.itile .starmark{width:.26in!important;height:.26in!important;vertical-align:-.08in}'
-+'.btile .bt-crest{flex:0 0 auto;margin-right:.05in;display:inline-flex}.btile .bt-crest .ic,.btile .bt-crest img.ai{width:.34in;height:.34in}'
-+'.btile .bt-ms img.ai,.btile .bt-ms svg{width:.24in;height:.24in;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}'
-+'.btile .bt-nm{white-space:normal;overflow:visible;line-height:1.02}'
-+'.btile .bt-nm.long{font-size:.16in}'
-+'.btile .bt-cond{font-variant:small-caps;font-weight:bold;font-size:.13in;line-height:1;opacity:.95;display:inline-flex;align-items:center;gap:.025in}'
-+'.btile .bt-cond img.ai,.btile .bt-cond svg{width:.17in;height:.17in}'
-+'.btile .btF2{align-items:center;gap:.06in}'
-+'.btile .btF2 .ac{width:.5in;height:.5in;margin:0;flex:0 0 auto}'
-+'.btile .btF2 .ac svg,.btile .btF2 .ac .ic{width:.5in;height:.5in}'
-+'.btile .bt-2col{display:flex;flex-direction:column;justify-content:center;gap:.025in;min-width:0;flex:1}'
-+'.btile .btF2 .bt-etext{padding-bottom:0;font-size:.15in;font-weight:600;line-height:1.1}'
-+'.btile .btFC{flex-direction:column;align-items:flex-start;gap:.02in;padding-top:.14in}'
-+'.btile .bt-nm,.btile .bt-cond,.btile .bt-eff,.btile .bt-etext{text-align:left}'   // the face owns its alignment — a centering ancestor (the app's board slot) must never restyle a printed component
 +'\n/* ===== PLAYER BOARD (9.7x3.85in) \u2014 print + live app, one component ===== */'
 +'.fl-row{display:flex;gap:.035in}'
 +'.fl-cell{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.4px dashed var(--pc);border-radius:.05in;padding:.025in 0;line-height:1.05}'
@@ -516,32 +433,13 @@ var HC_CSS4=''
 +'.flagtok{width:1in;height:1in;box-sizing:border-box;position:relative;border-radius:.12in;background:#f3ecdd;border:.05in solid var(--c,#7c2128);color:var(--c,#7c2128);display:flex;align-items:center;justify-content:center}'
 +'.flagtok svg,.flagtok .ic{width:.46in;height:.46in;stroke-width:2}'
 +'.flagtok .ft-fee{position:absolute;right:.04in;bottom:.03in;font-weight:bold;font-size:.11in;background:rgba(0,0,0,.55);color:#fff;border-radius:.1in;padding:.015in .05in}'
-+'.btile .vt-pub.vt-pts{border-style:solid;width:.6in;height:.6in;right:-.04in;bottom:-.04in;align-items:center;justify-content:center;gap:0;padding:0;font-weight:900;font-size:.24in;line-height:1;color:#ffd24a}'   // the star-N glyph alone — a right-sized box, the foot's text gains the width
-+'.btile .vt-pts .starmark{width:.46in!important;height:.46in!important;vertical-align:0!important}'
-+'.btile.kbt .bt-nm{font-size:.15in}.btile.kbt .kb-seat{position:absolute;right:.06in;top:.3in;width:.42in;height:.42in;border:2px dashed rgba(255,255,255,.85);border-radius:.06in;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2)}'
-+'.btile.kbt .kb-seat img.ai,.btile.kbt .kb-seat svg{width:.3in;height:.3in;opacity:.7}'
-+'.btile.kbt .btFC{padding-top:.06in;gap:.02in}.btile.kbt .bt-cond{max-width:.64in;font-size:.12in;white-space:normal;line-height:1.1}.btile.kbt .ac,.btile.kbt .ac svg,.btile.kbt .ac .ic{width:.44in;height:.44in}'   // the condition line wraps in the band left of the die seat; the action icon sits below the seat
-+'.stile .st-chit{display:inline-flex;align-items:center;gap:.04in;border:2px dashed rgba(255,255,255,.8);border-radius:.05in;padding:.01in .05in}'
-
-+'.kchit{width:1.14in;height:.94in;border-radius:.18in;background:var(--c,#6f6253);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in;line-height:1;box-shadow:inset 0 0 0 .03in #fff5;font-family:Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}'
-+'.kt1,.kt2{display:flex;align-items:center;justify-content:center;gap:.02in;white-space:nowrap}.kt1 span{font-weight:bold;font-size:.25in}.kt1 u{text-decoration:none;color:#ffd75e;font-size:.21in}.kt1 img.ai,.kt1 .ic{width:.44in;height:.44in;margin:0}'
-+'.kt2{height:.28in;font-size:.17in;gap:.012in}.kt2 img.ai,.kt2 .ic{width:.235in;height:.235in;margin:0;flex:none}.kt2 .w{font-size:.1in;margin-left:-.015in}.kt2 i{flex:none;border:.05in solid transparent;border-left:.075in solid #fff4d8;border-right:0}.kt2 em{display:grid;place-items:center;width:.28in;height:.28in;border-radius:.04in;background:#f3e6c4}'
-+'.stile .st-hop{position:absolute;right:.05in;bottom:.05in;display:inline-flex;align-items:center;gap:.01in;height:.2in;padding:0 .04in;border-radius:.04in;background:rgba(0,0,0,.5);font-size:.12in;font-weight:900}'
-+'.stile .st-hop img.ai,.stile .st-hop .ic{width:.15in;height:.15in}';
++'.kchit{width:1.14in;height:.94in;border-radius:.18in;background:var(--c,#6f6253);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in;line-height:1;box-shadow:inset 0 0 0 .03in #fff5;font-family:Georgia,serif;text-shadow:0 1px 2px rgba(0,0,0,.6)}';
 var HC_CSS6=''
 /* the building tile's second line, the goal of a prestige building, the start face on a recipe */
-+'.btile .bt-crest{margin-right:0}.btile .bt-goal{font-size:.115in;font-variant:normal;font-style:italic}'
-+'.btile .vt-own .ac{flex:0 0 auto}.btile .bt-top .bt-cost{margin:0;align-self:flex-start}'
 +'.card .c-costpanel .ctrick{display:inline-flex;align-items:center;gap:.04in;font-size:.115in;font-weight:600;line-height:1.1;max-width:1.4in;text-align:left}'
 +'.card .c-costpanel .ctrick img.ai{width:.34in;height:.34in;flex:0 0 auto}'
 +'.card .c-strip .c-start img.ai{width:.2in;height:.2in}'
 /* the good printed on a wharf slot: the dashed seat every empty place on the board wears */
-+'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;border:2px dashed rgba(255,255,255,.72);border-radius:.09in;background:rgba(20,14,8,.34);color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85)}'
-+'.gseat>img.ai{width:.86in;height:.86in;filter:drop-shadow(0 2px 5px rgba(0,0,0,.65))}'
-+'.gseat .gs-t{display:flex;flex-direction:column;align-items:center;line-height:1}.gseat .gs-t b{font-size:.5in}'
-+'.gseat .gs-c{display:inline-flex;align-items:center;gap:.03in;font-size:.15in;font-weight:bold;margin-top:.04in}'
-+'.gseat .gs-c img.ai{width:.24in;height:.24in}.gseat .gs-c .ic{width:.19in;height:.19in;color:#ffe08a}'
-/* names are set in Pirata One, rules text in Georgia */
 +'@font-face{font-family:"Pirata One";src:url(art/fonts/pirata-one.woff2) format("woff2");font-display:block}'
 /* the recipe card in its carved frame */
 +'.rco{position:relative;width:1.85in;height:2.55in;overflow:hidden;border-radius:.07in;background:#3c2414;color:#2b2018;font-family:Georgia,serif;line-height:normal}.rco>*{position:absolute}.rco .fr{inset:0;width:100%;height:100%;pointer-events:none}'
@@ -558,21 +456,23 @@ var HC_CSS6=''
 +'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
 +'.pilotpawn img.ai{width:26px;height:26px}'
 /* ICON SIZES on the printed faces. The art fills about four fifths of its square, so the margins tuck the empty edge away */
-+'.btile .bt-top{padding:.06in .05in 0 .06in;gap:.03in}.btile .bt-crest{margin:-.01in -.02in -.1in -.02in}.btile .bt-crest .ic,.btile .bt-crest img.ai{width:.48in;height:.48in}.btile .bt-tcol{padding-top:.03in}'
-+'.btile .bt-cost{padding:.025in .06in .025in .04in}.btile .bt-cost .gc{font-size:.17in;gap:.005in}.btile .bt-cost .gc svg,.btile .bt-cost .gc .ic{width:.31in;height:.31in;margin:-.06in -.035in -.06in -.03in}'
-+'.btile .vt2{padding:.1in .7in .05in .05in}.btile .vt2 .ac,.btile .vt2 .ac svg,.btile .vt2 .ac .ic{width:.66in;height:.66in}.btile .vt2 .ac{margin:-.08in -.03in -.04in -.03in}'
-+'.btile .vt-pub.vt-pts{width:.72in;height:.72in}.btile .vt-pts .starmark{width:.64in!important;height:.64in!important}'
-+'.ctB .ct-hd2 img.ai{width:.5in;height:.5in;margin:-.06in -.02in -.06in -.03in}.ctile .ct-act2 .ac{width:.52in;height:.52in;margin:-.08in .01in -.08in -.04in}.ctile .ct-act2 .ac svg,.ctile .ct-act2 .ac .ic{width:.52in;height:.52in}.ctB .ct-seat img.ai{width:.5in;height:.5in}'
 +'.rco .tag{gap:0;padding:.02in .07in .02in .02in;font-size:.115in;max-width:1.52in}.rco .tag img.ai{width:.42in;height:.42in;margin:-.06in 0 -.06in -.03in}.rco .tag.two{width:1.4in}'
 +'.rco .nm{gap:.03in}.rco .nm img.q{width:.38in;height:.38in;margin:-.05in 0 0 -.06in}.rco .ln{gap:.06in;font-size:.23in}.rco .ln .gc{gap:0}.rco .ln .gc img.ai{width:.36in;height:.36in;margin:-.05in -.03in}.rco .ln img.d{width:.31in;height:.31in;margin:-.03in}'
-+'.stile .st-k svg,.stile .st-k .ic{width:.34in;height:.34in;margin:-.04in -.03in -.04in -.04in}.stile .st-cost{font-size:.18in}.stile .gc svg,.stile .gc .ic{width:.34in;height:.34in;margin:-.06in -.03in}'
-+'.stile .st-go{margin-right:.62in;gap:0}.stile .st-go svg,.stile .st-go .ic{width:.52in;height:.52in}.stile .st-ghost svg,.stile .st-ghost .ic{width:.66in;height:.66in}'
-+'.stile .st-hop{height:.3in;font-size:.17in;right:.04in;bottom:.04in}.stile .st-hop img.ai,.stile .st-hop .ic{width:.32in;height:.32in;margin:0 -.02in}'
-+'.kt1 img.ai,.kt1 .ic{width:.5in;height:.5in;margin:-.03in}.kt2{height:.32in}.kt2{gap:0}.kt2 img.ai,.kt2 .ic{width:.28in;height:.28in;margin:0 -.035in}.kt2 i{margin:0 .01in 0 .02in}.kt2 .w{margin-left:.01in}.kt2 em{width:.3in;height:.3in}'
++'.stile .gc svg,.stile .gc .ic{width:.34in;height:.34in;margin:-.06in -.03in}'
 +'.tok img.ai{width:.66in;height:.66in}.wtok img.ai{width:.56in;height:.56in;margin:-.08in 0 -.05in}'
 +'.ptdisc .pt-ic .ic{width:.5in;height:.5in;margin:-.08in 0 -.07in}'
-+'.gseat>img.ai{width:1.02in;height:1.02in}.gseat .gs-c img.ai{width:.36in;height:.36in}.gseat .gs-c{font-size:.2in}';
+/* ===== FACES IN ICONS ===== */
++'.btile *,.ctile *,.stile *,.kchit,.kchit *{box-sizing:border-box}.fi{object-fit:contain;flex:none;display:block;filter:drop-shadow(0 .012in .02in #0008)}.far{width:.13in;height:.16in;flex:none}.fsw{width:.34in;height:.22in;flex:none}.fsl{font-weight:400;padding:0 .02in}'
++'.btile,.ctile,.stile,.gseat,.kchit{font-family:Georgia,serif;text-align:left}.btile b,.stile b,.ctile b,.gseat b,.kchit b{font-weight:bold}.btile u,.stile u,.kchit u{text-decoration:none;color:#ffd75e}'
++'.bt-wash{position:absolute!important;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,var(--c) 78%);opacity:.88}.btile>.bt-head,.btile>.bt-need,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff;text-shadow:0 0 .05in #000,0 .01in .03in #000}'
++'.btile>.bt-head{left:.07in;top:.05in;gap:.05in;font:small-caps bold .2in/1 Georgia,serif}.btile>.bt-need{left:.14in;top:.47in;gap:.04in;font-size:.28in;line-height:1}.btile>.bt-does{left:.1in;bottom:.09in;height:.5in;gap:.035in;font-size:.31in;line-height:1}.btile>.bt-does.low{bottom:.02in}.btile>.bt-pts{right:.05in;bottom:.06in}'
++'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:.5in;line-height:1}'
++'.ctB .ct-die{position:absolute;left:.135in;top:.22in;width:.56in;height:.56in;border-radius:.08in;background:#0005;display:grid;place-items:center}.ctB .ct-lines{position:absolute;left:.79in;top:.05in;bottom:.05in;display:flex;flex-direction:column;justify-content:center;gap:.03in;font-size:.2in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.ct-lines>div{display:flex;align-items:center;gap:.03in}.ct-lines span{font-variant:small-caps;font-weight:bold;white-space:nowrap}.ct-lines .fi{margin-top:-.02in;margin-bottom:-.02in}'
++'.st-head{position:absolute;left:0;right:0;top:0;height:.42in;z-index:2;display:flex;align-items:center;gap:.05in;padding:.02in .1in 0;font:small-caps bold .22in/1 Georgia,serif;text-shadow:0 .01in .04in #000,0 0 .06in #000}.st-head em{margin-left:auto;font-style:normal;display:flex;align-items:center;font-size:.27in}'
++'.stile>.st-in{position:relative;z-index:1;flex:0 0 1in;padding:.08in .1in}.st-berth{height:100%;border-radius:.12in;background:#1b110a59;display:flex;align-items:center;justify-content:center;gap:.04in;font-size:.29in;line-height:1}.stile>.st-in:has(.last){padding:.43in .1in .03in}.st-berth.last{background:#1b110a8c}.st-berth i{width:.1in}'
++'.kchit{position:relative;overflow:hidden;gap:.04in}.kt-mark{position:absolute;inset:0;display:grid;place-items:center;opacity:.27}.kt-lead,.kt-pow{position:relative;display:flex;align-items:center;justify-content:center;gap:.025in;height:.34in;font-size:.23in}.kt-pow{height:.3in;font-size:.17in;gap:.012in}.kchit .far{width:.1in;height:.13in}.kt-pow em{display:grid;place-items:center;width:.3in;height:.3in;border-radius:.04in;background:#f3e6c4}.kt-pow .fsl{padding:0}'
++'.rco .tag{padding:.02in .09in;gap:.05in;font:bold .24in/1 Georgia,serif;max-width:none}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
-window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok};
+window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok,iconLine,SIGNS};
 })();

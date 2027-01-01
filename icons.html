@@ -84,11 +84,14 @@ const PIECES=[
   ['Ships',many(D.LN,l=>HC.shipTile({line:l,b:3,g:5,h:0})+HC.shipTile({line:l,b:2,g:0,h:2})+HC.shipBack(l))],['the charter',HC.shipTile({line:null,ch:1,b:2})],
   ['line tokens',many(D.LN,HC.lineToken)]];
 const M=BRD.MARKS,inner=s=>(s.match(/<path d="[^"]{20,}/)||[s])[0],HOME='<svg viewBox="0 -.45 4.46 3.65" width="90" height="74"><path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"/></svg>';
-const MARK={'mark-then':M.then,'mark-down':M.down,'mark-move':M.move,'mark-player':M.player,'mark-space':M.seat,'mark-home':'<path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"'};
-const has=(id,html)=>MARK[id]?html.includes(id==='mark-home'||id==='mark-space'?MARK[id]:inner(MARK[id])):id.startsWith('line-')?html.includes('data-lucide="'+id.slice(5)+'"'):html.includes('art/icons/'+id+'.png');
+// enough of a drawn sign to know it by, at any size
+const bodyOf=x=>x.replace(/^<svg[^>]*>/,''),SIGN={};for(const k in HC.SIGNS)SIGN[k]=bodyOf(HC.SIGNS[k]);
+const MARK={...HC.SIGNS,'mark-then':M.then,'mark-down':M.down,'mark-move':M.move,'mark-player':M.player,'mark-space':M.seat,'mark-home':'<path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"'};
+const has=(id,html)=>id==='mark-then'&&html.includes('class="far"')||(MARK[id]?html.includes(id==='mark-home'||id==='mark-space'?MARK[id]:SIGN[id]||inner(MARK[id])):id.startsWith('line-')?html.includes('data-lucide="'+id.slice(5)+'"'):html.includes('art/icons/'+id+'.png'));
 const sized=(svg,w,h)=>svg.replace(/ style="[^"]*"| width="100%"| height="100%"/g,'').replace('<svg','<svg width="'+w+'" height="'+h+'"'),dark=h=>'<span class="dark">'+h+'</span>';
 const DRAW={'mark-then':()=>dark(sized(M.then,36,40)),'mark-down':()=>dark(sized(M.down,62,36)),'mark-move':()=>dark(sized(M.move,76,48)),'mark-player':()=>dark(sized(M.player,40,46)),
   'mark-space':()=>dark(sized(M.seat,56,56)),'mark-waiting':()=>dark(sized(BRD.house('#7c2128'),56,56).replace('<svg','<svg style="transform:rotate(90deg)"')),'mark-standing':()=>dark(sized(BRD.house('#7c2128'),56,56)),'mark-home':()=>dark(HOME)};
+for(const k in HC.SIGNS)DRAW[k]=()=>dark(HC.SIGNS[k]);
 const picture=i=>!i.drawn?'<img loading="lazy" src="art/icons/'+i.id+'.png" alt="">':DRAW[i.id]?DRAW[i.id]():'<i data-lucide="'+i.id.slice(5)+'" width="60" height="60" stroke-width="1.8"></i>';
 const where={};ICONS.ALL.forEach(i=>{where[i.id]=PIECES.filter(p=>has(i.id,p[1])).map(p=>p[0]).concat([...i.on].map(c=>ICONS.PAGES[c]));});
 const list=w=>{const a=w.map(x=>(x==='the app'||x==='the rulebook'?'in ':'on ')+x);return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];},by={};ICONS.ALL.forEach(i=>by[i.id]=i);
