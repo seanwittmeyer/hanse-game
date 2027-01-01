@@ -19,7 +19,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `star` · `star-N` | `star` · `star-N` | ★ · printed points |
 | `ship` · `sail` | `sailboat` · `sail` | a Ship · a full Ship sails |
 | `kontor-london` · `kontor-bergen` · `kontor-riga` · `kontor-novgorod` | `kontor-*` | the crests of the four lines. |
-| `kontorhaus` | `kontorhaus` | an office |
+| `kontorhaus` | `kontorhaus` | a taphouse |
 | `presence` | `map-pin` | leading a line |
 | `building` | `building-2` | a basic building |
 | `hall` | `crown` | a prestige building, and the feast |

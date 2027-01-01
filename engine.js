@@ -79,14 +79,14 @@ function brewable(p,b){const B=BEERS[b];
   return p.grain>=B.g&&p.hops>=B.h;}
 const startDie=(p,b)=>Math.min(BEERS[b].max,BEERS[b].start+(has(p,'great')?1:0));
 function lying(s,pid,t){let n=0;for(const x of s.slots)if(x.ship)for(const l of x.ship.load)if(l.p===pid&&l.t===t)n++;return n;}
-// the row of spaces a player's next office in town t takes: the lowest where they have none and one is free; -1 if none is
+// the row of spaces a player's next taphouse in town t takes: the lowest where they have none and one is free; -1 if none is
 function nextRow(s,p,t){
   const cap=SPOTS[TOWNS[t].kind],used=cap.map(()=>0);let mine=p.rows[t]||0;
   for(const q of s.players){const m=q.rows[t]||0;for(let r=0;r<cap.length;r++)if(m>>r&1)used[r]++;}
   for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.t===t){used[a.w]++;if(a.p===p.id)mine|=1<<a.w;}
   for(let r=0;r<cap.length;r++)if(!(mine>>r&1)&&used[r]<cap[r])return r;
   return -1;}
-// the offices a player could open on a line now: [town, the age it asks]
+// the taphouses a player could open on a line now: [town, the age it asks]
 function targets(s,p,l){
   const out=[],ts=LINES[l].towns;let laid=0;for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.p===p.id&&a.t)laid++;
   if(pieces(p)+laid>=DIALS.offices)return out;
@@ -156,7 +156,7 @@ function tileMoves(s,p,t,side){
 function buildMoves(s,p,turned){
   const o=[];
   if(!turned)for(const l of LN)if(s.stacks[l].length>1&&lineCount(p,l)>0)o.push({k:'under',l});   // once a visit, one face-up building may go under its stack first
-  for(const l of LN){const t=faceUp(s,l);if(t&&lineCount(p,l)>0)o.push.apply(o,raiseMoves(s,p,t));}   // the face-up building of a line you have an office on
+  for(const l of LN){const t=faceUp(s,l);if(t&&lineCount(p,l)>0)o.push.apply(o,raiseMoves(s,p,t));}   // the face-up building of a line you have a taphouse on
   if(prestiges(p)<DIALS.prestigeEach)s.prestige.forEach(t=>{if(met(p,t)&&canHome(p,t))o.push({k:'raise',t,at:'home'});});
   if(p.cellar.some(c=>c.b==='jopenbier'&&c.d>=BEERS.jopenbier.max))o.push({k:'feast'});
   return o;

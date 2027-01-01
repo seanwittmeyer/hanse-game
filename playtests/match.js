@@ -27,7 +27,7 @@ console.log(seats.join(' ')+' · '+agg.games+' games · rounds '+f(agg.rounds,ag
 for(const t in agg.by){const b=agg.by[t];console.log('  '+t+': wins '+b.wins+'/'+b.seats+' ('+Math.round(100*b.wins/b.seats)+'%, a fair share is '+Math.round(100/n)+'%) · points '+f(b.pts,b.seats));}
 console.log('  points a player: '+Object.keys(agg.parts).map(x=>x+' '+f(agg.parts[x],P)).join(' · '));
 console.log('  visits: '+Object.keys(agg.vis).map(x=>x+' '+Math.round(100*agg.vis[x]/agg.turns)+'%').join(' · ')+' · action skipped '+Math.round(100*agg.idle/agg.turns)+'% · first seat wins '+Math.round(100*agg.first/agg.games)+'%');
-console.log('  a game: full '+f(agg.full,agg.games)+' · part full '+f(agg.early,agg.games)+' · empty '+f(agg.empty,agg.games)+' · a player: offices '+f(agg.off,P)+' far '+f(agg.far,P)+' home '+f(agg.home,P)+' wharf '+f(agg.wharf,P)+' prestige '+f(agg.prest,P)+' feast '+f(agg.feast,P));
+console.log('  a game: full '+f(agg.full,agg.games)+' · part full '+f(agg.early,agg.games)+' · empty '+f(agg.empty,agg.games)+' · a player: taphouses '+f(agg.off,P)+' far '+f(agg.far,P)+' home '+f(agg.home,P)+' wharf '+f(agg.wharf,P)+' prestige '+f(agg.prest,P)+' feast '+f(agg.feast,P));
 console.log('  stacks run out a game '+f(agg.dry,agg.games)+' of 4 · turns with every face-up building blocked '+Math.round(100*agg.jam/Math.max(1,agg.builds))+'% · turned under '+f(agg.under,agg.games)+' a game · Ships filled that raised '+Math.round(100*agg.took/Math.max(1,agg.won))+'%');
 console.log('  brews a player: '+Object.keys(agg.beers).map(b=>b+' '+f(agg.beers[b],P)).join(' · '));
 console.log('  tiles used: '+Object.keys(agg.uses).map(b=>b+' '+agg.uses[b]).join(' · '));

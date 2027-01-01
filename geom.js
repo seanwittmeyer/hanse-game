@@ -27,7 +27,7 @@ g.shipStacks=g.notch.ships.map(([y])=>[nd-gp-SW,y+gp,SW,SH]); // the deck, two f
 g.recipes=g.notch.recipes.map(([y])=>[W-nd+gp,y+gp,1.85,2.55]);
 g.icons={ship:[.065,.1,.92,1.4],prestige:[10.94,.1,.88,1.4],recipe:[W-.985,13.72,.92,2.18]}; // one plate a side: how a Ship or a recipe is gained
 // ---- the map
-g.seats={near:[4,3,2],mid:[3,2,1],far:[2]};g.TWmid=1.86; // office spaces per row, lowest die first; a second town's panel is narrower
+g.seats={near:[4,3,2],mid:[3,2,1],far:[2]};g.TWmid=1.86; // taphouse spaces per row, lowest die first; a second town's panel is narrower
 g.TW=2.66;g.TH=2.27;g.CH=2.13;g.hamburg=[20.3,11.75,.6];
 g.towns={kampen:{port:[18.9,12.4],panel:[18.42,13.42]},bruges:{port:[16.98,12.6],panel:[15.62,13.42]},london:{port:[18.1,10.75],panel:[16.46,8.08]},
  ribe:{port:[19.86,8.75],panel:[20.12,6.04]},bergen:{port:[18.81,3.2],panel:[15.62,2.36]},

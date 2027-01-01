@@ -303,11 +303,11 @@ const ICONTIP={
   sprout:'Hops — bought at the hops slots at the hop price, or from Ship cargo and buildings; pays for beer and buildings.',
   beer:'Cask — a beer with one of your dice on it; the die shows its age.',
   dices:'Dice — one rides every cask you brew. Six are yours; they come back when the Ship leaves.',
-  sailboat:'Ship — full, it sails at once and its offices open.',
+  sailboat:'Ship — full, it sails at once and its taphouses open.',
   'scroll-text':'Recipe — lets you brew that beer. Raising a building on your second or third home site earns one; so can a full cellar at the Cellar, for a price.',
   crown:'Prestige building — meet its goal and pay for your next home site. Also the feast.',
   'building-2':'Building — on the wharf for everyone (3★, and its line is worth more), or at home on your cellar line (1★).',
-  kontorhaus:'Office — opens when the Ship carrying it sails full. Worth 1★ plus the line value; a far city 5★ plus twice the line value.',
+  kontorhaus:'Taphouse — opens when the Ship carrying it sails full. Worth 1★ plus the line value; a far city 5★ plus twice the line value.',
   waves:'The pilot — steps around the slots when someone uses the Cellar, and sends off any Ship it reaches, full or not.',
 };
 const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the fallback
@@ -320,7 +320,7 @@ function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'hourglass'};
 const SPACE_TIP={brew:'Brew — brew 1 beer.',harbor:'Harbor — bring in a Ship, take its cargo and dock it on any slot without a Ship. Each line may have one docked Ship.',
-  build:'Build — raise 1 face-up building of a line you have an office on, or a prestige building, or hold a feast.',cellar:'Cellar — run your cellar line left to right, then the pilot steps on.'};
+  build:'Build — raise 1 face-up building of a line you have a taphouse on, or a prestige building, or hold a feast.',cellar:'Cellar — run your cellar line left to right, then the pilot steps on.'};
 const AI_TIERS={apprentice:'Apprentice',trader:'Trader',guildmaster:'Guildmaster',cellarmaster:'Cellarmaster'};
 const E=MBE;
 
@@ -372,13 +372,13 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'gain':return e.why==='early'?P+' takes '+goods(e.g,e.h)+' for beer on a Ship that left early':e.why==='norecipe'?P+' finds no recipe to take, and takes '+goods(e.g,e.h):P+' gains '+goods(e.g,e.h)+(e.why==='cargo'?' of cargo':'');
     case 'buy':return P+' buys '+Hi(DIALS.hopsSlot)+' for '+Gi(e.c);
     case 'up':return P+' ages a '+bn(e.b)+' '+e.a+' → <b>'+e.d+'</b>';
-    case 'load':return P+' loads a '+bn(e.b)+' (age '+e.d+') for '+crest(e.line)+' '+LINES[e.line].nm+(e.t?', with an office for <b>'+ton(e.t)+'</b>':', to fill a berth');
+    case 'load':return P+' loads a '+bn(e.b)+' (age '+e.d+') for '+crest(e.line)+' '+LINES[e.line].nm+(e.t?', with a taphouse for <b>'+ton(e.t)+'</b>':', to fill a berth');
     case 'learn':return P+' learns '+LU('scroll-text')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':e.c?', for '+goods(e.c[0],e.c[1])+', with a full cellar':'');
     case 'fresh':return 'Neither face-up Ship could dock, so the next ones are laid out';
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
     case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it: <b>+'+DIALS.fillPts+'★</b>';
-    case 'office':return P+' opens an '+LU('kontorhaus')+' office in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
+    case 'office':return P+' opens a '+LU('kontorhaus')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('waves')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
     case 'empty':return LU('waves')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
@@ -425,7 +425,7 @@ function play(i){const m=M[i];if(!m)return;snapshot();const own=S.turn,setup=S.p
 function endTurn(){if(UI.hold==null)return;UI=freshUI();undoStack=[];save();render();maybeRunAI();}
 
 const loads=()=>M.map((m,i)=>[m,i]).filter(x=>x[0].k==='load');
-// half-picked loads: the Ship, then the cask, then the office; a step with one choice picks itself
+// half-picked loads: the Ship, then the cask, then the taphouse; a step with one choice picks itself
 function loadSel(){const t=task();if(!t)return null;const L=loads();if(!L.length)return null;
   const own=t.k!=='slot';let s=UI.sel.s,c=UI.sel.c;
   const ss=[...new Set(L.map(x=>x[0].s))];if(s==null&&own&&ss.length===1)s=ss[0];
@@ -472,10 +472,10 @@ const fit=(html,w,h,px,cls,at)=>'<div class="fit'+(cls?' '+cls:'')+'" style="wid
 const tileTip=k=>PRESTIGE[k]?'<b>'+tnm(k)+'</b> — prestige building, '+DIALS.prestigePts+'★ and the key to a far city. Goal: '+PRESTIGE[k].need+'. Power: '+PRESTIGE[k].power+'.'
   :'<b>'+tnm(k)+'</b> ('+LINES[TILES[k].line].nm+'). On the wharf: '+TILES[k].A+'. At home: '+TILES[k].B+'.';
 const recipeTip=b=>'<b>'+bn(b)+'</b> — a '+HC.STEP_NM[BEERS[b].step]+', '+costIcons(BEERS[b].g,BEERS[b].h)+'. Starts at '+E.startDie(cur(),b)+', ages to '+BEERS[b].max+'.'+(BEERS[b].tk?' '+(BEERS[b].on==='brew'?'When brewed: ':'When loaded: ')+BEERS[b].tk+'.':'')+(BEERS[b].step==='strong'?' You need a town beer recipe before you take it.':'');
-// a Ship and the beer aboard: each cask on its berth, its die and its office with it
+// a Ship and the beer aboard: each cask on its berth, its die and its taphouse with it
 function shipFace(h){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
     return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b,L.d,o.color)+(L.t?'<span class="to">'+ton(L.t)+'</span>':'')+'</div>';}).join('')+'</div>';}
-const shipTip=(h,n)=>(h.ch?'The charter':'A Ship')+(h.line?' for <b>'+LINES[h.line].nm+'</b>':'')+', '+h.load.length+' of '+h.b+' berths filled.'+h.load.map(L=>'<br>'+S.players[L.p].name+': '+bn(L.b)+', age '+L.d+(L.t?', an office for '+ton(L.t):', no office')).join('')
+const shipTip=(h,n)=>(h.ch?'The charter':'A Ship')+(h.line?' for <b>'+LINES[h.line].nm+'</b>':'')+', '+h.load.length+' of '+h.b+' berths filled.'+h.load.map(L=>'<br>'+S.players[L.p].name+': '+bn(L.b)+', age '+L.d+(L.t?', a taphouse for '+ton(L.t):', no taphouse')).join('')
   +(n?'<br>The pilot reaches it on the '+['','next','2nd','3rd','4th','5th','6th','7th','8th'][n]+' Cellar visit from now.':'');
 // a bigger look at a piece, in its tooltip
 function bigFace(k){const [t,v,x]=k.split(':');
@@ -625,15 +625,15 @@ function renderScore(){
   const row=(a,b,n)=>'<tr><td>'+a+'</td><td>'+b+'</td><td '+R+'><b>'+n+'★</b></td></tr>';
   let or='';LN.forEach(l=>{const v=E.lineValue(S,l);LINES[l].towns.forEach(t=>{const n=p.off[t]||0;if(!n)return;const far=TOWNS[t].kind==='far';
     or+=row(crest(l)+' '+ton(t),far?DIALS.farPts+' + 2 × '+v+' (line value)':n+' × (1 + '+v+')',far?DIALS.farPts+2*v:n*(1+v));});});
-  or=(or||'<tr><td colspan="3" class="note">no offices yet</td></tr>')+row('<b>Offices</b>','',sc.offices+sc.lines);
+  or=(or||'<tr><td colspan="3" class="note">no taphouses yet</td></tr>')+row('<b>Taphouses</b>','',sc.offices+sc.lines);
   let lr='';LN.forEach(l=>{if(S.tokens[l]===p.id)lr+=row(crest(l)+' '+LINES[l].nm,'you lead with '+E.lineCount(p,l),DIALS.leadPts);});
   lr=(lr||'<tr><td colspan="3" class="note">leading no line</td></tr>')+row('<b>Line tokens</b>','',sc.leads);
   const pr=p.line.filter(k=>PRESTIGE[k]).map(tnm).join(', ');
   const br=row(LU('building-2')+' Basic buildings','3★ on the wharf, 1★ at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
   const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('crown')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
   document.getElementById('scorecard').innerHTML='<button class="modal-x" onclick="closeScore()" aria-label="Close" title="Close">×</button>'
-    +'<h2>★ Score breakdown</h2>'+tabs+T('Offices — each is worth more for every building of its line on the wharf',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
-    +'<div class="asec" style="font-size:1.15rem"><b>Total '+sc.total+'★</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: offices ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
+    +'<h2>★ Score breakdown</h2>'+tabs+T('Taphouses — each is worth more for every building of its line on the wharf',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
+    +'<div class="asec" style="font-size:1.15rem"><b>Total '+sc.total+'★</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: taphouses ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
 }
 function hideOver(){document.getElementById('over').classList.add('hidden');render();}
 function showOver(){document.getElementById('over').classList.remove('hidden');}
@@ -641,9 +641,9 @@ function gameOver(){
   aiCancel();UI.hold=null;undoStack=[];
   if(!S.endedAt){S.endedAt=new Date().toISOString();save();}
   const {rows,same}=finalRows(),win=rows[0],N=v=>v||'·';
-  let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Offices</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Ships</th><th>Feast</th><th>Total</th></tr>';
+  let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Taphouses</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Ships</th><th>Feast</th><th>Total</th></tr>';
   rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td><span class="pawn" style="background:'+r.p.color+';display:inline-block;vertical-align:middle"></span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.ships)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
-  h+='</table><p class="note">A tie goes to the player with more offices, then more grain and hops.</p>'
+  h+='</table><p class="note">A tie goes to the player with more taphouses, then more grain and hops.</p>'
     +'<button onclick="hideOver()">⚓ View the final board</button> <button onclick="openStudio()">⇪ Send to Studio'+(S.studioSent?' ✓':'')+'</button> <button class="primary" onclick="newGame()">New Game</button>';
   document.getElementById('overcard').innerHTML=h;document.getElementById('over').classList.remove('hidden');
 }
@@ -733,7 +733,7 @@ function studioPayload(){
     players:rows.map(r=>{const p=r.p,sc=r.sc;
       // a flat {category: number}; the keys stay stable game to game and sum to the total
       const seat={name:p.name,is_winner:same(r,win),
-        scores:{'Offices':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Ships filled':sc.ships,'Feast':sc.feast}};
+        scores:{'Taphouses':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Ships filled':sc.ships,'Feast':sc.feast}};
       if(p.ai){seat.is_ai=true;seat.ai_model=String(p.ai).toLowerCase();seat.notes=aiLabel(p)+' AI';}
       return seat;}),
   };
@@ -840,13 +840,13 @@ function renderBar(){
   const Skip=(w)=>skip>=0?btn(w||'Skip','play('+skip+')','ghost'):'';
   const Back=k=>btn('◂ Back','back('+(k?'\''+k+'\'':'')+')','ghost');
   const caskLbl=c=>LU('beer')+bn(c.b)+' · age '+c.d;
-  // the load, in up to three picks: the Ship, the cask, the office
+  // the load, in up to three picks: the Ship, the cask, the taphouse
   const loadUI=(pre)=>{const h=L.s!=null?S.slots[L.s].ship:null,nm=h?crest(h.line)+' <b>'+LINES[h.line].nm+'</b>':'';
     if(L.s==null){prompt=pre+'Load a cask onto which Ship?';acts=L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('sailboat')+' '+LINES[x.line].nm+' ('+x.load.length+'/'+x.b+')',pickSel({s}),'go');}).join('');}
     else if(L.to==null){prompt=pre+'Load which cask onto the '+nm+' Ship?';acts=L.cs.map(c=>btn(caskLbl(p.cellar[c]),pickSel({s:L.s,c}),'go')).join('');}
-    else{const c=p.cellar[L.c];prompt='Load the '+caskLbl(c)+' onto the '+nm+' Ship: which office?'+(h.load.length===h.b-1?' <b>This fills the Ship.</b>':'');
-      acts=L.to.map(([m,i])=>m.t?btn(LU('kontorhaus')+' '+ton(m.t)+(p.off[m.t]?' · office '+(p.off[m.t]+1):''),'play('+i+')','go')
-        :btn('No office, just fill a berth','play('+i+')','ghost')).join('');
+    else{const c=p.cellar[L.c];prompt='Load the '+caskLbl(c)+' onto the '+nm+' Ship: which taphouse?'+(h.load.length===h.b-1?' <b>This fills the Ship.</b>':'');
+      acts=L.to.map(([m,i])=>m.t?btn(LU('kontorhaus')+' '+ton(m.t)+(p.off[m.t]?' · taphouse '+(p.off[m.t]+1):''),'play('+i+')','go')
+        :btn('No taphouse, just fill a berth','play('+i+')','ghost')).join('');
       prompt+=' <span class="note">Or click a glowing town.</span>';}
     if(sel.s!=null||sel.c!=null)acts+=Back();};
   // one building picked: at home or on the wharf
@@ -881,7 +881,7 @@ function renderBar(){
         if(sel.t)raiseUI(false);
         else if(sel.turn){prompt='<b>Build</b> — put which face-up building under its stack? <span class="note">Then you may still raise one.</span>';acts=un.map(m=>b(x=>x.k==='under'&&x.l===m.l,crest(m.l)+' '+tnm(E.faceUp(S,m.l)))).join('')+Back('turn');}
         else{const c=DIALS.siteCost[p.line.length]||[0,0],any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
-          prompt='<b>Build</b> — '+(M.some(m=>m.k==='raise')?'raise a face-up building of a line you have an office on.':M.some(m=>m.k==='feast')?'hold your feast.':any?'you can’t pay for a building now.':'you need an open office on a line to raise its building.');
+          prompt='<b>Build</b> — '+(M.some(m=>m.k==='raise')?'raise a face-up building of a line you have a taphouse on.':M.some(m=>m.k==='feast')?'hold your feast.':any?'you can’t pay for a building now.':'you need an open taphouse on a line to raise its building.');
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',tileTip(k))).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · 5★','play('+i+')','primary',tileTip(m.t)):'').join('')
             +b(m=>m.k==='feast',LU('crown')+' Hold a feast · '+(S.feast[0]||0)+'★','primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, put one face-up building under its stack and turn up the next.'):'')+Skip('Skip the action');}}
@@ -950,8 +950,8 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
 //==================================================================
 function place(js,tip,face,cls){const G=glow(js,cls);return {c:G.c,a:G.a+(tip?' data-tip="'+attr(tip)+'"':'')+(face?' data-face="'+face+'"':'')};}
 const townTip=t=>{const l=TOWNS[t].line,v=E.lineValue(S,l),far=TOWNS[t].kind==='far',sp=SPOTS[TOWNS[t].kind];
-  return '<b>'+ton(t)+'</b>, '+LINES[l].nm+' line — '+(far?'a far city: a cask aged 5, an office in the town before it, and your own prestige building. '+sp[0]+' spaces, one office each. Worth '+DIALS.farPts+'★ + twice the line value, now '+(DIALS.farPts+2*v)+'★.<br>The line token: the first to '+DIALS.leadAt+' offices on the line takes it, until someone has more. '+DIALS.leadPts+'★ and a power: '+LINES[l].power+'.'
-    :'a cask aged '+AGES[TOWNS[t].kind].map((a,i)=>a+' ('+plural(sp[i],'space')+')').join(', then ')+'. You take the lowest row with room where you have no office. Each is worth 1★ + the line value, now '+(1+v)+'★.');};
+  return '<b>'+ton(t)+'</b>, '+LINES[l].nm+' line — '+(far?'a far city: a cask aged 5, a taphouse in the town before it, and your own prestige building. '+sp[0]+' spaces, one taphouse each. Worth '+DIALS.farPts+'★ + twice the line value, now '+(DIALS.farPts+2*v)+'★.<br>The line token: the first to '+DIALS.leadAt+' taphouses on the line takes it, until someone has more. '+DIALS.leadPts+'★ and a power: '+LINES[l].power+'.'
+    :'a cask aged '+AGES[TOWNS[t].kind].map((a,i)=>a+' ('+plural(sp[i],'space')+')').join(', then ')+'. You take the lowest row with room where you have no taphouse. Each is worth 1★ + the line value, now '+(1+v)+'★.');};
 function tableAt(kind,v){
   switch(kind){
     case 'space':return place(hit('space',v),SPACE_TIP[v]);
@@ -993,8 +993,8 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="The first player marker: a round starts here.">'+HC.firstTok()+'</span>':'')
-    +chip('★ '+sc.total,p.name+': offices '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', Ships '+sc.ships+', feast '+sc.feast)
-    +chip(LU('kontorhaus')+' '+E.pieces(p),plural(E.pieces(p),'office')+' open')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,plural(p.aboard,'cask')+' aboard Ships'):'')
+    +chip('★ '+sc.total,p.name+': taphouses '+(sc.offices+sc.lines)+', line tokens '+sc.leads+', buildings '+sc.build+', prestige '+sc.prestige+', Ships '+sc.ships+', feast '+sc.feast)
+    +chip(LU('kontorhaus')+' '+E.pieces(p),plural(E.pieces(p),'taphouse')+' open')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,plural(p.aboard,'cask')+' aboard Ships'):'')
     +(p.filled?chip(LU('sail')+' '+p.filled,plural(p.filled,'Ship')+' filled, '+DIALS.fillPts+'★ each'):'')
     +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr('Leads '+LINES[l].nm+': '+LINES[l].power)+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
@@ -1018,20 +1018,20 @@ function renderAid(){
     +'<div class="asec"><b>A slot gives one of these</b><div class="astgrid">'
       +row('coins','The good printed there','2 grain, or 2 hops at the hop price: Ships docked, 1 to 3 grain')+row('building-2','The building there','its wharf side, free, whoever raised it')
       +row('package-plus','A load','1 cask onto the Ship docked there')+'</div></div>'
-    +'<div class="asec"><b>A cask’s way</b><div class="alife">'+stp('flask-conical','Brew')+ARR+stp('hourglass','Age')+ARR+stp('package-plus','Load: pick the office')+ARR+stp('sail','Full, it sails')+ARR+stp('kontorhaus','Offices open')+'</div>'
-      +row('building-2','Fill the last berth','stand up every office aboard and give the dice back. Keep the Ship ('+DIALS.fillPts+'★), and you may raise a building of its line at once, for its grain only: a better beer chooses from more')
-      +row('waves','The pilot reaches a Ship','it leaves part full: 2 grain a cask, no offices')+'</div>'
+    +'<div class="asec"><b>A cask’s way</b><div class="alife">'+stp('flask-conical','Brew')+ARR+stp('hourglass','Age')+ARR+stp('package-plus','Load: pick the town')+ARR+stp('sail','Full, it sails')+ARR+stp('kontorhaus','Taphouses open')+'</div>'
+      +row('building-2','Fill the last berth','stand up every taphouse aboard and give the dice back. Keep the Ship ('+DIALS.fillPts+'★), and you may raise a building of its line at once, for its grain only: a better beer chooses from more')
+      +row('waves','The pilot reaches a Ship','it leaves part full: 2 grain a cask, no taphouses')+'</div>'
     +'<div class="asec"><b>Building</b>'
-      +row('building-2','The face-up building of a line','you need an open office on that line. First you may put one face-up building under its stack')
-      +row('anchor','On the wharf · '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1]),'3★ now, and every office on its line is worth 1★ more')
+      +row('building-2','The face-up building of a line','you need an open taphouse on that line. First you may put one face-up building under its stack')
+      +row('anchor','On the wharf · '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1]),'3★ now, and every taphouse on its line is worth 1★ more')
       +row('beer','At home · '+c.slice(1).map(x=>costIcons(x[0],x[1])).join(', then '),'1★ and a recipe, or 2 grain if none fits. It runs each time you use the Cellar')
       +row('scroll-text','A full cellar, on a Cellar visit','before the pilot moves, you may pay '+costIcons(...DIALS.cellarRecipe)+' for a recipe too. Strong beers need a town recipe')
       +row('crown','Prestige · the cost of your next home site','meet its goal: 5★, a power, a recipe, and the key to a far city')+'</div>'
-    +'<div class="asec"><b>Trade lines</b><table class="atable"><tr><th></th><th>Line</th><th>3 offices first: 3★ and</th></tr>'+lines+'</table>'
-      +'<div class="subnote">one office a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one office each, counted as two</div></div>'
+    +'<div class="asec"><b>Trade lines</b><table class="atable"><tr><th></th><th>Line</th><th>3 taphouses first: 3★ and</th></tr>'+lines+'</table>'
+      +'<div class="subnote">one taphouse a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one taphouse each, counted as two</div></div>'
     +'<div class="asec"><b>Beers</b><table class="atable"><tr><th></th><th>Cost</th><th>Age</th><th>Trick</th></tr>'+beers+'</table></div>'
     +'<div class="asec"><b>End &amp; score</b>'+row('sail',DIALS.shipsEnd[n]+' Ships sailed','finish the round')
-      +row('star','Office 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · Ship filled 1 · feast 9, 6, 4, 2')+'</div>'
+      +row('star','Taphouse 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · Ship filled 1 · feast 9, 6, 4, 2')+'</div>'
     +'<div style="text-align:center;margin-top:12px"><button class="primary" onclick="toggleAid()">Close</button></div>';
 }
 //==================================================================

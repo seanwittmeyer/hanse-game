@@ -7,7 +7,7 @@ const DIALS={
   // --- each player ---
   dice:6,                    // casks a player can have at once, cellar and berths together
   cellar:3,                  // cask spaces in the cellar
-  offices:15,                // office pieces
+  offices:15,                // taphouse pieces
   startGrain:3,startHops:1,
   startRecipes:['gruit','hopped'],
   startAge:2,                // the building every cellar line starts with
@@ -33,8 +33,8 @@ const DIALS={
   stackDeal:4,               // tiles dealt to each trade line's stack
   search:{house:1,town:2,strong:3},  // buildings to choose from by the beer that fills the Ship: the face-up one, then the next in the stack
   prestigeDeal:n=>Math.min(5,n+1),
-  // --- offices ---
-  officePts:1,farPts:5,farCounts:2, // a far city counts as two offices
+  // --- taphouses ---
+  officePts:1,farPts:5,farCounts:2, // a far city counts as two taphouses
   leadAt:3,leadPts:3,
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
   cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
@@ -53,8 +53,8 @@ const TOWNS={
   bruges:{nm:'Bruges',kind:'middle'},danzig:{nm:'Danzig',kind:'middle'},visby:{nm:'Visby',kind:'middle'},
   london:{nm:'London',kind:'far'},bergen:{nm:'Bergen',kind:'far'},riga:{nm:'Riga',kind:'far'},novgorod:{nm:'Novgorod',kind:'far'}
 };
-const AGES={near:[1,2,3],middle:[3,4,5],far:[5]};   // the age each row of office spaces asks
-const SPOTS={near:[4,3,2],middle:[3,2,1],far:[2]};  // how many offices each row holds, one a player
+const AGES={near:[1,2,3],middle:[3,4,5],far:[5]};   // the age each row of taphouse spaces asks
+const SPOTS={near:[4,3,2],middle:[3,2,1],far:[2]};  // how many taphouses each row holds, one a player
 // step: house (from the start) · town (learned) · strong (learned, after a town beer) · master (after a strong beer)
 const BEERS={
   gruit:    {nm:'Gruit',step:'house',g:1,h:0,start:1,max:1},
@@ -72,7 +72,7 @@ const BEERS={
 const TILES={
   hopyard:   {nm:'Hop yard',line:'london',A:'Gain 2 hops',B:'Gain 1 hop'},
   chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops'},
-  tavern:    {nm:'Tavern',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop'},
+  tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop'},
   weigh:     {nm:'Weigh house',line:'bergen',A:'Load 1 on any Ship',B:'Load 1 on any Ship'},
   pilothouse:{nm:'Pilot house',line:'bergen',A:'the pilot moves 1',B:'the pilot moves 1'},
   shipyard:  {nm:'Shipyard',line:'bergen',A:'dock the charter',B:'dock the charter'},
@@ -84,10 +84,10 @@ const TILES={
   guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop'}
 };
 const PRESTIGE={
-  guildhall:{nm:'Guildhall',need:'4 offices on one line',power:'later offices in a town ask 1 less'},
-  counting: {nm:'Counting house',need:'an office on all 4 lines',power:'hops always cost you 1 grain'},
+  guildhall:{nm:'Guildhall',need:'4 taphouses on one line',power:'later taphouses in a town ask 1 less'},
+  counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain'},
   great:    {nm:'Great cellar',need:'a cask aged 3',power:'your beers start 1 older'},
-  overseas: {nm:'Overseas hall',need:'an office in a middle town',power:'skip a middle town to its far city'},
+  overseas: {nm:'Overseas hall',need:'a taphouse in a middle town',power:'skip a middle town to its far city'},
   quay:     {nm:'Long quay',need:'3 Ships filled',power:'Gain 3 grain when you fill a Ship'}
 };
 // berths, grain, hops, copies on each trade line (London · Bergen · Riga · Novgorod): six a line, 24 in all
@@ -100,7 +100,7 @@ const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
 // how every game opens: who you are, what you build, how you win
-const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open offices from London to Novgorod. In Hamburg, raise the buildings that make those offices worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
+const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
 const D={STORY,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));

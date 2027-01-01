@@ -15,7 +15,7 @@ const TIERS={apprentice:{nm:'Apprentice',d:'plays by feel'},trader:{nm:'Trader',
 
 const STEPV={house:0,town:1,strong:2,master:3};
 const left=s=>Math.max(0,1-s.sailed/DIALS.shipsEnd[s.np]);   // how much of the game is still to come
-// what an office in town t is worth to player p
+// what a taphouse in town t is worth to player p
 function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff==null?left(s):ff;
   let x=(T.kind==='far'?DIALS.farPts+2*v:DIALS.officePts+v);
   if(!p.off[t]&&T.kind!=='far')x+=1.3*f+.2;                         // a new town: the way on, and its line's buildings
@@ -31,10 +31,10 @@ function value(s,pid,ff){
   let tg=null,dead=0;
   for(const c of p.cellar){const B=BEERS[c.b];
     if(c.b==='jopenbier'){v+=(s.feast[0]||0)*(.35+.1*c.d)*(f>.12||c.d>4?1:.3);continue;}
-    // a cask is worth the best office it can open now, or once it has aged; one that can open none only fills a berth
+    // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
     if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)]);}
     let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a<=now?x*.5:a<=max?x*(.42-.06*(a-now)):0;if(y>w){w=y;bi=i;}}
-    if(bi>=0)tg.splice(bi,1);   // one office, one cask
+    if(bi>=0)tg.splice(bi,1);   // one taphouse, one cask
     if(!w)dead++;else v+=(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
   for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;

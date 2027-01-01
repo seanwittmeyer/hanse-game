@@ -23,7 +23,7 @@ extra moves, and none sees the order of the Ship deck or of the building stacks 
   tree picks for itself.
 - **It never peeks.** Before each playout it reshuffles what no player can see.
 - **It aims at the margin over the best rival**, not at raw points.
-- **`value`** reads a position part way: points on the table, offices the casks in the cellar can still
+- **`value`** reads a position part way: points on the table, taphouses the casks in the cellar can still
   open, Ships about to sail, goods, the buildings a player could raise. It is shared by the Trader and the search.
 - **In the page it thinks in a worker** (`ai-worker.js`), so the table stays live. Where a page can't
   start a worker, such as a file opened from disk, the same search runs in short slices.

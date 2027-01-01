@@ -278,7 +278,7 @@ Nothing here blocks play: every piece has a stand-in. Use the working templates 
 
 - **The Riga painting** — `art/wharf-riga.png`, 1:1, the port at dusk from the Daugava: timber warehouses, a low
   brick wall, church spires. Then set `riga.art` in `components.js`. Today it shows `wharf-bruges`.
-- **Basic buildings that borrow a painting** — Tavern · Weigh house · Pilot house · Shipyard · Guild house ·
+- **Basic buildings that borrow a painting** — Market hall · Weigh house · Pilot house · Shipyard · Guild house ·
   Cold cellar. The mapping is in `components.js`; look at each before painting a new one.
 - **Prestige buildings** — Guildhall · Counting house · Great cellar · Overseas hall · Long quay. They should read
   as grander than the basic ones: full façades, evening light.

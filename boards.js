@@ -10,7 +10,7 @@ const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
 const STEP='<svg viewBox="0 0 9 10" style="width:.13in;height:.15in;margin:0 .02in 0 .05in"><path d="M1 0l7 5-7 5z" fill="#ffe08a"/></svg>';
 const none=()=>({c:'',a:''});
-// an office: a small house in its player's colour; laid on its side while it waits on a Ship
+// a taphouse: a small house in its player's colour; laid on its side while it waits on a Ship
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
 const seat='<svg class="hs" viewBox="0 0 20 20"><path d="M1 19.5V8.6L10 .5l9 8.1v10.9z" fill="#f6ecd2" opacity=".72"/></svg>';
 const turned=(html,w,h,t)=>'<div class="turn" style="width:'+w+'in;height:'+h+'in;transform:translate(-50%,-50%) rotate('+t+'deg)">'+html+'</div>';
@@ -23,7 +23,7 @@ const START={};for(const n in DIALS.shipsEnd)START[Math.max(...Object.values(DIA
 const LAST=Math.max(...Object.values(DIALS.shipsEnd));
 
 // ---- the one board. L is the live table, or nothing for the printed board:
-//   at(kind,value) the class and attributes of a place · pawns(space) · slot(i) {tile,ship,pilot,wait} · rows(town) the offices
+//   at(kind,value) the class and attributes of a place · pawns(space) · slot(i) {tile,ship,pilot,wait} · rows(town) the taphouses
 //   in each row [[{c,laid}]] · token(line) · stack(line) {tile,n} · track, the marker's space · feast, the tiles left · hop, the price now
 //   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
 function mainBoard(L,b){b=b||0;
@@ -65,7 +65,7 @@ function mainBoard(L,b){b=b||0;
    cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.33)+'<span style="font:small-caps bold .19in/1 Georgia,serif">cost</span>');
    [['0–1',1],['2',2],['3+',3]].forEach(([s,n],i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.36),L&&L.hop===n?'now':'');
      put([X+(u+.263)*W-.42,Y+.655*Q-.21,.42,.23],s,'hs2');});}
-  // the towns: a row of office spaces for each age it asks
+  // the towns: a row of taphouse spaces for each age it asks
   for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.2,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
     const row=(a,i)=>'<div class="row">'+ic('die-'+a,.28)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;

@@ -18,11 +18,11 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | Hamburg | the home port, where the Wharf stands | | · yes | |
 | the trade map | the right half of the board: Hamburg and the four lines | | · no | sea board |
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
-| town | a place on a line where offices open; **near** is the first, **middle** the second | | towns · no | port |
+| town | a place on a line where taphouses open; **near** is the first, **middle** the second | | towns · no | port |
 | far city | the end of a line | kontor-* | far cities · no | Kontor, destination |
-| office | your piece in a town; **on its side** while its cask is aboard, **standing** once the Ship has sailed full. On its side always means waiting, standing always means open | kontorhaus | offices · no | floor, post, branch |
-| row | the office spaces of a town that ask the same age; one office a row for each player | die-N | rows · no | tier |
-| office space | one house-shaped place in a row; an office on its side fills it too | | office spaces · no | slot |
+| taphouse | your piece in a town; **on its side** while its cask is aboard, **standing** once the Ship has sailed full. On its side always means waiting, standing always means open | kontorhaus | taphouses · no | office, shop (one letter from Ship), floor, post, branch |
+| row | the taphouse spaces of a town that ask the same age; one taphouse a row for each player | die-N | rows · no | tier |
+| taphouse space | one house-shaped place in a row; a taphouse on its side fills it too | | taphouse spaces · no | slot |
 | line value | the number of basic buildings of a line on the Wharf | | · no | multiplier |
 | line token | the token of the player who leads a line, 3★ and a power | presence | line tokens · no | majority |
 | player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
@@ -66,9 +66,9 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **run** | work through your cellar line, left to right | activate |
 | **bring in** | take a Ship at the Harbor and dock it | commission, buy a ship |
 | **dock** | stand a Ship at a slot; one docked Ship a line | place (for Ships) |
-| **load** | put a cask on a berth and choose its office. Prints **Load 1** | embark |
-| **place on its side / stand up** | what you do with an office as you load its cask; what the player who fills the Ship does with every office aboard | lay |
-| **sail** | a full Ship goes, and every office aboard opens | depart, deliver |
+| **load** | put a cask on a berth and choose its taphouse. Prints **Load 1** | embark |
+| **place on its side / stand up** | what you do with a taphouse as you load its cask; what the player who fills the Ship does with every taphouse aboard | lay |
+| **sail** | a full Ship goes, and every taphouse aboard opens | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything | fail, sink |
 | **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
@@ -76,7 +76,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: +1, the building, *choice* | look, draw |
-| **serve** | use up a cask at a Tavern or at the feast | sell |
+| **serve** | use up a cask at a Market hall or at the feast | sell |
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 
@@ -99,7 +99,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | Basic buildings | by line, then as in `RULES.md` §6 |
 | Prestige buildings | Guildhall · Counting house · Great cellar · Overseas hall · Long quay |
 | A turn | Move · action · slot |
-| Scoring | offices · far cities · line tokens · Wharf buildings · home buildings · prestige · Ships · feast |
+| Scoring | taphouses · far cities · line tokens · Wharf buildings · home buildings · prestige · Ships · feast |
 
 ## §4. The golden rule, and the laws that ride with it
 

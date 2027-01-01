@@ -94,7 +94,7 @@ Never end a turn with a ruling half-landed. If you cannot say how the change tou
 axis in step 2, go back to §2.
 
 The interlocks to check before committing any game change: **theme** (does it still make
-medieval-brewing sense?) · **the flow** (Brew → Age → Load → Office stays legible; medium
+medieval-brewing sense?) · **the flow** (Brew → Age → Load → Taphouse stays legible; medium
 weight; the common good against your own house) · **components** (counts, faces, costs, the table in
 `COMPONENTS.md`) · **every surface together** · **the mirror** (smoke-test, verify, bump the
 `KEY`).
@@ -148,14 +148,14 @@ and no rulings.** A comment says what the code does; the story is `DESIGN.md`'s 
 medium weight, for players who like Lacerda and want it faster and lighter; print-and-play. You are a
 merchant brewer, and **beer is the means to building a trading house**. At **the Wharf** you move to one of
 four spaces (Brew · Harbor · Build · Cellar), do its action, then use one of its two slots. A cask is a die
-that ages; loaded onto a shared Ship it places an **office** on its side in a town on one of four lines. **Only a full
-Ship opens its offices**, and whoever fills it may raise one of its line at once, for grain alone. At Build you raise the face-up building
-of a line where you have an office; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
+that ages; loaded onto a shared Ship it places a **taphouse** on its side in a town on one of four lines. **Only a full
+Ship opens its taphouses**, and whoever fills it may raise one of its line at once, for grain alone. At Build you raise the face-up building
+of a line where you have a taphouse; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
 its line's value, at home it joins your cellar line. The rules: `RULES.md`. The shape and the state of
 play: `DESIGN.md` §6 and §10.
 
 Canonical terms: *the board* = the one board, the Wharf on its left and the trade map on its right · *the Wharf* = the whole core area · *spaces* = the four action spaces · *slots* = the
-eight places around them · *lines*, *towns*, *far cities*, *offices* · *the cellar line*.
+eight places around them · *lines*, *towns*, *far cities*, *taphouses* · *the cellar line*.
 
 ## 8 · Testing the engine
 
