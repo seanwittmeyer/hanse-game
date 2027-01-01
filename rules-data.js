@@ -112,9 +112,9 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['building-2','Build on the Wharf','','Pay the cost on the Build space.','Score its points. Every taphouse on that line is now worth 1 point more.'],
    ['hammer','Build at home','','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
    ['crown','Build prestige','You have met its goal. You may own only one.','Pay the cost on the home site.','Learn a recipe and gain its power. You can now reach far cities.'],
-   ['beer','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
+   ['feast','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
    ['cellar','Visit the Cellar','','','Work through your board from left to right.'],
-   ['scroll-text','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
+   ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
    ['building-2','Use the building','','','Use it, whoever built it.'],
    ['package-plus','Load a cask','The cask is as old as the row asks.','','Place a taphouse in the next town on that line, or add one where you already have one.']]],

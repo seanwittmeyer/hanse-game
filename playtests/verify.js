@@ -190,7 +190,7 @@ group('the icon glossary');
   t('every icon a page calls says so'+(miss.length?': '+miss.join(', '):''),!miss.length);
   const A=require('../actions.js'),acts=A.BASIC.reduce((o,g)=>o.concat(g.of),[]).concat(A.COMPLEX),ids=acts.map(a=>a.id),lost=[],pic=w=>{if(!by[w])lost.push(w);};
   A.ITEMS.forEach(i=>pic(i[0]));A.CHECK.forEach(g=>g.of.forEach(f=>f[0].forEach(pic)));
-  acts.forEach(a=>{if(a.icon)pic(a.icon);[a.show].concat((a.steps||[]).map(x=>x[0])).filter(Boolean).forEach(l=>l.split(' ').forEach(w=>/^([+−\d].*|>|<>|\/|feast)$/.test(w)||pic(w)));
+  acts.forEach(a=>{if(a.icon)pic(a.icon);[a.show].concat((a.steps||[]).map(x=>x[0])).filter(Boolean).forEach(l=>l.split(' ').forEach(w=>/^([+−\d].*|>|<>|\/)$/.test(w)||pic(w)));
     (a.steps||[]).forEach(x=>(x[1].match(/\{(\w+)\}/g)||[]).forEach(r=>ids.includes(r.slice(1,-1))||lost.push(r)));});
   t('the actions name only icons and actions that exist'+(lost.length?': '+lost:''),!lost.length&&new Set(ids).size===ids.length);}
 

@@ -27,10 +27,10 @@ const BASIC=[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier, any strong beer recipe will do.',pay:'You pay the cost on the recipe.',get:'You set a die on the beer at its starting age.',at:'You do this at the Brew space. The Malt kiln and the Zerbster brew a Gruit for nothing.'},
   {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You turn its die up by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
   {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You turn the first die down by 1.',get:'You turn the second die up by 2.',at:'The Racking house does this.'},
-  {id:'learn',nm:'Learn a recipe',icon:'recipe',show:line(D.cellarRecipe)+' > recipe',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing when you raise a building at home.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, or when you raise a building at home.'},
-  {id:'feast',nm:'Hold a feast',show:'die-'+J.max+' > feast',need:'Your Jopenbier has reached age '+J.max+'.',pay:'You serve it and take its die back.',get:'You take the best feast tile left.',at:'You do this at the Build space.'}]},
+  {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > recipe',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing when you raise a building at home.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, or when you raise a building at home.'},
+  {id:'feast',nm:'Hold a feast',icon:'feast',show:'die-'+J.max+' > feast',need:'Your Jopenbier has reached age '+J.max+'.',pay:'You serve it and take its die back.',get:'You take the best feast tile left.',at:'You do this at the Build space.'}]},
  {nm:'Ships and the Wharf',of:[
-  {id:'step',nm:'Move your worker',show:'line-user-round',get:'You move to a space beside your own.',at:'You start every turn this way.'},
+  {id:'step',nm:'Move your worker',icon:'move-worker',show:'move-worker',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'draw',nm:'Draw buildings',show:'2 building > 1 building',need:'You have a taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space. When you fill a Ship, its beer says how many you draw.'}]},
  {nm:'Taphouses',of:[
@@ -55,11 +55,11 @@ const COMPLEX=[
    ['mark-down','You choose where it goes: a slot without a building, or your next home site. A prestige building goes only at home.'],
    [line(D.wharfCost)+' / '+line(D.siteCost[1])+' / '+line(D.siteCost[2]),'You pay '+cost(D.wharfCost)+' on the Wharf, '+cost(D.siteCost[1])+' on your second home site, or '+cost(D.siteCost[2])+' on your third.'],
    ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. On the Wharf it also makes every taphouse on its line worth 1 point more, for every player.'],
-   ['recipe','If you raised it at home, you {learn} for nothing.']],by:'You make every choice.'},
+   ['learn','If you raised it at home, you {learn} for nothing.']],by:'You make every choice.'},
  {id:'cellar',nm:'Run your cellar line',icon:'station-cellar',sub:'You do this at the Cellar space. You may skip any step except the last.',steps:[
    ['station-age-'+D.startAge,'You {age} by '+D.startAge+' in all.'],
    ['building building building','You use each basic building at home once, from left to right.'],
-   [D.cellar+' cask > recipe','If you have '+D.cellar+' casks, you may {learn}.'],
+   [D.cellar+' cask > learn','If you have '+D.cellar+' casks, you may {learn}.'],
    ['move-pilot','You {pilot}.']],by:'You make every choice.'},
  {id:'pilot',nm:'Move the pilot',icon:'move-pilot',sub:'This ends your cellar line. The Pilot house also does it.',steps:[
    ['pilot +1','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
@@ -69,10 +69,7 @@ const COMPLEX=[
 
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
-  [['line-user-round'],'Move your worker','The board shows nothing, and the app has only a plain drawn figure.'],
-  [['recipe'],'Learn a recipe','Only the recipe is drawn, not the act of learning it.'],
-  [['mark-waiting'],'Place a taphouse','The board shows a taphouse on its side, but the action has no icon.'],
-  [['build'],'Hold a feast','The beer shows the Build icon and a picture of a feast. There is no icon for the feast in the set.']]},
+  [['mark-waiting'],'Place a taphouse','The board shows a taphouse on its side, but the action has no icon.']]},
  {nm:'Icons that mean two things',of:[
   [['sail'],'Full Ship','It means that you fill a Ship, but it also marks the Ship track, which moves for Ships that leave part full.'],
   [['bonus-load','station-brew'],'Load and Brew','On some pieces they tell you to do the action. On others they mean “when you do this action”.'],

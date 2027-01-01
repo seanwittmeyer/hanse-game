@@ -90,7 +90,7 @@ function mainBoard(L,b){b=b||0;
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.56,ic('ship',.56));put2(xl+.21,1.12,.44,ic('goods',.44));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
-  {const y=g.icons.recipe[1];plate(xr,y,1.72);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('recipe',.66));}
+  {const y=g.icons.recipe[1];plate(xr,y,1.72);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('learn',.7));}
   put([g.notch.prestige[4][0],.405,2.66,.3],'4'+WHO(.17,.2),'tx','font:small-caps bold .2in/.3in Georgia,serif');
   // the building stacks, face up beside their line
   for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
@@ -131,14 +131,14 @@ function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?
     +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':b?'<image href="'+A+'player-'+v.k+'-bleed.webp" x="-.1" y="'+(TOP-.1)+'" width="11.2" height="'+(PH-TOP+.2)+'" preserveAspectRatio="none"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
 // what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
-  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]+STEP+ic('recipe',.42)+'</div>','z-index:4');});
+  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+ic('grain',.36)+c[0]+'&nbsp;'+ic('hops',.36)+c[1]+STEP+ic('learn',.46)+'</div>','z-index:4');});
     p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     // the line ends in the turret on the right: the pilot steps, so many slots for so many players
     p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
     [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
   if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place: the step of the cellar line before the pilot
-    p(x+1.2,y-.2,'<div class="cost2" style="font-size:.26in;gap:.04in;padding:0;background:none">'+ic('grain',.38)+c[0]+'&nbsp;'+ic('hops',.38)+c[1]+STEP+ic('recipe',.42)+'</div>','z-index:5');
+    p(x+1.2,y-.2,'<div class="cost2" style="font-size:.26in;gap:.04in;padding:0;background:none">'+ic('grain',.38)+c[0]+'&nbsp;'+ic('hops',.38)+c[1]+STEP+ic('learn',.46)+'</div>','z-index:5');
     PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
     p(PB.off[0]+PB.off[2]/2-.18,PB.off[1]+PB.off[3]/2-.18,house('#fbf1d6'),'z-index:3;opacity:.3');[[PB.grain,'grain'],[PB.hops,'hops']].forEach(([r,n])=>p(r[0]+r[2]/2-.25,r[1]+r[3]/2-.25,ic(n,.5),'z-index:3;opacity:.5'));}
   return H;}
