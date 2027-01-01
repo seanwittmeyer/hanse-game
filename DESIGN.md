@@ -393,7 +393,7 @@ offer stand side by side, with how far each can go and what it is good for to th
 questions: what can I pay for next turn (Duckstein), what can I spare (Gose), where do I want to end up (Zerbster). Later turns
 show each one paying off.
 
-**What it leaves out, for the length:** prestige buildings beyond a line, turning a stack, the charter, leading a line, the
+**What it leaves out, for the length:** prestige buildings beyond a line, the charter, leading a line, the
 feast, and a Ship that leaves part full, which it only warns of.
 
 ### v9.2 — Four Brewers (2026-12-31, designer-asked — `KEY hanse-v92b`)

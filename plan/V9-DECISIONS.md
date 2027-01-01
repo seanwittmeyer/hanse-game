@@ -45,7 +45,6 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
 | 1 | The first move of the game may be to any space | The worker comes on from off the board, and it lets players start apart | All start on one space | `BESIDE`, and `move` in `engine.js` |
-| 1b | At Build, turning a stack first is still free. It is the one step outside the Cellar that is neither the action, the slot nor a bonus | Without it a building nobody wants blocks its line | Turning a stack **is** the action, or costs 1 grain | `under` in `engine.js` |
 | 2 | A Wharf building pays 3★ at once, a home one 1★ | When home paid more, almost nobody built on the Wharf and lines stayed worthless | 1, 2, 3★ by home site | `wharfPts`, `homePts` |
 | 3 | The key to a far city is your prestige building. It needs no taphouse on a line, only its own goal | It is the hard-won one | Any building at home | `targets` in `engine.js` |
 | 4 | A taphouse scores 1★ even with no building on its line | At nothing, players held back their beer and games ran a third longer | 0★ until someone builds | `officePts` |
