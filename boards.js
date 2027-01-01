@@ -71,7 +71,7 @@ function mainBoard(L,b){b=b||0;
     const tk=F&&L&&L.token?L.token(l):null;
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
-      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.34)+'</span>')+'</span></div>'
+      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.34)+'</span>')+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the Ship track: every player count starts on its own space, and every game ends on the last

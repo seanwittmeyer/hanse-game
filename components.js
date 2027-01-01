@@ -79,7 +79,7 @@ function artLayer(file){return ART_ON
   ? '<div class="artbg scrim"><img class="artbg-img" src="'+ART_DIR+file+'" alt=""></div>'
   : '<div class="artbg ph" data-art="'+ART_DIR+file+'"></div>';}
 const nmCls=nm=>'bt-nm'+(nm.length>18?' long':'');
-const stars=n=>'<span class="vt-pub vt-pts" title="printed points">'+LU('star-'+n,'starmark')+'</span>';
+const stars=n=>'<span class="vt-pub vt-pts">'+LU('star-'+n,'starmark')+'</span>';
 
 // a BASIC BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone,
 // B joins its owner's cellar line. The foot is the trade line's colour; the crest names the line.
@@ -108,14 +108,14 @@ function goodSeat(good){const g=good==='grain';
 function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
   return '<div class="ctile ctB" style="--c:'+L.c+'">'
     +'<div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
-    +'<div class="ct-seat" data-die-seat title="set your die to this face when you brew">'+LU('dice-'+B.start)+'</div>'
-    +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2" title="ages up to '+B.max+'">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
+    +'<div class="ct-seat" data-die-seat>'+LU('dice-'+B.start)+'</div>'
+    +'<div class="ct-main"><div class="ct-hd2"><span class="ct-q2">'+LU('quality-'+B.max)+'</span><span class="ct-nm2">'+B.nm+'</span></div>'
       +(B.tk?'<span class="ct-act2"><span class="ac">'+LU(L.ai)+'</span><span class="t">'+B.tk+'</span></span>':'')+'</div>'
   +'</div>';}
 // a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age it can reach, the cost
 // and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
-  return '<div class="rco" style="--c:'+L.c+'" title="'+STEP_NM[B.step]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
+  return '<div class="rco" style="--c:'+L.c+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
   +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' two':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
   +'<div class="ft"><div class="nm">'+LU('quality-'+B.max,'q')+B.nm+'</div><div class="ln">'+(B.g?'<span class="gc">'+LU('grain')+B.g+'</span>':'')+(B.h?'<span class="gc">'+LU('hops')+B.h+'</span>':'')
   +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}
@@ -127,7 +127,7 @@ function shipTile(d){const c=lineC(d.line),cap=d.b;
   const cg=d.ch?'':'<span class="st-cost">+'+cost(d.g,d.h)+'</span>';
   let rows='<div class="st-trig"><div class="st-toprow"><span class="st-k">'+(d.line?LU('kontor-'+d.line)+' '+F.LINES[d.line].nm:LU('kontor')+' Any line')+'</span>'
       +'<span class="st-meta">'+(d.ch?'<span class="st-cost">Charter</span>':cg)+'</span></div>'
-    +'<div class="st-seat st-tseat" title="the last berth: fill it and the Ship sails at once; its owner keeps the Ship and wins a building"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
+    +'<div class="st-seat st-tseat"><span class="st-num">'+cap+'</span><span class="st-go">'+LU(QI)+'<b class="amp">&amp;</b>'+LU('sail')+'</span>'
       +'<span class="st-hop">+'+LU('building-2')+' '+F.DIALS.fillPts+'★</span></div></div>';
   for(let i=cap-1;i>=1;i--)rows+='<div class="st-berth"><div class="st-seat"><span class="st-num">'+i+'</span><span class="st-ghost">'+LU(QI)+'</span></div></div>';
   rows+='<div class="st-hold"></div>';
@@ -143,12 +143,12 @@ function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?
 // a LINE TOKEN: whoever leads the line holds it
 // a power as icons: > an arrow, slot a grain slot, a name its icon, anything else a word or a number
 const powerRow=t=>t.split(' ').map(w=>w==='>'?'<i></i>':w==='slot'?'<em>'+LU('grain')+'</em>':/^(hops|grain|building-2|sail|ship)$/.test(w)?LU(w):'<b'+(w==='choice'?' class="w"':'')+'>'+w.replace('-','\u2212')+'</b>').join('');
-function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'" title="'+F.LINES[l].power+'"><div class="kt1">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'<u>★</u></span></div><div class="kt2">'+powerRow(F.LINES[l].show)+'</div></div>';}
+function lineToken(l){return '<div class="kchit" style="--c:'+lineC(l)+'"><div class="kt1">'+LU('kontor-'+l)+'<span>'+F.DIALS.leadPts+'<u>★</u></span></div><div class="kt2">'+powerRow(F.LINES[l].show)+'</div></div>';}
 // the PILOT pawn
 /* the first player marker: its size and its outline, in inches; the painting runs 2 mm past it */
 const FIRST={w:1.472,h:1.73,path:'M0.635 1.728L0.543 1.728L0.442 1.721L0.308 1.705L0.234 1.689L0.134 1.659L0.06 1.621L0.017 1.588L0.005 1.568L-0.002 1.545L0.005 1.457L0.032 1.398L0.039 1.365L0.026 1.235L0.058 1.1L0.087 0.647L0.07 0.515L0.105 0.377L0.1 0.342L0.072 0.257L0.073 0.222L0.092 0.181L0.159 0.111L0.223 0.082L0.284 0.035L0.378 0.001L0.408 0L0.465 0.007L0.533 0.027L0.586 0.03L0.635 0.039L0.663 0.037L0.718 0.022L0.753 0.023L0.81 0.037L0.872 0.077L0.934 0.087L0.97 0.103L0.996 0.125L1.052 0.199L1.058 0.243L1.046 0.295L1.044 0.32L1.056 0.347L1.078 0.37L1.114 0.382L1.19 0.382L1.24 0.374L1.302 0.351L1.322 0.348L1.348 0.355L1.372 0.375L1.386 0.402L1.396 0.48L1.444 0.6L1.466 0.695L1.472 0.79L1.461 0.872L1.44 0.953L1.386 1.088L1.37 1.178L1.356 1.195L1.338 1.205L1.26 1.21L1.211 1.233L1.172 1.273L1.126 1.358L1.122 1.395L1.142 1.457L1.15 1.528L1.146 1.557L1.134 1.582L1.108 1.607L1.062 1.635L0.964 1.675L0.822 1.707ZM1.17 1.06L1.196 1.051L1.22 1.033L1.248 1.004L1.268 0.973L1.302 0.888L1.314 0.833L1.318 0.785L1.308 0.678L1.298 0.635L1.282 0.6L1.262 0.573L1.238 0.551L1.211 0.539L1.178 0.535L1.128 0.542L1.094 0.563L1.072 0.598L1.064 0.645L1.088 1.008L1.1 1.032L1.118 1.05L1.142 1.06Z'};
 function firstArt(b){return '<img alt="" src="'+ART_DIR+'board/first-player.webp" style="display:block;width:'+(FIRST.w+2*b)+'in;height:'+(FIRST.h+2*b)+'in">';}
-function firstTok(){return '<span class="firsttok" title="First player">'+LU('first-player')+'</span>';}
+function firstTok(){return '<span class="firsttok">'+LU('first-player')+'</span>';}
 function pilotTok(){return '<span class="pilotpawn">'+LU('waves')+'</span>';}
 
 const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
