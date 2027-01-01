@@ -37,6 +37,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `wharf` | `anchor` | the Wharf |
 | `first-player` | `first-player` | the first player marker |
 | `pilot` · `move-pilot` | `waves` · `move-pilot` | the pilot · the pilot steps: the end of the cellar line, the Pilot house, the player aid |
+| `ship-piece` · `move-ship` | the same | the wooden cog that counts full Ships · it moves one space forward on the Ship track |
 | `sent-off` | `sent-off` | the pilot sends a Ship away part full: the pilot’s path, the player aid |
 | `redeal` | `redeal` | take a hidden Ship |
 | `draw-building` | the same | draw 2 buildings of a stack, take 1 |
