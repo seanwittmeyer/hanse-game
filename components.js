@@ -116,7 +116,7 @@ function beerTile(b){const B=F.BEERS[b],L=BEER_LOOK[b];
 // and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b],L=BEER_LOOK[b];
   return '<div class="rco" style="--c:'+L.c+'" title="'+STEP_NM[B.step]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'
-  +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' lg':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
+  +'<div class="stp">'+STEP_NM[B.step]+'</div>'+(B.tk?'<div class="tag'+(B.tk.length>20?' two':'')+'">'+LU(L.ai)+'<span>'+B.tk+'</span></div>':'')
   +'<div class="ft"><div class="nm">'+LU('quality-'+B.max,'q')+B.nm+'</div><div class="ln">'+(B.g?'<span class="gc">'+LU('grain')+B.g+'</span>':'')+(B.h?'<span class="gc">'+LU('hops')+B.h+'</span>':'')
   +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}
 
@@ -547,7 +547,7 @@ var HC_CSS6=''
 +'.rco{position:relative;width:1.85in;height:2.55in;overflow:hidden;border-radius:.07in;background:#3c2414;color:#2b2018;font-family:Georgia,serif;line-height:normal}.rco>*{position:absolute}.rco .fr{inset:0;width:100%;height:100%;pointer-events:none}'
 +'.rco .win{left:.13in;top:.13in;width:1.59in;height:1.62in;overflow:hidden;background:#efe5cd}.rco .win img{position:absolute;left:-.18in;top:-.16in;width:1.95in;height:auto}'
 +'.rco .stp{left:0;right:0;top:.31in;text-align:center;font:small-caps bold .14in/1 Georgia,serif;color:#fff;text-shadow:0 0 .03in #1d120a,0 0 .05in #1d120a,0 .01in .02in #1d120a}'
-+'.rco .tag{left:50%;transform:translateX(-50%);bottom:.87in;max-width:1.46in;white-space:nowrap;display:flex;align-items:center;gap:.05in;margin:0;padding:.025in .09in .025in .05in;background:#f6ecd2;color:#2b2018;border-radius:.05in;font:bold .11in/1.15 Georgia,serif;box-shadow:0 .015in .04in #0009}.rco .tag.lg{white-space:normal;width:1.3in}.rco .tag img.ai{width:.27in;height:.27in;flex:0 0 auto;margin:0}'
++'.rco .tag{left:50%;transform:translateX(-50%);bottom:.87in;max-width:1.46in;white-space:nowrap;display:flex;align-items:center;gap:.05in;margin:0;padding:.025in .09in .025in .05in;background:#f6ecd2;color:#2b2018;border-radius:.05in;font:bold .11in/1.15 Georgia,serif;box-shadow:0 .015in .04in #0009}.rco .tag.two{white-space:normal;width:1.3in}.rco .tag img.ai{width:.27in;height:.27in;flex:0 0 auto;margin:0}'
 +'.rco .ft{left:.17in;right:.17in;top:1.79in;height:.57in;display:block;padding:0}'
 +'.rco .nm{position:absolute;left:0;right:0;top:0;height:.29in;border-radius:.04in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .012in #c9a45c,0 0 0 .022in #3a2412;color:#fff;text-shadow:0 .01in .03in #000a;display:flex;align-items:center;justify-content:center;gap:.06in;font:.2in/.29in "Pirata One",Georgia,serif;letter-spacing:.014in}'
 +'.rco .ln{position:absolute;left:0;right:0;top:.305in;height:.26in;display:flex;align-items:center;justify-content:center;gap:.07in;font:bold .2in/1 Georgia,serif}'
