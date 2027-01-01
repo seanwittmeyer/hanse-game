@@ -197,7 +197,9 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 ### Redrawn icons (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 From the designer's pinned notes. The arrows on the pilot and the Ships start behind the figure and stand clear of it and of the water. The age a beer is ready at has
-a green check to the left of its number. Any line is one shield in four stripes, which holds up when it is small. A price that varies has a question mark.
+a green check to the left of its number. Any line is one shield in four stripes, which holds up when it is small. A price that varies has a question mark. *"Building is just
+building"*: the ribbons now use a building with two arrows from behind it, one icon for each space, pointing at the two slots that space reaches.
+A free Gruit is a mug with its name on a banner, since the numbered cask now only means a ready age. Both were picked by the designer.
 
 ### Costs wear their number, and the Ship track leaves the board (2027-01-01, designer-asked — no rules change, same `KEY`)
 
