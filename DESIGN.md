@@ -194,6 +194,11 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Redrawn icons (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+From the designer's pinned notes. The arrows on the pilot and the Ships start behind the figure and stand clear of it and of the water. The age a beer is ready at has
+a green check to the left of its number. Any line is one shield in four stripes, which holds up when it is small. A price that varies has a question mark.
+
 ### Costs wear their number, and the Ship track leaves the board (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 **What was asked.** *"Use the icons with the values on the icon as an overlay, not broken out like this."*
@@ -206,7 +211,8 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *"The buildings redesign lost some of the clarity i had designed into the previous iterations. Title in the top left, cost top right, benefit bottom left, reward bottom right. Bottom right in
 a frame. The gradient on the bottom should be subtle enough to read the icons … The shield can be in the top left corner."* All three kinds now follow it. A basic building has no shield and no
-line color; a line building has both, and its frame also shows what it adds to the line's taphouses. The home side prints no cost, because the home site does, and a prestige building prints
+line color; a line building has both. The reward frame holds one icon, the building's own
+points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
 
 ### v10.0 — Open for Business (2027-01-01, designer-ruled — `KEY hanse-v100a`)

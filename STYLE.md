@@ -111,7 +111,10 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
 | a house on the middle of three stops · an arc over it | a taphouse in a middle town · skip the middle town |
 | the cup | a prestige building, and nothing else. A feast is the chicken and the beer |
-| four crests | any line |
+| one shield in four stripes | any line |
+| a green check beside the number on a cask | the age at which the beer is ready |
+| a question mark on an icon's corner | the amount varies |
+| a trade line's shield on a building | it is a line building: on the Wharf it lifts its line. The reward frame prints only its points |
 | a grain on a cream square | a grain slot |
 | a slash · a double arrow on a tile | or · swap, either way |
 | a small player figure | the number of players it is for |

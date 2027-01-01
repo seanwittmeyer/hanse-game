@@ -12,6 +12,7 @@ const GROUPS=[
   {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','apr'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','apr'],
     ['goods','Goods','This stands for grain and hops together.','a']]},
   {nm:'Grain you gain or pay',of:num('grain-',[1,2,3,4,5,6],(s,n)=>[s,'Grain '+n,n>5?'You pay '+n+' grain.':'You gain or pay '+n+' grain.','ar'])},
+  {nm:'A price that varies',of:[['grain-q','Grain ?','You pay grain, and the amount can change. The hop price is paid like this.']]},
   {nm:'Hops you gain or pay',of:num('hops-',[1,2,3],(s,n)=>[s,'Hops '+n,'You gain or pay '+pl(n,'hop')+'.','ar'])},
   {nm:'Goods of your choice',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+', and you choose between grain and hops.'])},
   {nm:'Goods that change another gain or cost',of:[['goods-plus1','Goods +1','You gain 1 good more than you would, grain or hops.'],['grain-plus1','Grain +1','You gain 1 grain more than you would.'],['grain-minus1','Grain −1','You pay 1 grain less than you would.']]}]},
@@ -20,7 +21,7 @@ const GROUPS=[
   {nm:'Turning a die',of:[['die-plus1','Die +1','You turn a die up by one, or your beer is one older.'],['die-plus2','Die +2','You turn a die up by two.'],['die-plus3','Die +3','You turn a die up by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
   {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You turn one die down and another one up.']]}]},
  {nm:'Beer and recipes',rows:[
-  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Cask '+n,'This beer can age up to '+n+'.']:[s,'Cask 6','This beer can age up to 6, so it is the Jopenbier.','ap'])},
+  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Ready at '+n,'This beer is fully aged and ready at '+n+'.']:[s,'Ready at 6','This beer is fully aged and ready at 6, so it is the Jopenbier.','ap'])},
   {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
  {nm:'Points',rows:[
   {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},
