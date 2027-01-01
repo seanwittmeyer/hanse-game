@@ -118,7 +118,8 @@ weight; the common good against your own house) · **components** (counts, faces
   snapshot of `RULES.md`, no version tags) · `print.html` (the print-and-play kit) ·
   `play.html` (the table: setup, render, input, log, Send to Studio; the rules are `engine.js`'s) ·
   `components.js` (card data + face generators + card CSS) · `boards.js` (the board, the player boards, the feast tiles) ·
-  `geom.js` (every position on the board; the painting in `art/board/` was made to it, so moving a town means repainting) · `nav.js` (one nav roster).
+  `geom.js` (every position on the board; the painting in `art/board/` was made to it, so moving a town means repainting) · `nav.js` (one nav roster) ·
+  `icons.html` (the icon glossary) and `icons.js` (its list: a line for every file in `art/icons/`, and which pages call it).
 - `art/PROMPTS.md` is the art repository (prompts, briefs, the queue); `art/ICONS.md` the
   accounting of the icon files the pages can use.
 - `AUTOMA.md` — the AI tiers and the harnesses, current state only. `README.md` orients.

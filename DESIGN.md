@@ -133,7 +133,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (193 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (197 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -196,6 +196,11 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### The icon glossary (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** *"Add a icon glossary for all icons we have in the game (including variants like 1/2/3 etc) including all unused icons. I want to
+reference them."* The page is `icons.html`, in the site menu. It reads from the pieces themselves where each icon is used.
 
 ### Taphouses (2027-01-01, designer-asked — no rules change, same `KEY`)
 

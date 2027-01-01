@@ -5,7 +5,7 @@
 'use strict';
 const { launch, fileUrl } = require('./_browser.js');
 const args = process.argv.slice(2);
-const pages = args.length ? args : ['index.html', 'rulebook.html', 'print.html', 'play.html'];
+const pages = args.length ? args : ['index.html', 'rulebook.html', 'print.html', 'play.html', 'icons.html'];
 const IGNORE = /favicon|ERR_FILE_NOT_FOUND.*\.(png|jpe?g|svg|webp|woff2?|ttf)/i;
 
 (async () => {
