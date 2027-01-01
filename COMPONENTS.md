@@ -25,7 +25,7 @@
 |---|---|---|---|
 | **Recipes, house beers** | 8 | 1.85 × 2.55 in, the same on both sides | Gruit and Hopped, one of each a player. |
 | **Recipes to learn** | 21 | 1.85 × 2.55 in, the same on both sides | Seven beers, three each; four beers are in play each game. A carved frame: step and trick above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. Strong beers have a frame of black oak and gold. |
-| **Player aids** | 4 | 3.56 × 8.1 in, two sides | The turn, the spaces, a cask's way, building · the lines, the beers, the score. |
+| **Player aids** | 4 | 3.56 × 8.1 in, two sides | Every action with its conditions, cost and benefit · Ships leaving, the score, good to know. |
 
 ## Tokens
 

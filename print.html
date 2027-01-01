@@ -79,46 +79,20 @@
     border-bottom:1px solid var(--line);padding-bottom:.006in;display:flex;align-items:center;gap:.04in}
   .aid h5:first-child{margin-top:0}
   .aid h5 svg,.aid h5 .ic{width:.12in;height:.12in}
-  .aid .step{display:flex;gap:.05in;margin-bottom:.036in}
-  .aid .step .sn{flex:0 0 auto;width:.17in;height:.17in;border-radius:50%;background:var(--sea);color:#fff;font-size:.09in;font-weight:bold;display:flex;align-items:center;justify-content:center}
-  .aid .step .sx,.aid .ln{min-width:0}
   .aid .ln{margin-bottom:.038in}
-  /* the die lifecycle strip: 5 stacked chips with arrows */
-  .aid .dstrip{display:flex;align-items:flex-start;gap:.015in;margin-bottom:.038in}
-  .aid .dch{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.006in;min-width:0}
-  .aid .dch img.ai,.aid .dch svg{width:.13in;height:.13in}
-  .aid .dch b{font-size:.105in;line-height:1}
-  .aid .dch .ds{font-size:.105in;line-height:1.06;color:var(--ink2)}
-  .aid .darr{flex:0 0 auto;font-weight:bold;opacity:.65;padding-top:.05in;font-size:.11in}
-  /* the Kontore table — the front's centrepiece */
-  .aid table.kt{width:100%;border-collapse:collapse;margin-bottom:.02in}
-  .aid .kt th{font-variant:small-caps;text-align:left;border-bottom:1px solid var(--gold);font-size:.105in;padding:0 .02in .008in 0}
-  .aid .kt td{padding:.004in .02in .004in 0;line-height:1.08;vertical-align:middle}
-  .aid .kt td.kn{font-variant:small-caps;font-weight:bold;white-space:nowrap}
-  .aid .kt td.km{font-weight:bold;white-space:nowrap}
-  .aid .kt img.ai{width:.12in;height:.12in;margin-right:.012in}
-  /* the DON'T FORGET callout */
-  .aid .dontf{border:1.4px solid var(--red);border-radius:.04in;padding:.03in .045in;background:rgba(124,33,40,.05);margin:.02in 0 .026in;line-height:1.18}
-  /* legend grid (back) */
-  .aid .leg{display:flex;flex-direction:column}
-  .aid .lr{display:flex;align-items:flex-start;gap:.05in;margin-bottom:.042in}
-  .aid .lr .lic{flex:0 0 .2in;height:.15in;display:flex;align-items:center;justify-content:center;color:var(--sea)}
-  .aid .lr .lic svg,.aid .lr .lic .ic{width:.15in;height:.15in}
-  .aid .lr .lx{min-width:0} .aid .lr .lx b{font-variant:small-caps}
   /* the illustrated icons render as BIG as their detail allows: the art
      carries ~15%/side transparent sticker margin, so the img boxes oversize past the glyph slots
      with negative margins — the visible sticker fills the slot and line metrics never grow */
   .aid img.ai{width:.19in;height:.19in;margin:-.05in -.008in;vertical-align:-.05in}
   .aid.a3 img.ai.gd.ic{margin:-.05in -.03in -.05in -.03in;vertical-align:-.005in}
   .aid h5 img.ai{width:.21in;height:.21in;margin:-.05in 0;vertical-align:-.055in}
-  .aid .lr .lic{flex:0 0 .26in;height:.15in}
-  .aid .lr .lic img.ai{width:.27in;height:.27in;margin:-.055in -.02in}
-  .aid .dch img.ai{width:.21in;height:.21in;margin:-.045in 0 -.04in}
-  .aid .kt img.ai{width:.2in;height:.2in;margin:-.055in .008in -.055in 0;vertical-align:middle}
   .aid .ahd .abi img.ai{width:.24in;height:.24in;margin:-.02in}
-  /* ---- .a3: the aid PANEL tier (one COMPLETE aid per third of the letter sheet) — the .105in body floor;
-     the back's legend runs two columns. */
+  /* ---- .a3: the aid PANEL tier (one COMPLETE aid per third of the letter sheet) — the .105in body floor */
   .aid.a3{border-width:2px;border-radius:.09in;padding:.13in .15in;font-size:.105in;line-height:1.22;letter-spacing:0}
+  .aid .at3{width:100%;border-collapse:collapse;table-layout:fixed}.aid .at3 th{font-weight:normal;font-style:italic;color:var(--ink2);text-align:left;font-size:.095in;padding:0 .05in .02in 0}
+  .aid .at3 th:nth-child(1){width:28%}.aid .at3 th:nth-child(2){width:24%}.aid .at3 th:nth-child(3){width:19%}.aid .at3 td{vertical-align:top;padding:.045in .05in .045in 0;border-top:1px solid rgba(0,0,0,.14)}.aid .at3 td.an{padding-left:.25in;position:relative}
+  .aid .at3.one td.an{width:38%}.aid .at3.one tr:first-child td{border-top:0}
+  .aid.a3 .at3 .an .ic,.aid.a3 .at3 .an svg{position:absolute;left:-.03in;top:.02in;width:.26in;height:.26in;margin:0}
   .aid.a3 .ic,.aid.a3 svg{width:.12in;height:.12in;vertical-align:-.015in}
   .aid.a3 .ahd{border-bottom-width:2px;padding-bottom:.04in;margin-bottom:.06in;gap:.06in}
   .aid.a3 .ahd .at{font-size:.17in}
@@ -127,32 +101,11 @@
   .aid.a3 .ahd .abi svg,.aid.a3 .ahd .abi .ic{width:.18in;height:.18in}
   .aid.a3 .ahd .abi img.ai{width:.24in;height:.24in;margin:-.02in}
   .aid.a3 h5{font-size:.125in;margin:.15in 0 .05in;padding-bottom:.015in;gap:.04in}   /* the wide top margin IS the previous section's bottom padding */
-  .aid.a3.front h5{margin-top:.1in}   /* the v8 front carries the sea — a touch tighter between sections */
-  .aid.a3.front .step{margin-bottom:.035in}
+  .aid.a3.front h5{margin-top:.1in}
   .aid.a3 h5 svg,.aid.a3 h5 .ic{width:.13in;height:.13in}
-  .aid.a3 .step{gap:.06in;margin-bottom:.05in}
-  .aid.a3 .step .sn{width:.19in;height:.19in;font-size:.105in}
   .aid.a3 .ln{margin-bottom:.045in}
-  .aid .ln.ip{display:flex;gap:.05in;align-items:center}
-  .aid.a3 .dstrip{gap:.015in;margin-bottom:.05in}
-  .aid.a3 .dch b{font-size:.105in}
-  .aid.a3 .dch .ds{font-size:.1in}
-  .aid.a3 .darr{font-size:.115in;padding-top:.06in}
-  .aid.a3 .kt th{font-size:.105in;padding-bottom:.012in}
-  .aid.a3 .kt td{padding:.01in .025in .01in 0;line-height:1.12}
-  .aid.a3 .dontf{padding:.05in .07in;border-width:1.6px;margin:.08in 0 .09in;line-height:1.22}
-  .aid.a3 .lr{gap:.06in;margin-bottom:.05in}
-  .aid.a3 .lr .lic{flex:0 0 .28in;height:.17in}
-  .aid.a3 .lr .lic svg,.aid.a3 .lr .lic .ic{width:.17in;height:.17in}
   .aid.a3 img.ai{width:.2in;height:.2in;margin:-.05in -.008in;vertical-align:-.055in}
   .aid.a3 h5 img.ai{width:.22in;height:.22in;margin:-.05in 0;vertical-align:-.06in}
-  .aid.a3 .lr .lic img.ai{width:.28in;height:.28in;margin:-.055in -.02in}
-  .aid.a3 .dch img.ai,.aid.a3 .dch svg{width:.24in;height:.24in;margin:-.045in 0 -.04in}
-  .aid.a3 .kt img.ai{width:.21in;height:.21in;margin:-.055in .008in -.055in 0;vertical-align:middle}
-  /* the back's legend: two columns, rows unbroken */
-  .aid.a3 .leg2{display:block;columns:2;column-gap:.16in;margin-top:.02in}
-  .aid.a3 .leg2 h5{break-inside:avoid}
-  .aid.a3 .leg2 .lr{break-inside:avoid}
   /* ====================== CHECKLIST ====================== */
   .check{position:absolute;left:.35in;top:.38in;width:9.7in;height:7.42in;font-size:.094in;display:flex;flex-direction:column;gap:.05in}
   .check h2{margin:0;font-variant:small-caps;color:var(--red);font-size:.2in;border-bottom:2px solid var(--gold);padding-bottom:.03in}
@@ -224,7 +177,6 @@ const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',
 const NP=[2,3,4];
 const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8,charterTok:4};   // copies of each
 const LEARNED=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
-const slash=o=>NP.map(n=>o[n]).join(' / ');
 
 //==================================================================
 // GEOMETRY — one coordinate system (inches) drives the HTML layout,
@@ -248,56 +200,16 @@ function setLayer(l){LAYER=l;['art','cut','both'].forEach(x=>document.getElement
 
 
 // ---- THE PLAYER AID: one card a player, printed on both sides
-const AID_CHIP=(ic,nm,sub)=>'<span class="dch">'+LU(ic)+'<b>'+nm+'</b>'+(sub?'<span class="ds">'+sub+'</span>':'')+'</span>';
-const AID_ARR='<span class="darr">\u2192</span>';
 function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="ahd"><span class="abi">'+LU(ic)+'</span>'
   +'<div class="at">'+title+'</div><div class="as">Brew</div></div>'
   +body+'</div>';}
-function aidFaces(){
-  const G=LU('grain','gd'), H=LU('hops','gd'), c=(g,h)=>'<span style="white-space:nowrap">'+(g?g+G:'')+(h?' '+h+H:'')+'</span>';
-  const st=(n,t)=>'<div class="step"><span class="sn">'+n+'</span><span class="sx">'+t+'</span></div>', ln=t=>'<div class="ln">'+t+'</div>',ip=(i,t)=>'<div class="ln ip">'+i+'<span>'+t+'</span></div>';
-  const S=DIALS.siteCost,W=DIALS.wharfCost;
-  const front=aid3('front','beer','Player Aid',
-     '<h5>'+LU('list-ordered')+'Your turn</h5>'
-    +st(1,'<b>Move</b> to a space beside yours')+st(2,'Do its <b>action</b>, or skip it')+st(3,'Use <b>one</b> of its two <b>slots</b>, or none')
-    +'<h5>'+LU('anchor')+'The four spaces</h5>'
-    +ip(LU('flask-conical'),'<b>Brew</b>: 1 beer')
-    +ip(LU('ship'),'<b>Harbor</b>: bring in a Ship, take its cargo, dock it at any slot without a Ship. One docked Ship a line')
-    +ip(LU('hammer'),'<b>Build</b>: raise the face-up building of a line you have a taphouse on (you may put one under its stack first), or a feast')
-    +ip(LU('age-2'),'<b>Cellar</b>: run your cellar line left to right, then '+LU('move-pilot')+' '+slash(DIALS.pilotSteps)+' for '+NP.join(' / ')+' players')
-    +'<h5>'+LU('building-2')+'A slot gives one of these</h5>'
-    +ln('· the <b>good</b> printed there: '+DIALS.grainSlot+G+', or '+DIALS.hopsSlot+H+' at the hop price')
-    +ln('· the <b>building</b> there: its wharf side, whoever raised it')
-    +ln('· a <b>load</b>: 1 cask onto the Ship docked there')
-    +ln('<span class="em">Hop price</span> = Ships docked now, at least 1, at most 3'+G)
-    +'<h5>'+LU('sailboat')+'A cask’s way</h5>'
-    +'<div class="dstrip">'+AID_CHIP('flask-conical','Brew','')+AID_ARR+AID_CHIP('hourglass','Age','')+AID_ARR+AID_CHIP('package-plus','Load','pick the town')+AID_ARR+AID_CHIP('sail','Sail','full')+AID_ARR+AID_CHIP('kontorhaus','Taphouse','opens')+'</div>'
-    +ln('· A taphouse goes where you have one, or to the next town')
-    +ln('· <b>Fill the last berth</b>: stand up all taphouses, give the dice back. Keep the Ship ('+DIALS.fillPts+'★). You may raise a building of its line at once, grain only: house beer offers 1, town 2, strong 3')
-    +ln('· '+LU('waves')+' <b>Pilot at a Ship</b>: it leaves. '+DIALS.failGrain+G+' a cask, no taphouses')
-    +'<h5>'+LU('hammer')+'Building</h5>'
-    +ip(LU('anchor'),'<b>Wharf</b> '+c(W[0],W[1])+': '+DIALS.wharfPts+'★ now, its line’s taphouses +1★ each')
-    +ip(LU('beer'),'<b>Home</b> '+S.slice(1).map(x=>c(x[0],x[1])).join(', then ')+': '+DIALS.homePts+'★, a recipe, Cellar runs it')
-    +ip(LU('scroll-text'),'<b>Full cellar</b> at the Cellar, before the pilot: a recipe for '+c(...DIALS.cellarRecipe))
-    +ip(LU('crown'),'<b>Prestige</b>, at your next home site’s cost: meet its goal. '+DIALS.prestigePts+'★, a power, the key to a far city')
-    +'<div class="dontf"><b>Don’t forget:</b> the action comes first, then the slot. No two the same on the wharf, or in one home.</div>');
-  const back=aid3('back','book-open','Lines and Score',
-     '<h5>'+LU('kontorhaus')+'The trade lines</h5>'
-    +'<table class="kt"><tr><th>Line</th><th>Lead it ('+DIALS.leadAt+' taphouses first)</th></tr>'
-    +LN.map(l=>'<tr><td class="kn">'+LU('kontor-'+l)+LINES[l].nm+'</td><td>'+LINES[l].power+'</td></tr>').join('')+'</table>'
-    +ln('One taphouse a row, in the lowest row with room. Age asked by row: near '+AGES.near.join(' ')+' · middle '+AGES.middle.join(' ')+' · far city '+AGES.far[0]+', which counts as '+DIALS.farCounts)
-    +'<h5>'+LU('beer')+'The beers</h5>'
-    +'<table class="kt"><tr><th>Beer</th><th>Cost</th><th>Age</th><th>Trick</th></tr>'
-    +BN.map(b=>{const B=BEERS[b];return '<tr><td class="kn">'+B.nm+'</td><td>'+c(B.g,B.h)+'</td><td>'+B.start+'–'+B.max+'</td><td>'+(B.tk||'')+'</td></tr>';}).join('')+'</table>'
-    +ln('Broyhan’s trick fires as you brew it; the others as you load. Strong beers need a town recipe, Jopenbier a strong one')
-    +'<h5>'+LU('star')+'End and score</h5>'
-    +ln('<b>'+slash(DIALS.shipsEnd)+' Ships sailed</b> ('+NP.join(' / ')+' players): finish the round')
-    +ln('<b>Line value</b> = buildings of that line on the wharf')
-    +ln('Taphouse '+DIALS.officePts+'★ + line value · far city '+DIALS.farPts+'★ + twice that')
-    +ln('Line token '+DIALS.leadPts+'★ · wharf building '+DIALS.wharfPts+'★ · home '+DIALS.homePts+'★ · prestige '+DIALS.prestigePts+'★ · Ship filled '+DIALS.fillPts+'★ · feast '+DIALS.feast.join(', ')+'★')
-    +ln('Tie: more taphouses, then more grain and hops'));
-  return {front,back};
+function aidFaces(){const A=MBD.AID;
+  const part=([t,rows])=>{const one=rows.every(r=>!r[2]&&!r[3]);   // benefits only: no heads, and the words run the full width
+    return '<h5>'+t+'</h5><table class="at3'+(one?' one':'')+'">'+(one?'':'<tr><th></th>'+A.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>')
+      +rows.map(r=>'<tr><td class="an">'+LU(r[0])+'<b>'+r[1]+'</b></td>'+r.slice(one?4:2).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';};
+  return {front:aid3('front','beer','Player Aid','<div class="ln">'+A.turn+'</div>'+A.parts.slice(0,2).map(part).join('')),
+    back:aid3('back','book-open','Ships and Score',A.parts.slice(2).map(part).join('')+'<h5>Good to know</h5>'+A.notes.map(n=>'<div class="ln">'+n+'</div>').join(''))};
 }
 //==================================================================
 // THE SHEETS — absolutely positioned items and their cuts, both from one box, so they cannot drift apart

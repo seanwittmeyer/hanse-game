@@ -177,6 +177,12 @@
   .atable .kcell{width:2.6rem}
   .asec .ic.kc{width:2.3rem;height:2.3rem;vertical-align:middle}
   .subnote{font-size:.76rem;color:var(--ink2);margin-top:5px}
+  .aidt td,.aidt th{vertical-align:middle;line-height:1.3;padding:6px 8px 6px 0}.aidt tbody th{color:var(--ink);font-weight:bold;width:19%;border-bottom:1px solid rgba(0,0,0,.06)}
+  .aidt .aic{width:2.5rem}.aidt .aic .ic,.aidt .aic svg{width:2rem;height:2rem;vertical-align:middle}.aidt td:nth-child(3){width:27%}.aidt td:nth-child(4){width:20%}
+  .aidt .ahead td{border-bottom:1px solid var(--gold);padding-top:12px;color:var(--ink2)}.aidt .ahead b{font-variant:small-caps;color:var(--red);font-size:1.02rem}
+  .anotes{margin:6px 0 0;padding-left:1.1em;font-size:.84rem;line-height:1.35;columns:2;column-gap:26px}.anotes li{break-inside:avoid;margin:0 0 6px}
+  @media(max-width:620px){.anotes{columns:1}.aidt tr:not(.ahead){display:grid;grid-template-columns:2.5rem 1fr;border-bottom:1px solid rgba(0,0,0,.06);padding:5px 0}.aidt tr:not(.ahead)>*{border:0;width:auto;padding:1px 0}
+    .aidt .aic{grid-row:1/5}.aidt tr:not(.ahead)>*:not(.aic){grid-column:2}.aidt td[data-c=""],.aidt .ahead td+td{display:none}.aidt td[data-c]:not([data-c=""])::before{content:attr(data-c) ": ";color:var(--ink2)}}
   .scoretable{width:100%;border-collapse:collapse;margin:10px 0}
   .scoretable th,.scoretable td{border:1px solid var(--line);padding:6px 9px;text-align:center}
   .scoretable th{background:var(--red);color:var(--parch)}
@@ -276,7 +282,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <div id="over" class="modal hidden"><div class="mcard" id="overcard"></div></div>
 <div id="score" class="modal hidden" onclick="if(event.target===this)closeScore()"><div class="mcard" id="scorecard"></div></div>
 <div id="choice" class="modal hidden" onclick="if(event.target===this)shutChoice()"><div class="mcard" id="choicecard"></div></div>
-<div id="aid" class="modal hidden"><div class="mcard" id="aidcard"></div></div>
+<div id="aid" class="modal hidden"><div class="mcard" id="aidcard" style="max-width:860px"></div></div>
 <div id="studio" class="modal hidden"><div class="mcard" id="studiocard"></div></div>
 
 <script src="vendor/lucide.min.js"></script>
@@ -1028,34 +1034,11 @@ function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.
 
 // ---- PLAYER AID ----
 function toggleAid(){const el=document.getElementById('aid');if(el.classList.contains('hidden')){renderAid();el.classList.remove('hidden');refreshIcons();}else el.classList.add('hidden');}
-function renderAid(){
-  const row=(icon,lead,sub)=>'<div class="arow">'+LU(icon)+'<div class="atx"><b>'+lead+'</b>'+(sub?'<span class="sub">'+sub+'</span>':'')+'</div></div>';
-  const stp=(icon,cap)=>'<div class="stp">'+LU(icon)+'<span>'+cap+'</span></div>',ARR='<span class="arr">→</span>';
-  const n=S?S.np:3,c=DIALS.siteCost;
-  const lines=LN.map(l=>'<tr><td class="kcell">'+crest(l,'kc')+'</td><td><b>'+LINES[l].nm+'</b><span class="sub">'+LINES[l].towns.map(ton).join(' → ')+'</span></td><td>'+LINES[l].power+'</td></tr>').join('');
-  const beers=BN.map(b=>{const B=BEERS[b];return '<tr><td><b>'+B.nm+'</b><span class="sub">'+HC.STEP_NM[B.step]+'</span></td><td>'+costIcons(B.g,B.h)+'</td><td>'+B.start+' → '+B.max+'</td><td>'+(B.tk||'·')+'</td></tr>';}).join('');
-  document.getElementById('aidcard').innerHTML='<h2>'+LU('beer')+' Player Aid</h2>'
-    +'<div class="asec"><b>Your turn</b><div class="alife">'+stp('user-round','Move to a space beside yours')+ARR+stp('hammer','Do its action, or skip it')+ARR+stp('anchor','Use one of its two slots, or none')+'</div></div>'
-    +'<div class="asec"><b>The four spaces</b><div class="astgrid">'
-      +row('flask-conical','Brew','1 beer')+row('ship','Harbor','bring in a Ship, take its cargo, dock it anywhere free. One docked Ship a line')
-      +row('hammer','Build','1 building, or a feast')+row('age-2','Cellar','run your line left to right. Its last step is the pilot: '+LU('move-pilot')+' '+plural(DIALS.pilotSteps[n],'slot'))+'</div></div>'
-    +'<div class="asec"><b>A slot gives one of these</b><div class="astgrid">'
-      +row('coins','The good printed there','2 grain, or 2 hops at the hop price: Ships docked, 1 to 3 grain')+row('building-2','The building there','its wharf side, free, whoever raised it')
-      +row('package-plus','A load','1 cask onto the Ship docked there')+'</div></div>'
-    +'<div class="asec"><b>A cask’s way</b><div class="alife">'+stp('flask-conical','Brew')+ARR+stp('hourglass','Age')+ARR+stp('package-plus','Load: pick the town')+ARR+stp('sail','Full, it sails')+ARR+stp('kontorhaus','Taphouses open')+'</div>'
-      +row('building-2','Fill the last berth','stand up every taphouse aboard and give the dice back. Keep the Ship ('+DIALS.fillPts+'★), and you may raise a building of its line at once, for its grain only: a better beer chooses from more')
-      +row('waves','The pilot reaches a Ship','it leaves part full: 2 grain a cask, no taphouses')+'</div>'
-    +'<div class="asec"><b>Building</b>'
-      +row('building-2','The face-up building of a line','you need an open taphouse on that line. First you may put one face-up building under its stack')
-      +row('anchor','On the wharf · '+costIcons(DIALS.wharfCost[0],DIALS.wharfCost[1]),'3★ now, and every taphouse on its line is worth 1★ more')
-      +row('beer','At home · '+c.slice(1).map(x=>costIcons(x[0],x[1])).join(', then '),'1★ and a recipe, or 2 grain if none fits. It runs each time you use the Cellar')
-      +row('scroll-text','A full cellar, on a Cellar visit','before the pilot moves, you may pay '+costIcons(...DIALS.cellarRecipe)+' for a recipe too. Strong beers need a town recipe')
-      +row('crown','Prestige · the cost of your next home site','meet its goal: 5★, a power, a recipe, and the key to a far city')+'</div>'
-    +'<div class="asec"><b>Trade lines</b><table class="atable"><tr><th></th><th>Line</th><th>3 taphouses first: 3★ and</th></tr>'+lines+'</table>'
-      +'<div class="subnote">one taphouse a row, in the lowest row with room: near towns 1, 2, 3 · middle towns 3, 4, 5 · far cities 5 and a prestige building, one taphouse each, counted as two</div></div>'
-    +'<div class="asec"><b>Beers</b><table class="atable"><tr><th></th><th>Cost</th><th>Age</th><th>Trick</th></tr>'+beers+'</table></div>'
-    +'<div class="asec"><b>End &amp; score</b>'+row('sail',DIALS.shipsEnd[n]+' Ships sailed','finish the round')
-      +row('star','Taphouse 1★ + line value · far city 5★ + twice that','line token 3 · wharf building 3 · home 1 · prestige 5 · Ship filled 1 · feast 9, 6, 4, 2')+'</div>'
+function renderAid(){const A=MBD.AID;
+  const row=r=>'<tr><td class="aic">'+LU(r[0])+'</td><th scope="row">'+r[1]+'</th>'+r.slice(2).map((t,i)=>'<td data-c="'+(t?A.cols[i]:'')+'">'+t+'</td>').join('')+'</tr>';
+  document.getElementById('aidcard').innerHTML='<h2>'+LU('beer')+' Player Aid</h2><p class="note" style="margin:0 0 4px">'+A.turn+'</p>'
+    +'<table class="atable aidt">'+A.parts.map(([t,rows],k)=>'<tbody><tr class="ahead"><td colspan="'+(k?5:2)+'"><b>'+t+'</b></td>'+(k?'':A.cols.map(c=>'<td>'+c+'</td>').join(''))+'</tr>'+rows.map(row).join('')+'</tbody>').join('')+'</table>'
+    +'<div class="asec" style="margin-top:12px"><b>Good to know</b><ul class="anotes">'+A.notes.map(n=>'<li>'+n+'</li>').join('')+'</ul></div>'
     +'<div style="text-align:center;margin-top:12px"><button class="primary" onclick="toggleAid()">Close</button></div>';
 }
 //==================================================================

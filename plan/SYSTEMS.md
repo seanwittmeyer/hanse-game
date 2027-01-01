@@ -30,7 +30,8 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot) → 
 | **One beer a visit to Brew** | trips to Brew · goods · dice and cellar room · how often a cellar is full · game length |
 | **Moving only to a space beside yours** | which two spaces follow each one, `BESIDE` · turns where neither has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there next · Brew to the Cellar, two turns · the guided opening |
 | **Two choices a turn** | any effect that adds a decision outside the Cellar · a slot with a building and a Ship, which gives one of them · bonuses, the only extras: beer tricks, a filled Ship, a recipe for building at home |
-| **A beer** | its tile, its recipe card, the aid, the rulebook table · its step · `STEPV` and `weight` in `ai.js` |
+| **The player aid** | one set of words, `AID` in `rules-data.js`, drawn by `play.html` and `print.html`. It restates any rule about docking, building, loading, leading, Ships leaving and the score |
+| **A beer** | its tile, its recipe card, the rulebook table · its step · `STEPV` and `weight` in `ai.js` |
 | **A basic building** | its line's stack · both sides · no two the same · the Wharf slot it covers · `tileMoves` and `useTile` in `engine.js` |
 
 ## Where each fact is stated

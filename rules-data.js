@@ -101,7 +101,38 @@ const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',go
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
 // how every game opens: who you are, what you build, how you win
 const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.';
-const D={STORY,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
+// the player aid, for the app and the printed card: [icon, action, conditions, cost, benefit]. An empty cell stays empty; what every row shares is said once in `notes`; what a piece prints is left out
+const AID={turn:'On your turn, move your worker to a space beside its own. Take the action there, and then use one of its two slots.',
+ cols:['Conditions','Cost','Benefit'],
+ parts:[
+  ['On your space',[
+   ['ship','Bring in a Ship','Each line may have one Ship docked. The port holds '+DIALS.portRoom[3]+' Ships, or '+DIALS.portRoom[2]+' with two players.','','Take its cargo and dock it.'],
+   ['building-2','Build on the Wharf','','Pay the cost on the building.','Score its points. Every taphouse on that line is now worth 1 point more.'],
+   ['hammer','Build at home','','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
+   ['crown','Build prestige','You have met its goal. You may own only one.','Pay the cost on the home site.','Learn a recipe and gain its power. You can now reach far cities.'],
+   ['beer','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
+   ['hourglass','Visit the Cellar','','','Work through your board from left to right.'],
+   ['scroll-text','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
+  ['On one of its two slots',[
+   ['building-2','Use the building','','','Use it, whoever built it.'],
+   ['package-plus','Load a cask','The cask is as old as the row asks.','','Place a taphouse in the next town on that line, or add one where you already have one.']]],
+  ['When a Ship leaves',[
+   ['sail','You filled it','','','Score '+DIALS.fillPts+' point. You may raise a building of its line and pay only the grain.'],
+   ['star','You lead its line','You are the first with '+DIALS.leadAt+' taphouses there, or you pass the leader.','','Take the line’s token and its power.'],
+   ['waves','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
+  ['At the end',[
+   ['kontorhaus','Each taphouse in a town','','','Score '+DIALS.officePts+' point, and 1 more for each Wharf building of its line.'],
+   ['kontorhaus','Each taphouse in a far city','','','Score '+DIALS.farPts+' points, and 2 more for each Wharf building of its line.']]]],
+ notes:[
+  'At Build, you may raise buildings only from lines where you have a taphouse. You may first put one of their face-up buildings under its stack.',
+  'The Wharf can’t hold the same building twice, and neither can your home.',
+  'A taphouse lies on its side until its Ship sails full. It counts for nothing until it stands.',
+  'You may have one taphouse in each row of a town. Take the lowest row that is free to you.',
+  'A taphouse in a far city counts as two when you compare who leads the line.',
+  'You must know a town beer before you learn a strong one. A strong beer recipe also lets you brew one Jopenbier, for '+BEERS.jopenbier.g+' grain and '+BEERS.jopenbier.h+' hops. It starts at age '+BEERS.jopenbier.start+' and can’t be loaded.',
+  'If you fill a Ship with a town beer, choose from the top '+DIALS.search.town+' buildings. With a strong beer, choose from the top '+DIALS.search.strong+'.',
+  'The Ship marker moves when a Ship leaves with beer aboard. When it reaches End, finish the round. If players tie, the one with more taphouses wins.']};
+const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;
