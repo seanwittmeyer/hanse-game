@@ -1,6 +1,6 @@
 // Brew — THE ACTIONS: every icon is one of three things, an item, a basic action or a complex action. icons.html shows this list.
 // Numbers come from rules-data.js. playtests/verify.js fails if a picture or a link here does not exist.
-//   ITEMS    [picture or pictures, name, sentence]
+//   ITEMS    [picture, name, sentence]
 //   BASIC    groups of {id, nm, icon, show, need, pay, get, at}   icon: the action's own picture, or nothing · show: a line for HC.iconLine
 //   COMPLEX  {id, nm, icon, sub, steps:[[show, sentence]], by, more}   {id} in a sentence links to that action
 //   CHECK    what has no icon, what means two things, what is none of the three: [pictures, name, sentence]
@@ -12,10 +12,10 @@ const cap=Math.max(...D.hopPrice),low=Math.min(...D.hopPrice);
 
 const ITEMS=[
  ['grain','Grain','You pay with it.'],['hops','Hops','You pay with them.'],['quality-die','Die','You have '+D.dice+'. In a cellar or on a Ship, a die is a cask and shows its age. In a town, it waits for its taphouse.'],
- [['die-1','die-2','die-3','die-4','die-5','die-6'],'Die with a value','It shows the age of a cask, or the age that a town asks for. The labels are die-1 to die-6.'],['cask','Cask','It is a die on a beer tile.'],
+ ['die-3','Die with a value','It shows the age of a cask, or the age that a town asks for. The labels are die-1 to die-6.'],['cask','Cask','It is a die on a beer tile.'],
  ['recipe','Recipe','You need it to brew that beer.'],['ship','Ship','It belongs to one line and holds 2 or 3 casks.'],['building','Building','It has a Wharf side and a home side. A line building carries the shield of its line, and gives a hop more than the basic one.'],['hall','Prestige building','It opens the far cities, to you from home or to everyone from the Wharf.'],
  ['taphouse','Taphouse','You have '+D.offices+'. It stands in a town abroad.'],['kontor-london','London','This line runs to Kampen, Bruges and London.'],['kontor-bergen','Bergen','This line runs to Ribe and Bergen.'],['kontor-riga','Riga','This line runs to Rostock, Danzig and Riga.'],
- ['kontor-novgorod','Novgorod','This line runs to Lübeck, Visby and Novgorod.'],['kontor','Any line','It stands for any one of the four lines.'],['pilot','Pilot','It walks around the eight slots.'],['line-user-round','Worker','You have one.'],['star','Point','The most points win.']];
+ ['kontor-novgorod','Novgorod','This line runs to Lübeck, Visby and Novgorod.'],['kontor','Any line','It stands for any one of the four lines.'],['pilot','Pilot','It walks around the eight slots.'],['worker','Worker','You have one.'],['star','Point','The most points win.']];
 
 const BASIC=[
  {nm:'Grain and hops',of:[
@@ -28,20 +28,20 @@ const BASIC=[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You place the beer’s tile in your cellar and set a die on it, at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space. The Malt kiln and the Zerbster brew a Gruit for nothing.'},
   {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You turn its die up by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
   {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You turn the first die down by 1.',get:'You turn the second die up by 2.',at:'The Racking house does this.'},
-  {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > recipe',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing anywhere else.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, when you raise a building at home, and when you open a taphouse in Kampen, Lübeck or Danzig.'},
+  {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > learn',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing anywhere else.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, when you raise a building at home, and when you open a taphouse in Kampen, Lübeck or Danzig.'},
   {id:'feast',nm:'Take a feast tile',icon:'feast',show:'building > feast',need:'Your Jopenbier tile lies on your next home site.',pay:'The tile goes back to the box.',get:'You take the best feast tile left.',at:'This happens when you raise any building on that site.'}]},
  {nm:'Ships and the Wharf',of:[
   {id:'step',nm:'Move your worker',icon:'move-worker',show:'move-worker',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
-  {id:'place',nm:'Choose a town',show:'cask > mark-waiting',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You lay a taphouse on its side in the lowest row that is free to you.',at:'You do this as you load a cask.'},
-  {id:'land',nm:'A die lands',icon:'land-die',show:'sail > land-die',get:'Your die takes the place of the taphouse lying on its side, and waits there. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
+  {id:'place',nm:'Choose a town',show:'cask > land-die',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'Your die will go to that town when the Ship sails full.',at:'You do this as you load a cask.'},
+  {id:'land',nm:'A die lands',icon:'land-die',show:'sail > land-die',get:'Your die goes into its town, in the lowest row that is free to you, and waits there. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
 
 const COMPLEX=[
  {id:'load',nm:'Load a cask',icon:'bonus-load',sub:'You do this at a slot with a Ship. The Weigh house lets you load onto any Ship.',steps:[
    ['cask > ship','You take a beer from your cellar and place it on an empty berth of the Ship.'],
-   ['cask > mark-waiting','You may {place}.'],
+   ['cask > land-die','You may {place}.'],
    ['bonus-load > grain-2','Some beers give you something now. It is printed on the beer.'],
    ['sail','If the Ship is full, {sail}.']],by:'You make every choice.'},
  {id:'jopen',nm:'Load your Jopenbier',icon:'quality-6',sub:'You load it like any other cask, once it has reached age '+D.jopenAge+'.',steps:[
@@ -77,7 +77,7 @@ const COMPLEX=[
  {id:'pilot',nm:'Move the pilot',icon:'move-pilot',sub:'This ends your cellar line. The Pilot house also does it.',steps:[
    ['move-pilot','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
    ['sent-off','If a Ship is docked there, it leaves at once.'],
-   ['cask > grain-'+D.failGrain,'Every player with a cask aboard gets '+D.failGrain+' grain, and takes back their die and their taphouse. The beer is lost.'],
+   ['cask > grain-'+D.failGrain,'Every player with a cask aboard gets '+D.failGrain+' grain, and takes back their die. The beer is lost.'],
    ['ship','The Ship goes back to the box, or beside the board if it is the charter.']],by:'Nobody has a choice to make.'}];
 
 const CHECK=[
