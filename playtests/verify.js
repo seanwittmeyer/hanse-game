@@ -163,12 +163,12 @@ group('end and score');
   z.players[1].off={ribe:19};z.players[1].grain=0;t('ties go to more taphouses',E.ranking(z)[0].id===1);}
 
 group('the guided opening');
-{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='',offer='';const took=[];
-  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(x.m.k==='learn'){if(E.legal(s).map(m=>m.b).sort().join()!==Object.keys(x.why||{}).sort().join())offer='step '+i;took.push(BEERS[x.m.b].g+'/'+BEERS[x.m.b].h+' of '+E.top(s).p+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);}
+{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='';const took=[];
+  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(x.m.k==='learn'){took.push(BEERS[x.m.b].g+'/'+BEERS[x.m.b].h+' of '+E.top(s).p+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);}
     if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);});
   t('every step is one legal move'+(broke&&': '+broke),!broke);
-  t('each recipe pick explains every recipe on offer'+(offer&&': '+offer),!offer&&took.length===2);
-  t('and the reasons are true: '+took.join(', '),took.join()==='2/0 of 1 0/0,1/1 of 0 4/1');
+  t('a step says one short thing',L.STEPS.every(x=>x.read||(x.x||'').replace(/<[^>]*>/g,'').length<=80));
+  t('the recipes taken can be paid for: '+took.join(', '),took.join()==='2/0 of 1 0/0,1/1 of 0 4/1');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.values(n).every(v=>v<=2));t('12 Ships in all',s.deck.length+s.show.length+E.docked(s)+s.sailed===12);
   const S3=s.slots[3].ship,S4=s.slots[4].ship;

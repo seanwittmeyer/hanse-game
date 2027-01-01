@@ -197,6 +197,18 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Out of the way (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** *"I know how to play but the aids and text is so overwhelmingly confusing that i am actually unlearning how to play as i read
+it."* And: *"people don't need you to tell them how everything works, they just want to know what that one thing means. part of the fun of board
+games is uncovering the systems and finding ways to optimize them."*
+
+- Nothing explains itself in play. A click on a piece enlarges it and says what that one piece needs, costs and gives. A **?** in the bar, off at
+  first, does the same for whatever the pointer rests on.
+- Prompts say only what to do now. What the rivals did waits behind a button.
+- The guided opening keeps its ten turns and loses its reasons, the ones for taking a recipe included.
+- The law for all such words is in `STYLE.md` §4.
+
 ### The icon glossary (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 **What was asked.** *"Add a icon glossary for all icons we have in the game (including variants like 1/2/3 etc) including all unused icons. I want to
