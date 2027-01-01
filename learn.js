@@ -102,7 +102,7 @@ const TURNS=[
   {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Riga granary</b>.'},
   {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
 ];
-const END={t:"The game is yours",x:"The game ends one round after the marker fills the Ship track. The most points wins."};
+const END={t:"The game is yours",x:"The game ends one round after the Ship piece reaches the end of its track. The most points wins."};
 // one flat list; each step knows its player and its turn
 const STEPS=[];let k=0;TURNS.forEach(T=>{if(!T.head)k++;T.steps.forEach((x,i)=>STEPS.push(Object.assign({p:T.p,head:T.head||'Turn '+k+' of '+(TURNS.length-2)},x)));});
 const fits=(m,want)=>Object.keys(want).every(q=>m[q]===want[q]);

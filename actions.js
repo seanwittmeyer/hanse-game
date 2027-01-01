@@ -54,7 +54,7 @@ const COMPLEX=[
  {id:'sail',nm:'A full Ship sails',icon:'sail',sub:'This happens at once when somebody fills the last berth.',steps:[
    ['sail > land-die','For every cask that was bound for a town, {land}. Any other die comes home.'],
    ['sail','The player who filled the Ship keeps it. It counts toward the Long quay and is worth no points. The charter goes back beside the board.'],
-   ['ship','The marker moves one space along the Ship track. At the last space, you finish the round and play one more.']],by:'Nobody has a choice to make.',
+   ['sail > move-ship','The Ship piece moves one space forward on the Ship track. At the last space, you finish the round and play one more.']],by:'Nobody has a choice to make.',
    more:'The Long quay adds 3 grain for each Ship you fill.'},
  {id:'open',nm:'Open a taphouse',icon:'open-taphouse',sub:'You do this at the Build space, in a town where your die waits.',steps:[
    ['grain-2','You pay the price on the town.'],
@@ -81,7 +81,7 @@ const COMPLEX=[
    ['move-pilot','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
    ['sent-off','If a Ship is docked there, it leaves at once.'],
    ['cask > grain-'+D.failGrain,'Every player with a cask aboard gets '+D.failGrain+' grain, and takes back their die. The beer is lost.'],
-   ['ship','The Ship goes under the stack, or beside the board if it is the charter. The marker on the Ship track stays where it is.']],by:'Nobody has a choice to make.'}];
+   ['ship','The Ship goes under the stack, or beside the board if it is the charter. The Ship piece stays where it is.']],by:'Nobody has a choice to make.'}];
 
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[

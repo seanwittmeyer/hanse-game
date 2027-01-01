@@ -65,10 +65,10 @@ function mainBoard(L,b){b=b||0;
   // the hop price: three harbours filling up, a price under each
   // the Ship track on the jetty: the first bay says what it counts, each player count starts on its own space, and every game ends on the last
   {const [X,Y,W,Q]=g.track,N=Math.max(...Object.values(DIALS.track)),bw=W/(N+2),by=i=>X+bw*i,mark=L&&L.track?N-L.track.of+Math.min(L.track.n,L.track.of):-1;
-   put(g.track,'','','',at('track'));put([by(0),Y,bw,Q],ic('sail',.78),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');
+   put(g.track,'','','',at('track'));put([by(0),Y,bw,Q],ic('sail',.5)+ic('move-ship',.5),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');
    for(let i=0;i<=N;i++){const who=Object.keys(DIALS.track).find(k=>N-DIALS.track[k]===i),t=i===N?'End':who?who+MAN:'';
     if(t&&i!==mark)put([by(i+1)+.05,Y+.08,bw-.1,.68],t,'bay','pointer-events:none');
-    if(i===mark)put([by(i+1),Y,bw,Q],ic('ship',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');}}
+    if(i===mark)put([by(i+1),Y,bw,Q],ic('ship-piece',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');}}
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
    cell(.075,.09,.44,.14,ic('hops-'+DIALS.hopsSlot,.36));

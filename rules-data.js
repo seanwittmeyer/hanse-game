@@ -152,7 +152,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   'You have '+DIALS.dice+' dice. A die is busy in your cellar, aboard a Ship or in a town until you open its taphouse.',
   'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one.',
-  'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the marker reaches the end of the Ship track, finish the round and play one more. More open taphouses break a tie.']};
+  'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the Ship piece reaches the end of its track, finish the round and play one more. More open taphouses break a tie.']};
 const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));

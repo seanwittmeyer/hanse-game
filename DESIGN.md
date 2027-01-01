@@ -227,7 +227,7 @@ its goal there instead. Two new icons, picked by the designer: a die dropping in
 unlikely to set sail... I liked it being tied to sailed ships, which means the game ends (or is triggered) on an action benefitting players. We probably want an
 end trigger plus play the rest of the round and one more round."* Then, by card: 5, 8 and 12.
 
-**The rule.** The Ship track is back on its jetty. The marker moves when a Ship sails full, a charter included. At the last space the round is finished and one more
+**The rule.** The Ship track is back on its jetty. The Ship piece moves when a Ship sails full, a charter included. At the last space the round is finished and one more
 is played. A Ship the pilot sends off goes under the stack, so the stack can't run out.
 
 **Tested before it went in**, 20 games a count between Merchants: 25, 26 and 27 rounds, the longest 37. Of the last three Ships brought in, 62%, 47% and 37% sailed full,

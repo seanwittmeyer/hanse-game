@@ -48,7 +48,7 @@
 | **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses with a chimney, eaves and an open door, about 0.36 in wide. You stand one in a town when you open it. |
 | **Workers** | 4 | One a player, a wooden figure 22 mm tall and 10 mm thick: merchant (Crimson), brewer (Azure), hop picker (Forest), cooper (Amber). |
 | **The pilot** | 1 | one pawn |
-| **Ship marker** | 1 | a small wooden Ship, for the Ship track |
+| **Ship piece** | 1 | a small wooden cog, for the Ship track |
 
 **Player colours:** Crimson · Azure · Forest · Amber. **Line colours:** London sand · Bergen teal · Riga plum · Novgorod rust. No line shares a player's colour.
 

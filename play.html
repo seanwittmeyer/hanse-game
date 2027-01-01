@@ -1013,7 +1013,7 @@ function tableAt(kind,v){
     case 'token':return place(null,tokenTip(v));
     case 'stack':{const k=E.faceUp(S,v);return place(hit('stack',v),k?raiseTip(k):'',k?'tile:'+k:'');}
     case 'feast':return place(null,pop('The feast','',{need:'to raise a building over your Jopenbier tile.',get:S.feast.length?points(Math.max(...S.feast))+'.':''}));
-    case 'track':return place(null,pop('Ship track',S.full+' of '+DIALS.track[S.np],{more:'The marker moves when a Ship sails full. At the end, finish the round and play one more.'}));
+    case 'track':return place(null,pop('Ship track',S.full+' of '+DIALS.track[S.np],{more:'The Ship piece moves when a Ship sails full. At the end, finish the round and play one more.'}));
     case 'hop':return place(null,pop('Hop price','',{more:DIALS.hopsSlot+' hops cost '+E.hopPrice(S,you())+' grain now.'}));
     }
   return {c:'',a:''};}
