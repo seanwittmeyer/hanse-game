@@ -72,8 +72,8 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **dock** | stand a Ship at a slot; one docked Ship a line | place (for Ships) |
 | **load** | put a cask on a berth and choose its town. Prints **Load 1** | embark |
 | **lay on its side** | what you do with a taphouse as you load its cask | place |
-| **land** | a die goes from a full Ship to its town and waits there | deliver, arrive |
-| **open** | at Build: pay the town's price, take the die back, stand the taphouse up, take the reward | convert |
+| **land** | a die goes from a full Ship to its town and waits there: a die over a town square (`land-die`) | deliver, arrive |
+| **open** | at Build: pay the town's price, take the die back, stand the taphouse up, take the reward: a hand setting a house down (`open-taphouse`) | convert |
 | **build a second time** | pay 2 grain after any Build action to do another | extra action |
 | **sail** | a full Ship goes, and every die aboard lands | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
@@ -89,6 +89,9 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 **Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
 
 **Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow on a tile is *swap, either way*.
+
+**Every building reads the same way.** The name is top left, after its shield if it has one. What it asks is top right: its cost, or a prestige building's goal. What it does is bottom left. What it
+earns is bottom right, in a frame. A line building takes its line's colour and shield; a basic one takes neither. The gradient stays light enough to see the painting behind the icons.
 
 **Faces in icons.** A building, beer, Ship or token prints its name and icons, never a sentence, and nothing that a common rule already says. The order is: what sets it off, or what
 you pay, an arrow, what you get. What sets it off is left out where nothing else could. The lines are `a`, `b`, `goal` and `show` in `rules-data.js`.

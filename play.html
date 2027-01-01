@@ -391,7 +391,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
     case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it';
-    case 'land':return P+'’s die lands in <b>'+ton(e.t)+'</b>';
+    case 'land':return LU('land-die')+' '+P+'’s die lands in <b>'+ton(e.t)+'</b>';
     case 'again':return P+' pays '+Gi(DIALS.againCost)+' to build a second time';
     case 'office':return P+' opens a '+LU('market')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');

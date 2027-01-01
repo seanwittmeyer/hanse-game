@@ -194,6 +194,13 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### One layout for every building (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+*"The buildings redesign lost some of the clarity i had designed into the previous iterations. Title in the top left, cost top right, benefit bottom left, reward bottom right. Bottom right in
+a frame. The gradient on the bottom should be subtle enough to read the icons … The shield can be in the top left corner."* All three kinds now follow it. A basic building has no shield and no
+line color; a line building has both, and its frame also shows what it adds to the line's taphouses. The home side prints no cost, because the home site does, and a prestige building prints
+its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
 ### v10.0 — Open for Business (2027-01-01, designer-ruled — `KEY hanse-v100a`)
 
 **What was ruled.** *"opening a taphouse is really about delivering casks for points and driving towards far cities … What if taphouses are on their side when

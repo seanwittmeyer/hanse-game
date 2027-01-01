@@ -15,7 +15,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'dice-1':'die-1','dice-2':'die-2','dice-3':'die-3','dice-4':'die-4','dice-5':'die-5','dice-6':'die-6',
   star:'star',check:'ready',beer:'cask',sailboat:'ship',landmark:'kontor','building-2':'building',
   wrench:'specialist','scroll-text':'recipe','map-pin':'presence',search:'build','package-plus':'bonus-load',
-  'flask-conical':'station-brew',hourglass:'station-age',store:'station-market',ship:'station-harbor',
+  'flask-conical':'station-brew',hourglass:'station-age',store:'open-taphouse',ship:'station-harbor',
   anchor:'wharf',hammer:'build',contract:'contract','age-3':'station-age-3','kontor-bruges':'kontor-bruges',
   'kontor-london':'kontor-london','kontor-bergen':'kontor-bergen','kontor-novgorod':'kontor-novgorod','kontor-riga':'kontor-riga',kontor:'kontor',
   'quality-1':'quality-1','quality-2':'quality-2','quality-3':'quality-3','quality-4':'quality-4',
@@ -25,7 +25,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'star-plus1':'star-plus1','star-plus2':'star-plus2','star-plus3':'star-plus3','star-plus4':'star-plus4',
   'star-minus1':'star-minus1','star-minus2':'star-minus2','star-minus3':'star-minus3',
   'star-1':'star-1','star-2':'star-2','star-3':'star-3','star-4':'star-4','star-5':'star-5','star-6':'star-6',
-  'swap-dice':'swap-dice',taphouse:'taphouse',market:'station-market',
+  'swap-dice':'swap-dice',taphouse:'taphouse',market:'open-taphouse','land-die':'land-die',
   'grain-1':'grain-1','grain-2':'grain-2','grain-3':'grain-3','grain-4':'grain-4','grain-5':'grain-5','hops-1':'hops-1','hops-2':'hops-2','hops-3':'hops-3','star-9':'star-9','venture-build':'venture-build',redeal:'redeal',serve:'serve',feast:'feast',learn:'learn','move-worker':'move-worker','draw-building':'draw-building',truck:'cart',crown:'hall',
   compass:'chart',waves:'pilot','move-pilot':'move-pilot','sent-off':'sent-off','first-player':'first-player',closure:'closure',factor:'factor',post:'post',mail:'mail',
   'die-plus1':'die-plus1','die-plus2':'die-plus2','die-plus3':'die-plus3','die-minus1':'die-minus1'};
@@ -77,17 +77,20 @@ const SWAP='<svg class="fsw" viewBox="0 0 54 34"><path d="M2 17L18 3V12H36V3L52 
 const SIGN={'>':()=>AR,'<>':()=>SWAP,'/':()=>'<b class="fsl">/</b>','house-line':s=>row4(s*.95),'house-lines':s=>rows4(s*.95),'house-middle':s=>towns3(s*.95,[1]),'house-skip':s=>towns3(s*.95,[0,2],1),
   slot:s=>'<em>'+im('grain',s*.9)+'</em>'};
 const iconLine=(t,s)=>t.split(' ').map(w=>SIGN[w]?SIGN[w](s):/^[+−\d]/.test(w)?'<b>'+w+'</b>':im(w,s)).join('');
-const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
-
-// a BASIC BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone,
-// B joins its owner's cellar line. A line building wears its trade line's colour, its crest and a gold edge; a basic one is plain oak, with no crest.
-function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',show=A?t.a:t.b||t.a;
-  return '<div class="btile'+(t.base?' trade':'')+'" style="--c:'+(t.line?lineC(t.line):'#5d5346')+ringOf(ring)+'">'+artLayer(TILE_LOOK[t.base||k])+'<div class="bt-wash"></div>'
-  +'<div class="bt-head">'+(t.line?im('kontor-'+t.line,.42):'')+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.46:.56)+'</div>'+pts((A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0))+'</div>';}
-// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet under its name, the power at the foot, the points
+const ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
+// EVERY BUILDING reads the same way: the name top left, what it asks top right, what it does bottom left, what it earns in the frame bottom right.
+const bface=(o,ring)=>'<div class="btile" style="--c:'+o.c+ringOf(ring)+'">'+artLayer(o.art)+'<div class="bt-wash"></div>'
+  +'<div class="bt-head'+(!o.asks?' wide':o.goal?' goal':'')+'">'+(o.crest?im(o.crest,.34):'')+'<span>'+o.nm+'</span></div>'+(o.asks?'<div class="bt-asks">'+o.asks+'</div>':'')
+  +'<div class="bt-does">'+iconLine(o.does,o.does.length>22?.36:o.does.length>18?.44:.5)+'</div>'
+  +'<div class="bt-pts'+(o.lifts?' tall':'')+'">'+(o.lifts?'<span>'+im('taphouse',.3)+im('star-plus1',.34)+'</span>':'')+im('star-'+o.pts,.5)+'</div></div>';
+// a BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone, B joins its owner's cellar line and prints no cost,
+// since the home site does. A line building wears its trade line's colour and crest, and on the wharf it lifts that line's taphouses; a basic one wears neither.
+function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',w=F.DIALS.wharfCost,g=(n,i)=>'<b>'+n+'</b>'+im(i,.2);
+  return bface({c:t.line?lineC(t.line):'#2e2721',art:TILE_LOOK[t.base||k],crest:t.line&&'kontor-'+t.line,nm:t.base?t.nm.replace(' ','<br>'):t.nm,asks:A&&g(w[0],'grain')+g(w[1],'hops'),does:A?t.a:t.b||t.a,
+    lifts:A&&t.line,pts:(A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0)},ring);}
+// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet stands where the others print their cost
 function prestigeTile(k,ring){const t=F.PRESTIGE[k];
-  return '<div class="btile" style="--c:#4a3a6e'+ringOf(ring)+'">'+artLayer(PRESTIGE_LOOK[k])+'<div class="bt-wash"></div>'
-  +'<div class="bt-head">'+im('hall',.42)+'<span>'+t.nm+'</span></div><div class="bt-need">'+iconLine(t.goal,.4)+'</div><div class="bt-does low">'+iconLine(t.show,t.show.length>24?.48:.52)+'</div>'+pts(F.DIALS.prestigePts)+'</div>';}
+  return bface({c:'#4a3a6e',art:PRESTIGE_LOOK[k],crest:'hall',nm:t.nm,goal:1,asks:iconLine(t.goal,.26),does:t.show,pts:F.DIALS.prestigePts},ring);}
 // the GOOD printed on a wharf slot; a building raised there covers it
 function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 
@@ -467,9 +470,9 @@ var HC_CSS6=''
 /* ===== FACES IN ICONS ===== */
 +'.btile *,.ctile *,.stile *,.kchit,.kchit *{box-sizing:border-box}.fi{overflow:visible;object-fit:contain;flex:none;display:block;filter:drop-shadow(0 .012in .02in #0008)}.far{width:.13in;height:.16in;flex:none}.fsw{width:.34in;height:.22in;flex:none}.fsl{font-weight:400;padding:0 .02in}'
 +'.btile,.ctile,.stile,.gseat,.kchit{font-family:Georgia,serif;text-align:left}.btile b,.stile b,.ctile b,.gseat b,.kchit b{font-weight:bold}.btile u,.stile u,.kchit u{text-decoration:none;color:#ffd75e}'
-+'.bt-wash{position:absolute!important;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,var(--c) 78%);opacity:.88}.btile>.bt-head,.btile>.bt-need,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff;text-shadow:0 0 .05in #000,0 .01in .03in #000}'
-+'.btile.trade{box-shadow:inset 0 0 0 .05in #e0b64c}'
-+'.btile>.bt-head{left:.07in;top:.05in;gap:.05in;font:small-caps bold .2in/1 Georgia,serif}.btile>.bt-need{left:.14in;top:.47in;gap:.04in;font-size:.28in;line-height:1}.btile>.bt-does{left:.1in;bottom:.09in;height:.5in;gap:.035in;font-size:.31in;line-height:1}.btile>.bt-does.low{bottom:.02in}.btile>.bt-pts{right:.05in;bottom:.06in}'
++'.bt-wash{position:absolute!important;inset:0;background:linear-gradient(#0009,#0000 36%),linear-gradient(#0000 34%,color-mix(in srgb,var(--c) 72%,transparent) 82%)}.btile>.bt-head,.btile>.bt-asks,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff}'
++'.btile>.bt-head{left:.1in;top:.08in;gap:.05in;max-width:1.62in;font:small-caps bold .185in/1 Georgia,serif;text-shadow:0 0 .05in #000,0 .01in .03in #000}.btile>.bt-head.wide{max-width:2.2in}.btile>.bt-head.goal{max-width:1.42in}.btile>.bt-asks{right:.07in;top:.07in;height:.26in;padding:0 .07in;gap:.03in;border-radius:.13in;background:#1a0f0bb8;font-size:.16in;line-height:1}'
++'.btile>.bt-does{left:.1in;bottom:.08in;height:.5in;gap:.02in;font-size:.28in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.btile>.bt-pts{right:0;bottom:0;width:.68in;height:.64in;justify-content:center;border-radius:.09in 0 0 0;background:#fff4dc3d;box-shadow:inset .012in .012in 0 #fff6e08c}.btile>.bt-pts.tall{flex-direction:column;width:.76in;height:.88in}.bt-pts>span{display:flex;align-items:center}'
 +'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:.5in;line-height:1}'
 +'.ctB.jback .ct-art{left:0;right:0;width:auto;-webkit-mask:none;mask:none}.bl>.ctB.jback>.ct-art{left:-.08in;right:-.08in}.ctB.jback .ct-art img{position:absolute;inset:0;transform:none;margin:0;max-width:none;width:100%;height:100%;object-fit:cover;-webkit-mask:none;mask:none}.jback .ct-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0f0bd0 42%,#1a0f0b00 62%)}.jback .jb{position:absolute;left:.08in;top:.05in;bottom:.05in;width:1.15in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in}.jback .jb>div{display:flex;align-items:center;gap:.05in}'
 +'.ctB .ct-die{position:absolute;left:.135in;top:.22in;width:.56in;height:.56in;border-radius:.08in;background:#0005;display:grid;place-items:center}.ctB .ct-lines{position:absolute;left:.79in;top:.05in;bottom:.05in;display:flex;flex-direction:column;justify-content:center;gap:.03in;font-size:.2in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.ct-lines>div{display:flex;align-items:center;gap:.03in}.ct-lines span{font-variant:small-caps;font-weight:bold;white-space:nowrap}.ct-lines .fi{margin-top:-.02in;margin-bottom:-.02in}'

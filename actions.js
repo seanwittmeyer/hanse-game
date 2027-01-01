@@ -35,7 +35,7 @@ const BASIC=[
   {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
   {id:'place',nm:'Choose a town',show:'cask > mark-waiting',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You lay a taphouse on its side in the lowest row that is free to you.',at:'You do this as you load a cask.'},
-  {id:'land',nm:'A die lands',show:'sail > quality-die',get:'Your die takes the place of the taphouse lying on its side, and waits there. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
+  {id:'land',nm:'A die lands',icon:'land-die',show:'sail > land-die',get:'Your die takes the place of the taphouse lying on its side, and waits there. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
 
 const COMPLEX=[
  {id:'load',nm:'Load a cask',icon:'bonus-load',sub:'You do this at a slot with a Ship. The Weigh house lets you load onto any Ship.',steps:[
@@ -49,10 +49,10 @@ const COMPLEX=[
    ['station-cellar > die-plus2','Each time you {cellar}, you use the bonus again.'],
    ['building > feast','When you raise a building on that site, you {feast}.']],by:'You make every choice.'},
  {id:'sail',nm:'A full Ship sails',icon:'sail',sub:'This happens at once when somebody fills the last berth.',steps:[
-   ['sail > quality-die','For every cask that was bound for a town, {land}. Any other die comes home.'],
+   ['sail > land-die','For every cask that was bound for a town, {land}. Any other die comes home.'],
    ['sail','The player who filled the Ship keeps it. It counts toward the Long quay and is worth no points. The charter goes back beside the board.']],by:'Nobody has a choice to make.',
    more:'The Long quay adds 3 grain for each Ship you fill.'},
- {id:'open',nm:'Open a taphouse',icon:'station-market',sub:'You do this at the Build space, in a town where your die waits.',steps:[
+ {id:'open',nm:'Open a taphouse',icon:'open-taphouse',sub:'You do this at the Build space, in a town where your die waits.',steps:[
    ['2 grain','You pay the price on the town.'],
    ['quality-die > taphouse','You take your die back and stand a taphouse in its place.'],
    ['taphouse-'+D.leadAt+' > star-'+D.leadPts,'If you are the first with '+D.leadAt+' open taphouses on the line, or now have more than its leader, you take the line’s token.'],
@@ -82,7 +82,6 @@ const COMPLEX=[
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
   [['mark-waiting'],'Place a taphouse','The board shows a taphouse on its side, but the action has no icon.'],
-  [['quality-die'],'A die lands','The die on the board shows it, but the event has no icon.'],
   [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
  {nm:'Icons that mean two things',of:[
   [['bonus-load','station-brew'],'Load and Brew','On some pieces they tell you to do the action. On others they mean “when you do this action”.'],
