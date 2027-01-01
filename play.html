@@ -197,8 +197,8 @@
     border:1px solid var(--gold2);border-radius:8px;padding:7px 10px;font-size:.8rem;line-height:1.4;
     box-shadow:0 5px 16px rgba(0,0,0,.45);pointer-events:none;opacity:0;display:none}
   #tip.on{display:block;opacity:1}
-  #tip b{color:var(--gold2)}
-  #tip .ic,#tip svg.lucide{width:1em;height:1em;vertical-align:-.13em}
+  #tip b:not(.fit *){color:var(--gold2)}
+  #tip .ic:not(.fit *),#tip svg.lucide:not(.fit *){width:1.5em;height:1.5em;vertical-align:-.4em}   /* the text's own icons; an enlarged piece keeps its printed sizes */
   .iw{display:inline}
   #tip .fit{margin:2px 0 8px}
   /* LOG board-glyphs (mini 2×2 of the Wharf with the chosen station/line lit) */
@@ -1046,7 +1046,7 @@ function renderAid(){
     let top=r.bottom+8;if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-8);
     TIP.style.left=left+'px';TIP.style.top=top+'px';}
   function show(el){const tip=el.getAttribute('data-tip');if(!tip)return;
-    curEl=el;TIP.innerHTML=(el.dataset.face?bigFace(el.dataset.face):'')+tip;if(tip.indexOf('data-lucide')>=0)refreshIcons();place(el);}
+    curEl=el;TIP.innerHTML=(el.dataset.face?bigFace(el.dataset.face):'')+tip;if(TIP.innerHTML.indexOf('data-lucide')>=0)refreshIcons();place(el);}
   function hide(){clearTimeout(timer);timer=null;pending=null;curEl=null;TIP.classList.remove('on');}
   document.addEventListener('mouseover',e=>{
     const el=e.target.closest?e.target.closest('[data-tip]'):null;
