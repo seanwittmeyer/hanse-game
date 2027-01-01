@@ -45,7 +45,7 @@ function mainBoard(L,b){b=b||0;
     put(r,'','fb','border-width:.115in;border-image:url('+A+'frame-wide.webp) 58 / .115in stretch');
     const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
-      +['use-'+k,'bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
+      +['use-building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
     if(k==='build')put([r[0]+1.8,r[1]+1.45,.6,.95],cost(DIALS.wharfCost,.5),'bp');   // what a building on the Wharf costs
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],[1.72,1],[1.2,1.08]][i],w=.66,h=.73;   // clear of the name and the icon
       put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none');});}
