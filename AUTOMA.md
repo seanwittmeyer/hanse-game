@@ -38,8 +38,27 @@ with each going first ten times, by about 47 points to 29. Two Guildmasters agai
 - **`playtests/match.js <games> <tier,tier,…>`** — seats against each other, rotated, with what the
   games looked like. `MS=` sets the search's time for every choice, `ITERS=` caps its playouts,
   `SEED=` moves to other games.
+- **`playtests/ladder.js <level 1-5 | mix> <games> <shard> <shards>`** — the five searching players below, one line of
+  JSON a game; `cat <files> | node playtests/ladder.js read` sums them up. Run the shards side by side.
 - **`playtests/ui-game.js [players]`** — a whole game through the real page.
 - **`playtests/render-check.js`** — every page loads without an error.
+
+## The ladder
+
+Five players for testing the rules, `LADDER` in `ai.js`. They are not seats in `play.html`. Each one sees more of the table
+than the one below it, and thinks twice as long, by a fixed number of playouts, so a run repeats on any machine.
+
+| Level | What it values in a position | Playouts a choice |
+|---|---|---|
+| 1 **Peddler** | the points on the table | 120 |
+| 2 **Brewer** | also goods, and casks that can open a taphouse | 240 |
+| 3 **Shipper** | also casks aboard a Ship | 480 |
+| 4 **Merchant** | also recipes, home buildings, the Jopenbier and prestige | 960 |
+| 5 **Alderman** | the same, with prestige and far cities weighed higher, and one round further ahead | 1,920 |
+
+In 90 mixed games, wins against a fair share (1.0): Peddler 0, Brewer 0.6, Shipper 0.6, Merchant 1.6, Alderman 2.3. The
+Brewer and the Shipper play level, so valuing casks aboard adds nothing by itself. Values and thinking time rise together,
+so the ladder does not say which of the two makes a level stronger.
 
 **How to read a match.** The Trader and Apprentice gate robustness and pace, never balance: they look one
 turn ahead, so they undervalue the Cellar, home buildings, strong beer and far cities. A part is not dead

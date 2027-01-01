@@ -140,6 +140,8 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
   buildings used. `MS=` caps the search's thinking time, `SEED=`.
+- **`playtests/ladder.js <level 1-5 | mix> <games> <shard> <shards>`** — five searching players, each valuing more of
+  the table than the last, against themselves or mixed. `AUTOMA.md` describes them.
 - **`playtests/render-check.js`** loads the pages headless and fails on any page error.
   **`playtests/ui-game.js [players]`** plays a whole game through the real page.
 - After any rules change: bump the save `KEY`, run the battery and a few matches, then the render
@@ -513,7 +515,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2026-12-31).** v9.9 is on every surface and plays from start to end with 2 to 4
+**Where the build stands (2027-01-01).** v9.10 is on every surface and plays from start to end with 2 to 4
 players. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
@@ -537,7 +539,22 @@ looks one turn ahead, so read these as clues to pace and to what it finds easy, 
 | Buildings raised a game: Wharf · home · prestige | 6.0 · 3.5 · 0.3 | 7.4 · 5.4 · 0.4 | 7.2 · 6.9 · 0.7 |
 | Wins by turn order, first to last, % (240 games) | 44 · 56 | 41 · 40 · 19 | 25 · 38 · 23 · 13 |
 
-No game failed to finish. Home counts leave out the starting building. How strong the search tiers are: `AUTOMA.md`.
+**The ladder on v9.10**, 540 games: 90 at each of five levels and 90 mixed, a third each with 2, 3 and 4 players (`AUTOMA.md`).
+The strong levels, 3 to 5, 90 games a count:
+
+| | 2 | 3 | 4 |
+|---|---|---|---|
+| Rounds, the middle game · the longest | 29 · 60 | 23 · 31 | 21 · 30 |
+| Ships that leave empty, of all that leave | 42% | 26% | 28% |
+| Gap from first to second, points | 10 | 4 | 3 |
+| Games where anyone reaches a far city | 19 | 15 | 19 |
+| Jopenbiers brewed · feasts held, by 100 seats | 60 · 47 | 35 · 20 | 31 · 10 |
+| The first seat's wins against a fair share | 1.1 | 1.0 | 0.8 |
+
+Over all 540 games, 11 ran into the 60-round stop, 9 of them with 2 players: nobody would fill the last Ships. A player who brewed a Jopenbier and held
+its feast won 1.1 to 1.6 times a fair share; one who never got to the feast won about 0.75.
+
+No Trader game failed to finish. Home counts leave out the starting building. How strong the search tiers are: `AUTOMA.md`.
 
 **Tried on v9.5, not built.** (1) *Fewer Ships*, 6 · 9 · 12 to end the game instead of 7 · 10 · 13: 17.0, 19.2 and 18.5 rounds, a third to
 half fewer strong beers. The smallest change that shortens the game. (2) *Two of the same beer after a mark on the Ship
@@ -546,6 +563,8 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 
 **Watch at the table:**
 
+- **Two players can stall.** Strong computer players leave four Ships in ten empty, and about 1 game in 20 never reaches the last Ship.
+- **Is the last building at home too far off for the feast?** With 4 players, two in three Jopenbiers never become a feast.
 - **Who opens a Ship, and who bothers to fill one?** The last cask takes 1★ and a cheap building, the first takes nothing at once. Between Traders the
   second of 2 players still wins 56%. Do people hold back from opening a Ship?
 - **The last seat falls behind** between Traders: 19% of wins with 3 players, 13% with 4.

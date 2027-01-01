@@ -23,30 +23,32 @@ function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff
   if(h===undefined)x+=n>=2?3:n*.5;else if(h!==p.id){const g=E.lineCount(s.players[h],l)-n;x+=g===0?3:g===1?1:0;}else x+=.4;
   x+=.5*f;return x;}
 // a position's worth to one player: the points it has and the ones it is close to
-function value(s,pid,ff){
-  const p=s.players[pid],f=ff==null?left(s):ff;let v=E.score(s,pid).total;
+// `see` scales what a player looks at beyond the points on the table: goods, casks, Ships, craft (recipes, home, the Jopenbier), plan (prestige, far cities)
+const ALL={goods:1,casks:1,ships:1,craft:1,plan:1};
+function value(s,pid,ff,see){
+  const p=s.players[pid],f=ff==null?left(s):ff,S=see||ALL;let v=E.score(s,pid).total;
   if(s.over)return v;
   const g=Math.min(p.grain,7),h=Math.min(p.hops,6);
-  v+=(g*.22+h*.3)*(.25+f)+Math.min(3,Math.max(0,p.grain-7))*.04;
+  v+=S.goods*((g*.22+h*.3)*(.25+f)+Math.min(3,Math.max(0,p.grain-7))*.04);
   let tg=null,dead=0;
-  for(const c of p.cellar){const B=BEERS[c.b];
-    if(c.b==='jopenbier')v+=((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/DIALS.jopenAge))*(f>.15||c.d>=DIALS.jopenAge?1:.25);
+  if(S.casks)for(const c of p.cellar){const B=BEERS[c.b];
+    if(c.b==='jopenbier')v+=S.craft*((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/DIALS.jopenAge))*(f>.15||c.d>=DIALS.jopenAge?1:.25);
     // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
-    if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)]);}
+    if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)+(TOWNS[t].kind==='far'?4*(S.plan-1):0)]);}
     let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a<=now?x*.5:a<=max?x*(.42-.06*(a-now)):0;if(y>w){w=y;bi=i;}}
     if(bi>=0)tg.splice(bi,1);   // one taphouse, one cask
-    if(!w)dead++;else v+=(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
+    if(!w)dead++;else v+=S.casks*(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
-  for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
-    for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
-  for(const b of p.recipes)v+=STEPV[BEERS[b].step]*.45*f;
-  if(E.crafts(p,'bock'))v+=1.6*f;                                   // middle towns are in reach, then far cities and the masterpiece
-  if(p.jopAt)v+=(s.feast[0]||0)*(f>.1?.85:.35)+2*f;
-  if(E.crafts(p,'jopenbier'))v+=(p.jop?1.2:2)*f;
-  for(const t of p.line)v+=(PRESTIGE[t]?2.6:1.9)*f;
+  if(S.ships)for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
+    for(const l of H.load)if(l.p===pid)v+=S.ships*(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
+  for(const b of p.recipes)v+=S.craft*STEPV[BEERS[b].step]*.45*f;
+  if(E.crafts(p,'bock'))v+=S.craft*1.6*f;                           // middle towns are in reach, then far cities and the masterpiece
+  if(p.jopAt)v+=S.craft*((s.feast[0]||0)*(f>.1?.85:.35)+2*f);
+  if(E.crafts(p,'jopenbier'))v+=S.craft*(p.jop?1.2:2)*f;
+  for(const t of p.line)v+=(PRESTIGE[t]?2.6*S.plan:1.9*S.craft)*f;
   return v;}
 // the margin over the best rival, which is what a player wants
-function margins(s,scale){const v=s.players.map(p=>value(s,p.id));return v.map((x,i)=>{let b=-1e9;for(let j=0;j<v.length;j++)if(j!==i&&v[j]>b)b=v[j];
+function margins(s,scale,see){const v=s.players.map(p=>value(s,p.id,null,see));return v.map((x,i)=>{let b=-1e9;for(let j=0;j<v.length;j++)if(j!==i&&v[j]>b)b=v[j];
   const m=(x-b);return 1/(1+Math.exp(-m/scale));});}
 
 // ---- the feel: a quick weight for one move, used by the playouts and to order the tree ----
@@ -125,12 +127,24 @@ function playout(T){
   }
   const stop=x.round+T.o.depth;let guard=0;
   while(!x.over&&x.round<stop&&++guard<900){const o=E.legal(x);E.apply(x,o.length===1?o[0]:pick(x,o,T.o.sharp));}
-  let r=margins(x,T.o.scale);
+  let r=margins(x,T.o.scale,T.o.see);
   if(x.over){const k=E.ranking(x)[0].id;r=r.map((v,i)=>.5*v+(i===k?.5:0));}
   for(const [nd,kd,pl] of path){if(nd===T.root)nd.n++;kd.v+=r[pl];kd.n++;nd.q=nd.q==null?r[pl]:nd.q+(r[pl]-nd.q)/nd.n;}
   T.n++;}
 function bestOf(T){let b=null;T.root.kids.forEach(k=>{if(!b||k.n>b.n)b=k;});return b?b.m:E.legal(T.s)[0];}
 function search(s,ms,o){const T=newTree(s,o),end=Date.now()+ms,cap=(o&&o.iters)||1e9;do{playout(T);}while(T.n<cap&&Date.now()<end);return {m:bestOf(T),n:T.n};}
+
+// the same tree carried from one decision to the next: `H` holds it, and `step` follows every move that is really made
+function searchOn(H,s,o){if(!H.T||H.T.me==null)H.T=newTree(s,o);H.T.s=s;const o2=E.legal(s);for(let i=0;i<o.iters;i++)playout(H.T);
+  let b=null;const L=new Set(o2.map(key));H.T.root.kids.forEach((k,kk)=>{if(L.has(kk)&&(!b||k.n>b.n))b=k;});return b.m;}
+function step(H,m){if(!H.T)return;const k=H.T.root.kids.get(key(m));if(k)H.T.root=k;else H.T=null;}
+// THE LADDER, for the harness: five searching players. Each one thinks longer than the one below and also looks at more of the table
+const LADDER=[
+  {nm:'Peddler',d:'counts only the points already on the table',iters:120,depth:2,see:{goods:0,casks:0,ships:0,craft:0,plan:0}},
+  {nm:'Brewer',d:'also values goods and the beer in the cellar',iters:240,see:{goods:1,casks:1,ships:0,craft:0,plan:0}},
+  {nm:'Shipper',d:'also values casks aboard and who will fill the Ship',iters:480,see:{goods:1,casks:1,ships:1,craft:0,plan:0}},
+  {nm:'Merchant',d:'also values recipes, home buildings and the Jopenbier',iters:960,see:{goods:1,casks:1,ships:1,craft:1,plan:1}},
+  {nm:'Alderman',d:'the same, and plans for prestige buildings and far cities',iters:1920,depth:4,see:{goods:1,casks:1,ships:1,craft:1,plan:1.8}}];
 
 // the move a tier makes now, all at once (the harness and the worker use this)
 function decide(s,tier,o){
@@ -146,7 +160,7 @@ function think(s,tier,done,mul){
   const tr=newTree(s),end=Date.now()+share(s,l,T.ms)*(mul||1);let stop=false;
   (function slice(){if(stop)return;const e=Math.min(end,Date.now()+30);while(Date.now()<e)playout(tr);if(Date.now()<end)setTimeout(slice,0);else done(bestOf(tr));})();
   return function(){stop=true;};}
-const AI={TIERS,decide,search,think,value,planTurn,weight,share};
+const AI={TIERS,LADDER,searchOn,step,decide,search,think,value,planTurn,weight,share};
 if(inNode)module.exports=AI;else root.MBAI=AI;
 // inside a worker: a state comes in, a move goes out
 if(typeof WorkerGlobalScope!=='undefined'&&root instanceof WorkerGlobalScope)
