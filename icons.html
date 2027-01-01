@@ -45,27 +45,64 @@ h3{font-variant:small-caps; font-size:1rem; letter-spacing:.03em; margin:1em 0 .
 .ico .what{font-size:.82rem; line-height:1.3; color:var(--ink2)}
 .ico .on{font-size:.76rem; line-height:1.3; color:var(--sea); margin-top:auto; padding-top:6px}
 .ico.un .on{color:var(--red); font-weight:bold}
+.chip{display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px 7px; background:var(--ink); color:#fff; border-radius:9px; padding:7px 12px; font-size:1.35rem; line-height:1; min-height:54px}
+.chip b{font-weight:bold}
+.chip .own{display:flex}
+.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:12px 20px; margin-top:12px}
+.item{display:flex; gap:11px; align-items:center; font-size:.86rem; line-height:1.3; color:var(--ink2)}
+.item b{display:block; font-size:.98rem; color:var(--ink)}
+.mini{flex:none; width:46px; height:46px; display:flex; align-items:center; justify-content:center}
+.mini img{width:46px; height:46px; object-fit:contain}
+.mini .dark{padding:5px; border-radius:7px; width:46px; height:46px; align-items:center; justify-content:center} .mini .dark svg{width:36px!important; height:34px!important}
+.acts{display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:12px}
+.act{background:#fbf5e6; border-radius:10px; padding:14px 16px; scroll-margin-top:64px}
+.act:target{box-shadow:0 0 0 2px var(--gold)}
+.act .hd{display:flex; align-items:center; gap:12px; margin-bottom:10px}
+.act .hd img{width:52px; height:52px; object-fit:contain}
+.act h4{margin:0; font-size:1.08rem}
+.act p{margin:8px 0 0; font-size:.9rem; line-height:1.38}
+.act p b{color:var(--sea)}
+.act .at{color:var(--ink2)}
+.act a{color:var(--sea)}
+.big{margin-top:14px; padding:18px 20px}
+.big .hd{margin-bottom:12px} .big .hd img{width:72px; height:72px}
+.big h4{font-size:1.25rem} .big .hd p{margin:2px 0 0; color:var(--ink2)}
+.steps{list-style:none; margin:0; padding:0; counter-reset:s}
+.steps li{counter-increment:s; display:grid; grid-template-columns:24px 300px 1fr; gap:6px 14px; align-items:center; margin-top:9px; font-size:.93rem}
+.steps li::before{content:counter(s); font-weight:bold; font-size:1.15rem; color:var(--gold); text-align:center}
+.steps .chip{justify-self:start}
+.flag{display:flex; gap:14px; align-items:center; margin-top:10px; font-size:.92rem; line-height:1.38}
+.flag .pics{flex:none; width:104px; display:flex; flex-wrap:wrap; gap:4px; justify-content:center}
+.flag b{display:block}
 .dark{background:var(--ink); border-radius:9px; padding:14px 18px; display:flex}
 [hidden]{display:none!important}
 #none{margin:1.4em 0 0; color:var(--ink2)}
 @media(max-width:620px){.sheet{padding:18px 14px 22px;width:calc(100% - 16px);margin-top:10px}.topbar{position:static}.tools{margin-left:0;width:100%}#find{flex:1;min-width:0}
-  .row{width:100%}.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ico{width:auto}}
+  .row{width:100%}.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ico{width:auto}
+  .acts{grid-template-columns:1fr}.steps li{grid-template-columns:24px 1fr}.steps li>span:last-child{grid-column:2}.flag .pics{width:72px;flex-wrap:wrap;justify-content:center}.big{padding:14px}}
 @media print{.topbar{display:none}html,body{background:#fff}.sheet{box-shadow:none;border:0;max-width:none;width:auto;margin:0;padding:0}.ico{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <h1>Brew</h1><span class="tb-sub">Icons</span>
+  <h1>Brew</h1><span class="tb-sub">Icons and actions</span>
   <span id="hnav"></span>
   <div class="tools">
+    <span class="seg" id="view" role="group" aria-label="What to show"><button data-v="actions">Actions</button><button data-v="icons">All icons</button></span>
     <span class="seg" id="show" role="group" aria-label="Which icons to show"></span>
-    <input id="find" type="search" placeholder="Find an icon" aria-label="Find an icon">
+    <input id="find" type="search" placeholder="Find" aria-label="Find an icon or an action">
   </div>
 </div>
 <main class="sheet">
-  <p class="intro">This page shows every icon in the game, including the ones that are not used. Each icon has a label, such as <code>star-3</code>, that you can use to refer to it. Click an icon to copy its label. “In the app” means the game’s own buttons and messages, because the app also shows every piece.</p>
-  <div id="list"></div>
-  <p id="none" hidden>No icon matches.</p>
+  <div id="actions">
+    <p class="intro">Every icon should be one of three things: an item, a basic action or a complex action. This page sorts the game that way and explains each action. The last part lists what does not fit yet.</p>
+    <div id="acts"></div>
+  </div>
+  <div id="icons" hidden>
+    <p class="intro">This page shows every icon in the game, including the ones that are not used. Each icon has a label, such as <code>star-3</code>, that you can use to refer to it. Click an icon to copy its label. “In the app” means the game’s own buttons and messages, because the app also shows every piece.</p>
+    <div id="list"></div>
+  </div>
+  <p id="none" hidden>Nothing matches.</p>
 </main>
 <script src="vendor/lucide.min.js"></script>
 <script src="nav.js"></script>
@@ -74,6 +111,7 @@ h3{font-variant:small-caps; font-size:1rem; letter-spacing:.03em; margin:1em 0 .
 <script src="components.js"></script>
 <script src="boards.js"></script>
 <script src="icons.js"></script>
+<script src="actions.js"></script>
 <script>
 // Which pieces print an icon is read from the pieces themselves, drawn here as text and never shown.
 const D=MBD,K=Object.keys,many=(a,f)=>a.map(f).join('');
@@ -97,16 +135,33 @@ const where={};ICONS.ALL.forEach(i=>{where[i.id]=PIECES.filter(p=>has(i.id,p[1])
 const list=w=>{const a=w.map(x=>(x==='the app'||x==='the rulebook'?'in ':'on ')+x);return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];},by={};ICONS.ALL.forEach(i=>by[i.id]=i);
 const cell=id=>{const i=by[id],w=where[id];return '<button class="ico'+(w.length?'':' un')+'" data-id="'+id+'" data-find="'+(id+' '+i.nm+' '+i.what+' '+w.join(' ')).toLowerCase().replace(/"/g,'')+'"><span class="pic">'+picture(i)+'</span><b>'+i.nm+'</b><code>'+id+'</code><span class="what">'+i.what+'</span><span class="on">'+(w.length?'This is used '+list(w)+'.':'This is not used.')+'</span></button>';};
 document.getElementById('list').innerHTML=ICONS.GROUPS.map(g=>'<section><h2>'+g.nm+'</h2>'+(g.sub?'<p class="sub">'+g.sub+'</p>':'')+'<div class="rows">'+g.rows.map(r=>'<div class="row"><h3>'+r.nm+'</h3><div class="set">'+r.of.map(i=>cell(i[0])).join('')+'</div></div>').join('')+'</div></section>').join('');
+// the three types, drawn with the icon lines of the pieces
+const A=ACTIONS,all={};A.BASIC.forEach(g=>g.of.forEach(a=>all[a.id]=a));A.COMPLEX.forEach(a=>all[a.id]=a);
+const SAID={place:'place a taphouse',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot'};
+const say=t=>t.replace(/\{(\w+)\}/g,(m,k)=>'<a href="#'+k+'">'+SAID[k]+'</a>'),OWN={'mark-waiting':[34,34],'mark-move':[54,34],'mark-down':[50,30]};
+const chip=t=>'<span class="chip">'+t.split(' ').map(w=>OWN[w]?'<span class="own">'+(w==='mark-waiting'?sized(HC.SIGNS['mark-taphouse'],34,34).replace('<svg','<svg style="transform:rotate(90deg)"'):sized(w==='mark-move'?M.move:M.down,...OWN[w]))+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
+const mini=id=>'<span class="mini">'+picture(by[id])+'</span>',own=a=>a.icon&&!OWN[a.icon]?'<img src="art/icons/'+a.icon+'.png" alt="">':'',finds=t=>' data-find="'+t.toLowerCase().replace(/<[^>]*>|"/g,'')+'"',part=(n,t)=>t?'<p><b>'+n+'.</b> '+t+'</p>':'';
+const sect=(n,sub,h)=>'<section><h2>'+n+'</h2><p class="sub">'+sub+'</p>'+h+'</section>';
+document.getElementById('acts').innerHTML=
+  sect('1. Items','An item is a thing that you hold, pay, move or place.','<div class="items">'+A.ITEMS.map(i=>'<div class="item"'+finds(i[1]+' '+i[2])+'>'+mini(i[0])+'<span><b>'+i[1]+'</b>'+i[2]+'</span></div>').join('')+'</div>')
+  +sect('2. Basic actions','You gain something, or you pay and do one thing.',A.BASIC.map(g=>'<div class="grp"><h3>'+g.nm+'</h3><div class="acts">'+g.of.map(a=>'<article class="act" id="'+a.id+'"'+finds(a.nm+' '+[a.need,a.pay,a.get,a.at].join(' '))+'><div class="hd">'+own(a)+'<h4>'+a.nm+'</h4></div>'+chip(a.show)+part('Conditions',a.need)+part('Cost',a.pay)+part('Benefit',a.get)+'<p class="at">'+a.at+'</p></article>').join('')+'</div></div>').join(''))
+  +sect('3. Complex actions','A complex action is a series of steps and conditions. In this game, no player has to decide anything on another player’s turn.',A.COMPLEX.map(a=>'<article class="act big" id="'+a.id+'"'+finds(a.nm+' '+a.sub+' '+a.steps.map(x=>x[1]).join(' ')+' '+(a.more||''))+'><div class="hd">'+own(a)+'<div><h4>'+a.nm+'</h4><p>'+a.sub+'</p></div></div><ol class="steps">'+a.steps.map(x=>'<li>'+chip(x[0])+'<span>'+say(x[1])+'</span></li>').join('')+'</ol>'+part('Who decides',a.by)+part('What changes it',a.more)+'</article>').join(''))
+  +sect('What does not fit yet','These are the places where the icons and the three types disagree.',A.CHECK.map(g=>'<div class="grp"><h3>'+g.nm+'</h3>'+g.of.map(f=>'<div class="flag"'+finds(f[1]+' '+f[2])+'><span class="pics">'+f[0].map(mini).join('')+'</span><span><b>'+f[1]+'</b>'+f[2]+'</span></div>').join('')+'</div>').join(''));
 if(window.lucide)lucide.createIcons();
 HNAV.mount('#hnav','icons');
 const cells=[...document.querySelectorAll('.ico')],un=cells.filter(c=>c.classList.contains('un')).length,find=document.getElementById('find'),show=document.getElementById('show');
-let mode='all';
+let mode='all',view='';const words=[...document.querySelectorAll('#acts [data-find]')],V=document.getElementById('view');
 show.innerHTML=[['all','All',cells.length],['used','In use',cells.length-un],['un','Not used',un]].map(([k,n,c])=>'<button data-k="'+k+'" aria-pressed="'+(k===mode)+'">'+n+' '+c+'</button>').join('');
 function filter(){const q=find.value.trim().toLowerCase().split(/\s+/);let n=0;
   cells.forEach(c=>{const u=c.classList.contains('un'),ok=(mode==='all'||(mode==='un')===u)&&q.every(w=>c.dataset.find.includes(w));c.hidden=!ok;if(ok)n++;});
-  document.querySelectorAll('.row,section').forEach(r=>{r.hidden=!r.querySelector('.ico:not([hidden])');});document.getElementById('none').hidden=n>0;}
+  if(view==='actions')n=0;words.forEach(c=>{c.hidden=!q.every(w=>c.dataset.find.includes(w));if(view==='actions'&&!c.hidden)n++;});
+  document.querySelectorAll('.row,.grp,section').forEach(r=>{r.hidden=!r.querySelector('[data-find]:not([hidden])');});document.getElementById('none').hidden=n>0;}
+function turn(v){view=v;document.getElementById('actions').hidden=v!=='actions';document.getElementById('icons').hidden=show.hidden=v!=='icons';[...V.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));filter();}
+V.onclick=e=>{const b=e.target.closest('button');if(!b)return;history.replaceState(null,'','#'+b.dataset.v);turn(b.dataset.v);scrollTo(0,0);};
+function go(){const h=location.hash.slice(1),el=all[h]&&document.getElementById(h);turn(h==='icons'?'icons':'actions');if(el)el.scrollIntoView();}
+onhashchange=go;
 show.onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;[...show.children].forEach(x=>x.setAttribute('aria-pressed',x===b));filter();};
-find.oninput=filter;
+find.oninput=filter;go();
 function copied(c){const o=c.querySelector('code');o.textContent='Copied';setTimeout(()=>{o.textContent=c.dataset.id;},1100);}
 document.getElementById('list').onclick=e=>{const c=e.target.closest('.ico');if(c&&navigator.clipboard)navigator.clipboard.writeText(c.dataset.id).then(()=>copied(c),()=>{});};
 </script>

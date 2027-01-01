@@ -232,6 +232,11 @@ games is uncovering the systems and finding ways to optimize them."*
 **What was asked.** *"Add a icon glossary for all icons we have in the game (including variants like 1/2/3 etc) including all unused icons. I want to
 reference them."* The page is `icons.html`, in the site menu. It reads from the pieces themselves where each icon is used.
 
+**Three types of icon.** *"icons are rules. 1. resources/items ... 2. basic actions ... 3. complex actions ... can you make a new reference (same page
+as the icon reference) for each action and the documentation for each."* The page now opens on that list, from `actions.js`: each basic action with its
+conditions, cost and benefit, each complex action as steps built from the others. Its last part lists what does not fit: actions with no icon, icons
+with two meanings, and things that are none of the three. The co-designer's pick: loading a cask is a complex action, and bringing in a Ship a basic one.
+
 ### Taphouses (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 **What was asked.** *"instead of offices, let's call them shops... office is too generic, we are opening up shops where our beer goes."* A shop is

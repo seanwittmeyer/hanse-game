@@ -184,7 +184,12 @@ group('the icon glossary');
   need('a',called('play.html',/(?:LU|stp|row)\('([a-z0-9-]+[a-z0-9])'/g).map(file));
   need('p',called('print.html',/LU\('([a-z0-9-]+[a-z0-9])'/g).filter(n=>!['image','download','folder-down'].includes(n)).map(file));
   need('r',called('rulebook.html',/art\/icons\/([a-z0-9-]+)\.png/g));
-  t('every icon a page calls says so'+(miss.length?': '+miss.join(', '):''),!miss.length);}
+  t('every icon a page calls says so'+(miss.length?': '+miss.join(', '):''),!miss.length);
+  const A=require('../actions.js'),acts=A.BASIC.reduce((o,g)=>o.concat(g.of),[]).concat(A.COMPLEX),ids=acts.map(a=>a.id),lost=[],pic=w=>{if(!by[w])lost.push(w);};
+  A.ITEMS.forEach(i=>pic(i[0]));A.CHECK.forEach(g=>g.of.forEach(f=>f[0].forEach(pic)));
+  acts.forEach(a=>{if(a.icon)pic(a.icon);[a.show].concat((a.steps||[]).map(x=>x[0])).filter(Boolean).forEach(l=>l.split(' ').forEach(w=>/^([+−\d].*|>|<>|\/|house|feast)$/.test(w)||pic(w)));
+    (a.steps||[]).forEach(x=>(x[1].match(/\{(\w+)\}/g)||[]).forEach(r=>ids.includes(r.slice(1,-1))||lost.push(r)));});
+  t('the actions name only icons and actions that exist'+(lost.length?': '+lost:''),!lost.length&&new Set(ids).size===ids.length);}
 
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};

@@ -7,7 +7,8 @@ A theme-first **medium euro** for **2–4 players**. It's c. 1350 in Hamburg: yo
 
 ## The pages
 - **`index.html`** — the landing page.
-- **`icons.html`** — every icon, with its label, meaning and where it is used (the list is `icons.js`).
+- **`icons.html`** — every icon, with its label, meaning and where it is used (the list is `icons.js`), and every action of the game
+  with its conditions, cost and steps (the list is `actions.js`).
 - **`rulebook.html`** — the **printed rulebook** (US Letter, duplex — it goes in the box). Rulebook + player aid = the complete rules.
 - **`play.html`** — the playable hot-seat client. Any seat can be an AI opponent, up to Monte Carlo tree search; same rules, same information, no cheating.
 - **`play.html?learn=new`** — **learn by playing**: a dealt table and ten guided turns that bring up each rule as it first matters, then an ordinary game from there.
