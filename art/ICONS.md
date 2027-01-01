@@ -36,6 +36,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `pilot` · `move-pilot` | `waves` · `move-pilot` | the pilot · the pilot steps: the end of the cellar line, the Pilot house, the player aid |
 | `sent-off` | `sent-off` | the pilot sends a Ship away part full: the pilot’s path, the player aid |
 | `redeal` | `redeal` | take a hidden Ship |
+| `draw-building` | the same | draw 2 buildings of a stack, take 1 |
 | `serve` · `learn` · `feast` · `move-worker` | the same | serve a cask · learn a recipe · take a feast tile · move your worker |
 
 Every other file in `art/icons/` is on disk and mapped or free, but no face calls it. The archived builds

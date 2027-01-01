@@ -925,8 +925,8 @@ function renderBar(){
             +(hit('charter')?btn(LU('sailboat')+' The charter',hit('charter'),'go','It has 2 berths and brings no cargo. You choose its line.'):'');acts+=Skip('Skip');}}
       else if(p.at==='build'){
         {const c=DIALS.siteCost[p.line.length]||[0,0],any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
-          prompt=M.some(m=>m.k==='draw')?'Draw '+DIALS.buildDraw+' buildings and raise 1.':M.some(m=>m.k==='raise')?'Raise a prestige building.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
-          acts=LN.map(l=>b(m=>m.k==='draw'&&m.l===l,LU('building-2')+' '+crest(l)+' '+LINES[l].nm,'go')).join('')
+          prompt=M.some(m=>m.k==='draw')?LU('draw-building')+' Draw '+DIALS.buildDraw+' buildings and raise 1.':M.some(m=>m.k==='raise')?'Raise a prestige building.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
+          acts=LN.map(l=>b(m=>m.k==='draw'&&m.l===l,LU('draw-building')+' '+crest(l)+' '+LINES[l].nm,'go')).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · '+wonStar(DIALS.prestigePts),'play('+i+')','primary',prestigeTip(m.t)):'').join('')
             +Skip('Skip');}}
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}

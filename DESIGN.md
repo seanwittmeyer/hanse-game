@@ -292,6 +292,8 @@ as the icon reference) for each action and the documentation for each."* The pag
 conditions, cost and benefit, each complex action as steps built from the others. Its last part lists what does not fit: actions with no icon, icons
 with two meanings, and things that are none of the three. The co-designer's pick: loading a cask is a complex action, and bringing in a Ship a basic one.
 
+**Draw 2, take 1.** Drawing at Build got its own icon, picked by the designer from two: one bright building tile over a faded one. It shows in the app's Build step and on the icon page, and on no printed piece.
+
 ### Taphouses (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 **What was asked.** *"instead of offices, let's call them shops... office is too generic, we are opening up shops where our beer goes."* A shop is

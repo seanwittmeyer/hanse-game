@@ -72,7 +72,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **sail** | a full Ship goes, and every taphouse aboard opens | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
 | **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
-| **draw 2, take 1** | draw the top 2 buildings of a stack, raise one, put the other at the bottom | cycle, refresh, search |
+| **draw 2, take 1** | draw the top 2 buildings of a stack, raise one, put the other at the bottom: one bright tile over a faded one (`draw-building`) | cycle, refresh, search |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
