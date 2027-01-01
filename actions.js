@@ -22,7 +22,7 @@ const BASIC=[
   {id:'gain-hops',nm:'Gain hops',show:'hops-2',get:'You gain the hops shown.',at:'The Hop yard, the Guild house and some Ships give hops.'},
   {id:'buy-hops',nm:'Buy hops',show:'grain > hops-'+D.hopsSlot,pay:'You pay 1 grain for each Ship docked on the Wharf, but never less than '+low+' or more than '+cap+'.',get:'You gain '+D.hopsSlot+' hops.',at:'You do this at a hops slot.'},
   {id:'trade',nm:'Trade goods',show:'grain-2 <> hops-2',pay:'You pay the goods on one side.',get:'You gain the goods on the other side.',at:'The Exchange and the Chandlery do this.'},
-  {id:'serve',nm:'Serve a cask',show:'cask > grain-2 hops-2',need:'The cask is not a Jopenbier.',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
+  {id:'serve',nm:'Serve a cask',icon:'serve',show:'cask > grain-2 hops-2',need:'The cask is not a Jopenbier.',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
  {nm:'Beer',of:[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier, any strong beer recipe will do.',pay:'You pay the cost on the recipe.',get:'You set a die on the beer at its starting age.',at:'You do this at the Brew space. The Malt kiln and the Zerbster brew a Gruit for nothing.'},
   {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You turn its die up by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
@@ -32,7 +32,7 @@ const BASIC=[
  {nm:'Ships and the Wharf',of:[
   {id:'step',nm:'Move your worker',show:'line-user-round',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
-  {id:'turn',nm:'Turn a stack',show:'redeal building',get:'You put one face-up building under its stack and turn up the next.',need:'You have a taphouse on that line.',at:'You may do this once on each visit to the Build space.'}]},
+  {id:'turn',nm:'Turn a stack',icon:'turn-stack',show:'turn-stack',get:'You put one face-up building under its stack and turn up the next.',need:'You have a taphouse on that line.',at:'You may do this once on each visit to the Build space.'}]},
  {nm:'Taphouses',of:[
   {id:'place',nm:'Place a taphouse',show:'cask > mark-waiting',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have a taphouse there. A far city also asks for your prestige building.',get:'You lay a taphouse on its side in the lowest row that is free to you.',at:'You do this as you load a cask.'},
   {id:'open',nm:'Open a taphouse',icon:'station-market',show:'mark-waiting > taphouse',get:'You stand the taphouse up.',at:'This happens when its Ship sails full.'}]}];
@@ -70,9 +70,7 @@ const COMPLEX=[
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
   [['line-user-round'],'Move your worker','The board shows nothing, and the app has only a plain drawn figure.'],
-  [['cask'],'Serve a cask','The Market hall shows a cask and an arrow, so the cask itself has to mean “serve”.'],
   [['recipe'],'Learn a recipe','Only the recipe is drawn, not the act of learning it.'],
-  [['redeal'],'Turn a stack','The app has an icon for this, but the board and the pieces do not.'],
   [['mark-waiting'],'Place a taphouse','The board shows a taphouse on its side, but the action has no icon.'],
   [['build'],'Hold a feast','The beer shows the Build icon and a picture of a feast. There is no icon for the feast in the set.']]},
  {nm:'Icons that mean two things',of:[

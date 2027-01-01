@@ -40,7 +40,7 @@ const GROUPS=[
  {nm:'Buildings and players',rows:[
   {nm:'Buildings',of:[['building','Basic building','This is a basic building, which can stand on the Wharf or at home.','apr'],['hall','Prestige building','This is a prestige building. A far city asks you for one.','apr']]},
   {nm:'Players',of:[['first-player','First player','This player goes first in every round.','a']]},
-  {nm:'Turning over',of:[['redeal','Turn over','You turn over a building stack, or take the top Ship of the deck.','a']]}]},
+  {nm:'Turning over and serving',of:[['redeal','Turn over','You take the top Ship of the deck.','a'],['turn-stack','Turn a stack','You put a face-up building under its stack and turn up the next one.','a'],['serve','Serve a cask','You give up one cask and take its die back.','a']]}]},
  {nm:'Left from earlier versions',sub:'Nothing in the game uses these icons now, so they are free for something new.',rows:[
   {nm:'The price of beer',of:[['bourse','Beer price','This was the price of beer.'],['bourse-plus1','Price +1','The price of beer rose by one.'],['bourse-plus2','Price +2','The price of beer rose by two.'],['bourse-minus1','Price −1','The price of beer fell by one.'],['bourse-pm1','Price ±1','You moved the price of beer by one, up or down.'],['bourse-pm2','Price ±2','You moved the price of beer by two, up or down.']]},
   {nm:'Spaces and buildings',of:[['kontorhaus','Old taphouse','This was the picture of a taphouse.'],['station-brew-top','Brew the top tile','You brewed the beer on top of the stack.'],['venture-build','Open a building','You paid to open a private building.']]},

@@ -35,7 +35,9 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `first-player` | `first-player` | the first player marker |
 | `pilot` · `move-pilot` | `waves` · `move-pilot` | the pilot · the pilot steps: the end of the cellar line, the Pilot house, the player aid |
 | `sent-off` | `sent-off` | the pilot sends a Ship away part full: the pilot’s path, the player aid |
-| `redeal` | `redeal` | swap, turn over |
+| `redeal` | `redeal` | take a hidden Ship |
+| `turn-stack` | `turn-stack` | turn a stack |
+| `serve` | `serve` | serve a cask |
 
 Every other file in `art/icons/` is on disk and mapped or free, but no face calls it. The archived builds
 use many of them, so do not delete one.

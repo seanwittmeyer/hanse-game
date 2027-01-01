@@ -400,7 +400,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'pile':return 'The '+LU('scroll-text')+' '+bn(e.b)+' recipes are gone, and <b>'+bn(e.n)+'</b> takes their place';
     case 'raise':return P+' raises the '+(PRESTIGE[e.t]?LU('crown'):LU('hammer'))+' <b>'+tnm(e.t)+'</b> '+(e.at==='home'?'at home':'on the Wharf and gains '+wonStar(DIALS.wharfPts));
     case 'use':return P+' uses the '+LU('building-2')+' '+tnm(e.t)+(e.side==='B'?' at home':'');
-    case 'serve':return P+' serves a '+bn(e.b);
+    case 'serve':return P+' serves '+LU('serve')+' a '+bn(e.b);
     case 'cellar':return P+' runs the cellar line';
     case 'feast':return P+' holds a '+LU('crown')+' feast and gains '+wonStar(e.v);
     case 'ending':return '<b style="color:var(--red)">The last Ship has sailed. Finish the round.</b>';
@@ -925,7 +925,7 @@ function renderBar(){
           prompt=M.some(m=>m.k==='raise')?'Raise a building.':M.some(m=>m.k==='feast')?'Hold your feast.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · '+wonStar(DIALS.prestigePts),'play('+i+')','primary',prestigeTip(m.t)):'').join('')
-            +b(m=>m.k==='feast',LU('crown')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
+            +b(m=>m.k==='feast',LU('crown')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+(un.length?btn(LU('turn-stack')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'step')+' left.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;

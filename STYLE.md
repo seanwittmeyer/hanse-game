@@ -92,6 +92,8 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | the kettle · the crane · Harbor's Ship · the sail | as you brew · as you load · as you bring in a Ship · as you fill a Ship |
 | a wooden house | a taphouse: the piece itself |
 | the market stall | open a taphouse |
+| a tapped cask and a tankard | serve a cask |
+| a stack of tiles, the top one lifted | turn a stack |
 | a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
 | a number beside grain or hops | you pay that much |

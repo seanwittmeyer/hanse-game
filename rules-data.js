@@ -73,7 +73,7 @@ const BEERS={
 const TILES={
   hopyard:   {nm:'Hop yard',line:'london',A:'Gain 2 hops',B:'Gain 1 hop',a:'hops-2',b:'hops-1'},
   chandlery: {nm:'Chandlery',line:'london',A:'pay 1 grain: 2 hops',B:'pay 1 grain: 2 hops',a:'1 grain > hops-2'},
-  tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop',a:'cask > grain-2 hops-2',b:'cask > grain-1 hops-1'},
+  tavern:    {nm:'Market hall',line:'london',A:'serve a cask: 2 grain, 2 hops',B:'serve a cask: 1 grain, 1 hop',a:'serve > grain-2 hops-2',b:'serve > grain-1 hops-1'},
   weigh:     {nm:'Weigh house',line:'bergen',A:'Load 1 on any Ship',B:'Load 1 on any Ship',a:'bonus-load kontor'},
   pilothouse:{nm:'Pilot house',line:'bergen',A:'the pilot moves 1',B:'the pilot moves 1',a:'move-pilot'},
   shipyard:  {nm:'Shipyard',line:'bergen',A:'dock the charter',B:'dock the charter',a:'ship kontor'},
