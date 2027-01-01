@@ -197,6 +197,12 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### The wharf spaces, laid out again (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** The arrows come off the Wharf, the name of a space goes in the corner across from its ribbon and off the edge, the action's icon
+goes beside the ribbon, and that end is darkened so the icon stands out. The step to a space beside your own is now in the rules and on the player aid only,
+as the 2 by 2 shows it well enough.
+
 ### v9.8 — Plain Sight (2027-01-01, designer-asked — `KEY hanse-v98a`)
 
 **What was asked.** *"The thing i struggle with is the disconnect between what i read and what i see. if these conditions exist, they need to be
@@ -225,6 +231,7 @@ games is uncovering the systems and finding ways to optimize them."*
 - The guided opening keeps its ten turns and loses its reasons, the ones for taking a recipe included.
 - The player aid is one table: what you do, its conditions, its cost, its benefit. An empty cell stays empty, and what the cards and boards print, the beers and the
   powers of the lines among them, is no longer repeated there. The app and the printed card draw the same words.
+- When a Ship sails full, the window names who loaded the last cask and shows the Ship with its last berth ringed, since the designer asked who gets the building.
 - The law for all such words is in `STYLE.md` §4.
 
 ### The icon glossary (2027-01-01, designer-asked — no rules change, same `KEY`)

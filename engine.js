@@ -229,7 +229,7 @@ function sailFull(s,i){
   f.filled++;f.pts.ships+=DIALS.fillPts;
   if(has(f,'quay'))gain(s,f,3,0,'quay');
   const st=s.stacks[h.line],n=Math.min(st.length,DIALS.search[BEERS[by.b].step]+(leads(s,f,'novgorod')?1:0));
-  if(n)s.q.push({k:'win',p:f.id,line:h.line,n});
+  if(n)s.q.push({k:'win',p:f.id,line:h.line,n,ship:h});
   if(s.sailed>=DIALS.shipsEnd[s.np]&&!s.ending){s.ending=true;say(s,{k:'ending'});}
 }
 function sendOff(s,i){                                   // the pilot reaches a Ship that is not full

@@ -82,7 +82,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 **Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
 
-**Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow between two spaces of the Wharf is *a worker may move here*.
+**Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow on a tile is *swap, either way*.
 
 **Faces in icons.** A building, beer, Ship or token prints its name and icons, never a sentence, and nothing that a common rule already says. The order is: what sets it off, or what
 you pay, an arrow, what you get. What sets it off is left out where nothing else could. The lines are `a`, `b`, `goal` and `show` in `rules-data.js`.
