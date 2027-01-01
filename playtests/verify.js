@@ -42,7 +42,7 @@ group('brew');
 {let s=table(3),p=rich(s);go(s,{k:'move',to:'brew'});go(s,{k:'brew',b:'hopped'});t('pays and starts at 1',p.grain===19&&p.hops===19&&p.cellar[0].d===1);
   t('one beer a visit',E.top(s).k==='slot'&&p.cellar.length===1);
   s=table(3);p=rich(s);t('a strong recipe needs a town recipe owned, nothing brewed',!E.learnable(s,p).includes('bock'));p.recipes.push('broyhan');t('then it is on offer',E.learnable(s,p).includes('bock'));
-  t('Jopenbier needs a strong recipe',!E.brewable(p,'jopenbier'));p.recipes.push('bock');t('then one, with no strong beer brewed',E.brewable(p,'bock')&&E.brewable(p,'jopenbier'));p.jop=1;t('one only',!E.brewable(p,'jopenbier'));
+  t('Jopenbier needs a strong recipe',!E.brewable(p,'jopenbier'));p.recipes.push('bock');t('then one, with no strong beer brewed',E.brewable(p,'bock')&&E.brewable(p,'jopenbier'));p.jop='grain';t('one only',!E.brewable(p,'jopenbier'));
   p.cellar=[{b:'gruit',d:1},{b:'hopped',d:1}];go(s,{k:'move',to:'brew'});go(s,{k:'brew',b:'broyhan'});t('Broyhan turns another die',E.top(s).k==='other'&&E.legal(s).every(m=>m.k==='skip'||m.c!==2)&&p.cellar[2].d===2);
   s=table(3);p=rich(s);p.aboard=5;p.cellar=[{b:'gruit',d:1}];t('six dice in all',!E.room(p));
   s=table(3);p=rich(s);p.line.push('great');t('Great cellar: 1 older, to the limit',E.startDie(p,'hopped')===2&&E.startDie(p,'gruit')===1);}
@@ -76,7 +76,9 @@ group('build');
   s=table(3);p=rich(s);p.off={kampen:1,rostock:1,luebeck:1};const g=[[0,0],[2,1],[3,2]];['cold','kiln','granary'].forEach((k,i)=>{const a=p.grain,b=p.hops;s.stacks[TILES[k].line]=[k];s.q=[{k:'act',p:0}];p.at='build';go(s,{k:'draw',l:TILES[k].line});go(s,{k:'raise',t:k,at:'home'});if(E.top(s).k==='recipe')go(s,{k:'learn'});t('site '+(i+1),a-p.grain===g[i][0]&&b-p.hops===g[i][1]);});
   t('1 point each, three sites',p.pts.build===3&&!E.canHome(p));
   s=table(3);p=rich(s);s.prestige=['overseas','quay'];p.at='build';s.q=[{k:'act',p:0}];t('goal first',!can(s,{t:'overseas'}));p.off.bruges=1;t('then it can rise',can(s,{t:'overseas'}));go(s,{t:'overseas'});p.filled=3;s.q=[{k:'act',p:0}];t('one each',!can(s,{t:'quay'})&&E.score(s,0).prestige===5);
-  s=table(3);p=s.players[0];p.cellar=[{b:'jopenbier',d:5}];p.at='build';s.q=[{k:'act',p:0}];t('no feast at 5',!can(s,{k:'feast'}));p.cellar[0].d=6;go(s,{k:'feast'});t('best tile left',p.feast===9&&s.feast.length===3&&!p.cellar.length);}
+  s=table(3);p=s.players[0];t('one more Jopenbier tile than players',s.jopen.length===4&&new Set(s.jopen).size===4);
+  p.recipes.push('bock');p.at='brew';p.grain=9;p.hops=9;p.cellar=[];s.q=[{k:'act',p:0}];s.jopen=['grain','age','load','star'];t('choose any tile on show',E.legal(s).filter(m=>m.b==='jopenbier').length===4);
+  go(s,{k:'brew',j:'grain'});t('the tile is yours',p.jop==='grain'&&!s.jopen.includes('grain')&&s.jopen.length===3&&p.jopAt===null);}
 
 group('prestige goals');
 {const s=table(3),p=s.players[0];t('none met at the start',D.PRESTIGE&&Object.keys(D.PRESTIGE).every(k=>!E.met(p,k)));p.off={ribe:2,bergen:1};t('Guildhall: a far city is one taphouse',!E.met(p,'guildhall'));p.off.ribe=3;t('Guildhall: 4 on a line',E.met(p,'guildhall'));
@@ -136,8 +138,21 @@ group('loading and sailing');
   let ok1=0;for(let i=0;i<200;i++){const z=E.newGame({players:seats(2),seed:i});if(['town','strong'].every(k=>z.row.some(x=>BEERS[x].step===k))&&new Set(z.row.concat(z.wait)).size===7)ok1++;}t('always a town and a strong beer in play',ok1===200);}
 {let s=table(3),p=s.players[0];s.slots[1].ship=ship('riga',3);p.cellar=[{b:'mumme',d:1},{b:'keut',d:1},{b:'zerbster',d:1}];p.off.rostock=1;p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load',c:0,t:null});t('Mumme: 1 more',E.top(s).k==='more');go(s,{k:'load',c:1,t:null});t('Zerbster brews a Gruit',p.cellar.some(c=>c.b==='gruit'));
   s=table(3);p=s.players[0];p.cellar=[{b:'duckstein',d:2}];p.off.rostock=1;s.slots[1].ship=ship('riga',2);p.at='harbor';s.q=[{k:'slot',p:0}];t('Duckstein counts 1 older',can(s,{k:'load',t:'danzig'}));
-  p.cellar=[{b:'jopenbier',d:6}];t('Jopenbier never boards',!can(s,{k:'load'}));
+  p.cellar=[{b:'jopenbier',d:3}];t('a Jopenbier waits for age 4',!can(s,{k:'load'}));
   s=table(3);p=s.players[0];p.recipes=E.LEARN.concat(['gruit','hopped']);p.cellar=[{b:'gruit',d:1}];s.slots[1].ship=ship('riga',2);p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load',t:'rostock'});t('nor any grain for a missing one as you load',p.grain===3);}
+
+group('the Jopenbier');
+{const set=(j,f)=>{const s=table(3),p=rich(s);p.jop=j;p.cellar=[{b:'jopenbier',d:4},{b:'gose',d:1}];p.line=['granary'];s.slots[1].ship=ship('riga',3);p.at='harbor';if(f)f(s,p);s.q=[{k:'slot',p:0}];return [s,p];};
+  let [s,p]=set('grain');let g=p.grain;go(s,{k:'load',c:0,t:'rostock'});t('loading it gives its bonus and turns the tile over',p.grain===g+3&&p.jopAt==='grain'&&p.line.length===1);
+  s.q=[{k:'act',p:0}];p.at='cellar';g=p.grain;go(s,{k:'cellar'});go(s,{k:'skip'});t('the buildings first',E.top(s).k==='line');go(s,{k:'use'});t('then the tile pays again',p.grain===g+4&&p.jopAt==='grain');
+  p.off.riga=1;p.at='build';s.q=[{k:'act',p:0}];go(s,{k:'draw',l:'riga'});go(s,{k:'raise',at:'home'});t('a building covers it for the best feast tile',p.jopAt===null&&p.feast===DIALS.feast[0]&&s.feast.length===3&&p.line.length===2);
+  [s,p]=set('hops');let h=p.hops;go(s,{k:'load',c:0,t:null});t('2 hops, with no taphouse too',p.hops===h+2);
+  [s,p]=set('star');go(s,{k:'load',c:0,t:null});t('2 points',p.feast===2&&E.score(s,0).feast===2);
+  [s,p]=set('age');go(s,{k:'load',c:0,t:null});go(s,{k:'up',c:0});t('one die up 2',p.cellar[0].d===3);
+  [s,p]=set('load');go(s,{k:'load',c:0,t:null});t('load one more',E.top(s).k==='jopen');go(s,{k:'load',c:0,t:'rostock'});t('on any Ship',s.slots[1].ship.load.length===2&&E.top(s).k==='move');
+  [s,p]=set('gruit');g=p.grain;go(s,{k:'load',c:0,t:null});go(s,{k:'brew',b:'gruit'});t('a free Gruit',p.grain===g&&p.cellar.some(c=>c.b==='gruit'));
+  [s,p]=set('grain',(s,p)=>{p.line=['granary','cold','kiln'];});g=p.grain;go(s,{k:'load',c:0,t:null});t('no empty site: the bonus once, no tile',p.grain===g+3&&p.jopAt===null);
+  [s,p]=set('grain',(s,p)=>{s.slots[1].ship=ship('riga',1);s.stacks.riga=['cold','kiln','exchange'];});go(s,{k:'load',c:0,t:'rostock'});t('it fills a Ship like a strong beer',E.top(s).k==='win'&&E.top(s).n===3);go(s,{k:'raise',at:'home'});t('and may be covered at once',p.feast===DIALS.feast[0]);}
 
 group('the pilot reaches a Ship');
 {let s=table(3),p=s.players[0];s.recs.keut=1;p.aboard=1;s.slots[5].ship=ship('riga',2,[{p:0,b:'gruit',d:1,t:'rostock',w:0}]);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});

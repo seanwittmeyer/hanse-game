@@ -34,6 +34,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | age | the number on a cask's die | die-N | · no | quality |
 | house beer · town beer · strong beer | the three steps of the craft | | beers · no | export, Q1 |
 | Jopenbier | the masterpiece, one a player | | · yes | |
+| Jopenbier tile | its beer tile, one of six: the beer on the front, its bonus on the back. "Turn over" moves it home | | · yes | reward, token |
 | trick | what a beer does as you brew or load it | | tricks · no | bonus, perk |
 | recipe | the card that lets you brew a beer; four are in play, each a **pile** of copies | recipe | recipes · no | licence |
 | Ship | a shared tile bound for one line, with 2 or 3 berths | ship | Ships · yes | hull, boat |
@@ -48,7 +49,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | basic building | a two-sided tile of one line: wharf side, home side | building | basic buildings · no | Venture, Work |
 | prestige building | a one-sided tile with a goal and a power, 5★ | hall | prestige buildings · no | level 2 |
 | stack | the basic buildings of one line beside its far city, the top one **face up** | | stacks · no | hand, deck |
-| feast tile | what a Jopenbier served at age 6 earns: 9 · 6 · 4 · 2★ | | feast tiles · no | |
+| feast tile | what a building raised over a Jopenbier tile earns: 9 · 6 · 4 · 2★ | | feast tiles · no | |
 | goods | grain and hops together | goods, grain, hops | · no | resources, money |
 | ★ | the scoring unit, the glyph on every surface | star, star-N | | VP, stars (text) |
 
@@ -76,7 +77,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
 | **choose from** | the buildings you may raise as you fill a Ship: *Choose from 1 more building*. On the Novgorod token: the sail, an arrow, two buildings with a slash | look, draw |
-| **serve** | use up a cask at a Market hall or at the feast | sell |
+| **serve** | use up a cask at a Market hall | sell |
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 
@@ -94,7 +95,7 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | the market stall | open a taphouse |
 | a tapped cask and a tankard | serve a cask |
 | a book with a quill | learn a recipe; the plain book is the recipe itself |
-| a roast chicken and a beer | hold a feast |
+| a roast chicken and a beer | take the best feast tile left |
 | a wooden worker with an arrow | move your worker |
 | a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |

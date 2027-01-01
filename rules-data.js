@@ -32,7 +32,7 @@ const DIALS={
   prestigeEach:1,            // prestige buildings a player may own
   stackDeal:4,               // tiles dealt to each trade line's stack
   buildDraw:2,               // buildings drawn from a stack at Build, to take 1
-  search:{house:1,town:2,strong:3},  // buildings drawn by the beer that fills the Ship, to take 1
+  search:{house:1,town:2,strong:3,master:3},  // buildings drawn by the beer that fills the Ship, to take 1
   prestigeDeal:n=>Math.min(5,n+1),
   // --- taphouses ---
   officePts:1,farPts:5,
@@ -40,7 +40,10 @@ const DIALS={
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
   cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
   recipeCopies:n=>Math.max(2,n-1),
-  feast:[9,6,4,2],
+  feast:[9,6,4,2],          // what a building raised over a Jopenbier tile earns, best first
+  jopenAge:4,                // the age a Jopenbier must reach to be loaded
+  jopenPts:2,                // points from the tile that gives points
+  jopenShow:n=>n+1,          // Jopenbier tiles laid out, bonus side up
   maxRound:60
 };
 const LINES={
@@ -67,7 +70,16 @@ const BEERS={
   zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit',show:'bonus-load > quality-1'},
   mumme:    {nm:'Mumme',step:'strong',g:1,h:3,start:1,max:5,on:'load',tk:'Load 1 more here',show:'bonus-load > bonus-load'},
   bock:     {nm:'Bock',step:'strong',g:2,h:3,start:3,max:5},
-  jopenbier:{nm:'Jopenbier',step:'master',g:3,h:3,start:1,max:6,on:'feast',tk:'serve at 6 for a feast tile',show:'build die-6 > feast'}
+  jopenbier:{nm:'Jopenbier',step:'master',g:3,h:3,start:1,max:6,on:'load',tk:'its bonus, now and on each Cellar visit'}
+};
+// the Jopenbier tiles: each has its own bonus, given as it is loaded, and again on every Cellar visit while the tile lies on a home site
+const JOPEN={
+  grain:{nm:'Gain 3 grain',show:'grain-3'},
+  hops: {nm:'Gain 2 hops',show:'hops-2'},
+  age:  {nm:'one die +2',show:'die-plus2'},
+  star: {nm:'Score 2 points',show:'star-2'},
+  load: {nm:'Load 1 on any Ship',show:'bonus-load kontor'},
+  gruit:{nm:'Brew a free Gruit',show:'station-brew > quality-1'}
 };
 // one tile, two sides: A stands on the wharf for everyone, B joins your own cellar line.
 // shows: what the face prints, in icons. > is the arrow, what sets it off or costs on its left; b where the home side differs
@@ -112,12 +124,15 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['building-2','Build on the Wharf','','Pay the cost on the Build space.','Score its points. Every taphouse on that line is now worth 1 point more.'],
    ['hammer','Build at home','','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
    ['crown','Build prestige','You have met its goal. You may own only one.','Pay the cost on the home site.','Learn a recipe and gain its power. You can now reach far cities.'],
-   ['feast','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
    ['cellar','Visit the Cellar','','','Work through your board from left to right.'],
    ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
    ['building-2','Use the building','','','Use it, whoever built it.'],
    ['package-plus','Load a cask','The cask is as old as the row asks.','','Place a taphouse in the next town on that line, or add one where you already have one.']]],
+  ['Your Jopenbier',[
+   ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
+   ['quality-6','Load it','It has reached age '+DIALS.jopenAge+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
+   ['feast','Build over its tile','','','Take the best feast tile left.']]],
   ['When a Ship leaves',[
    ['sail','You filled it','','','Score '+DIALS.fillPts+' point. You may raise a building of its line and pay only the grain.'],
    ['star','You lead its line','You are the first with '+DIALS.leadAt+' taphouses there, or you pass the leader.','','Take the line’s token and its power.'],
@@ -129,10 +144,10 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   'At Build, choose a line where you have a taphouse. Draw the top '+DIALS.buildDraw+' buildings of its stack, raise 1 and put the other at the bottom.',
   'A taphouse lies on its side until its Ship sails full. It counts for nothing until it stands.',
   'You may have one taphouse in each row of a town. Take the lowest row that is free to you.',
-  'You must know a town beer before you learn a strong one. A strong beer recipe also lets you brew one Jopenbier, for '+BEERS.jopenbier.g+' grain and '+BEERS.jopenbier.h+' hops. It starts at age '+BEERS.jopenbier.start+' and can’t be loaded.',
-  'If you fill a Ship with a town beer, draw '+DIALS.search.town+' buildings and take 1. With a strong beer, draw '+DIALS.search.strong+' and take 1.',
-  'The Ship marker moves when a Ship leaves with beer aboard. When it reaches End, finish the round. If players tie, the one with more taphouses wins.']};
-const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
+  'You must know a town beer before you learn a strong one.',
+  'If you fill a Ship with a town beer, draw '+DIALS.search.town+' buildings and take 1. With a strong beer or a Jopenbier, draw '+DIALS.search.strong+' and take 1.',
+  'The Ship marker moves when a Ship leaves with beer aboard. When it reaches End, finish the round. More taphouses break a tie.']};
+const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

@@ -218,6 +218,7 @@
   .hidden{display:none}
   .since [style*="color"]{filter:brightness(2.1) saturate(.75)}
   .arow .atx .ic,.arow .atx svg{width:1.15em;height:1.15em;vertical-align:-.2em}
+.jopb{display:inline-flex;align-items:center;gap:5px}
 </style>
 <script>
 // an online table still runs the game it was started on
@@ -338,7 +339,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v99a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v910a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -350,7 +351,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v9.9 “Draw Two” · '+KEY;
+const APP_VERSION='v9.10 “Bonus Side Up” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -402,7 +403,9 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'use':return P+' uses the '+LU('building-2')+' '+tnm(e.t)+(e.side==='B'?' at home':'');
     case 'serve':return P+' serves '+LU('serve')+' a '+bn(e.b);
     case 'cellar':return P+' runs the cellar line';
-    case 'feast':return P+' holds a '+LU('feast')+' feast and gains '+wonStar(e.v);
+    case 'feast':return P+' builds over the Jopenbier and holds a '+LU('feast')+' feast for '+wonStar(e.v);
+    case 'flip':return P+' turns the '+LU('quality-6')+' <b>Jopenbier</b> tile over at home';
+    case 'jopstar':return P+' gains '+wonStar(DIALS.jopenPts)+' from the Jopenbier';
     case 'ending':return '<b style="color:var(--red)">The last Ship has sailed. Finish the round.</b>';
     case 'over':return '<b>The game is over.</b>';}
   return '';}
@@ -465,11 +468,11 @@ function hit(kind,v){const t=task();if(!t||!canClick())return null;const L=loadS
     case 'town':return L&&L.to?go(findI(m=>m.k==='load'&&m.s===L.s&&m.c===L.c&&m.t===v)):null;
     case 'line':return sel.ch||t.k!=='act'?go(findI(m=>m.k==='ship'&&m.src===v)):null;
     case 'recipe':{const i=findI(m=>m.k==='learn'&&m.b===v);return go(i);}
-    case 'beer':return go(findI(m=>m.k==='brew'&&m.b===v));
+    case 'beer':return v==='jopenbier'?(findI(m=>m.j)>=0&&!sel.jo?pickSel({jo:1}):null):go(findI(m=>m.k==='brew'&&m.b===v));
+    case 'jopen':return go(findI(m=>m.k==='brew'&&m.j===v));
     case 'stack':{                                                                      // a line's stack: draw from it
       return go(findI(m=>m.k==='draw'&&m.l===v));}
     case 'site':return sel.t&&v===cur().line.length?go(findI(m=>m.k==='raise'&&m.t===sel.t&&m.at==='home')):null;
-    case 'feast':return go(findI(m=>m.k==='feast'));
     case 'prestige':return t.k==='act'&&!sel.t?go(findI(m=>m.k==='raise'&&m.t===v&&m.at==='home')):null;
     case 'homeTile':return t.k==='line'&&t.b===v&&M.filter(m=>m.k!=='skip').length===1?go(findI(m=>m.k!=='skip')):null;
   }
@@ -490,7 +493,7 @@ const pop=(name,tag,o)=>'<div class="tt">'+name+(tag?'<small>'+tag+'</small>':''
   +[['You need',o.need],['You pay',o.pay],['You get',o.get]].map(([w,x])=>x?'<p><b>'+w+'</b> '+x+'</p>':'').join('')+(o.more?'<p>'+o.more+'</p>':'');
 const visitWord=n=>n===1?'next Cellar visit':['','','2nd','3rd','4th','5th','6th','7th','8th'][n]+' Cellar visit from now';
 const TRICK={broyhan:'When you brew it, turn another die up 1.',keut:'When you load it, you gain 2 grain.',gose:'When you load it, you gain 1 hop.',duckstein:'When you load it, it counts as 1 older.',
-  zerbster:'When you load it, you brew a Gruit for free.',mumme:'When you load it, you may load 1 more cask onto the same Ship.',jopenbier:'At age 6 you can serve it at Build for a feast tile.'};
+  zerbster:'When you load it, you brew a Gruit for free.',mumme:'When you load it, you may load 1 more cask onto the same Ship.',jopenbier:'You can load it at age '+DIALS.jopenAge+'. Its bonus works as you load it, and again on every Cellar visit until you build over its tile.'};
 // what a building asks, costs and gives, on its Wharf side (A) or its home side
 const USES={
   hopyard:A=>({ask:'Take your hops.',get:A?'2 hops.':'1 hop.'}),chandlery:()=>({ask:'Pay 1 grain for 2 hops?',pay:'1 grain.',get:'2 hops.'}),
@@ -503,19 +506,21 @@ const POWER={guildhall:'After your first taphouse in a town, the next ones there
   overseas:'You may skip the middle town of a line and go straight to its far city.',quay:'You gain 3 grain each time you fill a Ship.'};
 const GOAL={guildhall:'4 taphouses on one line.',counting:'a taphouse on all 4 lines.',
   great:'a cask aged 3.',overseas:'a taphouse in a middle town.',quay:'to have filled 3 Ships.'};
+const JOPGET={grain:'3 grain.',hops:'2 hops.',age:'to turn one die up 2.',star:'2 points.',load:'to load 1 cask onto any docked Ship.',gruit:'to brew a Gruit for free.'};
+const jopenTip=(j,home)=>pop('Jopenbier',home?'at home':'choose it when you brew',{get:JOPGET[j],more:home?'You get this on every Cellar visit. Build over it to take the best feast tile left.':'You get this when you load it, and on every Cellar visit after that until you build over it.'});
 const useTip=(k,A)=>pop(tnm(k),A?'on the Wharf':'at home',USES[k](A));
 // a building not yet raised: both of its sides, told apart only when they differ
 const raiseTip=k=>{const a=USES[k](1),b=USES[k](0),same=a.get===b.get;
   return pop(tnm(k),LINES[TILES[k].line].nm+' line',same?a:{pay:a.pay,get:a.get.slice(0,-1)+' on the Wharf, or '+b.get.slice(0,-1)+' at home.'});};
 const prestigeTip=(k,own)=>pop(tnm(k),'prestige building',{need:own?'':GOAL[k],more:POWER[k]});
-const recipeTip=(b,p)=>{const B=BEERS[b],q=p||you(),a=E.startDie(q,b);return pop(bn(b),HC.STEP_NM[B.step],{need:!p&&B.step==='strong'&&!E.crafts(q,b)?'a town beer recipe first.':'',pay:goods(B.g,B.h)+'.',
+const recipeTip=(b,p)=>{const B=BEERS[b],q=p||you(),a=E.startDie(q,b);return pop(bn(b),HC.STEP_NM[B.step],{need:E.crafts(q,b)?'':B.step==='strong'?'a town beer recipe first.':'a strong beer recipe first.',pay:goods(B.g,B.h)+'.',
   get:'a cask aged '+a+(a===B.max?'. It gets no older.':' that can reach age '+B.max+'.')+(TRICK[b]?' '+TRICK[b]:'')});};
 const caskTip=c=>{const z=BEERS[c.b].max;  return pop(bn(c.b),'aged '+c.d+(c.d<z?', up to '+z:''),{more:BEERS[c.b].on!=='brew'&&TRICK[c.b]||''});};
 const scoreTip=p=>{const s=E.score(S,p.id),a=[[s.offices+s.lines,'taphouses'],[s.leads,'line tokens'],[s.build,'buildings'],[s.prestige,'a prestige building'],[s.ships,'Ships'],[s.feast,'the feast']].filter(x=>x[0]);
   return pop(p.name,points(s.total),{more:a.length?sayList(a.map((x,i)=>i?x[0]+' from '+x[1]:points(x[0])+(x[0]===1?' comes':' come')+' from '+x[1]))+'.':''});};
 // a Ship and the beer aboard: each cask on its berth, its die and its taphouse with it
 function shipFace(h){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
-    return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b,L.d,o.color)+(L.t?'<span class="to">'+ton(L.t)+'</span>':'')+'</div>';}).join('')+'</div>';}
+    return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b,L.d,o.color,L.b==='jopenbier'?0:null)+(L.t?'<span class="to">'+ton(L.t)+'</span>':'')+'</div>';}).join('')+'</div>';}
 const shipTip=h=>{const nm=h.line?LINES[h.line].nm:'';return pop((nm?nm+' ':'')+(h.ch?'charter':'Ship'),'',{more:h.load.length+' of its '+h.b+' berths '+(h.load.length===1?'is':'are')+' filled.'});};
 const newShipTip=x=>pop(LINES[x.line].nm+' Ship',x.b+' berths',{get:goods(x.g,x.h)+(E.leads(S,you(),'bergen')?', and 1 more good because you lead Bergen.':'.')});
 // a bigger look at a piece, in its tooltip
@@ -525,7 +530,8 @@ function bigFace(k){const [t,v,x]=k.split(':');
     case 'recipe':return fit(HC.recipeCard(v),1.85,2.55,230);
     case 'dock':return S.slots[v].ship?fit(shipFace(S.slots[v].ship),2.5,3,300):'';
     case 'show':return S.show[v]?fit(HC.shipTile(S.show[v]),2.5,3,280):'';
-    case 'cask':{const c=S.players[x].cellar[v];return c?fit(BRD.cask(c.b,c.d,S.players[x].color),2.4,1,300):'';}}
+    case 'cask':{const c=S.players[x].cellar[v];return c?fit(BRD.cask(c.b,c.d,S.players[x].color,c.b==='jopenbier'?S.players[x].jop:null),2.4,1,300):'';}
+    case 'jopen':return fit(HC.jopenBack(v),2.4,1,300);}
   return '';}
 
 //==================================================================
@@ -671,7 +677,7 @@ function renderScore(){
   lr=(lr||'<tr><td colspan="3" class="note">leading no line</td></tr>')+row('<b>Line tokens</b>','',sc.leads);
   const pr=p.line.filter(k=>PRESTIGE[k]).map(tnm).join(', ');
   const br=row(LU('building-2')+' Basic buildings',points(DIALS.wharfPts)+' on the Wharf, '+points(DIALS.homePts)+' at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
-  const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('feast')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
+  const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('feast')+' Jopenbier and feast',p.feast?'':'<span class="note">none</span>',sc.feast);
   document.getElementById('scorecard').innerHTML='<button class="modal-x" onclick="closeScore()" aria-label="Close">×</button>'
     +'<h2>'+LU('star')+' Score breakdown</h2>'+tabs+T('Taphouses',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
     +'<div class="asec" style="font-size:1.15rem"><b>Total: '+points(sc.total)+'</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: taphouses ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
@@ -905,9 +911,10 @@ function renderBar(){
       if(UI.since.length&&UI.told)prompt='<span class="since" style="display:block;max-height:5em;overflow-y:auto">'+UI.since.slice(-9).join(' · ')+'</span>';
       acts=SPACES.map(c=>b(m=>m.to===c,LU(SPACE_IC[c])+' '+SPACE_NM[c],'primary',spaceTip(c))).join('')+(UI.since.length?btn('What happened?','UI.told=!UI.told;render()','ghost'):'');break;}
     case 'act':
-      if(p.at==='brew'){prompt='Brew a beer.';
+      if(p.at==='brew'&&sel.jo){prompt='Choose a Jopenbier tile.';acts=S.jopen.map(j=>b(m=>m.j===j,HC.iconLine(MBD.JOPEN[j].show,.24),'go jopb',jopenTip(j))).join('')+Back('jo');}
+      else if(p.at==='brew'){prompt='Brew a beer.';
         acts=p.recipes.concat(p.jop?[]:['jopenbier']).filter(k=>E.crafts(p,k)).map(k=>{const lbl=LU('beer')+' '+bn(k)+' '+costIcons(BEERS[k].g,BEERS[k].h)+' <span class="actchip" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:inherit">'+LU('dice-'+E.startDie(p,k))+' '+E.startDie(p,k)+'→'+BEERS[k].max+'</span>';
-          return b(m=>m.b===k,lbl)||btnOff(lbl,!E.room(p)?'You have no room. Your cellar holds 3 casks, and each cask needs a free die.':'You need more grain or hops.');}).join('')+Skip('Skip');}
+          return (k==='jopenbier'&&findI(m=>m.j)>=0?btn(lbl,pickSel({jo:1}),'go'):b(m=>m.b===k,lbl))||btnOff(lbl,!E.room(p)?'You have no room. Your cellar holds 3 casks, and each cask needs a free die.':'You need more grain or hops.');}).join('')+Skip('Skip');}
       else if(p.at==='harbor'){
         if(sel.ch){prompt='Choose its line.';acts=LN.map(l=>b(m=>m.src===l,crest(l)+' '+LINES[l].nm)).join('')+Back('ch');}
         else if(!M.some(m=>m.k==='ship')&&!guide()){prompt=E.docked(S)>=DIALS.portRoom[S.np]?'The port is full, so no Ship can come in.':'No Ship can dock now.';acts=Skip('Skip');}
@@ -918,10 +925,10 @@ function renderBar(){
             +(hit('charter')?btn(LU('sailboat')+' The charter',hit('charter'),'go','It has 2 berths and brings no cargo. You choose its line.'):'');acts+=Skip('Skip');}}
       else if(p.at==='build'){
         {const c=DIALS.siteCost[p.line.length]||[0,0],any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
-          prompt=M.some(m=>m.k==='draw')?'Draw '+DIALS.buildDraw+' buildings and raise 1.':M.some(m=>m.k==='raise')?'Raise a prestige building.':M.some(m=>m.k==='feast')?'Hold your feast.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
+          prompt=M.some(m=>m.k==='draw')?'Draw '+DIALS.buildDraw+' buildings and raise 1.':M.some(m=>m.k==='raise')?'Raise a prestige building.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
           acts=LN.map(l=>b(m=>m.k==='draw'&&m.l===l,LU('building-2')+' '+crest(l)+' '+LINES[l].nm,'go')).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · '+wonStar(DIALS.prestigePts),'play('+i+')','primary',prestigeTip(m.t)):'').join('')
-            +b(m=>m.k==='feast',LU('feast')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+Skip('Skip');}}
+            +Skip('Skip');}}
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'step')+' left.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
@@ -933,6 +940,9 @@ function renderBar(){
     case 'buy':{const c=costIcons(...DIALS.cellarRecipe);prompt='Buy a recipe for '+c+'?';
       acts=M.map((m,i)=>m.k==='learn'?btn(LU('learn')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b)):'').join('')+Skip('No recipe');break;}
     case 'more':loadUI('Load 1 more. ');acts+=Skip();break;
+    case 'jopen':if(L){loadUI('<b>Jopenbier.</b> ');acts+=Skip();break;}
+      prompt='<b>Jopenbier.</b> '+(t.j==='age'?'Turn one die up 2.':'Brew a Gruit for free?');
+      acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+Math.min(BEERS[p.cellar[m.c].b].max,p.cellar[m.c].d+2),'play('+i+')','go'):m.k==='brew'?btn(LU('beer')+' Brew a Gruit','play('+i+')','go'):'').join('')+Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}
       prompt='Use a slot.';
@@ -981,7 +991,7 @@ const townTip=t=>{const p=you(),T=TOWNS[t],v=E.lineValue(S,T.line),far=T.kind===
 const LEAD={london:'hops for 1 grain less.',bergen:'1 more good with every Ship you bring in.',riga:'1 more grain at every grain slot.',novgorod:'1 more building to choose from when you fill a Ship.'};
 const tokenTip=l=>{const p=you(),o=S.tokens[l],q=o!=null?S.players[o]:null;
   return pop(LINES[l].nm+' line token',q?q===p?'yours':q.name:'',{need:!q?DIALS.leadAt+' taphouses on this line.':q===p?'':'more taphouses on this line than '+q.name+'.',get:points(DIALS.leadPts)+' and '+LEAD[l]});};
-const spaceTip=k=>pop(SPACE_NM[k],'',{more:{brew:'Brew 1 beer.',harbor:'Bring in a Ship and take its cargo.',build:'Raise a building, or hold a feast.',cellar:'Run your cellar line.'}[k]});
+const spaceTip=k=>pop(SPACE_NM[k],'',{more:{brew:'Brew 1 beer.',harbor:'Bring in a Ship and take its cargo.',build:'Draw 2 buildings and raise 1.',cellar:'Run your cellar line.'}[k]});
 const slotTip=i=>SLOTS[i].good==='grain'?pop('Grain slot','',{get:DIALS.grainSlot+(E.leads(S,you(),'riga')?1:0)+' grain.'}):pop('Hop slot','',{pay:E.hopPrice(S,you())+' grain.',get:DIALS.hopsSlot+' hops.'});
 function tableAt(kind,v){
   switch(kind){
@@ -993,7 +1003,7 @@ function tableAt(kind,v){
     case 'town':return place(hit('town',v)||(TOWNS[v].kind==='far'?hit('line',TOWNS[v].line):null),townTip(v));
     case 'token':return place(null,tokenTip(v));
     case 'stack':{const k=E.faceUp(S,v);return place(hit('stack',v),k?raiseTip(k):'',k?'tile:'+k:'');}
-    case 'feast':return place(hit('feast'),pop('The feast','',{need:'a Jopenbier aged 6.',get:S.feast.length?points(Math.max(...S.feast))+'.':''}));
+    case 'feast':return place(null,pop('The feast','',{need:'to raise a building over your Jopenbier tile.',get:S.feast.length?points(Math.max(...S.feast))+'.':''}));
     case 'hop':return place(null,pop('Hop price','',{more:DIALS.hopsSlot+' hops cost '+E.hopPrice(S,you())+' grain now.'}));
     case 'track':return place(null,pop('Ships sailed',S.sailed+' of '+DIALS.shipsEnd[S.np],{more:'The game ends with Ship '+DIALS.shipsEnd[S.np]+'.'}));}
   return {c:'',a:''};}
@@ -1011,19 +1021,21 @@ function renderTable(){
       ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),newShipTip(x),'show:'+i)}:null;}),
       S.charterOut?null:{html:HC.shipTile({line:null,b:DIALS.charterBerths,ch:1}),at:place(hit('charter'),pop('The charter',DIALS.charterBerths+' berths',{more:'It sails for any line you choose and brings no cargo.'}))}],
     prestige:S.prestige.map(k=>({html:HC.prestigeTile(k),at:place(hit('prestige',k),prestigeTip(k),'tile:'+k)})),
-    recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b),'recipe:'+b)}:null)}));}
+    recipes:S.row.map(b=>S.recs[b]>0?{html:HC.recipeCard(b),n:S.recs[b],at:place(hit('recipe',b),recipeTip(b),'recipe:'+b)}:null),
+    jopen:S.jopen.map(j=>({html:HC.jopenBack(j),at:place(hit('jopen',j),jopenTip(j),'jopen:'+j)}))}));}
 
 //==================================================================
 // THE HOUSES — the player boards: the one you are looking at large, the others beside it
 //==================================================================
 function look(i){activeTab=i;render();}
 function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E.score(S,i);
-  const cards=p.recipes.concat(E.crafts(p,'jopenbier')&&!p.jop?['jopenbier']:[]);
+  const cards=p.recipes.concat(p.jop?[]:['jopenbier']);
   const at=(k,v)=>{const js=mine?hit(k,v):null;
     switch(k){case 'cask':{const c=p.cellar[v];return place(js,caskTip(c),'cask:'+v+':'+i);}
-      case 'homeTile':return place(js,PRESTIGE[v]?prestigeTip(v,1):useTip(v,0),PRESTIGE[v]?'tile:'+v:'tile:'+v+':B');case 'beer':return place(js,recipeTip(v,p),'recipe:'+v);}
+      case 'homeTile':return place(js,PRESTIGE[v]?prestigeTip(v,1):useTip(v,0),PRESTIGE[v]?'tile:'+v:'tile:'+v+':B');case 'beer':return place(js,recipeTip(v,p),'recipe:'+v);
+      case 'jopenTile':return place(null,jopenTip(v,1),'jopen:'+v);}
     return place(js);};
-  const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards});
+  const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards,jop:p.jop,jopen:p.jopAt});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="This player has the first player marker, so every round starts here.">'+HC.firstTok()+'</span>':'')
     +chip(LU('star')+' '+sc.total,scoreTip(p))

@@ -20,7 +20,7 @@ const GROUPS=[
   {nm:'Turning a die',of:[['die-plus1','Die +1','You turn a die up by one, or your beer is one older.'],['die-plus2','Die +2','You turn a die up by two.'],['die-plus3','Die +3','You turn a die up by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
   {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You turn one die down and another one up.']]}]},
  {nm:'Beer and recipes',rows:[
-  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>[s,'Cask '+n,'This beer can age up to '+n+'.'])},
+  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Cask '+n,'This beer can age up to '+n+'.']:[s,'Cask 6','This beer can age up to 6, so it is the Jopenbier.','ap'])},
   {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
  {nm:'Points',rows:[
   {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},
@@ -40,7 +40,7 @@ const GROUPS=[
  {nm:'Buildings and players',rows:[
   {nm:'Buildings',of:[['building','Basic building','This is a basic building, which can stand on the Wharf or at home.','apr'],['hall','Prestige building','This is a prestige building. A far city asks you for one.','apr']]},
   {nm:'Players',of:[['move-worker','Move your worker','You move to a space beside your own.','a'],['first-player','First player','This player goes first in every round.','a']]},
-  {nm:'Other actions',of:[['redeal','Turn over','You take the top Ship of the deck.','a'],['feast','Hold a feast','Your Jopenbier has reached age 6, so you serve it and take the best feast tile left.','apr'],['learn','Learn a recipe','You take one of the recipes on show.','ap'],['serve','Serve a cask','You give up one cask and take its die back.','a']]}]},
+  {nm:'Other actions',of:[['redeal','Turn over','You take the top Ship of the deck.','a'],['feast','Take a feast tile','You raise a building over your Jopenbier tile, so you take the best feast tile left.','apr'],['learn','Learn a recipe','You take one of the recipes on show.','ap'],['serve','Serve a cask','You give up one cask and take its die back.','a']]}]},
  {nm:'Left from earlier versions',sub:'Nothing in the game uses these icons now, so they are free for something new.',rows:[
   {nm:'The price of beer',of:[['bourse','Beer price','This was the price of beer.'],['bourse-plus1','Price +1','The price of beer rose by one.'],['bourse-plus2','Price +2','The price of beer rose by two.'],['bourse-minus1','Price −1','The price of beer fell by one.'],['bourse-pm1','Price ±1','You moved the price of beer by one, up or down.'],['bourse-pm2','Price ±2','You moved the price of beer by two, up or down.']]},
   {nm:'Spaces and buildings',of:[['kontorhaus','Old taphouse','This was the picture of a taphouse.'],['station-brew-top','Brew the top tile','You brewed the beer on top of the stack.'],['venture-build','Open a building','You paid to open a private building.']]},

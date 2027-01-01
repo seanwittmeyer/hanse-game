@@ -98,11 +98,11 @@ function mainBoard(L,b){b=b||0;
   const clip=g.outline.replace(/A[^A-Z]*|[\d.]+/g,m=>m[0]==='A'?'A'+m.slice(1).trim().split(/\s+/).map((v,i)=>i>1&&i<5?v:(v*96).toFixed(1)).join(' '):(m*96).toFixed(1));
   return '<div class="mb"><div class="mbin" style="'+(b?'overflow:visible':'clip-path:path(\''+clip+'\')')+'">'+H+'</div></div>';
 }
-// ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes; each {html,at,n}
+// ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes, and jopen, the Jopenbier tiles above it; each {html,at,n}
 const STAGE={x:2.36,y:1.14,w:32.02,h:17.24};
 function table(L){
   let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',x.at);};
-  g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));
+  g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));g.jopen.forEach((r,i)=>one(r,(L.jopen||[])[i]));
   return '<div class="mbstage" style="width:'+STAGE.w+'in;height:'+STAGE.h+'in"><div style="position:absolute;left:'+STAGE.x+'in;top:'+STAGE.y+'in;filter:drop-shadow(0 .05in .1in #0007)">'+mainBoard(L)+'</div><div class="mbo">'+H+'</div></div>';}
 function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><span class="fn">'+ic('star-'+n,.5)+'</span></div>';}
 
@@ -152,16 +152,16 @@ function playerBoard(d,L){
   if(L){
     // the strip of each recipe that shows is what a hand reaches for
     cards.forEach((c,n)=>{put(PB.card,PH-ND+.11+PB.step*n,1.85,PB.step,'','z-index:5','hot',at('beer',c));});
-    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
-    PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc),'z-index:4;'+Sh,'pc2',at('cask',i));});
+    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',at('jopenTile',L.jopen));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
+    PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc,c.b==='jopenbier'?L.jop:null),'z-index:4;'+Sh,'pc2',at('cask',i));});
     for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4');
     const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4');
     [[PB.grain,'grain',L.grain],[PB.hops,'hops',L.hops]].forEach(([r,n,v])=>{const w=r[2]-.62,m=Math.min(v,8);for(let i=0;i<m;i++)put(r[0]+.06+(m>1?i*Math.min(.3,(w-.5)/(m-1)):0),r[1]+.12,.56,.56,ic(n,.56),'z-index:4;filter:drop-shadow(0 .02in .02in #000a)');
       put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4');});
   }
   return {html:'<div class="pb4" style="width:11in;height:'+(hgt-TOP)+'in"><div style="position:absolute;left:0;top:'+-TOP+'in">'+H+'</div></div>',w:11,h:hgt-TOP,tail:Math.max(0,hgt-PH-.15)};}
-// a beer tile with its die standing on the printed seat
-function cask(b,d,pc){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(b)+'</div><div class="die4" style="position:absolute;left:.18in;top:.265in;background:'+pc+'">'+d+'</div></div>';}
+// a beer tile with its die standing on the printed seat; j is which Jopenbier tile, or 0 for the die alone, its tile gone home
+function cask(b,d,pc,j){return '<div class="ck4">'+(j===0?'':'<div class="ck4in">'+HC.beerTile(b,j)+'</div>')+'<div class="die4" style="position:absolute;left:.18in;top:.265in;background:'+pc+'">'+d+'</div></div>';}
 
 const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}

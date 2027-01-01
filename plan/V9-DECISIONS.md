@@ -66,7 +66,12 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 7 | Copies of each recipe: one fewer than the players, at least 2. | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
-| 10 | The feast is a Build action | Actions sit only on spaces and buildings |
+| 10 | **Your ruling:** the Jopenbier is brewed, aged and loaded, its tile turns over onto a home site, pays on every Cellar visit, and becomes a feast tile when a building covers it. The tiles lie bonus side up and you choose one. **Mine:** it is loaded from age 4 | At 6 it came too late to pay out more than once. At 4 it fits a middle town's second row, and a patient brewer can still age it for a far city |
+| 10b | Six bonuses: 3 grain, 2 hops, a die up 2, 2★, load 1 onto any Ship, a free Gruit | Each is a building's effect you already know, a little stronger |
+| 10c | The bonus also works once as you load it | Without it the tile could be covered before it paid anything, and computer players seldom brewed it |
+| 10d | With no empty home site you get the bonus once and the tile goes to the box | It gives a reason to hold a site back |
+| 10e | A Jopenbier fills a Ship like a strong beer, and a Market hall may serve it | It is a cask like any other now, so two exceptions go |
+| 10f | The feast tiles stay at 9, 6, 4 and 2 | With 13, 10, 8 and 6 the computer players brewed it in 17 of 24 seats, not 9. At 9 it is a plan, not a duty. Your table decides |
 | 11 | The action always comes before the slot | One order to learn, and you can dock a Ship and load it in the same turn |
 | 12 | Using the Cellar moves the pilot: 1 step, or 2 with 2 players | Brewing or docking sent far more Ships off early |
 | 13 | A Ship docked on the pilot's own slot waits a full lap | So docking there is never pointless |

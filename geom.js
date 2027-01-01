@@ -25,6 +25,7 @@ g.prestige=g.notch.prestige.map(([x])=>[x+gp,nd-gp-B,S,B]);
 g.rail=[10.88,0,17.12,.72];// the oak rail those notches are cut in
 g.shipStacks=g.notch.ships.map(([y])=>[nd-gp-SW,y+gp,SW,SH]); // the deck, two face up, and the charter Ships at the bottom
 g.recipes=g.notch.recipes.map(([y])=>[W-nd+gp,y+gp,1.85,2.55]);
+g.jopen=[0,1,2,3,4].map(i=>[-.35+i*2.5,-1.08,2.4,1]);             // the Jopenbier tiles on show, in a row above the board
 g.icons={ship:[.065,.1,.92,1.4],prestige:[10.94,.1,.88,1.4],recipe:[W-.985,13.72,.92,2.18]}; // one plate a side: how a Ship or a recipe is gained
 // ---- the map
 g.seats={near:[4,3,2],mid:[3,2,1],far:[2]};g.TWmid=1.86; // taphouse spaces per row, lowest die first; a second town's panel is narrower

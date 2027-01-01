@@ -118,7 +118,7 @@ const D=MBD,K=Object.keys,many=(a,f)=>a.map(f).join('');
 const PIECES=[
   ['the board',BRD.mainBoard()],['player boards',BRD.prints()],
   ['basic buildings',many(K(D.TILES),k=>HC.buildingTile(k,'A')+HC.buildingTile(k,'B'))],['prestige buildings',many(K(D.PRESTIGE),k=>HC.prestigeTile(k))],
-  ['beer tiles',many(K(D.BEERS),HC.beerTile)],['recipe cards',many(K(D.BEERS).filter(b=>b!=='jopenbier'),HC.recipeCard)],
+  ['beer tiles',many(K(D.BEERS).filter(b=>b!=='jopenbier'),b=>HC.beerTile(b))+many(K(D.JOPEN),j=>HC.beerTile('jopenbier',j))+many(K(D.JOPEN),HC.jopenBack)],['recipe cards',many(K(D.BEERS),HC.recipeCard)],
   ['Ships',many(D.LN,l=>HC.shipTile({line:l,b:3,g:5,h:0})+HC.shipTile({line:l,b:2,g:0,h:2})+HC.shipBack(l))],['the charter',HC.shipTile({line:null,ch:1,b:2})],
   ['line tokens',many(D.LN,HC.lineToken)]];
 const M=BRD.MARKS,inner=s=>(s.match(/<path d="[^"]{20,}/)||[s])[0],HOME='<svg viewBox="0 -.45 4.46 3.65" width="90" height="74"><path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"/></svg>';
@@ -137,7 +137,7 @@ const cell=id=>{const i=by[id],w=where[id];return '<button class="ico'+(w.length
 document.getElementById('list').innerHTML=ICONS.GROUPS.map(g=>'<section><h2>'+g.nm+'</h2>'+(g.sub?'<p class="sub">'+g.sub+'</p>':'')+'<div class="rows">'+g.rows.map(r=>'<div class="row"><h3>'+r.nm+'</h3><div class="set">'+r.of.map(i=>cell(i[0])).join('')+'</div></div>').join('')+'</div></section>').join('');
 // the three types, drawn with the icon lines of the pieces
 const A=ACTIONS,all={};A.BASIC.forEach(g=>g.of.forEach(a=>all[a.id]=a));A.COMPLEX.forEach(a=>all[a.id]=a);
-const SAID={place:'place a taphouse',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot'};
+const SAID={place:'place a taphouse',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot',feast:'take the best feast tile left',load:'load it',cellar:'visit the Cellar'};
 const say=t=>t.replace(/\{(\w+)\}/g,(m,k)=>'<a href="#'+k+'">'+SAID[k]+'</a>'),OWN={'mark-waiting':[34,34],'mark-move':[54,34],'mark-down':[50,30]};
 const chip=t=>'<span class="chip">'+t.split(' ').map(w=>w.startsWith('line-')?'<i data-lucide="'+w.slice(5)+'" width="36" height="36"></i>':OWN[w]?'<span class="own">'+(w==='mark-waiting'?'<img src="art/icons/taphouse.png" alt="" style="width:38px;height:38px;transform:rotate(90deg)">':sized(w==='mark-move'?M.move:M.down,...OWN[w]))+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
 const mini=id=>'<span class="mini">'+picture(by[id])+'</span>',own=a=>a.icon&&!OWN[a.icon]?'<img src="art/icons/'+a.icon+'.png" alt="">':'',finds=t=>' data-find="'+t.toLowerCase().replace(/<[^>]*>|"/g,'')+'"',part=(n,t)=>t?'<p><b>'+n+'.</b> '+t+'</p>':'';

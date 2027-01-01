@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v99a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v910a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.
 
@@ -22,8 +22,9 @@ By number of players:
 - **Basic buildings**: shuffle the 24. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack for each line beside that line's far city, 4 tiles of that line, or fewer if fewer are left, and turn the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
 - **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
 - **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer. If none of them is a strong beer, put the last one at the end of the waiting pile and lay out the next instead.
+- **Jopenbier tiles**: shuffle the 6 and lay out one more than the players above the board, **bonus side up**. Put the others in the box. Nothing refills them.
 - **Feast tiles**: 9, 6, 4 and 2★, on the banquet table.
-- **Each player** takes a worker (off the board), 6 dice, 15 taphouses, 3 grain, 1 hop, the Gruit and Hopped recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
+- **Each player** takes a worker (off the board), 6 dice, 15 taphouses, 3 grain, 1 hop, the Gruit, Hopped and Jopenbier recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
 - Choose a first player at random and give them the **first player marker**. It stays with them all game. Play goes clockwise, and a round starts at the marker.
 
 ## 2. A turn
@@ -38,8 +39,8 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 
 - **Brew.** Brew 1 beer. Pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
 - **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the deck (its back shows only the line), or the charter if it is beside the board. **Each line may have only one docked Ship**, so choose one whose line has none. Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line. If neither face-up Ship can dock, first put both under the deck and lay out the next 2, until one can.
-- **Build.** Draw 2 buildings and raise 1 (§6), raise a prestige building, or hold a feast: serve your Jopenbier at age 6, take the best feast tile left, and take the die back.
-- **Cellar.** Run your cellar line from left to right. **Age 2** is first: two steps up, on one die or two, never past the age a beer can reach. Then each basic building at home, once. Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
+- **Build.** Draw 2 buildings and raise 1 (§6), or raise a prestige building.
+- **Cellar.** Run your cellar line from left to right. **Age 2** is first: two steps up, on one die or two, never past the age a beer can reach. Then each basic building at home, once. Then the bonus of your Jopenbier tile, if it lies on a home site (§3). Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
 
 ### A slot gives one of these
 
@@ -64,15 +65,35 @@ A slot with both a building and a Ship still gives only one: the building or the
 | Zerbster | strong | 0 | 3 | 1 | 5 | As you load it, brew a free Gruit |
 | Mumme | strong | 1 | 3 | 1 | 5 | As you load it, you may load 1 more cask onto the same Ship |
 | Bock | strong | 2 | 3 | 3 | 5 | |
-| Jopenbier | masterpiece | 3 | 3 | 1 | 6 | Serve it at Build, at age 6, for a feast tile |
+| Jopenbier | masterpiece | 3 | 3 | 1 | 6 | As you load it, its own bonus |
 
 - A cask is a die on a beer tile. You have 3 cellar spaces and 6 dice; dice aboard Ships are not free.
 - **You learn a recipe in two ways.** Each time, choose a face-up one that you do not have and are ready for.
   - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, you get nothing else.
-  - **Keep a full cellar.** On a Cellar visit, after your buildings and before the pilot, if all 3 of your cellar spaces are filled, you may pay **2 grain and 1 hop** for a recipe. Any cask counts, and you may do it on every such visit.
+  - **Keep a full cellar.** On a Cellar visit, after your buildings and your Jopenbier tile and before the pilot, if all 3 of your cellar spaces are filled, you may pay **2 grain and 1 hop** for a recipe. Any cask counts, and you may do it on every such visit.
 - You are always ready for a town beer. You are ready for a **strong beer** once you own a town beer recipe.
-- Each player may brew **one Jopenbier**, once they own a strong beer recipe. It needs no recipe of its own. It never boards a Ship and is never served at a Market hall.
 - A free Gruit still needs a free die and a free cellar space.
+
+### The Jopenbier
+
+Everyone has its recipe from the start, but you can brew it only once you own a strong beer recipe, and only once in the game.
+
+1. **Brew it.** Choose one of the Jopenbier tiles on show, turn it beer side up in your cellar and set a die on it.
+2. **Load it** once it has reached **age 4**. It is loaded like any other cask, and it fills a Ship like a strong beer.
+3. **Use its bonus at once.** Then turn the tile over onto your **next empty home site**. If you have no empty site, the tile goes to the box.
+4. **While it lies there, use its bonus on every Cellar visit**, after your buildings.
+5. **Raise a building on that site**, basic or prestige, and it covers the tile: put the tile in the box and take the **best feast tile left**. You still pay for the site, and you still learn a recipe.
+
+A tile that nobody built over scores nothing at the end. A Jopenbier served at a Market hall gives only what the hall gives, and its tile goes to the box.
+
+| Jopenbier tile | Its bonus |
+|---|---|
+| Grain | Gain 3 grain |
+| Hops | Gain 2 hops |
+| Age | Turn one die up 2, never past the age its beer can reach |
+| Points | Take 2★ in tokens |
+| Load | Load 1 cask onto any docked Ship |
+| Gruit | Brew a free Gruit |
 
 ## 4. Loading and taphouses
 
@@ -108,7 +129,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 
 1. Stand up every taphouse of the casks aboard, and give each owner their dice back. A taphouse on its side is always waiting for a Ship; a standing one is always open.
 2. Check who leads the line (§7).
-3. You keep the Ship (1★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No taphouse on the line is needed. Draw from the top of that line’s stack by the beer you loaded last: 1 building for a house beer, 2 for a town beer, 3 for a strong beer. Raise one and put the rest at the bottom. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 1★ token instead of the Ship.
+3. You keep the Ship (1★) and **may raise a building of that line at once**, on the Wharf or at home, **for its grain only, no hops**. No taphouse on the line is needed. Draw from the top of that line’s stack by the beer you loaded last: 1 building for a house beer, 2 for a town beer, 3 for a strong beer or a Jopenbier. Raise one and put the rest at the bottom. If you raise nothing, nothing is kept for later. A charter goes back beside the board and gives a 1★ token instead of the Ship.
 4. Move the Ship track on 1.
 
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
@@ -124,7 +145,7 @@ The player who filled the last berth does all of this. **Nobody else chooses or 
 **Which basic building.** At Build, choose **one line where you have a standing taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building. If one is left in the stack, draw that one. Then turn up the new top tile. A line whose stack is empty has no more buildings.
 
 - **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on any slot without a building. It covers the printed good. Take a 3★ token.
-- **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★.
+- **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★. If your Jopenbier tile lies on that site, the building takes its place and earns a feast tile (§3).
 - **Raising a building on your second or third home site also earns a recipe** (§3), basic or prestige, at Build or as you fill a Ship. Pay first, then take it. The starting building and buildings on the Wharf earn none.
 - **Prestige**: meet its goal, pay for your next empty home site, and put it there. It needs no taphouse. One each. It scores 5★, its power always works, and it is not a step in your cellar line.
 
@@ -175,6 +196,7 @@ When the marker reaches the end of the Ship track, finish the round: play on unt
 | Each basic building at home | 1 |
 | Your prestige building | 5 |
 | Each Ship you filled | 1 |
-| The Jopenbier feast | 9, 6, 4 or 2 |
+| A feast tile | 9, 6, 4 or 2 |
+| The Jopenbier's points bonus (tokens) | 2 each time |
 
 A tie goes to the player with more taphouses, then to the one with more grain and hops together. If still tied, share the win.

@@ -13,7 +13,8 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **Beer tiles** | 40 | 2.4 × 1 in | Ten beers, four each: name, seat for the die with its start age, the age it reaches, its trick in icons. The Jopenbier also prints its cost, as it has no recipe card. |
+| **Beer tiles** | 36 | 2.4 × 1 in | Nine beers, four each: name, seat for the die with its start age, the age it reaches, its trick in icons. |
+| **Jopenbier tiles** | 6 | 2.4 × 1 in, two sides | Six different bonuses: 3 grain · 2 hops · a die up 2 · 2★ · load 1 cask onto any Ship · a free Gruit. Front: the beer, its seat, and the age at which it is loaded for the bonus. Back: the bonus, large, and the feast tile that a building over it earns. Lay them out above the board, back side up, one more than the players. |
 | **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, cargo, and its berths; the last one prints what filling the Ship gives, 1★ and a building for its grain. Back: the line only. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
 | **The charter** | 1 | 2.5 × 3 in | Two berths, all four crests, no cargo; the last berth prints 1★. |
 | **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, three designs a line. Each side: name, line, effect in icons, points (3★ on the Wharf, 1★ at home). |
@@ -23,7 +24,7 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **Recipes, house beers** | 8 | 1.85 × 2.55 in, the same on both sides | Gruit and Hopped, one of each a player. |
+| **Starting recipes** | 12 | 1.85 × 2.55 in, the same on both sides | Gruit, Hopped and Jopenbier, one of each a player. |
 | **Recipes to learn** | 21 | 1.85 × 2.55 in, the same on both sides | Seven beers, three each; four beers are in play each game. A carved frame: the trick in icons above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. Strong beers have a frame of black oak and gold. |
 | **Player aids** | 4 | 3.56 × 8.1 in, two sides | Every action with its conditions, cost and benefit · Ships leaving, the score, good to know. |
 
@@ -36,6 +37,7 @@
 | **First player marker** | 1 | 1.47 × 1.73 in, cut to its own outline: a carved oak tankard with foam. It stays with the first player all game |
 | **Wharf tokens** | 8 | 3★, taken as you raise a building on the Wharf |
 | **Charter tokens** | 4 | 1★, for filling the charter |
+| **Jopenbier tokens** | 6 | 2★, for the Jopenbier tile that gives points |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
 
 ## To source

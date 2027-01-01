@@ -30,7 +30,7 @@ function value(s,pid,ff){
   v+=(g*.22+h*.3)*(.25+f)+Math.min(3,Math.max(0,p.grain-7))*.04;
   let tg=null,dead=0;
   for(const c of p.cellar){const B=BEERS[c.b];
-    if(c.b==='jopenbier'){v+=(s.feast[0]||0)*(.35+.1*c.d)*(f>.12||c.d>4?1:.3);continue;}
+    if(c.b==='jopenbier')v+=((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/DIALS.jopenAge))*(f>.15||c.d>=DIALS.jopenAge?1:.25);
     // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
     if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)]);}
     let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a<=now?x*.5:a<=max?x*(.42-.06*(a-now)):0;if(y>w){w=y;bi=i;}}
@@ -41,6 +41,7 @@ function value(s,pid,ff){
     for(const l of H.load)if(l.p===pid)v+=(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
   for(const b of p.recipes)v+=STEPV[BEERS[b].step]*.45*f;
   if(E.crafts(p,'bock'))v+=1.6*f;                                   // middle towns are in reach, then far cities and the masterpiece
+  if(p.jopAt)v+=(s.feast[0]||0)*(f>.1?.85:.35)+2*f;
   if(E.crafts(p,'jopenbier'))v+=(p.jop?1.2:2)*f;
   for(const t of p.line)v+=(PRESTIGE[t]?2.6:1.9)*f;
   return v;}
@@ -60,17 +61,16 @@ function weight(s,p,m,t){
       case 'build':{let can=0,on=0;for(const l of LN){const t=E.faceUp(s,l);if(!t||!E.lineCount(p,l))continue;on=1;
           if(E.canHome(p)||(p.grain>=DIALS.wharfCost[0]&&p.hops>=DIALS.wharfCost[1]&&E.wharfSlots(s).length))can=1;}
         for(const t of s.prestige)if(!E.prestiges(p)&&E.met(p,t)&&E.canHome(p))can=2;
-        if(p.cellar.some(c=>c.b==='jopenbier'&&c.d>=6))return 9;return can===2?6:can?3.2:on?.4:.1;}
+        return can&&p.jopAt&&E.canHome(p)?8:can===2?6:can?3.2:on?.4:.1;}
       case 'cellar':{let up=0;for(const c of p.cellar)up+=Math.min(2,BEERS[c.b].max-c.d);return Math.min(2,up)*1.2+p.line.length*.8+.1;}}return 1;
     case 'brew':{const B=BEERS[m.b];if(m.b==='gruit'&&E.TN.every(t=>TOWNS[t].kind!=='near'||p.off[t]))return .15;return {house:m.b==='gruit'?.6:1.5,town:3.2,strong:4.5,master:f>.35?6:.4}[B.step]*1.2;}
-    case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c];let w=m.t?1.5+officeWorth(s,p,m.t)*1.1:.25;
+    case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c];let w=(m.t?1.5+officeWorth(s,p,m.t)*1.1:.25)+(c.b==='jopenbier'?5:0);
       if(m.t){let a=c.d;w-=Math.max(0,a-3)*.2*(TOWNS[m.t].kind==='near'?1:0);}
       if(last)w+=m.t?4:1.6;else if(!m.t)w=.08;return Math.max(.05,w);}
     case 'ship':{if(m.src==='deck')return .5;if(typeof m.src==='string')return .3+lineWish(s,p,m.src)*.5;const x=s.show[m.src];return 1+(x.g*.22+x.h*.35)+lineWish(s,p,x.line)-(x.b>2?.3:0);}
     case 'dock':{const d=(m.s-s.pilot+8)%8;const sp=D.SLOTS[m.s].sp;return (d===0?1:.3+d*.16)*(sp===p.at?.6:1);}
-    case 'raise':return PRESTIGE[m.t]?6:m.at==='home'?2.6*f+.4:1.2+E.lineCount(p,TILES[m.t].line)*.9-rivalGain(s,p,TILES[m.t].line);
-    case 'draw':return Math.max(E.canHome(p)?2.6*f+.4:0,E.wharfSlots(s).length?1.2+E.lineCount(p,m.l)*.9-rivalGain(s,p,m.l):0,.1);
-    case 'feast':return 20;
+    case 'raise':if(p.jopAt&&m.at==='home')return 5+(s.feast[0]||0);return PRESTIGE[m.t]?6:m.at==='home'?2.6*f+.4:1.2+E.lineCount(p,TILES[m.t].line)*.9-rivalGain(s,p,TILES[m.t].line);
+    case 'draw':return (p.jopAt&&E.canHome(p)?4:0)+Math.max(E.canHome(p)?2.6*f+.4:0,E.wharfSlots(s).length?1.2+E.lineCount(p,m.l)*.9-rivalGain(s,p,m.l):0,.1);
     case 'grain':return p.grain<3?2:p.grain<6?1:.3;
     case 'hops':return p.hops<2?2.2:p.hops<4?1:.2;
     case 'tile':return 1.3;
@@ -105,8 +105,8 @@ function hide(s){s.rng=(Math.random()*4294967296)|0;}
 // ---- Monte Carlo tree search ----
 // Each node is a decision; each playout reshuffles the hidden parts, walks the tree by results and move
 // weights, adds one node, plays on by feel for a few rounds, then reads every player's margin.
-const key=m=>m.k+'|'+(m.b||m.t||'')+'|'+(m.s!=null?m.s:'')+'|'+(m.c!=null?m.c:'')+'|'+(m.to!=null?m.to:'')+'|'+(m.at!=null?m.at:'')+'|'+(m.src!=null?m.src:'')+'|'+(m.g||'')+'|'+(m.side||'')+'|'+(m.l||'');
-function newTree(s,o){return {s,me:E.actor(s),root:{n:0,kids:new Map()},n:0,o:Object.assign({c:.55,depth:3,scale:5,sharp:1.3},o||{})};}
+const key=m=>m.k+'|'+(m.b||m.t||'')+'|'+(m.s!=null?m.s:'')+'|'+(m.c!=null?m.c:'')+'|'+(m.to!=null?m.to:'')+'|'+(m.at!=null?m.at:'')+'|'+(m.src!=null?m.src:'')+'|'+(m.g||m.j||'')+'|'+(m.side||'')+'|'+(m.l||'');
+function newTree(s,o){return {s,me:E.actor(s),root:{n:0,kids:new Map()},n:0,o:Object.assign({c:.3,depth:3,scale:5,sharp:1.3},o||{})};}
 function playout(T){
   const x=E.clone(T.s);E.reshuffle(x,(Math.random()*4294967296)|0);
   let node=T.root;const path=[];
@@ -127,7 +127,7 @@ function playout(T){
   while(!x.over&&x.round<stop&&++guard<900){const o=E.legal(x);E.apply(x,o.length===1?o[0]:pick(x,o,T.o.sharp));}
   let r=margins(x,T.o.scale);
   if(x.over){const k=E.ranking(x)[0].id;r=r.map((v,i)=>.5*v+(i===k?.5:0));}
-  for(const [nd,kd,pl] of path){nd.n++;kd.v+=r[pl];kd.n++;nd.q=nd.q==null?r[pl]:nd.q+(r[pl]-nd.q)/nd.n;}
+  for(const [nd,kd,pl] of path){if(nd===T.root)nd.n++;kd.v+=r[pl];kd.n++;nd.q=nd.q==null?r[pl]:nd.q+(r[pl]-nd.q)/nd.n;}
   T.n++;}
 function bestOf(T){let b=null;T.root.kids.forEach(k=>{if(!b||k.n>b.n)b=k;});return b?b.m:E.legal(T.s)[0];}
 function search(s,ms,o){const T=newTree(s,o),end=Date.now()+ms,cap=(o&&o.iters)||1e9;do{playout(T);}while(T.n<cap&&Date.now()<end);return {m:bestOf(T),n:T.n};}

@@ -92,11 +92,14 @@ function prestigeTile(k,ring){const t=F.PRESTIGE[k];
 function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 
 // the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age it can reach,
-// the trick sits at the foot; the Jopenbier has no recipe card, so its cost stands here
-function beerTile(b){const B=F.BEERS[b];
+// the trick sits at the foot. A Jopenbier tile j prints the age it is loaded at and its own bonus
+function beerTile(b,j){const B=F.BEERS[b],show=j?'bonus-load die-'+F.DIALS.jopenAge+' > '+F.JOPEN[j].show:B.show;
   return '<div class="ctile ctB" style="--c:'+BEER_LOOK[b]+'"><div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
     +'<div class="ct-die">'+im('die-'+B.start,.46)+'</div><div class="ct-lines"><div>'+im('quality-'+B.max,.4)+'<span>'+B.nm+'</span></div>'
-    +(B.step==='master'?'<div>'+iconLine(B.g+' grain '+B.h+' hops',.32)+'</div>':'')+(B.show?'<div>'+iconLine(B.show,B.step==='master'?.34:.42)+'</div>':'')+'</div></div>';}
+    +(show?'<div>'+iconLine(show,j&&F.JOPEN[j].show.length>10?.27:.42)+'</div>':'')+'</div></div>';}
+// the other side of a Jopenbier tile: its bonus, and what a building raised over it earns
+function jopenBack(j){const s=F.JOPEN[j].show;return '<div class="ctile ctB jback" style="--c:#1d120c"><div class="ct-art"><img src="'+ART_DIR+'cask-jopenbier.png" alt=""></div>'
+    +'<div class="jb"><div>'+iconLine(s,s.length>10?.44:.52)+'</div><div>'+iconLine('building > feast',.28)+'</div></div></div>';}
 // a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age it can reach, the cost
 // and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b];
@@ -467,6 +470,7 @@ var HC_CSS6=''
 +'.bt-wash{position:absolute!important;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,var(--c) 78%);opacity:.88}.btile>.bt-head,.btile>.bt-need,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff;text-shadow:0 0 .05in #000,0 .01in .03in #000}'
 +'.btile>.bt-head{left:.07in;top:.05in;gap:.05in;font:small-caps bold .2in/1 Georgia,serif}.btile>.bt-need{left:.14in;top:.47in;gap:.04in;font-size:.28in;line-height:1}.btile>.bt-does{left:.1in;bottom:.09in;height:.5in;gap:.035in;font-size:.31in;line-height:1}.btile>.bt-does.low{bottom:.02in}.btile>.bt-pts{right:.05in;bottom:.06in}'
 +'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:.5in;line-height:1}'
++'.jback .ct-art{filter:brightness(.55)}.jback .jb{position:absolute;inset:.05in .08in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05in;text-shadow:0 0 .05in #000}.jback .jb>div{display:flex;align-items:center;gap:.04in}'
 +'.ctB .ct-die{position:absolute;left:.135in;top:.22in;width:.56in;height:.56in;border-radius:.08in;background:#0005;display:grid;place-items:center}.ctB .ct-lines{position:absolute;left:.79in;top:.05in;bottom:.05in;display:flex;flex-direction:column;justify-content:center;gap:.03in;font-size:.2in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.ct-lines>div{display:flex;align-items:center;gap:.03in}.ct-lines span{font-variant:small-caps;font-weight:bold;white-space:nowrap}.ct-lines .fi{margin-top:-.02in;margin-bottom:-.02in}'
 +'.st-head{position:absolute;left:0;right:0;top:0;height:.42in;z-index:2;display:flex;align-items:center;gap:.05in;padding:.02in .1in 0;font:small-caps bold .22in/1 Georgia,serif;text-shadow:0 .01in .04in #000,0 0 .06in #000}.st-head em{margin-left:auto;font-style:normal;display:flex;align-items:center;font-size:.27in}'
 +'.stile>.st-in{position:relative;z-index:1;flex:0 0 1in;padding:.08in .1in}.st-berth{height:100%;border-radius:.12in;background:#1b110a59;display:flex;align-items:center;justify-content:center;gap:.04in;font-size:.29in;line-height:1}.stile>.st-in:has(.last){padding:.43in .1in .03in}.st-berth.last{background:#1b110a8c}.st-berth i{width:.1in}'
@@ -474,5 +478,5 @@ var HC_CSS6=''
 +'.rco .tag{padding:.02in .09in;gap:.05in;font:bold .24in/1 Georgia,serif;max-width:none}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
-window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok,iconLine,SIGNS};
+window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,jopenBack,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok,iconLine,SIGNS};
 })();

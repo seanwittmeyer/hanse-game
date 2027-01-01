@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v9.9 “Draw Two”** — `play.html`, KEY `hanse-v99a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v9.10 “Bonus Side Up”** — `play.html`, KEY `hanse-v910a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v9.9 “Draw Two”
+## 6. The current architecture — v9.10 “Bonus Side Up”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one die on a beer tile. The **Cellar** runs your line of buildings, which
@@ -109,6 +109,8 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **The craft** — house, town, strong, masterpiece. You learn a beer by building at home, or on a
   Cellar visit with every cellar space filled, for a price. Better beer is how you go further. The card is the proof: owning a town
   recipe opens the strong ones, owning a strong one opens the masterpiece.
+- **The masterpiece** — the Jopenbier is a small journey: choose its tile by the bonus on show, brew it, age it to 4, load it, turn the
+  tile over at home, use it on every Cellar visit, then build over it for a feast tile. It pays while you wait, and the best feast tile goes to whoever covers theirs first.
 - **The four lines** — near, middle, far. Each town has rows of taphouse spaces that taper as they ask for
   older beer: 4, 3, 2 in a near town, 3, 2, 1 in a middle one, 2 in a far city. One taphouse a row each, so
   you can go **deep, far or wide**, and a full row sends you up to the next. Leading a line pays 3★ and a power, printed on
@@ -133,7 +135,7 @@ in time, and those open nothing. After a set number of Ships the game ends.
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (197 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (215 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -196,6 +198,28 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
+
+### v9.10 — Bonus Side Up (2027-01-01, designer-ruled — `KEY hanse-v910a`)
+
+**What was ruled.** The Jopenbier feast needed cleaning up. *"maybe when the jopenbier is loaded on a ship, the tile is flipped over and placed into one
+of our cellar building slots. It is worth something when running the cellar and is converted to a feast tile when replaced with a building."* *"so brew,
+age, load die, flip and place, then replace and take a feast tile. it's a bunch of steps but worth a bunch, and the beer pays out until you get that
+building in place."* *"each jopenbier can have a unique bonus on the back."* On laying them out: *"Bonus side up, you know what is available and can work towards it."*
+And yes to four recipe cards, so the cost moves off the tile.
+
+**The rule.** One more tile than players lies above the board. You still need a strong recipe, and one Jopenbier each. It is loaded from age 4 like any cask,
+gives its bonus at once, and its tile turns over onto your next empty home site. There the bonus runs on each Cellar visit, after your buildings. A
+building raised on that site covers it and earns the best feast tile left.
+
+**What went away.** The feast as an action at Build, and two exceptions: the Jopenbier that never boards a Ship, and the one that no Market hall serves.
+
+**The co-designer's picks:** age 4, the six bonuses, the bonus as you load it, the box when no site is empty, and the feast tiles left at 9, 6, 4 and 2. They
+are in `plan/V9-DECISIONS.md`.
+
+**Between searching computer players**, 3 a table: the Jopenbier was brewed in 9 of 24 seats, covered for a feast tile in 7, and its brewers won 4 of their 9. With
+richer feast tiles it was brewed in 17. Without the bonus on loading it was seldom worth the trip.
+
+**The search was mended too.** It counted some visits twice. With that fixed and a narrower search, it beat its old self in 17 of 24 games.
 
 ### v9.9 — Draw Two (2027-01-01, designer-ruled — `KEY hanse-v99a`)
 
@@ -540,13 +564,15 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
   cost, in a step or two of ageing and in a small trick, so the pick is mostly about what you hold that turn.
 - **Stacks run dry** with 3 or 4 players, three of the four before the end, faster now that a second of the same building may go up. Is that a race, or a shut door?
 - **Is draw 2, take 1 a quick choice?** Two buildings, two sides each. Watch how long people read them.
+- **Is the Jopenbier a plan?** It is brewed in about a third of seats between strong computer players. Do people work towards a tile they can see, and do they
+  cover it soon for the big feast tile or leave it to pay?
 - **Far cities stay shut.** About one taphouse in a hundred seats. The prestige key may ask too much for the length of
   the game, or the players may only be too short-sighted to try.
 - **The rows seldom bite** with 2 players. Do they with 4?
 - **The Cellar is the quiet space**, at about 17% of turns, and it is where the engine runs. That was asked for; check that it isn't dull.
 - **Young beer clogs a cellar.** Gruit and Hopped stop opening taphouses once the near towns are past their
   first and second rows. Three of them leave only filling berths, or a Market hall.
-- **Strong beer is still uncommon**, two or three casks a game, and with 2 players about one. A feast is held in about half the games with 3 or 4.
+- **Strong beer is still uncommon**, two or three casks a game, and with 2 players about one. The Jopenbier now pays at home as well; watch whether anyone climbs to it.
 - **With 2 players** some Ships wait for one rival who has no reason to come.
 - **Guesses:** every beer, building and power is a first design.
 
