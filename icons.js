@@ -9,7 +9,7 @@ const num=(s,a,f)=>a.map(n=>f(s+n,n));
 const W=['','one','two','three','four','five','six'],pl=(n,w)=>W[n]+' '+w+(n>1?'s':'');
 const GROUPS=[
  {nm:'Goods',rows:[
-  {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','a'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','a'],
+  {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','apr'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','apr'],
     ['goods','Goods','This stands for grain and hops together.','a']]},
   {nm:'Goods with a number',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+(n>1?' in any mix.':' of your choice.')])}]},
  {nm:'Age and dice',rows:[
@@ -32,7 +32,7 @@ const GROUPS=[
   {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once. This is also the marker on the Ship track.','apr'],['bonus-load','Load','You load one cask onto a Ship.','apr']]}]},
  {nm:'Trade lines and taphouses',rows:[
   {nm:'The four lines',of:[['kontor-london','London','This is the crest of the London line.','apr'],['kontor-bergen','Bergen','This is the crest of the Bergen line.','apr'],['kontor-riga','Riga','This is the crest of the Riga line.','apr'],['kontor-novgorod','Novgorod','This is the crest of the Novgorod line.','apr']]},
-  {nm:'Other crests',of:[['kontor','Any line','This stands for any of the four lines. It still shows the swan of Bruges where the crest of Riga should be.','r'],['kontor-bruges','Bruges','This is the crest of Bruges, which is now a middle town and not a line.']]},
+  {nm:'Other crests',of:[['kontor','Any line','This stands for any of the four lines.','r'],['kontor-bruges','Bruges','This is the crest of Bruges, which is now a middle town and not a line.']]},
   {nm:'Taphouses',of:[['kontorhaus','Taphouse','This is a taphouse that you open in a town.','apr'],['presence','Leading a line','You lead a line when you have the most taphouses on it.','r']]}]},
  {nm:'Buildings and players',rows:[
   {nm:'Buildings',of:[['building','Basic building','This is a basic building, which can stand on the Wharf or at home.','apr'],['hall','Prestige building','This is a prestige building. It also marks the feast.','apr']]},
@@ -44,7 +44,6 @@ const GROUPS=[
   {nm:'Travel and trade',of:[['cart','Cart','The cart took beer to Bruges by road.'],['current','Current','The current moved Ships along.'],['closure','Closed water','A chain closed this water to Ships.'],['chart','Chart','This stood for finding the way at sea.'],['post','Trading post','This was a trading post on a route.']]},
   {nm:'People and papers',of:[['specialist','Specialist','This was a specialist whom you could hire.'],['contract','Contract','This was a contract for you to fulfil.'],['mail','Sealed letter','This was a sealed letter with a contract or an invitation.'],['factor','Quill and seal','This stood for the agent who traded for you.']]}]},
  {nm:'Drawn marks',sub:'These are simple shapes drawn by the game itself, not painted pictures.',drawn:1,rows:[
-  {nm:'Goods in a cost',of:[['line-wheat','Grain, line drawing','This is grain in a cost. The painted version is called grain.','ap'],['line-sprout','Hops, line drawing','These are hops in a cost. The painted version is called hops.','ap'],['cube-grain','Grain cube','This is grain in a cost.','r'],['cube-hops','Hops cube','These are hops in a cost.','r']]},
   {nm:'Arrows',of:[['mark-then','Then','The step on the right follows the one on the left.',''],['mark-down','What you get','You do what is shown above and get what is shown below.',''],['mark-move','Step','A worker can move between these two spaces.','']]},
   {nm:'Taphouse spaces',of:[['mark-space','Empty space','A taphouse can go here.',''],['mark-waiting','Taphouse on its side','This taphouse is waiting for its Ship to sail.','a'],['mark-standing','Standing taphouse','This taphouse is open.','a']]},
   {nm:'Players',of:[['mark-player','Players','This shows how many players a number is for.',''],['mark-home','At home','This is your player board, where you raise a building at home.',''],['line-user-round','Your worker','You move your worker.','a']]},

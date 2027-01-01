@@ -300,8 +300,8 @@ const CNAMES=['Sean','Olli','Adaline','Jillian','Guest'];
 
 // what an icon stands for, shown when a pointer rests on it: a name and one plain sentence
 const ICONTIP={
-  wheat:['Grain','You pay for beer and buildings with grain.'],
-  sprout:['Hops','You pay for the better beers and for buildings with hops.'],
+  grain:['Grain','You pay for beer and buildings with grain.'],
+  hops:['Hops','You pay for the better beers and for buildings with hops.'],
   beer:['Cask','A cask is a beer with one of your dice on it. The die shows its age.'],
   dices:['Dice','You have six dice, and every cask you brew uses one. It comes back when its Ship leaves.'],
   sailboat:['Ship','A Ship sails as soon as it is full, and its taphouses open.'],
@@ -316,7 +316,7 @@ const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the 
   const i=m?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+m+'.png" alt="">'
           :'<i data-lucide="'+n+'"'+(cls?' class="ic '+cls+'"':' class="ic"')+'></i>';
   return ICONTIP[n]?'<span class="iw" data-tip="@'+n+'">'+i+'</span>':i;};
-const Gi=n=>LU('wheat','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('sprout','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
+const Gi=n=>LU('grain','i-grain')+(n!==undefined?'<b>'+n+'</b>':''), Hi=n=>LU('hops','i-hops')+(n!==undefined?'<b>'+n+'</b>':'');
 function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'hourglass'};
