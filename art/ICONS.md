@@ -4,7 +4,8 @@
 sticker style). `components.js` maps a Lucide name or a virtual name to a file in `ICON_ART`;
 `LU(name)` emits the art `<img>` when the name is mapped, else the Lucide glyph; `LUX` forces
 Lucide. To add an icon: drop the PNG here, add its `ICON_ART` entry, call `LU`. New briefs go in
-`art/PROMPTS.md`; the production record (the prompts, the rounds, the Lucide → PNG inventory) is
+`art/PROMPTS.md`. `icons.html` shows every icon with its label, its meaning and where it is used; its list is
+`icons.js`, so a new PNG needs a line there too, or `playtests/verify.js` fails. The production record (the prompts, the rounds, the Lucide → PNG inventory) is
 archived at `archive/records/ICON-ROUNDS.md`.*
 
 ## In use (the faces · play · print · the rulebook)

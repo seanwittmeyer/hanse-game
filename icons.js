@@ -1,0 +1,54 @@
+// Brew — THE ICON ROSTER: every icon of the game, its name, what it means and the pages that print it. icons.html shows
+// it. Where an icon appears on a piece is not written here: the page reads that from the pieces themselves.
+// playtests/verify.js fails if a file in art/icons/ is missing here, or if a page calls an icon whose line does not say so.
+//   [label, name, meaning, pages]   label: the file art/icons/<label>.png, or the name of a drawn mark
+//   pages: a the app · p the printed player aid · r the rulebook
+(function(root){
+'use strict';
+const num=(s,a,f)=>a.map(n=>f(s+n,n));
+const W=['','one','two','three','four','five','six'],pl=(n,w)=>W[n]+' '+w+(n>1?'s':'');
+const GROUPS=[
+ {nm:'Goods',rows:[
+  {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','a'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','a'],
+    ['goods','Goods','This stands for grain and hops together.','a']]},
+  {nm:'Goods with a number',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+(n>1?' in any mix.':' of your choice.')])}]},
+ {nm:'Age and dice',rows:[
+  {nm:'The age on a die',of:num('die-',[1,2,3,4,5,6],(s,n)=>[s,'Die '+n,n<6?'This is a cask of age '+n+', or the age that a town asks for.':'This is a cask of age 6, which only the Jopenbier can reach.','a'])},
+  {nm:'Turning a die',of:[['die-plus1','Die +1','You turn a die up by one, or your beer counts as one older.'],['die-plus2','Die +2','You turn a die up by two.'],['die-plus3','Die +3','You turn a die up by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
+  {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You turn one die down and another one up.']]}]},
+ {nm:'Beer and recipes',rows:[
+  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>[s,'Cask '+n,'This beer can age up to '+n+'.'])},
+  {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
+ {nm:'Points',rows:[
+  {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},
+  {nm:'Points printed on a piece',of:num('star-',[1,2,3,4,5,6],(s,n)=>[s,'Star '+n,'This piece is worth '+pl(n,'point')+'.'])},
+  {nm:'Points you gain',of:num('star-plus',[1,2,3,4],(s,n)=>[s,'Star +'+n,'You gain '+pl(n,'point')+'.'])},
+  {nm:'Points you lose',of:num('star-minus',[1,2,3],(s,n)=>[s,'Star −'+n,'You lose '+pl(n,'point')+'.'])}]},
+ {nm:'The Wharf',rows:[
+  {nm:'The four spaces',of:[['station-brew','Brew','This marks the Brew space, and anything that lets you brew a beer.','apr'],['station-harbor','Harbor','This marks the Harbor space, where you bring in a Ship.','apr'],['build','Build','This marks the Build space, where you raise a building.','apr'],['station-age-2','Age 2','This marks the Cellar space. It is also the first step of your cellar line, where you turn dice up two steps.','apr']]},
+  {nm:'Aging',of:[['station-age','Age','You turn a die up as the beer ages.','apr'],['station-age-1','Age 1','You turn a die up one step.'],['station-age-3','Age 3','You turn dice up three steps.']]},
+  {nm:'The Wharf and its pilot',of:[['wharf','The Wharf','This stands for the Wharf and its slots.','apr'],['pilot','Pilot','The pilot walks around the slots and sends Ships away.','ap'],['move-pilot','Move the pilot','You move the pilot. This is the last step of your cellar line.','ap']]}]},
+ {nm:'Ships',rows:[
+  {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once. This is also the marker on the Ship track.','apr'],['bonus-load','Load','You load one cask onto a Ship.','apr']]}]},
+ {nm:'Trade lines and taphouses',rows:[
+  {nm:'The four lines',of:[['kontor-london','London','This is the crest of the London line.','apr'],['kontor-bergen','Bergen','This is the crest of the Bergen line.','apr'],['kontor-riga','Riga','This is the crest of the Riga line.','apr'],['kontor-novgorod','Novgorod','This is the crest of the Novgorod line.','apr']]},
+  {nm:'Other crests',of:[['kontor','Any line','This stands for any of the four lines. It still shows the swan of Bruges where the crest of Riga should be.','r'],['kontor-bruges','Bruges','This is the crest of Bruges, which is now a middle town and not a line.']]},
+  {nm:'Taphouses',of:[['kontorhaus','Taphouse','This is a taphouse that you open in a town.','apr'],['presence','Leading a line','You lead a line when you have the most taphouses on it.','r']]}]},
+ {nm:'Buildings and players',rows:[
+  {nm:'Buildings',of:[['building','Basic building','This is a basic building, which can stand on the Wharf or at home.','apr'],['hall','Prestige building','This is a prestige building. It also marks the feast.','apr']]},
+  {nm:'Players',of:[['first-player','First player','This player goes first in every round.','a']]},
+  {nm:'Turning over',of:[['redeal','Turn over','You turn over a building stack, or take the top Ship of the deck.','a']]}]},
+ {nm:'Left from earlier versions',sub:'Nothing in the game uses these icons now, so they are free for something new.',rows:[
+  {nm:'The price of beer',of:[['bourse','Beer price','This was the price of beer.'],['bourse-plus1','Price +1','The price of beer rose by one.'],['bourse-plus2','Price +2','The price of beer rose by two.'],['bourse-minus1','Price −1','The price of beer fell by one.'],['bourse-pm1','Price ±1','You moved the price of beer by one, up or down.'],['bourse-pm2','Price ±2','You moved the price of beer by two, up or down.']]},
+  {nm:'Spaces and buildings',of:[['station-market','Market','This was the Market space, where you gained goods.'],['station-brew-top','Brew the top tile','You brewed the beer on top of the stack.'],['venture-build','Open a building','You paid to open a private building.']]},
+  {nm:'Travel and trade',of:[['cart','Cart','The cart took beer to Bruges by road.'],['current','Current','The current moved Ships along.'],['closure','Closed water','A chain closed this water to Ships.'],['chart','Chart','This stood for finding the way at sea.'],['post','Trading post','This was a trading post on a route.']]},
+  {nm:'People and papers',of:[['specialist','Specialist','This was a specialist whom you could hire.'],['contract','Contract','This was a contract for you to fulfil.'],['mail','Sealed letter','This was a sealed letter with a contract or an invitation.'],['factor','Quill and seal','This stood for the agent who traded for you.']]}]},
+ {nm:'Drawn marks',sub:'These are simple shapes drawn by the game itself, not painted pictures.',drawn:1,rows:[
+  {nm:'Goods in a cost',of:[['line-wheat','Grain, line drawing','This is grain in a cost. The painted version is called grain.','ap'],['line-sprout','Hops, line drawing','These are hops in a cost. The painted version is called hops.','ap'],['cube-grain','Grain cube','This is grain in a cost.','r'],['cube-hops','Hops cube','These are hops in a cost.','r']]},
+  {nm:'Arrows',of:[['mark-then','Then','The step on the right follows the one on the left.',''],['mark-down','What you get','You do what is shown above and get what is shown below.',''],['mark-move','Step','A worker can move between these two spaces.','']]},
+  {nm:'Taphouse spaces',of:[['mark-space','Empty space','A taphouse can go here.',''],['mark-waiting','Taphouse on its side','This taphouse is waiting for its Ship to sail.','a'],['mark-standing','Standing taphouse','This taphouse is open.','a']]},
+  {nm:'Players',of:[['mark-player','Players','This shows how many players a number is for.',''],['mark-home','At home','This is your player board, where you raise a building at home.',''],['line-user-round','Your worker','You move your worker.','a']]},
+  {nm:'Headings on the player aid',of:[['line-list-ordered','Your turn','This marks the steps of a turn.','p'],['line-book-open','Lines and score','This marks the back of the player aid.','p']]}]}];
+const ICONS={GROUPS,PAGES:{a:'the app',p:'the player aid',r:'the rulebook'},ALL:GROUPS.reduce((o,g)=>o.concat(...g.rows.map(r=>r.of.map(i=>({id:i[0],nm:i[1],what:i[2],on:i[3]||'',drawn:!!g.drawn})))),[])};
+if(typeof module!=='undefined'&&module.exports)module.exports=ICONS;else root.ICONS=ICONS;
+})(typeof window!=='undefined'?window:this);
