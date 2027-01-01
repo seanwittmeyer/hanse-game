@@ -110,6 +110,8 @@
   .ai-spin{display:inline-block;width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px}
   /* the buildings to choose from, both sides */
   .pickrow{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;justify-items:center;margin:0 0 14px}
+  .filled{display:flex;align-items:center;gap:16px;margin:0 0 14px;font-size:1.05rem}.filled .fit{flex:none;border-radius:8px}.filled .st-berth.last{box-shadow:0 0 0 5px var(--gold2)}
+  @media(max-width:600px){.pickrow{gap:10px}.pickrow .fit{zoom:.64}}
   .pickrow .side{display:flex;flex-direction:column;align-items:center;gap:7px}.pickrow .fit{border-radius:8px}.pickrow .fit:not(.stopgo){opacity:.62}
   .pickrow .side .lbl{display:inline-flex;align-items:center;gap:4px;font-size:.86rem;font-weight:bold}
   .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
@@ -894,7 +896,7 @@ function renderBar(){
     case 'pick':prompt='Keep one building.';acts=t.opts.map(k=>b(m=>m.t===k,LU('building-2')+' '+tnm(k),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost');break;
     case 'win':{const st=S.stacks[t.line];
       if(sel.t){raiseUI(true);break;}
-      prompt='The Ship is full. Raise a '+LINES[t.line].nm+' building?';
+      prompt=S.players[t.p].name+' loaded the last cask. Raise a '+LINES[t.line].nm+' building?';
       acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost')+Skip('Raise nothing');break;}
     case 'move':{prompt='Move your worker.';
       if(UI.since.length&&UI.told)prompt='<span class="since" style="display:block;max-height:5em;overflow-y:auto">'+UI.since.slice(-9).join(' · ')+'</span>';
@@ -961,7 +963,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
   const opts=won?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip');
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close">×</button>'
     +'<h2>'+(won?'Raise a '+LINES[t.line].nm+' building':p.name+': keep one building')+'</h2>'
-    
+    +(won&&t.ship?'<div class="filled">'+fit(shipFace(Object.assign({},t.ship,{load:t.ship.load.slice(0,-1)})),2.5,3,150)+'<div>'+'<b style="color:'+p.color+'">'+p.name+'</b> loaded the last cask.</div></div>':'')
     +(guide()?'<div class="coachnote">'+learnText(guide().x||'')+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
       return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+DIALS.wharfPts+'★')+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+DIALS.homePts+'★ + '+LU('scroll-text'):'· no site left'))

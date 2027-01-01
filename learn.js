@@ -58,7 +58,7 @@ const TURNS=[
   {m:{k:'move',to:'brew'},t:'Move',x:'You move to a space beside your own.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'hopped'},t:'Brew a beer',go:'Click <b>Hopped</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'Load the last berth',x:'A full Ship sails, and its taphouses stand up.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary',at:7},t:'Raise a building',x:'You filled the Ship, so you may raise a building of its line.',go:'Click the <b>Granary’s Wharf side</b>, then the glowing slot beside <b>Brew</b>.'}]},
+  {m:{k:'raise',t:'granary',at:7},t:'Raise a building',x:'Only the player who loads the last cask may do this.',go:'Click the <b>Granary’s Wharf side</b>, then the glowing slot beside <b>Brew</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'raise',t:'exchange',at:'home'},t:'Raise a building at home',go:'Click the <b>Exchange</b> beside Riga, then <b>At home</b>.'},

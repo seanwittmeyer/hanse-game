@@ -225,6 +225,7 @@ games is uncovering the systems and finding ways to optimize them."*
 - The guided opening keeps its ten turns and loses its reasons, the ones for taking a recipe included.
 - The player aid is one table: what you do, its conditions, its cost, its benefit. An empty cell stays empty, and what the cards and boards print, the beers and the
   powers of the lines among them, is no longer repeated there. The app and the printed card draw the same words.
+- When a Ship sails full, the window names who loaded the last cask and shows the Ship with its last berth ringed, since the designer asked who gets the building.
 - The law for all such words is in `STYLE.md` §4.
 
 ### The icon glossary (2027-01-01, designer-asked — no rules change, same `KEY`)
