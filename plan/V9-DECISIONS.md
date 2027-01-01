@@ -19,7 +19,7 @@
 - The power of leading a line is shown on the leader's token.
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
-- As you load, you place a taphouse on its side. On its side it waits for a Ship; open, it stands. Whoever fills the Ship does all the moving.
+- No taphouse lies on its side any more: you place the die in the town (your note, 2027-01-01). Whoever fills the Ship does all the moving.
 - A worker moves only to a space beside its own. One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
 - Bringing in a Ship gives its cargo.
 - An office is now a **taphouse**: a place abroad where your beer is sold.
@@ -37,7 +37,8 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
 | T1 | 4 dice each, not 6 | With 6 nobody ever ran short, and running short is the puzzle | 5, or a 5th die to earn | `dice` |
-| T2 | You name the town as you load, and a taphouse lies there on its side until the Ship sails | Your choice of place, made on your own turn: nobody has to act when a rival fills the Ship | Choose when it lands | `engine.js` |
+| T2 | You name the town as you load: the beer tile goes on the Ship and the die on the town’s ring. When the Ship sails full, the die moves into the town | Your choice of place, made on your own turn. The ring says *still at sea* and the town says *landed*, so nobody has to remember | Keep the die aboard and choose the town at Build: shorter rules, but the die never stands in the town it is for | `engine.js`, `ring` in `boards.js` |
+| T2b | The Jopenbier’s own tile goes home as you load it, so any beer tile from the supply fills its berth | A berth has to show that it is taken | The die stays in the berth, with no town | `RULES.md` §3 |
 | T3 | Each town has one price and one reward, printed on it: a building in eight towns, a recipe in Kampen, Lübeck and Danzig | Near is cheap, far is dear, and the lines become different roads | Prices from the die, or richer rewards far away | `cost`, `gift` in `TOWNS` |
 | T4 | The reward building is free: draw 2 of that line's stack, raise 1 on the Wharf or at home, or neither | Paying twice for one thing made opening feel like a bill | At half price, or the top one only | `open` in `engine.js` |
 | T5 | A die that never opened scores nothing | You said maybe 1 point a pip. In the test games it made players open fewer taphouses, at every player count | 1★ a pip | `score` |
@@ -77,7 +78,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | # | Decision | Why |
 |---|---|---|
 | G | One piece a row for each player, a taphouse or a die, always in the lowest row with room | It keeps your 2nd and 3rd taphouse asking for older beer, and a full row pushes you up |
-| H | A taphouse on its side fills its space until its Ship leaves | You can see on the board what is taken |
+| H | A die on a ring counts as filling the space it will take, until its Ship leaves | You can see on the board what is taken |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer, and one always a strong beer | The craft never stops, and neither step can be shut to you |
 | 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, paid for or given by a town. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
 | 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |

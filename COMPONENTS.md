@@ -45,7 +45,7 @@
 | Component | Count | Notes |
 |---|---|---|
 | **Dice, 12 mm** | 16 | 4 in each of 4 colours. A die is a cask and shows its age; in a town it waits for its taphouse. |
-| **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses with a chimney, eaves and an open door, about 0.36 in wide. They lie on their side while the cask is at sea, and stand once you open them. |
+| **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses with a chimney, eaves and an open door, about 0.36 in wide. You stand one in a town when you open it. |
 | **Workers** | 4 | One a player, a wooden figure 22 mm tall and 10 mm thick: merchant (Crimson), brewer (Azure), hop picker (Forest), cooper (Amber). |
 | **The pilot** | 1 | one pawn |
 

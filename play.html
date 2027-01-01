@@ -120,7 +120,6 @@
   .actchip{display:inline-flex;align-items:center;gap:2px;font-size:.66rem;border:1px solid var(--line);border-radius:8px;padding:0 5px}
   .actchip svg,.actchip .ic{width:.95em;height:.95em}
   .aboard{position:absolute;left:.05in;width:2.4in;height:1in;z-index:2}
-  .aboard .to{position:absolute;right:.04in;top:.04in;z-index:3;background:#2b2018e0;color:#f3e9d2;border-radius:.05in;padding:.02in .07in;font:small-caps bold .16in/1.15 Georgia,serif;white-space:nowrap}
   /* ICONS */
   .ic{width:1.05em;height:1.05em;vertical-align:-0.18em;stroke-width:2}
   img.ai{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-0.18em}
@@ -339,7 +338,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v100a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v101a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -351,7 +350,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v10.0 “Open for Business” · '+KEY;
+const APP_VERSION='v10.1 “On the Ring” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -443,7 +442,7 @@ function endTurn(){if(UI.hold==null)return;UI=freshUI();undoStack=[];save();rend
 
 const atBuild=t=>t.k==='build'||t.k==='act'&&cur().at==='build';   // building, for the first or the second time
 const loads=()=>M.map((m,i)=>[m,i]).filter(x=>x[0].k==='load');
-// half-picked loads: the Ship, then the cask, then the taphouse; a step with one choice picks itself
+// half-picked loads: the Ship, then the cask, then the town; a step with one choice picks itself
 function loadSel(){const t=task();if(!t)return null;const L=loads();if(!L.length)return null;
   const own=t.k!=='slot';let s=UI.sel.s,c=UI.sel.c;
   const ss=[...new Set(L.map(x=>x[0].s))];if(s==null&&own&&ss.length===1)s=ss[0];
@@ -524,9 +523,9 @@ const recipeTip=(b,p)=>{const B=BEERS[b],q=p||you(),a=E.startDie(q,b);return pop
 const caskTip=c=>{const z=BEERS[c.b].max;  return pop(bn(c.b),'aged '+c.d+(c.d<z?', up to '+z:''),{more:BEERS[c.b].on!=='brew'&&TRICK[c.b]||''});};
 const scoreTip=p=>{const s=E.score(S,p.id),a=[[s.offices+s.lines,'taphouses'],[s.leads,'line tokens'],[s.build,'buildings'],[s.prestige,'a prestige building'],[s.feast,'the feast']].filter(x=>x[0]);
   return pop(p.name,points(s.total),{more:a.length?sayList(a.map((x,i)=>i?x[0]+' from '+x[1]:points(x[0])+(x[0]===1?' comes':' come')+' from '+x[1]))+'.':''});};
-// a Ship and the beer aboard: each cask on its berth, its die and its taphouse with it
+// a Ship and the beer aboard: a tile on each berth, with its die only if it has no town. A Jopenbier tile has gone home, so a Gruit tile fills its berth
 function shipFace(h){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
-    return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b,L.d,o.color,L.b==='jopenbier'?0:null)+(L.t?'<span class="to">'+ton(L.t)+'</span>':'')+'</div>';}).join('')+'</div>';}
+    return '<div class="aboard" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b==='jopenbier'?'gruit':L.b,L.t?0:L.d,o.color)+'</div>';}).join('')+'</div>';}
 const shipTip=h=>{const nm=h.line?LINES[h.line].nm:'';return pop((nm?nm+' ':'')+(h.ch?'charter':'Ship'),'',{more:h.load.length+' of its '+h.b+' berths '+(h.load.length===1?'is':'are')+' filled.'});};
 const newShipTip=x=>pop(LINES[x.line].nm+' Ship',x.b+' berths',{get:goods(x.g,x.h)+(E.leads(S,you(),'bergen')?', and 1 more good because you lead Bergen.':'.')});
 // a bigger look at a piece, in its tooltip
@@ -892,13 +891,13 @@ function renderBar(){
   const Skip=(w)=>skip>=0?btn(w||'Skip','play('+skip+')','ghost'):'';
   const Back=k=>btn('◂ Back','back('+(k?'\''+k+'\'':'')+')','ghost');
   const caskLbl=c=>LU('beer')+bn(c.b)+' · age '+c.d;
-  // the load, in up to three picks: the Ship, the cask, the taphouse
+  // the load, in up to three picks: the Ship, the cask, the town
   const loadUI=(pre)=>{const h=L.s!=null?S.slots[L.s].ship:null,nm=h?crest(h.line)+' <b>'+LINES[h.line].nm+'</b>':'';
     if(L.s==null){prompt=pre+'Choose a Ship.';acts=L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('sailboat')+' '+LINES[x.line].nm+' ('+x.load.length+'/'+x.b+')',pickSel({s}),'go');}).join('');}
     else if(L.to==null){prompt=pre+'Choose a cask for the '+nm+' Ship.';acts=L.cs.map(c=>btn(caskLbl(p.cellar[c]),pickSel({s:L.s,c}),'go')).join('');}
     else{const c=p.cellar[L.c];prompt='Choose a town for the '+bn(c.b)+'.';
       acts=L.to.map(([m,i])=>m.t?btn(LU('taphouse')+' '+ton(m.t)+(p.off[m.t]?' · taphouse '+(p.off[m.t]+1):''),'play('+i+')','go')
-        :btn('No taphouse','play('+i+')','ghost')).join('');
+        :btn('No town','play('+i+')','ghost')).join('');
       }
     if(sel.s!=null||sel.c!=null)acts+=Back();};
   // one building picked: at home or on the wharf
@@ -995,7 +994,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
 //==================================================================
 function place(js,tip,face,cls){const G=glow(js,cls);return {c:G.c,a:G.a+(tip?' data-tip="'+attr(tip)+'"':'')+(face?' data-face="'+face+'"':'')};}
 const townTip=t=>{const p=you(),T=TOWNS[t],far=T.kind==='far',mine=p.off[t]||0,row=E.nextRow(S,p,t),die=p.land.some(a=>a.t===t),aboard=E.lying(S,p.id,t)&&!die,
-    a=row<0?0:Math.max(1,AGES[T.kind][row]-(mine&&E.has(p,'guildhall')?1:0)),shut=far&&mine?'Your taphouse is already open here.':aboard&&(far||!mine)?'Your die is on its way here.':row<0?'There is no space left for you here.':'',
+    a=row<0?0:Math.max(1,AGES[T.kind][row]-(mine&&E.has(p,'guildhall')?1:0)),shut=far&&mine?'Your taphouse is already open here.':aboard&&(far||!mine)?'Your die is on the ring here, and its Ship has not sailed yet.':row<0?'There is no space left for you here.':'',
     gift=T.gift==='recipe'?'a recipe':'a building from the '+LINES[T.line].nm+' stack, free';
   return pop(ton(t),far?'far city':LINES[T.line].nm+' line',die?{pay:goods(...T.cost)+' at Build to open your taphouse.',get:'your die back, and '+gift+'.'}:{need:shut?'':'a cask aged '+a+(far&&!E.farKey(p)?', and a prestige building.':'.'),pay:shut?'':goods(...T.cost)+' later at Build, to open it.',get:shut?'':gift+'.',more:shut});};
 const LEAD={london:'hops for 1 grain less.',bergen:'1 more good with every Ship you bring in.',riga:'1 more grain at every grain slot.',novgorod:'1 more building to choose from when you draw.'};
@@ -1020,8 +1019,8 @@ function tableAt(kind,v){
 function renderTable(){
   const top=S.deck[S.deck.length-1],
     rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color}))
-      .concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t&&L.w===r).map(L=>({c:S.players[L.p].color,laid:1})):[]),...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d})))));
-  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,
+      .concat(...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d})))));
+  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,ring:t=>[].concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t).map(L=>({c:S.players[L.p].color,die:L.d})):[])),
     pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.id),
     slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,

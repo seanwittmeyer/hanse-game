@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.0 “Open for Business”** — `play.html`, KEY `hanse-v100a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.1 “On the Ring”** — `play.html`, KEY `hanse-v101a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,13 +84,13 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.0 “Open for Business”
+## 6. The current architecture — v10.1 “On the Ring”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2 and ends by moving the pilot. A **slot** gives its good and the building on it, or a **load**: a
-cask goes onto a shared Ship, bound for a town. When the Ship is **full** it sails at
-once and its dice **land** in their towns, where they wait. At **Build** you **open** a taphouse where a die waits: you pay the
+beer tile goes onto a shared Ship and its die onto the ring of a town. When the Ship is **full** it sails at
+once and the dice **land**: they move from the rings into their towns, where they wait. At **Build** you **open** a taphouse where a die waits: you pay the
 town's price, the die comes home, and the town gives you a building or a recipe. Or you draw 2 buildings and raise 1, or raise a prestige building. For 2 grain
 you build a second time. A building goes on the **Wharf**, where everyone may use it, or **home**,
 where it joins your cellar line. A **line building** on the Wharf also lifts every open taphouse on its line. The **pilot** sends off Ships that are not full
@@ -214,6 +214,17 @@ a frame. The gradient on the bottom should be subtle enough to read the icons �
 line color; a line building has both. The reward frame holds one icon, the building's own
 points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.1 — On the Ring (2027-01-01, designer-ruled — `KEY hanse-v101a`)
+
+**What was ruled.** *"we don't do sideways taphouses anymore, you place the die in the town."*
+
+**The rule.** As you load, the beer tile goes onto the Ship and the die onto the ring of the town you choose, the round mark already painted on the sea lane. When the Ship sails
+full, whoever filled it moves the dice from the rings into the towns. One docked Ship a line, so every die on a line's rings belongs to that Ship. A taphouse only ever stands.
+Who may choose which town, and at what age, did not change.
+
+**What was weighed.** Landing every die at the line and choosing the town at Build is shorter to explain, but the die never stands in the town it is for, and a young die could be
+stuck there. Putting the die straight into its space would leave nothing to tell a landed die from one still at sea.
 
 ### v10.0 — Open for Business (2027-01-01, designer-ruled — `KEY hanse-v100a`)
 
@@ -551,7 +562,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-01).** v10.0 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-01).** v10.1 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

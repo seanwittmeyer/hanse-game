@@ -47,11 +47,11 @@ const TURNS=[
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'A turn is a move, an action and a slot.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'The die is the cask, and it shows the beer’s age.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'load',s:0,t:'rostock'},t:'Load the cask',x:'You choose the town, and lay a taphouse on its side there.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
+  {m:{k:'load',s:0,t:'rostock'},t:'Load the cask',x:'You choose the town, and set your die on its ring.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'Two houses may stand on one space.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'hopped'},t:'Brew a beer',go:'Click <b>Hopped</b>.'},
-  {m:{k:'load',s:0,t:'rostock'},t:'Load the last berth',x:'A full Ship sails at once. Its dice land in the town and wait there.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
+  {m:{k:'load',s:0,t:'rostock'},t:'Load the last berth',x:'A full Ship sails at once. Its dice go into the town and wait there.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
  // ---- round 2
  {p:0,steps:[
   {m:{k:'move',to:'harbor'},t:'Move',x:'You move to a space beside your own.',go:'Click <b>Harbor</b>.'},

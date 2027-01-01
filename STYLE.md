@@ -20,11 +20,12 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
 | town | a place on a line where taphouses open; **near** is the first, **middle** the second | | towns · no | port |
 | far city | the end of a line | kontor-* | far cities · no | Kontor, destination |
-| taphouse | your piece in a town; **on its side** while its cask is aboard, **open** (standing) once you have paid for it at Build. Only an open one scores, leads and lets you go further | `taphouse` | taphouses · no | office, shop (one letter from Ship), floor, post, branch |
+| taphouse | your piece in a town, **open** once you have paid for it at Build. It never lies on its side. Only an open one scores, leads and lets you go further | `taphouse` | taphouses · no | office, shop (one letter from Ship), floor, post, branch |
 | row | the taphouse spaces of a town that ask the same age; one taphouse a row for each player | die-N | rows · no | tier |
 | waiting die | your die in a town, from the moment its Ship sails full until you open the taphouse there | die-N | waiting dice · no | landed cask |
 | price · reward | what a town asks when you open a taphouse there, and what it gives: a building of its line or a recipe | | · no | fee, bonus |
-| taphouse space | one house-shaped place in a row; a taphouse on its side or a waiting die fills it too | | taphouse spaces · no | slot |
+| ring | the round mark on the sea lane beside a town, where a die stands while its cask is aboard a Ship | | rings · no | port, dot |
+| taphouse space | one house-shaped place in a row; a waiting die fills it too, and a die on the ring counts as filling it | | taphouse spaces · no | slot |
 | line value | the number of line buildings of that line on the Wharf | | · no | multiplier |
 | line token | the token of the player who leads a line, 3★ and a power | presence | line tokens · no | majority |
 | player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
@@ -70,9 +71,8 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **run** | work through your cellar line, left to right | activate |
 | **bring in** | take a Ship at the Harbor and dock it | commission, buy a ship |
 | **dock** | stand a Ship at a slot; one docked Ship a line | place (for Ships) |
-| **load** | put a cask on a berth and choose its town. Prints **Load 1** | embark |
-| **lay on its side** | what you do with a taphouse as you load its cask | place |
-| **land** | a die goes from a full Ship to its town and waits there: a die over a town square (`land-die`) | deliver, arrive |
+| **load** | put a beer tile on a berth and its die on the ring of the town you choose. Prints **Load 1** | embark |
+| **land** | as its Ship sails full, a die goes from the ring into its town and waits there: a die over a town square (`land-die`) | deliver, arrive |
 | **open** | at Build: pay the town's price, take the die back, stand the taphouse up, take the reward: a hand setting a house down (`open-taphouse`) | convert |
 | **build a second time** | pay 2 grain after any Build action to do another | extra action |
 | **sail** | a full Ship goes, and every die aboard lands | depart, deliver |
@@ -147,7 +147,7 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
    face, a beer's trick, a building's line, the aid, the app. A count rides the name (*Gain 2
    grain · Age 2 · Load 1*); a verb with no count is one of the thing (*Brew · Build*). A new face never prints a second name for a standing action.
 3. **Nothing prints in all caps.** An action name is Title Case wherever it names the action;
-   a state is sentence case (*empty · on its side · standing*); emphasis is **bold**, never capitals; a heading may set small caps by CSS, never
+   a state is sentence case (*empty · waiting · open*); emphasis is **bold**, never capitals; a heading may set small caps by CSS, never
    `text-transform: uppercase`. The same casing on every surface: the rules master, the
    rulebook, the aid, the faces, the app's prompts, buttons and log.
 4. **Icons carry the load.** The same icon for the same verb on every surface (`components.js`

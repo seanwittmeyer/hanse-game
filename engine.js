@@ -87,7 +87,7 @@ function brewable(p,b){const B=BEERS[b];
   if(!crafts(p,b)||(B.step==='master'?p.jop:!p.recipes.includes(b)))return false;
   return p.grain>=B.g&&p.hops>=B.h;}
 const startDie=(p,b)=>Math.min(BEERS[b].max,BEERS[b].start+(has(p,'great')?1:0));
-function lying(s,pid,t){let n=0;for(const x of s.slots)if(x.ship)for(const l of x.ship.load)if(l.p===pid&&l.t===t)n++;for(const a of s.players[pid].land)if(a.t===t)n++;return n;}   // on the way: aboard, or a die in the town
+function lying(s,pid,t){let n=0;for(const x of s.slots)if(x.ship)for(const l of x.ship.load)if(l.p===pid&&l.t===t)n++;for(const a of s.players[pid].land)if(a.t===t)n++;return n;}   // a die of theirs on the town's ring, or landed and waiting there
 // the row of spaces a player's next taphouse in town t takes: the lowest where they have none and one is free; -1 if none is
 function nextRow(s,p,t){
   const cap=SPOTS[TOWNS[t].kind],used=cap.map(()=>0);let mine=p.rows[t]||0;
@@ -98,8 +98,8 @@ function nextRow(s,p,t){
   return -1;}
 // the taphouses a player could open on a line now: [town, the age it asks]
 function targets(s,p,l){
-  const out=[],ts=LINES[l].towns;let laid=0;for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.p===p.id&&a.t)laid++;
-  if(pieces(p)+p.land.length+laid>=DIALS.offices)return out;
+  const out=[],ts=LINES[l].towns;let sent=0;for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.p===p.id&&a.t)sent++;
+  if(pieces(p)+p.land.length+sent>=DIALS.offices)return out;
   const key=farKey(p),far=ts[ts.length-1];
   for(let i=0;i<ts.length;i++){const t=ts[i],T=TOWNS[t],st=p.off[t]||0,ly=lying(s,p.id,t);
     if(T.kind==='far'&&!key)break;

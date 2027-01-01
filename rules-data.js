@@ -135,13 +135,13 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
    ['building-2','Use the building','','','Take the goods printed on the slot, and then use the building, whoever raised it.'],
-   ['package-plus','Load a cask','The cask is as old as the row asks.','','Lay a taphouse on its side in the next town on that line, or in a town where you already have one.']]],
+   ['package-plus','Load a cask','The cask is as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
   ['Your Jopenbier',[
    ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
    ['quality-6','Load it','It has reached age '+DIALS.jopenAge+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
    ['feast','Build over its tile','','','Take the best feast tile left.']]],
   ['When a Ship leaves',[
-   ['sail','It is full','','','Each die aboard moves to its town and waits there. It takes the place of the taphouse lying on its side.'],
+   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there.'],
    ['sent-off','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
   ['At the end',[
    ['taphouse','Each open taphouse','','','Score '+DIALS.officePts+' point in a near town, '+DIALS.midPts+' in a middle town or '+DIALS.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'],
