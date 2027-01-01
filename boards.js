@@ -15,7 +15,9 @@ const worker=i=>'<img class="wkr" alt="" src="'+A+'worker-'+(i+1)+'.webp">';
 const MOVE=t=>'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+t+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>',DOWN='<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>';   // a worker may step here, turned t degrees · for that you get
 const none=()=>({c:'',a:''});
 // a taphouse: a small house in its player's colour; laid on its side while it waits on a Ship
-const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
+// a taphouse: a small wooden house in its player's color, plain wood for any other color
+const PAINT=['#7c2128','#274b5c','#4a6b3a','#b8860b'];
+const house=(c,laid)=>'<img class="of'+(laid?' laid':'')+'" alt="" src="'+(PAINT.includes(c)?A+'taphouse-'+(PAINT.indexOf(c)+1)+'.webp':'art/icons/taphouse.png')+'">';
 const seat='<svg class="hs" viewBox="0 0 20 20"><path d="M1 19.5V8.6L10 .5l9 8.1v10.9z" fill="#f6ecd2" opacity=".72"/></svg>';
 const turned=(html,w,h,t)=>'<div class="turn" style="width:'+w+'in;height:'+h+'in;transform:translate(-50%,-50%) rotate('+t+'deg)">'+html+'</div>';
 const SPACE_LOOK={brew:['scene-brewhouse','station-brew'],harbor:['scene-harbor','station-harbor'],build:['building-workshop','build'],cellar:['scene-cellar','station-cellar']};
@@ -61,11 +63,11 @@ function mainBoard(L,b){b=b||0;
   const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
   put(T,'','fb','border-width:.13in;border-image:url('+A+'frame-wide.webp) 58 / .13in stretch');
   DIALS.feast.forEach((n,i)=>{const [x,y]=g.feast[i],r=g.feastR,on=L&&L.feast&&L.feast.includes(n);
-    put([x-r,y-r,2*r,2*r],on?feastTile(n):'<b class="fn off">'+n+'<i>★</i></b>','','pointer-events:none');});
+    put([x-r,y-r,2*r,2*r],on?feastTile(n):'<span class="fn off">'+ic('star-'+n,.5)+'</span>','','pointer-events:none');});
   // the hop price: three harbours filling up, a price under each
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
-   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.42));
+   cell(.075,.09,.44,.14,ic('hops-'+DIALS.hopsSlot,.36));
    [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
      if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks
@@ -86,7 +88,7 @@ function mainBoard(L,b){b=b||0;
   // the oak beams: how a Ship, a prestige building and a recipe are gained
   const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],DOWN),
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
-  plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
+  plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.56,ic('ship',.56));put2(xl+.21,1.12,.44,ic('goods',.44));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
   {const y=g.icons.recipe[1];plate(xr,y,1.72);put([xr-.37,y+.12,.74,.61],'<svg viewBox="0 -.45 4.46 3.65" style="width:.74in;height:.61in;display:block"><path d="'+HOUSES[0].out+'" fill="#e8d6ac"/></svg>');put2(xr+.1,y+.33,.38,ic('building',.38));tri(xr,y+.88);put2(xr,y+1.3,.66,ic('recipe',.66));}
   put([g.notch.prestige[4][0],.405,2.66,.3],'4'+WHO(.17,.2),'tx','font:small-caps bold .2in/.3in Georgia,serif');
@@ -102,7 +104,7 @@ function table(L){
   let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',x.at);};
   g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));
   return '<div class="mbstage" style="width:'+STAGE.w+'in;height:'+STAGE.h+'in"><div style="position:absolute;left:'+STAGE.x+'in;top:'+STAGE.y+'in;filter:drop-shadow(0 .05in .1in #0007)">'+mainBoard(L)+'</div><div class="mbo">'+H+'</div></div>';}
-function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><b class="fn">'+n+'<i>★</i></b></div>';}
+function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><span class="fn">'+ic('star-'+n,.5)+'</span></div>';}
 
 // ==== THE PLAYER BOARD: the gabled street, 11 in wide. Two layers of card: the top one is cut away wherever a piece sits.
 const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.5,4.46,7.42],
@@ -177,8 +179,8 @@ const css=`
 .mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .28in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
 .mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}
 .mb .cn{display:flex;align-items:center;justify-content:center}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
-.fn{position:absolute;left:0;right:0;bottom:.07in;text-align:center;font:bold .24in/1 Georgia,serif;color:#fff;text-shadow:0 0 .04in #000,0 .01in .03in #000,0 0 .02in #000}.fn i{font-style:normal;color:#ffd75e;font-size:.2in}.fn.off{opacity:.6;bottom:.3in}
-.platter{position:relative;width:.86in;height:.86in}.platter img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
+.fn{position:absolute;left:0;right:0;bottom:.02in;text-align:center;line-height:0}.fn.off{opacity:.6;bottom:.18in}
+.platter{position:relative;width:.86in;height:.86in}.platter>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
 .mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
 .mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:6.6%;height:34%;background-repeat:no-repeat;background-color:#efe5cd}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:41.4%;bottom:6.4%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
 .mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:.235in/.32in "Pirata One",Georgia,serif;letter-spacing:.014in;display:flex;align-items:center;gap:.06in;white-space:nowrap}

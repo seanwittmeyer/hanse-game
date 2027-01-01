@@ -128,6 +128,7 @@
   .i-grain{color:#9c7414} .i-hops{color:#5d7d34}
   .chip{display:inline-flex;align-items:center;gap:3px;background:var(--parch);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1px 8px;font-weight:bold;margin-right:5px}
   .chip .ic{width:1em;height:1em}
+  .won{white-space:nowrap}.won .ic{width:2em!important;height:2em!important;vertical-align:-.7em;margin:-.35em -.1em}.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tl{font-size:.62rem;font-weight:bold;margin-left:1px}
   .grain{background:var(--grain)}.hops{background:var(--hops)}
   /* LOG */
@@ -316,7 +317,7 @@ const ICONTIP={
   'scroll-text':['Recipe','You can brew a beer once you have its recipe.'],
   crown:['Prestige building','You can raise one prestige building. It opens the far cities to you.'],
   'building-2':['Building','You raise a building on the Wharf for everyone, or at home for yourself.'],
-  kontorhaus:['Taphouse','Your beer is sold in a taphouse. It opens when the Ship carrying its cask sails full.'],
+  taphouse:['Taphouse','Your beer is sold in a taphouse. It opens when the Ship carrying its cask sails full.'],
   waves:['The pilot','The pilot moves around the slots on each Cellar visit and sends off any Ship it reaches.'],
 };
 const LU=(n,cls)=>{   // art-aware: the shared ICON_ART map wins, lucide is the fallback
@@ -360,6 +361,9 @@ function snapshot(){undoStack.push({S:JSON.stringify(S),UI:JSON.stringify(UI),ta
 function doUndo(){if(!undoStack.length)return;aiCancel();const u=undoStack.pop();S=JSON.parse(u.S);UI=JSON.parse(u.UI);activeTab=u.tab;save();render();}
 
 function attr(s){return String(s).replace(/"/g,'&quot;');}
+// what a player gains: one icon with the number on its corner, and the same in words for the copied log. Costs keep the number beside the icon
+const won=(n,k,w)=>HC.ICON_ART[n+'-'+k]?'<span class="won">'+LU(n+'-'+k)+'<span class="say">'+k+' '+w+'</span></span>':LU(n)+'<b>'+k+'</b>';
+const wonStar=n=>won('star',n,n===1?'point':'points'),wonGoods=(g,h)=>[g&&won('grain',g,'grain'),h&&won('hops',h,h===1?'hop':'hops')].filter(Boolean).join(' ');
 function costIcons(g,h){return ((g?Gi(g):'')+(g&&h?' ':'')+(h?Hi(h):''))||'free';}
 function ownSq(pid){const o=S.players[pid];return '<span class="osq" style="background:'+o.color+'" data-tip="'+attr(o.name)+'"></span>';}
 function cellGlyph(sp){return '<span class="lg" data-tip="'+attr(SPACE_NM[sp])+'">'+['brew','harbor','build','cellar'].map(c=>'<span class="'+(c===sp?'on':'')+'"></span>').join('')+'</span>';}
@@ -376,16 +380,16 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'begin':return 'The first Ship is in port. '+S.players[S.first].name+' starts.';
     case 'move':return P+' moves to '+cellGlyph(e.to)+' <b>'+SPACE_NM[e.to]+'</b>';
     case 'brew':return P+' brews a '+(e.free?'free ':'')+LU('beer')+' '+bn(e.b);
-    case 'gain':return e.why==='early'?P+' takes '+goods(e.g,e.h)+' for beer on a Ship that left early':P+' gains '+goods(e.g,e.h)+(e.why==='cargo'?' of cargo':'');
-    case 'buy':return P+' buys '+Hi(DIALS.hopsSlot)+' for '+Gi(e.c);
+    case 'gain':return e.why==='early'?P+' takes '+wonGoods(e.g,e.h)+' for beer on a Ship that left early':P+' gains '+wonGoods(e.g,e.h)+(e.why==='cargo'?' of cargo':'');
+    case 'buy':return P+' buys '+wonGoods(0,DIALS.hopsSlot)+' for '+Gi(e.c);
     case 'up':return P+' ages a '+bn(e.b)+' '+e.a+' → <b>'+e.d+'</b>';
     case 'load':return P+' loads a '+bn(e.b)+' (age '+e.d+') for '+crest(e.line)+' '+LINES[e.line].nm+(e.t?', with a taphouse for <b>'+ton(e.t)+'</b>':', to fill a berth');
     case 'learn':return P+' learns '+LU('scroll-text')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':e.c?', for '+goods(e.c[0],e.c[1])+', with a full cellar':'');
     case 'fresh':return 'Neither face-up Ship could dock, so the next ones are laid out';
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
-    case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it: <b>+'+DIALS.fillPts+'★</b>';
-    case 'office':return P+' opens a '+LU('kontorhaus')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
+    case 'sail':return LU('sail')+' The '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship sails full. '+P+' filled it and gains '+wonStar(DIALS.fillPts);
+    case 'office':return P+' opens a '+LU('market')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('sent-off')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
     case 'empty':return LU('sent-off')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
@@ -394,11 +398,11 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'nowin':return P+' can’t raise a building from the '+crest(e.line)+' '+LINES[e.line].nm+' stack now';
     case 'norecipe':return P+' finds no recipe to take';
     case 'pile':return 'The '+LU('scroll-text')+' '+bn(e.b)+' recipes are gone, and <b>'+bn(e.n)+'</b> takes their place';
-    case 'raise':return P+' raises the '+(PRESTIGE[e.t]?LU('crown'):LU('hammer'))+' <b>'+tnm(e.t)+'</b> '+(e.at==='home'?'at home':'on the wharf <b>+'+DIALS.wharfPts+'★</b>');
+    case 'raise':return P+' raises the '+(PRESTIGE[e.t]?LU('crown'):LU('hammer'))+' <b>'+tnm(e.t)+'</b> '+(e.at==='home'?'at home':'on the Wharf and gains '+wonStar(DIALS.wharfPts));
     case 'use':return P+' uses the '+LU('building-2')+' '+tnm(e.t)+(e.side==='B'?' at home':'');
     case 'serve':return P+' serves a '+bn(e.b);
     case 'cellar':return P+' runs the cellar line';
-    case 'feast':return P+' holds a '+LU('crown')+' feast: <b>'+e.v+'★</b>';
+    case 'feast':return P+' holds a '+LU('crown')+' feast and gains '+wonStar(e.v);
     case 'ending':return '<b style="color:var(--red)">The last Ship has sailed. Finish the round.</b>';
     case 'over':return '<b>The game is over.</b>';}
   return '';}
@@ -655,23 +659,23 @@ function openScore(i){if(!S)return;scoreTab=(i!=null&&S.players[i])?i:0;renderSc
 function closeScore(){document.getElementById('score').classList.add('hidden');}
 function renderScore(){
   let tabs='<div class="tabs" style="margin-bottom:8px">';
-  S.players.forEach((q,i)=>{tabs+='<div class="tab '+(i===scoreTab?'active':'')+'" style="'+(i===scoreTab?'background:'+q.color+';color:#fff':'')+'" onclick="scoreTab='+i+';renderScore();refreshIcons()"><span class="pawn" style="background:'+q.color+';display:inline-block;vertical-align:middle;width:10px;height:10px"></span> '+q.name+' ★'+E.score(S,i).total+'</div>';});
+  S.players.forEach((q,i)=>{tabs+='<div class="tab '+(i===scoreTab?'active':'')+'" style="'+(i===scoreTab?'background:'+q.color+';color:#fff':'')+'" onclick="scoreTab='+i+';renderScore();refreshIcons()"><span class="pawn" style="background:'+q.color+';display:inline-block;vertical-align:middle;width:10px;height:10px"></span> '+q.name+' '+LU('star')+' '+E.score(S,i).total+'</div>';});
   tabs+='</div>';
   const p=S.players[scoreTab],sc=E.score(S,scoreTab);
   const R='style="text-align:right;white-space:nowrap"';
   const T=(title,rows)=>'<div class="asec"><b>'+title+'</b><table class="atable">'+rows+'</table></div>';
-  const row=(a,b,n)=>'<tr><td>'+a+'</td><td>'+b+'</td><td '+R+'><b>'+n+'★</b></td></tr>';
+  const row=(a,b,n)=>'<tr><td>'+a+'</td><td>'+b+'</td><td '+R+'><b>'+n+'</b></td></tr>';
   let or='';LN.forEach(l=>{const v=E.lineValue(S,l);LINES[l].towns.forEach(t=>{const n=p.off[t]||0;if(!n)return;const far=TOWNS[t].kind==='far';
     or+=row(crest(l)+' '+ton(t),far?DIALS.farPts+' + '+v+' (line value)':n+' × (1 + '+v+')',far?DIALS.farPts+v:n*(1+v));});});
   or=(or||'<tr><td colspan="3" class="note">no taphouses yet</td></tr>')+row('<b>Taphouses</b>','',sc.offices+sc.lines);
   let lr='';LN.forEach(l=>{if(S.tokens[l]===p.id)lr+=row(crest(l)+' '+LINES[l].nm,'you lead with '+E.lineCount(p,l),DIALS.leadPts);});
   lr=(lr||'<tr><td colspan="3" class="note">leading no line</td></tr>')+row('<b>Line tokens</b>','',sc.leads);
   const pr=p.line.filter(k=>PRESTIGE[k]).map(tnm).join(', ');
-  const br=row(LU('building-2')+' Basic buildings','3★ on the wharf, 1★ at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
+  const br=row(LU('building-2')+' Basic buildings',points(DIALS.wharfPts)+' on the Wharf, '+points(DIALS.homePts)+' at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
   const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('crown')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
   document.getElementById('scorecard').innerHTML='<button class="modal-x" onclick="closeScore()" aria-label="Close">×</button>'
-    +'<h2>★ Score breakdown</h2>'+tabs+T('Taphouses',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
-    +'<div class="asec" style="font-size:1.15rem"><b>Total '+sc.total+'★</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: taphouses ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
+    +'<h2>'+LU('star')+' Score breakdown</h2>'+tabs+T('Taphouses',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
+    +'<div class="asec" style="font-size:1.15rem"><b>Total: '+points(sc.total)+'</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: taphouses ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
 }
 function hideOver(){document.getElementById('over').classList.add('hidden');render();}
 function showOver(){document.getElementById('over').classList.remove('hidden');}
@@ -865,10 +869,10 @@ function renderBar(){
   const free=freeDice(p);
   document.getElementById('barres').innerHTML='<span class="chip">'+Gi(p.grain)+'</span><span class="chip">'+Hi(p.hops)+'</span>'
     +'<span class="chip" data-tip="You have '+(free===1?'1 die':free+' dice')+' free to brew with.">'+LU('dices')+' <b>'+free+'</b><span class="note">/'+DIALS.dice+'</span></span>'
-    +'<span class="chip" data-tip="You pay '+E.hopPrice(S,p)+' grain for '+DIALS.hopsSlot+' hops now.">'+Hi(DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
-    +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">★ <b>'+E.score(S,p.id).total+'</b></span>';
+    +'<span class="chip" data-tip="You pay '+E.hopPrice(S,p)+' grain for '+DIALS.hopsSlot+' hops now.">'+wonGoods(0,DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
+    +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">'+LU('star')+' <b>'+E.score(S,p.id).total+'</b></span>';
   if(S.over){Pr.innerHTML='<b>The game is over.</b> You can look over the final board.';
-    A.innerHTML=btn('★ Final Standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
+    A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> is taking a turn…';A.innerHTML='';return;}
   let prompt='',acts='';const undo=undoStack.length?btn('↶ Undo','doUndo()','ghost'):'';
   if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary')+undo;return;}
@@ -883,7 +887,7 @@ function renderBar(){
     if(L.s==null){prompt=pre+'Choose a Ship.';acts=L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('sailboat')+' '+LINES[x.line].nm+' ('+x.load.length+'/'+x.b+')',pickSel({s}),'go');}).join('');}
     else if(L.to==null){prompt=pre+'Choose a cask for the '+nm+' Ship.';acts=L.cs.map(c=>btn(caskLbl(p.cellar[c]),pickSel({s:L.s,c}),'go')).join('');}
     else{const c=p.cellar[L.c];prompt='Choose a town for the '+bn(c.b)+'.';
-      acts=L.to.map(([m,i])=>m.t?btn(LU('kontorhaus')+' '+ton(m.t)+(p.off[m.t]?' · taphouse '+(p.off[m.t]+1):''),'play('+i+')','go')
+      acts=L.to.map(([m,i])=>m.t?btn(LU('taphouse')+' '+ton(m.t)+(p.off[m.t]?' · taphouse '+(p.off[m.t]+1):''),'play('+i+')','go')
         :btn('No taphouse','play('+i+')','ghost')).join('');
       }
     if(sel.s!=null||sel.c!=null)acts+=Back();};
@@ -910,7 +914,7 @@ function renderBar(){
         else if(!M.some(m=>m.k==='ship')&&!guide()){prompt=E.docked(S)>=DIALS.portRoom[S.np]?'The port is full, so no Ship can come in.':'No Ship can dock now.';acts=Skip('Skip');}
         else{prompt='Bring in a Ship.';
           const one=(src,l,h,tip)=>b(m=>m.src===src,h,'go',tip)||btnOff(h,'A '+LINES[l].nm+' Ship is docked already.'),d=S.deck[S.deck.length-1];
-          acts=S.show.map((x,i)=>one(i,x.line,LU('sailboat')+' '+LINES[x.line].nm+' · '+x.b+' berths · +'+costIcons(x.g,x.h))).join('')
+          acts=S.show.map((x,i)=>one(i,x.line,LU('sailboat')+' '+LINES[x.line].nm+' · '+x.b+' berths · '+wonGoods(x.g,x.h))).join('')
             +(d?one('deck',d.line,LU('redeal')+' Hidden Ship','Its back shows a Ship for the '+LINES[d.line].nm+' line.'):'')
             +(hit('charter')?btn(LU('sailboat')+' The charter',hit('charter'),'go','It has 2 berths and brings no cargo. You choose its line.'):'');acts+=Skip('Skip');}}
       else if(p.at==='build'){
@@ -920,14 +924,14 @@ function renderBar(){
         else{const c=DIALS.siteCost[p.line.length]||[0,0],any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
           prompt=M.some(m=>m.k==='raise')?'Raise a building.':M.some(m=>m.k==='feast')?'Hold your feast.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')
-            +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · 5★','play('+i+')','primary',prestigeTip(m.t)):'').join('')
-            +b(m=>m.k==='feast',LU('crown')+' Hold a feast · '+(S.feast[0]||0)+'★','primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
+            +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · '+wonStar(DIALS.prestigePts),'play('+i+')','primary',prestigeTip(m.t)):'').join('')
+            +b(m=>m.k==='feast',LU('crown')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'step')+' left.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
     case 'other':prompt='Turn another die up 1.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
     case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship.';break;
-    case 'good':prompt=crest('bergen')+' Take 1 more good.';acts=b(m=>m.g==='grain',Gi(1)+' grain')+b(m=>m.g==='hops',Hi(1)+' hop');break;
+    case 'good':prompt=crest('bergen')+' Take 1 more good.';acts=b(m=>m.g==='grain',wonGoods(1,0))+b(m=>m.g==='hops',wonGoods(0,1));break;
     case 'recipe':prompt='Take a recipe.';
       acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b))).join('');break;
     case 'buy':{const c=costIcons(...DIALS.cellarRecipe);prompt='Buy a recipe for '+c+'?';
@@ -946,7 +950,7 @@ function renderBar(){
       if(L){loadUI(pre);acts+=Skip();break;}
       acts=M.map((m,i)=>{if(m.k==='skip')return '';
         const l=m.k==='up'||m.t==='tavern'?caskLbl(p.cellar[m.c])+(m.k==='up'?' → '+(p.cellar[m.c].d+1):''):m.k==='ship'?crest(m.src)+' '+LINES[m.src].nm
-          :m.t==='guild'&&m.to?(m.to==='grain'?Gi(1):Hi(1)):m.t==='exchange'?(m.to==='hops'?Gi(2)+' → '+Hi(2):Hi(2)+' → '+Gi(2)):m.t==='racking'?bn(p.cellar[m.c].b)+' '+p.cellar[m.c].d+' → '+(p.cellar[m.c].d-1)+', '+bn(p.cellar[m.to].b)+' '+p.cellar[m.to].d+' → '+Math.min(BEERS[p.cellar[m.to].b].max,p.cellar[m.to].d+2)
+          :m.t==='guild'&&m.to?(m.to==='grain'?wonGoods(1,0):wonGoods(0,1)):m.t==='exchange'?(m.to==='hops'?Gi(2)+' → '+wonGoods(0,2):Hi(2)+' → '+wonGoods(2,0)):m.t==='racking'?bn(p.cellar[m.c].b)+' '+p.cellar[m.c].d+' → '+(p.cellar[m.c].d-1)+', '+bn(p.cellar[m.to].b)+' '+p.cellar[m.to].d+' → '+Math.min(BEERS[p.cellar[m.to].b].max,p.cellar[m.to].d+2)
           :LU('building-2')+' '+TILES[k][side];
         return btn(l,'play('+i+')','go');}).join('')+Skip();break;}
   }
@@ -966,7 +970,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
     +(won&&t.ship?'<div class="filled">'+fit(shipFace(Object.assign({},t.ship,{load:t.ship.load.slice(0,-1)})),2.5,3,150)+'<div>'+'<b style="color:'+p.color+'">'+p.name+'</b> loaded the last cask.</div></div>':'')
     +(guide()?'<div class="coachnote">'+learnText(guide().x||'')+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
-      return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+DIALS.wharfPts+'★')+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+DIALS.homePts+'★ + '+LU('scroll-text'):'· no site left'))
+      return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+wonStar(DIALS.wharfPts))+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+wonStar(DIALS.homePts)+' '+LU('scroll-text'):'· no site left'))
         :side(k,'B',keep,LU('beer')+' Home')+side(k,'A',keep,LU('anchor')+' Wharf'))+'</div>';}).join('')
     +(none>=0?'<div style="text-align:center">'+btn('Raise nothing','play('+none+')')+'</div>':'');
   el.classList.remove('hidden');}
@@ -1026,8 +1030,8 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="This player has the first player marker, so every round starts here.">'+HC.firstTok()+'</span>':'')
-    +chip('★ '+sc.total,scoreTip(p))
-    +chip(LU('kontorhaus')+' '+E.pieces(p),'This player has '+plural(E.pieces(p),'open taphouse')+'.')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,'This player has '+plural(p.aboard,'cask')+' aboard docked Ships.'):'')
+    +chip(LU('star')+' '+sc.total,scoreTip(p))
+    +chip(LU('taphouse')+' '+E.pieces(p),'This player has '+plural(E.pieces(p),'open taphouse')+'.')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,'This player has '+plural(p.aboard,'cask')+' aboard docked Ships.'):'')
     +(p.filled?chip(LU('sail')+' '+p.filled,'This player has filled '+plural(p.filled,'Ship')+(p.filled===1?', which scores ':', and each one scores ')+points(DIALS.fillPts)+'.'):'')
     +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr(tokenTip(l))+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}

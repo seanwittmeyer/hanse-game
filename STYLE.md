@@ -20,7 +20,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
 | town | a place on a line where taphouses open; **near** is the first, **middle** the second | | towns · no | port |
 | far city | the end of a line | kontor-* | far cities · no | Kontor, destination |
-| taphouse | your piece in a town; **on its side** while its cask is aboard, **standing** once the Ship has sailed full. On its side always means waiting, standing always means open | kontorhaus | taphouses · no | office, shop (one letter from Ship), floor, post, branch |
+| taphouse | your piece in a town; **on its side** while its cask is aboard, **standing** once the Ship has sailed full. On its side always means waiting, standing always means open | `taphouse` | taphouses · no | office, shop (one letter from Ship), floor, post, branch |
 | row | the taphouse spaces of a town that ask the same age; one taphouse a row for each player | die-N | rows · no | tier |
 | taphouse space | one house-shaped place in a row; a taphouse on its side fills it too | | taphouse spaces · no | slot |
 | line value | the number of basic buildings of a line on the Wharf | | · no | multiplier |
@@ -90,7 +90,12 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | Sign | Says |
 |---|---|
 | the kettle · the crane · Harbor's Ship · the sail | as you brew · as you load · as you bring in a Ship · as you fill a Ship |
-| a plain house | a taphouse, in the shape of its piece; the painted one stands for it in running text |
+| a wooden house | a taphouse: the piece itself |
+| the market stall | open a taphouse |
+| a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
+| a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
+| a number beside grain or hops | you pay that much |
+| the basket | grain or hops, as you choose |
 | four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
 | a house on the middle of three stops · an arc over it | a taphouse in a middle town · skip the middle town |
 | the cup | a prestige building, and nothing else. A feast is its platter |

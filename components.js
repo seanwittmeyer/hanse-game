@@ -25,8 +25,9 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'star-plus1':'star-plus1','star-plus2':'star-plus2','star-plus3':'star-plus3','star-plus4':'star-plus4',
   'star-minus1':'star-minus1','star-minus2':'star-minus2','star-minus3':'star-minus3',
   'star-1':'star-1','star-2':'star-2','star-3':'star-3','star-4':'star-4','star-5':'star-5','star-6':'star-6',
-  'swap-dice':'swap-dice','venture-build':'venture-build',redeal:'redeal',truck:'cart',crown:'hall',
-  compass:'chart',waves:'pilot','move-pilot':'move-pilot','sent-off':'sent-off','first-player':'first-player',closure:'closure',factor:'factor',kontorhaus:'kontorhaus',post:'post',mail:'mail',
+  'swap-dice':'swap-dice',taphouse:'taphouse',market:'station-market',
+  'grain-1':'grain-1','grain-2':'grain-2','grain-3':'grain-3','grain-4':'grain-4','grain-5':'grain-5','hops-1':'hops-1','hops-2':'hops-2','hops-3':'hops-3','star-9':'star-9','venture-build':'venture-build',redeal:'redeal',truck:'cart',crown:'hall',
+  compass:'chart',waves:'pilot','move-pilot':'move-pilot','sent-off':'sent-off','first-player':'first-player',closure:'closure',factor:'factor',post:'post',mail:'mail',
   'die-plus1':'die-plus1','die-plus2':'die-plus2','die-plus3':'die-plus3','die-minus1':'die-minus1'};
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
 const LU=(n,cls)=>ICON_ART[n]?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+ICON_ART[n]+'.png" alt="">':LUX(n,cls);
@@ -64,17 +65,16 @@ function artLayer(file){return ART_ON
 // ---- a face in icons: what sets it off or what it costs, a gold arrow, what it does. The lines are `show`, `goal`, `a` and `b` in rules-data.js ----
 const im=(n,s)=>'<img class="fi" alt="" src="art/'+(n.includes('/')?n:'icons/'+n+'.png')+'" style="width:'+s+'in;height:'+s+'in">';
 const svg=(w,h,s,body,cls)=>'<svg class="'+(cls||'fi')+'" viewBox="0 0 '+w+' '+h+'" style="width:'+(s*w/h).toFixed(3)+'in;height:'+s.toFixed(3)+'in">'+body+'</svg>';
-const HPATH='M2 19V9L10 1l8 8v10z',INK='" stroke="#2b1a0c" stroke-width="',ROOF='M1 20V9.5L8 2l7 7.5V20z';
+const INK='" stroke="#2b1a0c" stroke-width="';
 const rail=(a,b,y,c)=>'<path d="M'+a+' '+y+'H'+b+INK+'7" stroke-linecap="round"/><path d="M'+a+' '+y+'H'+b+'" stroke="'+c+'" stroke-width="3.8" stroke-linecap="round"/>';
-const roof=(x,y)=>'<path transform="translate('+x+' '+y+')" d="'+ROOF+'" fill="#fbf1d6'+INK+'1.5"/>';
+const roof=(x,y)=>'<image href="art/icons/taphouse.png" x="'+(x-2.5)+'" y="'+(y-1)+'" width="21" height="21"/>';
 const AR='<svg class="far" viewBox="0 0 10 12"><path d="M1.5 1L9 6 1.5 11z" fill="#ffe08a'+INK+'1"/></svg>';
-// a taphouse, in the shape of its piece · four on one line · one on each line · three towns of a line, with a taphouse in those of d
-const taphouse=s=>svg(20,20,s,'<path d="'+HPATH+'" fill="#fbf1d6'+INK+'1.3"/>');
+// four taphouses on one line · one on each line · three towns of a line, with a taphouse in those of d
 const row4=s=>svg(80,30,s,rail(4,75,25,'#fbf1d6')+[0,1,2,3].map(i=>roof(3+i*19,2)).join(''));
 const rows4=s=>svg(92,30,s,F.LN.map((l,i)=>rail(6+i*23,16+i*23,25,lineC(l))+roof(3+i*23,2)).join(''));
 const towns3=(s,d,skip)=>svg(70,32,s,(skip?'<path d="M14 9C24 -1 46 -1 56 9" fill="none" stroke="#ffe08a" stroke-width="3.6" stroke-dasharray="6 4"/>':'')+rail(8,62,26,'#fbf1d6')+[8,35,62].map((x,i)=>d.includes(i)?roof(x-8,7):'<circle cx="'+x+'" cy="26" r="5" fill="#8d7650'+INK+'1.6"/>').join(''));
 const SWAP='<svg class="fsw" viewBox="0 0 54 34"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a'+INK+'3" stroke-linejoin="round"/></svg>';
-const SIGN={'>':()=>AR,'<>':()=>SWAP,'/':()=>'<b class="fsl">/</b>',house:s=>taphouse(s*.82),'house-line':s=>row4(s*.95),'house-lines':s=>rows4(s*.95),'house-middle':s=>towns3(s*.95,[1]),'house-skip':s=>towns3(s*.95,[0,2],1),
+const SIGN={'>':()=>AR,'<>':()=>SWAP,'/':()=>'<b class="fsl">/</b>','house-line':s=>row4(s*.95),'house-lines':s=>rows4(s*.95),'house-middle':s=>towns3(s*.95,[1]),'house-skip':s=>towns3(s*.95,[0,2],1),
   feast:s=>im('board/feast-9.webp',s),slot:s=>'<em>'+im('grain',s*.9)+'</em>'};
 const iconLine=(t,s)=>t.split(' ').map(w=>SIGN[w]?SIGN[w](s):/^[+−\d]/.test(w)?'<b>'+w+'</b>':im(w,s)).join('');
 const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
@@ -83,13 +83,13 @@ const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box
 // B joins its owner's cellar line. Its foot is the trade line's colour; the crest names the line.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',show=A?t.a:t.b||t.a;
   return '<div class="btile" style="--c:'+lineC(t.line)+ringOf(ring)+'">'+artLayer(TILE_LOOK[k])+'<div class="bt-wash"></div>'
-  +'<div class="bt-head">'+im('kontor-'+t.line,.42)+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.4:.48)+'</div>'+pts(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div>';}
+  +'<div class="bt-head">'+im('kontor-'+t.line,.42)+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.46:.56)+'</div>'+pts(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div>';}
 // a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet under its name, the power at the foot, the points
 function prestigeTile(k,ring){const t=F.PRESTIGE[k];
   return '<div class="btile" style="--c:#4a3a6e'+ringOf(ring)+'">'+artLayer(PRESTIGE_LOOK[k])+'<div class="bt-wash"></div>'
-  +'<div class="bt-head">'+im('hall',.42)+'<span>'+t.nm+'</span></div><div class="bt-need">'+iconLine(t.goal,.4)+'</div><div class="bt-does low">'+iconLine(t.show,.48)+'</div>'+pts(F.DIALS.prestigePts)+'</div>';}
+  +'<div class="bt-head">'+im('hall',.42)+'<span>'+t.nm+'</span></div><div class="bt-need">'+iconLine(t.goal,.4)+'</div><div class="bt-does low">'+iconLine(t.show,t.show.length>24?.48:.52)+'</div>'+pts(F.DIALS.prestigePts)+'</div>';}
 // the GOOD printed on a wharf slot; a building raised there covers it
-function goodSeat(good){return '<div class="gseat">'+im(good,.94)+'<b>'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot)+'</b></div>';}
+function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 
 // the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age it can reach,
 // the trick sits at the foot; the Jopenbier has no recipe card, so its cost stands here
@@ -110,10 +110,10 @@ function recipeCard(b){const B=F.BEERS[b];
 const SHIP_H=()=>3;
 const shipHead=(l,cargo)=>'<div class="st-head">'+im(l?'kontor-'+l:'kontor',.38)+'<span>'+(l?F.LINES[l].nm:'')+'</span><em>'+(cargo||'')+'</em></div>';
 function shipTile(d){const ch=d.ch||!d.line;
-  let rows='<div class="st-in"><div class="st-berth last">'+im('sail',.5)+AR+'<b>'+F.DIALS.fillPts+'</b><u>★</u>'+(d.ch?'':'<i></i>'+im('grain',.4)+AR+im('building',.48))+'</div></div>';
+  let rows='<div class="st-in"><div class="st-berth last">'+im('sail',.5)+AR+im('star-'+F.DIALS.fillPts,.5)+(d.ch?'':'<i></i>'+im('grain',.4)+AR+im('building',.48))+'</div></div>';
   for(let i=d.b-1;i>=1;i--)rows+='<div class="st-in"><div class="st-berth">'+im('cask',.62)+'</div></div>';
   return '<div class="stile" style="--c:'+(d.line?lineC(d.line):'#5d5346')+';height:'+SHIP_H()+'in">'+artLayer(ch?'ship-back.png':LINE_LOOK[d.line].art)+'<div class="st-wash"></div>'
-    +shipHead(d.line,d.ch?'':iconLine((d.g?'+'+d.g+' grain':'')+(d.h?'+'+d.h+' hops':''),.4))+rows+'</div>';}
+    +shipHead(d.line,d.ch?'':iconLine((d.g?'grain-'+d.g:'')+(d.h?'hops-'+d.h:''),.48))+rows+'</div>';}
 // a Ship's back: the line and nothing else
 function shipBack(l){return '<div class="stile ship-back" style="--c:'+(l?lineC(l):'#33445a')+';height:'+SHIP_H()+'in">'
   +'<div class="artbg"><img class="artbg-img" src="'+ART_DIR+'ship-back.png" alt=""></div>'+(l?'<div class="st-wash"></div>'+shipHead(l):'')+'</div>';}
@@ -123,9 +123,9 @@ function disc(c,ic){return '<div class="disc" style="--c:'+c+'">'+LU(ic||'circle
 function wtok(d){return '<div class="wtok" style="--c:'+d.c+'">'+LU(d.ic)+(d.nm?'<span>'+d.nm+'</span>':'')+'</div>';}
 // a LINE TOKEN: what it asks and its points, then its power, over the line's crest; whoever leads the line holds it
 function lineToken(l){const D=F.DIALS;return '<div class="kchit" style="--c:'+lineC(l)+'"><div class="kt-mark">'+im('kontor-'+l,.9)+'</div>'
-  +'<div class="kt-lead"><b>'+D.leadAt+'</b>'+taphouse(.29)+AR+'<b>'+D.leadPts+'</b><u>★</u></div><div class="kt-pow">'+iconLine(F.LINES[l].show,.3)+'</div></div>';}
+  +'<div class="kt-lead">'+im('taphouse-'+D.leadAt,.42)+AR+im('star-'+D.leadPts,.42)+'</div><div class="kt-pow">'+iconLine(F.LINES[l].show,F.LINES[l].show.length>24?.28:.38)+'</div></div>';}
 // the drawn signs, for the icon glossary
-const SIGNS={'mark-taphouse':taphouse(.6),'mark-one-line':row4(.38),'mark-all-lines':rows4(.38),'mark-middle':towns3(.38,[1]),'mark-skip':towns3(.38,[0,2],1)};
+const SIGNS={'mark-one-line':row4(.38),'mark-all-lines':rows4(.38),'mark-middle':towns3(.38,[1]),'mark-skip':towns3(.38,[0,2],1)};
 // the PILOT pawn
 /* the first player marker: its size and its outline, in inches; the painting runs 2 mm past it */
 const FIRST={w:1.472,h:1.73,path:'M0.635 1.728L0.543 1.728L0.442 1.721L0.308 1.705L0.234 1.689L0.134 1.659L0.06 1.621L0.017 1.588L0.005 1.568L-0.002 1.545L0.005 1.457L0.032 1.398L0.039 1.365L0.026 1.235L0.058 1.1L0.087 0.647L0.07 0.515L0.105 0.377L0.1 0.342L0.072 0.257L0.073 0.222L0.092 0.181L0.159 0.111L0.223 0.082L0.284 0.035L0.378 0.001L0.408 0L0.465 0.007L0.533 0.027L0.586 0.03L0.635 0.039L0.663 0.037L0.718 0.022L0.753 0.023L0.81 0.037L0.872 0.077L0.934 0.087L0.97 0.103L0.996 0.125L1.052 0.199L1.058 0.243L1.046 0.295L1.044 0.32L1.056 0.347L1.078 0.37L1.114 0.382L1.19 0.382L1.24 0.374L1.302 0.351L1.322 0.348L1.348 0.355L1.372 0.375L1.386 0.402L1.396 0.48L1.444 0.6L1.466 0.695L1.472 0.79L1.461 0.872L1.44 0.953L1.386 1.088L1.37 1.178L1.356 1.195L1.338 1.205L1.26 1.21L1.211 1.233L1.172 1.273L1.126 1.358L1.122 1.395L1.142 1.457L1.15 1.528L1.146 1.557L1.134 1.582L1.108 1.607L1.062 1.635L0.964 1.675L0.822 1.707ZM1.17 1.06L1.196 1.051L1.22 1.033L1.248 1.004L1.268 0.973L1.302 0.888L1.314 0.833L1.318 0.785L1.308 0.678L1.298 0.635L1.282 0.6L1.262 0.573L1.238 0.551L1.211 0.539L1.178 0.535L1.128 0.542L1.094 0.563L1.072 0.598L1.064 0.645L1.088 1.008L1.1 1.032L1.118 1.05L1.142 1.06Z'};
@@ -460,9 +460,9 @@ var HC_CSS6=''
 +'.rco .nm{gap:.03in}.rco .nm img.q{width:.38in;height:.38in;margin:-.05in 0 0 -.06in}.rco .ln{gap:.06in;font-size:.23in}.rco .ln .gc{gap:0}.rco .ln .gc img.ai{width:.36in;height:.36in;margin:-.05in -.03in}.rco .ln img.d{width:.31in;height:.31in;margin:-.03in}'
 +'.stile .gc svg,.stile .gc .ic{width:.34in;height:.34in;margin:-.06in -.03in}'
 +'.tok img.ai{width:.66in;height:.66in}.wtok img.ai{width:.56in;height:.56in;margin:-.08in 0 -.05in}'
-+'.ptdisc .pt-ic .ic{width:.5in;height:.5in;margin:-.08in 0 -.07in}'
++'.ptdisc .pt-ic .ic{width:.44in;height:.44in;margin:-.06in 0 -.07in}.ptdisc .ft-n{width:.5in;height:.5in;margin:-.05in 0 -.06in}'
 /* ===== FACES IN ICONS ===== */
-+'.btile *,.ctile *,.stile *,.kchit,.kchit *{box-sizing:border-box}.fi{object-fit:contain;flex:none;display:block;filter:drop-shadow(0 .012in .02in #0008)}.far{width:.13in;height:.16in;flex:none}.fsw{width:.34in;height:.22in;flex:none}.fsl{font-weight:400;padding:0 .02in}'
++'.btile *,.ctile *,.stile *,.kchit,.kchit *{box-sizing:border-box}.fi{overflow:visible;object-fit:contain;flex:none;display:block;filter:drop-shadow(0 .012in .02in #0008)}.far{width:.13in;height:.16in;flex:none}.fsw{width:.34in;height:.22in;flex:none}.fsl{font-weight:400;padding:0 .02in}'
 +'.btile,.ctile,.stile,.gseat,.kchit{font-family:Georgia,serif;text-align:left}.btile b,.stile b,.ctile b,.gseat b,.kchit b{font-weight:bold}.btile u,.stile u,.kchit u{text-decoration:none;color:#ffd75e}'
 +'.bt-wash{position:absolute!important;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,var(--c) 78%);opacity:.88}.btile>.bt-head,.btile>.bt-need,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff;text-shadow:0 0 .05in #000,0 .01in .03in #000}'
 +'.btile>.bt-head{left:.07in;top:.05in;gap:.05in;font:small-caps bold .2in/1 Georgia,serif}.btile>.bt-need{left:.14in;top:.47in;gap:.04in;font-size:.28in;line-height:1}.btile>.bt-does{left:.1in;bottom:.09in;height:.5in;gap:.035in;font-size:.31in;line-height:1}.btile>.bt-does.low{bottom:.02in}.btile>.bt-pts{right:.05in;bottom:.06in}'

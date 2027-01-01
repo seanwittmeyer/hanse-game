@@ -98,7 +98,7 @@ const TURNS=[
   {m:{k:'skip'},t:'The Exchange',x:'You may skip a building.',go:'Click <b>Skip</b>.'},
   {m:{k:'load',s:4,c:0,t:'danzig'},t:'Load the cask',go:'Click the <b>Riga Ship</b>, then <b>Danzig</b>.'}]}
 ];
-const END={t:'The game is yours',x:'The game ends after '+DIALS.shipsEnd[2]+' Ships. The most ★ wins.'};
+const END={t:'The game is yours',x:'The game ends after '+DIALS.shipsEnd[2]+' Ships. The most points wins.'};
 // one flat list; each step knows its player and its turn
 const STEPS=[];let k=0;TURNS.forEach(T=>{if(!T.head)k++;T.steps.forEach((x,i)=>STEPS.push(Object.assign({p:T.p,head:T.head||'Turn '+k+' of '+(TURNS.length-2)},x)));});
 const fits=(m,want)=>Object.keys(want).every(q=>m[q]===want[q]);

@@ -225,6 +225,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
   padding-bottom:1.5pt; margin:4pt 0 2pt}
 .ledger .lg:first-child{margin-top:0}
 .ledger .li{width:12pt; height:12pt}
+.ledger .ln{width:19pt; height:19pt; vertical-align:-6pt; margin:-3pt 0}
 .ledger .lv{font-weight:bold; white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--gold)}
 
 /* ---- the flight ladder ------------------------------------------------- */
@@ -293,7 +294,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <div class="stack">
       <div class="block">
         <h2 class="sec"><span class="num">1</span>The Goal</h2>
-        <p>Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most ★, wins.</p>
+        <p>Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When the last Ship has sailed, the greatest trading house, with the most points, wins.</p>
         <p>A building on <b>the Wharf</b> serves everyone and lifts every taphouse on its line. So each time you
         choose: build for everyone, or for your own house.</p>
         <div class="note"><span class="nl">The heart</span>A full Ship sails at once and opens every taphouse
@@ -308,7 +309,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <div class="ar">&rsaquo;</div>
           <div class="sn"><img class="si" src="art/icons/bonus-load.png" alt=""><span class="sl">Load</span><span class="sv">pick the town</span></div>
           <div class="ar">&rsaquo;</div>
-          <div class="sn"><img class="si" src="art/icons/kontorhaus.png" alt=""><span class="sl">Taphouse</span><span class="sv">open when it sails</span></div>
+          <div class="sn"><img class="si" src="art/icons/station-market.png" alt=""><span class="sl">Taphouse</span><span class="sv">open when it sails</span></div>
         </div>
       </div>
       <div class="block">
@@ -449,11 +450,11 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <div class="exs"><b>Slot.</b> You load your Hopped, age 1, onto it and place a taphouse <b>on its side</b> in <b>Ribe</b>. It opens when
             the Ship is full.</div>
           <div class="exs"><b>A rival loads the last berth.</b> The Ship sails at once, and the rival stands your taphouse up
-            and gives your die back. The rival keeps the Ship for 1★, and may raise a Bergen building at once for its grain alone, but passes.</div>
+            and gives your die back. The rival keeps the Ship for 1 point, and may raise a Bergen building at once for its grain alone, but passes.</div>
           <div class="exs"><b>Two turns later</b>, by way of Brew, you reach <b>Build</b>. Your taphouse in Ribe lets you raise the face-up Bergen building, a Weigh house.
-            You put it on the Wharf for 3 grain and 1 hop and take a <b>3★</b> token. At home: 2 and 1, and a recipe.</div>
+            You put it on the Wharf for 3 grain and 1 hop and take a token worth <b>3 points</b>. At home: 2 and 1, and a recipe.</div>
           <div class="exs done"><b>Slot.</b> One Ship is docked, so 2 hops cost you <b>1 grain</b>. Every taphouse on the Bergen line, yours and your
-            rivals&rsquo;, is now worth 1★ more.</div>
+            rivals&rsquo;, is now worth 1 point more.</div>
         </div>
       </div>
     </div>
@@ -520,9 +521,9 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <ol class="steps" style="gap:3pt">
             <li><span><b>You filled the last berth, so you do it all.</b> Stand up every taphouse aboard and give the dice back. A taphouse on its side always waits for a Ship; a standing one is open.</span></li>
             <li><span>Check <b>who leads the line</b> (below).</span></li>
-            <li><span>You <b>keep the Ship, 1★</b>, and <b>may raise a building</b> of that line at once, <b>for its grain
+            <li><span>You <b>keep the Ship, 1 point</b>, and <b>may raise a building</b> of that line at once, <b>for its grain
               only, no hops</b>, with or without a taphouse there. A house beer offers the face-up one, a town beer the next one too, a strong beer the next two. Those left go under the stack; the face-up one stays.</span></li>
-            <li><span>Move the Ship track on 1. A charter goes back beside the board, and pays a 1★ token instead.</span></li>
+            <li><span>Move the Ship track on 1. A charter goes back beside the board, and pays a token worth 1 point instead.</span></li>
           </ol>
         </div>
         <div class="dp pre">
@@ -530,7 +531,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <p>Each time someone uses the Cellar, the pilot steps clockwise from slot to slot. <b>A Ship at a slot it steps onto leaves</b>, full or not.</p>
           <ul class="tight">
             <li>Whoever moved the pilot gives each owner <b>2 grain a cask</b>, and their dice and taphouses. The beer is gone.</li>
-            <li>Nobody raises a building or takes the 1★.</li>
+            <li>Nobody raises a building or takes the 1 point.</li>
             <li>If it carried any beer, move the Ship track on 1. The Ship goes under the deck.</li>
           </ul>
           <p style="margin:0">A Ship docked where the pilot already stands is safe until the pilot comes round again.</p>
@@ -541,7 +542,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <div class="block">
       <h2 class="sec"><span class="num">10</span>Leading a Line</h2>
       <p>The first player with <b>3 taphouses on a line</b> takes its token. Later, a player with <b>more</b> takes it from
-        them; a tie changes nothing. While you hold it, it is worth <b>3★</b> and gives you the power printed on it, wherever you use it.</p>
+        them; a tie changes nothing. While you hold it, it is worth <b>3 points</b> and gives you the power printed on it, wherever you use it.</p>
       <table>
         <tr><th>London</th><th>Bergen</th><th>Riga</th><th>Novgorod</th></tr>
         <tr><td>Hops cost you 1 grain less, never below 1</td><td>Take 1 more good, grain or hop, when you bring in a Ship</td><td>Take 1 more grain at a grain slot</td><td>When you fill a Ship, choose from 1 more building</td></tr>
@@ -562,12 +563,12 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="cols3">
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/wharf.png" alt="">On the Wharf</div>
           <p>Pay <b>3 grain and 1 hop</b>. Put the building, wharf side up, on <b>any slot without a building</b>. It covers the good printed there.
-          Take a <b>3★</b> token. Everyone may use it, and it raises its line&rsquo;s value by 1.</p></div>
+          Take a token worth <b>3 points</b>. Everyone may use it, and it raises its line&rsquo;s value by 1.</p></div>
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/building.png" alt="">At home</div>
           <p>Put it, home side up, on your <b>next empty site</b>. Your starting building has the first. The next costs <b>2 grain 1 hop</b>, the last <b>3 and 2</b>.
-          It joins your cellar line, scores <b>1★</b> and <b>earns you a recipe</b>: take a face-up one you don&rsquo;t have and are ready for.</p></div>
+          It joins your cellar line, scores <b>1 point</b> and <b>earns you a recipe</b>: take a face-up one you don&rsquo;t have and are ready for.</p></div>
         <div class="panel plain"><div class="pl"><img class="ic b" src="art/icons/hall.png" alt="">Prestige</div>
-          <p>Meet its goal, then pay for your <b>next home site</b> and put it there. <b>One each.</b> It earns a recipe too, scores <b>5★</b>, gives you a power all the time,
+          <p>Meet its goal, then pay for your <b>next home site</b> and put it there. <b>One each.</b> It earns a recipe too, scores <b>5 points</b>, gives you a power all the time,
           and is your key to a far city. It is not a step in your cellar line.</p></div>
       </div>
     </div>
@@ -627,14 +628,14 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="block">
         <h2 class="sec"><span class="num">15</span>The Score</h2>
         <div class="ledger">
-          <img class="li" src="art/icons/kontorhaus.png" alt=""><span>Each taphouse in a town</span><span class="lv">1★ + line value</span>
-          <img class="li" src="art/icons/kontor.png" alt=""><span>A taphouse in a far city</span><span class="lv">5★ + line value</span>
-          <img class="li" src="art/icons/presence.png" alt=""><span>Each line you lead</span><span class="lv">3★</span>
-          <img class="li" src="art/icons/wharf.png" alt=""><span>Each building you raised on the Wharf (token)</span><span class="lv">3★</span>
-          <img class="li" src="art/icons/building.png" alt=""><span>Each basic building at home</span><span class="lv">1★</span>
-          <img class="li" src="art/icons/hall.png" alt=""><span>Your prestige building</span><span class="lv">5★</span>
-          <img class="li" src="art/icons/sail.png" alt=""><span>Each Ship you filled</span><span class="lv">1★</span>
-          <img class="li" src="art/icons/cask.png" alt=""><span>The Jopenbier feast</span><span class="lv">9, 6, 4 or 2★</span>
+          <img class="li" src="art/icons/taphouse.png" alt=""><span>Each taphouse in a town</span><span class="lv"><img class="ln" src="art/icons/star-1.png" alt="1 point"> + line value</span>
+          <img class="li" src="art/icons/kontor.png" alt=""><span>A taphouse in a far city</span><span class="lv"><img class="ln" src="art/icons/star-5.png" alt="5 points"> + line value</span>
+          <img class="li" src="art/icons/presence.png" alt=""><span>Each line you lead</span><span class="lv"><img class="ln" src="art/icons/star-3.png" alt="3 points"></span>
+          <img class="li" src="art/icons/wharf.png" alt=""><span>Each building you raised on the Wharf (token)</span><span class="lv"><img class="ln" src="art/icons/star-3.png" alt="3 points"></span>
+          <img class="li" src="art/icons/building.png" alt=""><span>Each basic building at home</span><span class="lv"><img class="ln" src="art/icons/star-1.png" alt="1 point"></span>
+          <img class="li" src="art/icons/hall.png" alt=""><span>Your prestige building</span><span class="lv"><img class="ln" src="art/icons/star-5.png" alt="5 points"></span>
+          <img class="li" src="art/icons/sail.png" alt=""><span>Each Ship you filled</span><span class="lv"><img class="ln" src="art/icons/star-1.png" alt="1 point"></span>
+          <img class="li" src="art/icons/cask.png" alt=""><span>The Jopenbier feast</span><span class="lv"><img class="ln" src="art/icons/star-9.png" alt="9 points"><img class="ln" src="art/icons/star-6.png" alt="6 points"><img class="ln" src="art/icons/star-4.png" alt="4 points"><img class="ln" src="art/icons/star-2.png" alt="2 points"></span>
         </div>
       </div>
     </div>

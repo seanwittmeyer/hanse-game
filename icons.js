@@ -6,12 +6,15 @@
 (function(root){
 'use strict';
 const num=(s,a,f)=>a.map(n=>f(s+n,n));
-const W=['','one','two','three','four','five','six'],pl=(n,w)=>W[n]+' '+w+(n>1?'s':'');
+const W=['','one','two','three','four','five','six','seven','eight','nine'],pl=(n,w)=>W[n]+' '+w+(n>1?'s':'');
 const GROUPS=[
  {nm:'Goods',rows:[
   {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','apr'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','apr'],
     ['goods','Goods','This stands for grain and hops together.','a']]},
-  {nm:'Goods with a number',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+(n>1?' in any mix.':' of your choice.')])}]},
+  {nm:'Grain you gain',of:num('grain-',[1,2,3,4,5],(s,n)=>[s,'Grain '+n,'You gain '+n+' grain.','a'])},
+  {nm:'Hops you gain',of:num('hops-',[1,2,3],(s,n)=>[s,'Hops '+n,'You gain '+pl(n,'hop')+'.','a'])},
+  {nm:'Goods of your choice',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+', and you choose between grain and hops.'])},
+  {nm:'Goods that change another gain or cost',of:[['goods-plus1','Goods +1','You gain 1 good more than you would, grain or hops.'],['grain-plus1','Grain +1','You gain 1 grain more than you would.'],['grain-minus1','Grain −1','You pay 1 grain less than you would.']]}]},
  {nm:'Age and dice',rows:[
   {nm:'The age on a die',of:num('die-',[1,2,3,4,5,6],(s,n)=>[s,'Die '+n,n<6?'This is a cask of age '+n+', or the age that a town asks for.':'This is a cask of age 6, which only the Jopenbier can reach.','a'])},
   {nm:'Turning a die',of:[['die-plus1','Die +1','You turn a die up by one, or your beer is one older.'],['die-plus2','Die +2','You turn a die up by two.'],['die-plus3','Die +3','You turn a die up by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
@@ -21,31 +24,31 @@ const GROUPS=[
   {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
  {nm:'Points',rows:[
   {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},
-  {nm:'Points printed on a piece',of:num('star-',[1,2,3,4,5,6],(s,n)=>[s,'Star '+n,'This piece is worth '+pl(n,'point')+'.'])},
-  {nm:'Points you gain',of:num('star-plus',[1,2,3,4],(s,n)=>[s,'Star +'+n,'You gain '+pl(n,'point')+'.'])},
+  {nm:'Points you gain',of:num('star-',[1,2,3,4,5,6,9],(s,n)=>[s,'Star '+n,'You gain '+pl(n,'point')+'.','r'])},
+  {nm:'Points added to another gain',of:num('star-plus',[1,2,3,4],(s,n)=>[s,'Star +'+n,'Something else is worth '+pl(n,'point')+' more.'])},
   {nm:'Points you lose',of:num('star-minus',[1,2,3],(s,n)=>[s,'Star −'+n,'You lose '+pl(n,'point')+'.'])}]},
  {nm:'The Wharf',rows:[
   {nm:'The four spaces',of:[['station-brew','Brew','This marks the Brew space, and anything that lets you brew a beer.','apr'],['station-harbor','Harbor','This marks the Harbor space, where you bring in a Ship.','apr'],['build','Build','This marks the Build space, where you raise a building.','apr'],['station-cellar','Cellar','This marks the Cellar space, where you run your whole cellar line.','apr']]},
   {nm:'Aging',of:[['station-age','Age','You turn a die up as the beer ages.','apr'],['station-age-1','Age 1','You turn a die up one step.'],['station-age-2','Age 2','You turn dice up two steps. This is the first step of your cellar line.','ap'],['station-age-3','Age 3','You turn dice up three steps.']]},
   {nm:'The Wharf and its pilot',of:[['wharf','The Wharf','This stands for the Wharf and its slots.','apr'],['pilot','Pilot','The pilot walks around the slots and sends Ships away.','ap'],['move-pilot','Move the pilot','You move the pilot. This is the last step of your cellar line.','ap']]}]},
  {nm:'Ships',rows:[
-  {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once. This is also the marker on the Ship track.','apr'],['sent-off','Ship sent away','The pilot reaches a Ship that is not full, and it leaves. This also marks the pilot’s path.','ap'],['bonus-load','Load','You load one cask onto a Ship.','apr']]}]},
+  {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once. This is also the marker on the Ship track.','apr'],['sail-3','Three full Ships','You have filled three Ships.'],['sent-off','Ship sent away','The pilot reaches a Ship that is not full, and it leaves. This also marks the pilot’s path.','ap'],['bonus-load','Load','You load one cask onto a Ship.','apr']]}]},
  {nm:'Trade lines and taphouses',rows:[
   {nm:'The four lines',of:[['kontor-london','London','This is the crest of the London line.','apr'],['kontor-bergen','Bergen','This is the crest of the Bergen line.','apr'],['kontor-riga','Riga','This is the crest of the Riga line.','apr'],['kontor-novgorod','Novgorod','This is the crest of the Novgorod line.','apr']]},
   {nm:'Other crests',of:[['kontor','Any line','This stands for any of the four lines, or for a Ship that may sail any of them.','r'],['kontor-bruges','Bruges','This is the crest of Bruges, which is now a middle town and not a line.']]},
-  {nm:'Taphouses',of:[['kontorhaus','Taphouse','This is a taphouse that you open in a town.','apr'],['presence','Leading a line','You lead a line when you have the most taphouses on it.','r']]}]},
+  {nm:'Taphouses',of:[['taphouse','Taphouse','This is the wooden piece that stands for your taphouse.','apr'],['taphouse-3','Three taphouses','You have three taphouses on the line.'],['station-market','Open a taphouse','Your Ship has sailed full, so you stand your taphouse up.','ar'],['presence','Leading a line','You lead a line when you have the most taphouses on it.','r']]}]},
  {nm:'Buildings and players',rows:[
   {nm:'Buildings',of:[['building','Basic building','This is a basic building, which can stand on the Wharf or at home.','apr'],['hall','Prestige building','This is a prestige building. A far city asks you for one.','apr']]},
   {nm:'Players',of:[['first-player','First player','This player goes first in every round.','a']]},
   {nm:'Turning over',of:[['redeal','Turn over','You turn over a building stack, or take the top Ship of the deck.','a']]}]},
  {nm:'Left from earlier versions',sub:'Nothing in the game uses these icons now, so they are free for something new.',rows:[
   {nm:'The price of beer',of:[['bourse','Beer price','This was the price of beer.'],['bourse-plus1','Price +1','The price of beer rose by one.'],['bourse-plus2','Price +2','The price of beer rose by two.'],['bourse-minus1','Price −1','The price of beer fell by one.'],['bourse-pm1','Price ±1','You moved the price of beer by one, up or down.'],['bourse-pm2','Price ±2','You moved the price of beer by two, up or down.']]},
-  {nm:'Spaces and buildings',of:[['station-market','Market','This was the Market space, where you gained goods.'],['station-brew-top','Brew the top tile','You brewed the beer on top of the stack.'],['venture-build','Open a building','You paid to open a private building.']]},
+  {nm:'Spaces and buildings',of:[['kontorhaus','Old taphouse','This was the picture of a taphouse.'],['station-brew-top','Brew the top tile','You brewed the beer on top of the stack.'],['venture-build','Open a building','You paid to open a private building.']]},
   {nm:'Travel and trade',of:[['cart','Cart','The cart took beer to Bruges by road.'],['current','Current','The current moved Ships along.'],['closure','Closed water','A chain closed this water to Ships.'],['chart','Chart','This stood for finding the way at sea.'],['post','Trading post','This was a trading post on a route.']]},
   {nm:'People and papers',of:[['specialist','Specialist','This was a specialist whom you could hire.'],['contract','Contract','This was a contract for you to fulfil.'],['mail','Sealed letter','This was a sealed letter with a contract or an invitation.'],['factor','Quill and seal','This stood for the agent who traded for you.']]}]},
  {nm:'Drawn marks',sub:'These are simple shapes drawn by the game itself, not painted pictures.',drawn:1,rows:[
   {nm:'Arrows',of:[['mark-then','Then','The step on the right follows the one on the left.',''],['mark-down','What you get','You do what is shown above and get what is shown below.',''],['mark-move','Swap','You swap one side for the other, in either direction.','']]},
-  {nm:'Taphouses on a piece',of:[['mark-taphouse','Taphouse','This is a taphouse of yours, in the shape of its piece.',''],['mark-one-line','Four on one line','You have four taphouses on one line.',''],['mark-all-lines','One on every line','You have a taphouse on each of the four lines.',''],['mark-middle','Middle town','You have a taphouse in a middle town.',''],['mark-skip','Skip the middle','You may skip the middle town on the way to a far city.','']]},
+  {nm:'Taphouses on a piece',of:[['mark-one-line','Four on one line','You have four taphouses on one line.',''],['mark-all-lines','One on every line','You have a taphouse on each of the four lines.',''],['mark-middle','Middle town','You have a taphouse in a middle town.',''],['mark-skip','Skip the middle','You may skip the middle town on the way to a far city.','']]},
   {nm:'Taphouse spaces',of:[['mark-space','Empty space','A taphouse can go here.',''],['mark-waiting','Taphouse on its side','This taphouse is waiting for its Ship to sail.','a'],['mark-standing','Standing taphouse','This taphouse is open.','a']]},
   {nm:'Players',of:[['mark-player','Players','This shows how many players a number is for.',''],['mark-home','At home','This is your player board, where you raise a building at home.',''],['line-user-round','Your worker','You move your worker.','a']]},
   {nm:'Headings on the player aid',of:[['line-list-ordered','Your turn','This marks the steps of a turn.','p'],['line-book-open','Lines and score','This marks the back of the player aid.','p']]}]}];

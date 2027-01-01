@@ -219,6 +219,16 @@ gives nothing instead. Between Traders the length and the points barely move (§
 
 **Kept.** A better beer offers more buildings when it fills a Ship. It is the designer's own idea, and it is a choice players feel.
 
+### One number style and a wooden taphouse (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** *"if you gain something, it should be an icon with a number overlaid in the corner. if it has a + before the number (star-plus2)
+then it is a modifier."* And: *"make a new icon for the taphouse piece so it looks like a meeple and not a pentagon shape."*
+
+- Every gain is one icon with its number on the corner: points, grain, hops, and the basket for goods you choose. A plus or a minus changes something else:
+  a Ship's cargo, a slot's grain, a cost, a die. A cost keeps its number beside the icon, so paying and gaining look different.
+- The taphouse is a wooden house with a chimney, eaves and a door: plain wood as an icon, the player's color on the board. The market stall means opening one.
+- The cellar line has the open cellar as its icon. A Ship that leaves part full has the pilot's lantern aboard.
+
 ### Out of the way (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 **What was asked.** *"I know how to play but the aids and text is so overwhelmingly confusing that i am actually unlearning how to play as i read
