@@ -25,12 +25,13 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `building` | `building-2` | a basic building |
 | `hall` | `crown` | a prestige building |
 | `recipe` | `scroll-text` | a recipe |
-| `station-brew` · `station-harbor` · `build` · `station-age-2` | `flask-conical` · `ship` · `hammer` · `age-2` | the four spaces: Brew · Harbor · Build · Cellar |
-| `station-age` | `hourglass` | ageing |
+| `station-brew` · `station-harbor` · `build` · `station-cellar` | `flask-conical` · `ship` · `hammer` · `cellar` | the four spaces: Brew · Harbor · Build · Cellar |
+| `station-age` · `station-age-2` | `hourglass` · `age-2` | ageing · Age 2, the first step of the cellar line |
 | `bonus-load` | `package-plus` | load a cask |
 | `wharf` | `anchor` | the Wharf |
 | `first-player` | `first-player` | the first player marker |
 | `pilot` · `move-pilot` | `waves` · `move-pilot` | the pilot · the pilot steps: the end of the cellar line, the Pilot house, the player aid |
+| `sent-off` | `sent-off` | the pilot sends a Ship away part full: the pilot’s path, the player aid |
 | `redeal` | `redeal` | swap, turn over |
 
 Every other file in `art/icons/` is on disk and mapped or free, but no face calls it. The archived builds

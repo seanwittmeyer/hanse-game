@@ -28,7 +28,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
 | starting building | the basic building standing on your first home site from setup | building | · no | hand |
 | the cellar | the 3 spaces where your casks age | cask | · no | vessel, tray |
-| the cellar line | Age 2, your home buildings, then the pilot: run left to right at the Cellar | station-age-2 | · no | engine, tableau |
+| the cellar line | Age 2, your home buildings, then the pilot: run left to right at the Cellar | `station-cellar` | · no | engine, tableau |
 | home site | one of the 3 places for buildings in your cellar line; raising one on the 2nd or 3rd earns a recipe | | home sites · no | seat |
 | cask | a brewed beer: a die on a beer tile | cask | casks · no | |
 | age | the number on a cask's die | die-N | · no | quality |
@@ -69,7 +69,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **load** | put a cask on a berth and choose its taphouse. Prints **Load 1** | embark |
 | **place on its side / stand up** | what you do with a taphouse as you load its cask; what the player who fills the Ship does with every taphouse aboard | lay |
 | **sail** | a full Ship goes, and every taphouse aboard opens | depart, deliver |
-| **leave** | the pilot reaches a Ship, which goes without opening anything | fail, sink |
+| **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
 | **raise** | put up a building, at Build or as you fill a Ship. The space prints **Build** | construct, win |
 | **turn a stack** | put its face-up building underneath and turn up the next | cycle, refresh |
 | **fill** | load the last berth | complete |

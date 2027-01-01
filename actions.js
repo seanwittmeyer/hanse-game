@@ -56,14 +56,14 @@ const COMPLEX=[
    [line(D.wharfCost)+' / '+line(D.siteCost[1])+' / '+line(D.siteCost[2]),'You pay '+cost(D.wharfCost)+' on the Wharf, '+cost(D.siteCost[1])+' on your second home site, or '+cost(D.siteCost[2])+' on your third.'],
    ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. On the Wharf it also makes every taphouse on its line worth 1 point more, for every player.'],
    ['recipe','If you raised it at home, you {learn} for nothing.']],by:'You make every choice.'},
- {id:'cellar',nm:'Run your cellar line',icon:'station-age-2',sub:'You do this at the Cellar space. You may skip any step except the last.',steps:[
+ {id:'cellar',nm:'Run your cellar line',icon:'station-cellar',sub:'You do this at the Cellar space. You may skip any step except the last.',steps:[
    ['station-age-'+D.startAge,'You {age} by '+D.startAge+' in all.'],
    ['building building building','You use each basic building at home once, from left to right.'],
    [D.cellar+' cask > recipe','If you have '+D.cellar+' casks, you may {learn}.'],
    ['move-pilot','You {pilot}.']],by:'You make every choice.'},
  {id:'pilot',nm:'Move the pilot',icon:'move-pilot',sub:'This ends your cellar line. The Pilot house also does it.',steps:[
    ['pilot +1','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
-   ['pilot > ship','If a Ship is docked there, it leaves at once.'],
+   ['sent-off','If a Ship is docked there, it leaves at once.'],
    ['cask > '+D.failGrain+' grain','Every player with a cask aboard gets '+D.failGrain+' grain, and takes back their die and their taphouse. The beer is lost.'],
    ['ship +1','If there was beer aboard, you move the marker on the Ship track by 1. The Ship goes under the deck, or beside the board if it is the charter.']],by:'Nobody has a choice to make.'}];
 
@@ -74,11 +74,9 @@ const CHECK=[
   [['recipe'],'Learn a recipe','Only the recipe is drawn, not the act of learning it.'],
   [['redeal'],'Turn a stack','The app has an icon for this, but the board and the pieces do not.'],
   [['mark-waiting','mark-taphouse'],'Place and open a taphouse','The two states are drawn on the board, but neither action has an icon.'],
-  [['build'],'Hold a feast','The beer shows the Build icon and a picture of a feast. There is no icon for the feast in the set.'],
-  [['ship'],'A Ship that leaves part full','The pilot’s icon shows the walk, but nothing shows that the Ship leaves and pays grain.']]},
+  [['build'],'Hold a feast','The beer shows the Build icon and a picture of a feast. There is no icon for the feast in the set.']]},
  {nm:'Icons that mean two things',of:[
-  [['station-age-2'],'Age 2','On the Wharf it means “run your whole cellar line”. On your board it means only its first step.'],
-  [['sail'],'Full Ship','It means that you fill a Ship, but it also marks the Ship track, which moves for Ships that leave part full. It even marks the pilot’s path, where a Ship that is not full is sent away.'],
+  [['sail'],'Full Ship','It means that you fill a Ship, but it also marks the Ship track, which moves for Ships that leave part full.'],
   [['bonus-load','station-brew'],'Load and Brew','On some pieces they tell you to do the action. On others they mean “when you do this action”.'],
   [['building'],'Basic building','On the ribbons of the Wharf it means “use this building”. On a Ship it means “raise a building”.'],
   [['build'],'Build','It means “raise a building” on the Wharf and “hold a feast” on the Jopenbier.'],

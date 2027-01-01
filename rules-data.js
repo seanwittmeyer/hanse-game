@@ -112,7 +112,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['hammer','Build at home','','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
    ['crown','Build prestige','You have met its goal. You may own only one.','Pay the cost on the home site.','Learn a recipe and gain its power. You can now reach far cities.'],
    ['beer','Hold a feast at Build','Your Jopenbier has reached age '+BEERS.jopenbier.max+'.','Serve it.','Take the best feast tile left.'],
-   ['hourglass','Visit the Cellar','','','Work through your board from left to right.'],
+   ['cellar','Visit the Cellar','','','Work through your board from left to right.'],
    ['scroll-text','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
    ['building-2','Use the building','','','Use it, whoever built it.'],
@@ -120,7 +120,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   ['When a Ship leaves',[
    ['sail','You filled it','','','Score '+DIALS.fillPts+' point. You may raise a building of its line and pay only the grain.'],
    ['star','You lead its line','You are the first with '+DIALS.leadAt+' taphouses there, or you pass the leader.','','Take the line’s token and its power.'],
-   ['waves','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
+   ['sent-off','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
   ['At the end',[
    ['kontorhaus','Each taphouse in a town','','','Score '+DIALS.officePts+' point, and 1 more for each Wharf building of its line.'],
    ['kontorhaus','Each taphouse in a far city','','','Score '+DIALS.farPts+' points, and 1 more for each Wharf building of its line.']]]],

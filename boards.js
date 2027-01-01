@@ -18,7 +18,7 @@ const none=()=>({c:'',a:''});
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
 const seat='<svg class="hs" viewBox="0 0 20 20"><path d="M1 19.5V8.6L10 .5l9 8.1v10.9z" fill="#f6ecd2" opacity=".72"/></svg>';
 const turned=(html,w,h,t)=>'<div class="turn" style="width:'+w+'in;height:'+h+'in;transform:translate(-50%,-50%) rotate('+t+'deg)">'+html+'</div>';
-const SPACE_LOOK={brew:['scene-brewhouse','station-brew'],harbor:['scene-harbor','station-harbor'],build:['building-workshop','build'],cellar:['scene-cellar','station-age-2']};
+const SPACE_LOOK={brew:['scene-brewhouse','station-brew'],harbor:['scene-harbor','station-harbor'],build:['building-workshop','build'],cellar:['scene-cellar','station-cellar']};
 const FAR=t=>TOWNS[t].kind==='far';
 // where a town's panel lies: narrower for a middle town
 function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&&Math.max(...n)===3?1.78:g.TW,h=FAR(t)?g.CH:g.TH;
@@ -55,7 +55,7 @@ function mainBoard(L,b){b=b||0;
     put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
     if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',Gs);
     put(b,turned(x.tile?HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
-    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sail',.36,'opacity:.8'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
+    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sent-off',.4,'opacity:.9'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
   put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
   // the feast table
   const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
