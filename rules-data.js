@@ -69,7 +69,7 @@ const BEERS={
   keut:     {nm:'Keut',step:'town',g:2,h:1,start:1,max:3,on:'load',tk:'Gain 2 grain',show:'bonus-load > grain-2'},
   gose:     {nm:'Gose',step:'town',g:2,h:0,start:1,max:3,on:'load',tk:'Gain 1 hop',show:'bonus-load > hops-1'},
   duckstein:{nm:'Duckstein',step:'town',g:1,h:1,start:1,max:2,on:'load',tk:'counts 1 older',show:'bonus-load > die-plus1'},
-  zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit',show:'bonus-load > quality-1'},
+  zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit',show:'bonus-load > gruit'},
   mumme:    {nm:'Mumme',step:'strong',g:1,h:3,start:1,max:5,on:'load',tk:'Load 1 more here',show:'bonus-load > bonus-load'},
   bock:     {nm:'Bock',step:'strong',g:2,h:3,start:3,max:5},
   jopenbier:{nm:'Jopenbier',step:'master',g:3,h:3,start:1,max:6,on:'load',tk:'its bonus, now and on each Cellar visit'}
@@ -81,7 +81,7 @@ const JOPEN={
   age:  {nm:'one die +2',show:'die-plus2'},
   star: {nm:'Score 2 points',show:'star-2'},
   load: {nm:'Load 1 on any Ship',show:'bonus-load kontor'},
-  gruit:{nm:'Brew a free Gruit',show:'station-brew > quality-1'}
+  gruit:{nm:'Brew a free Gruit',show:'station-brew > gruit'}
 };
 // the basic buildings belong to no line; `line` here is the line of the line building made from each one below. One tile, two sides: A stands on the wharf for everyone, B joins your own cellar line.
 // shows: what the face prints, in icons. > is the arrow, what sets it off or costs on its left; b where the home side differs
@@ -95,7 +95,7 @@ const TILES={
   granary:   {nm:'Granary',line:'riga',A:'Gain 3 grain',B:'Gain 1 grain',a:'grain-3',b:'grain-1'},
   exchange:  {nm:'Exchange',line:'riga',A:'swap 2 grain and 2 hops',B:'swap 2 grain and 2 hops',a:'grain-2 <> hops-2'},
   racking:   {nm:'Racking house',line:'riga',A:'one die −1, another +2',B:'one die −1, another +2',a:'die-minus1 die-plus2'},
-  kiln:      {nm:'Malt kiln',line:'novgorod',A:'Brew a free Gruit',B:'Brew a free Gruit',a:'station-brew > quality-1'},
+  kiln:      {nm:'Malt kiln',line:'novgorod',A:'Brew a free Gruit',B:'Brew a free Gruit',a:'station-brew > gruit'},
   cold:      {nm:'Cold cellar',line:'novgorod',A:'one die +1',B:'one die +1',a:'die-plus1'},
   guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop',a:'grain-1 hops-1',b:'goods-1'}
 };

@@ -27,6 +27,8 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 | `goods-plus1` · `grain-plus1` · `grain-minus1` | — | add to another gain, or take off a cost |
 | `presence` | `map-pin` | leading a line |
 | `building` | `building-2` | a basic building |
+| `gruit` | `gruit` | brew a Gruit without paying: the Malt kiln, the Zerbster, a Jopenbier tile |
+| `use-brew` · `use-harbor` · `use-build` · `use-cellar` | the same | the top of each space's ribbon: use the building in one of the two slots the arrows point at |
 | `hall` | `crown` | a prestige building |
 | `recipe` | `scroll-text` | a recipe |
 | `station-brew` · `station-harbor` · `build` · `station-cellar` | `flask-conical` · `ship` · `hammer` · `cellar` | the four spaces: Brew · Harbor · Build · Cellar |

@@ -114,6 +114,8 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | one shield in four stripes | any line |
 | a green check beside the number on a cask | the age at which the beer is ready |
 | a question mark on an icon's corner | the amount varies |
+| a mug with a *Gruit* banner | a Gruit that you brew without paying (`gruit`) |
+| a building with two arrows from behind it | use the building in one of those two slots (`use-brew` …). The building alone is only the piece |
 | a trade line's shield on a building | it is a line building: on the Wharf it lifts its line. The reward frame prints only its points |
 | a grain on a cream square | a grain slot |
 | a slash · a double arrow on a tile | or · swap, either way |
