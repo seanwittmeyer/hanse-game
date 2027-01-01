@@ -33,7 +33,7 @@ By number of players:
 2. Do that space's **action**, if you can and want to.
 3. Use **one** of that space's two **slots**, or none.
 
-Always in that order. That is all a turn holds: the action, then one slot. More happens only when something you did sets off a bonus (a beer's trick, a town's reward, a recipe for building at home), when you pay to build a second time,, and at the Cellar, where your whole line runs.
+Always in that order. That is all a turn holds: the action, then one slot. More happens only when something you did sets off a bonus (a beer's trick, a town's reward, a recipe for building at home), when you pay to build a second time, and at the Cellar, where your whole line runs.
 
 ### The four spaces
 
