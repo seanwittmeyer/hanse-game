@@ -139,7 +139,7 @@ document.getElementById('list').innerHTML=ICONS.GROUPS.map(g=>'<section><h2>'+g.
 const A=ACTIONS,all={};A.BASIC.forEach(g=>g.of.forEach(a=>all[a.id]=a));A.COMPLEX.forEach(a=>all[a.id]=a);
 const SAID={place:'place a taphouse',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot'};
 const say=t=>t.replace(/\{(\w+)\}/g,(m,k)=>'<a href="#'+k+'">'+SAID[k]+'</a>'),OWN={'mark-waiting':[34,34],'mark-move':[54,34],'mark-down':[50,30]};
-const chip=t=>'<span class="chip">'+t.split(' ').map(w=>OWN[w]?'<span class="own">'+(w==='mark-waiting'?sized(HC.SIGNS['mark-taphouse'],34,34).replace('<svg','<svg style="transform:rotate(90deg)"'):sized(w==='mark-move'?M.move:M.down,...OWN[w]))+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
+const chip=t=>'<span class="chip">'+t.split(' ').map(w=>w.startsWith('line-')?'<i data-lucide="'+w.slice(5)+'" width="36" height="36"></i>':OWN[w]?'<span class="own">'+(w==='mark-waiting'?sized(HC.SIGNS['mark-taphouse'],34,34).replace('<svg','<svg style="transform:rotate(90deg)"'):sized(w==='mark-move'?M.move:M.down,...OWN[w]))+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
 const mini=id=>'<span class="mini">'+picture(by[id])+'</span>',own=a=>a.icon&&!OWN[a.icon]?'<img src="art/icons/'+a.icon+'.png" alt="">':'',finds=t=>' data-find="'+t.toLowerCase().replace(/<[^>]*>|"/g,'')+'"',part=(n,t)=>t?'<p><b>'+n+'.</b> '+t+'</p>':'';
 const sect=(n,sub,h)=>'<section><h2>'+n+'</h2><p class="sub">'+sub+'</p>'+h+'</section>';
 document.getElementById('acts').innerHTML=

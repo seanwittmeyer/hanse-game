@@ -30,7 +30,7 @@ const BASIC=[
   {id:'learn',nm:'Learn a recipe',icon:'recipe',show:line(D.cellarRecipe)+' > recipe',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing when you raise a building at home.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, or when you raise a building at home.'},
   {id:'feast',nm:'Hold a feast',show:'die-'+J.max+' > feast',need:'Your Jopenbier has reached age '+J.max+'.',pay:'You serve it and take its die back.',get:'You take the best feast tile left.',at:'You do this at the Build space.'}]},
  {nm:'Ships and the Wharf',of:[
-  {id:'step',nm:'Move your worker',icon:'mark-move',show:'mark-move',get:'You move to a space beside your own.',at:'You start every turn this way.'},
+  {id:'step',nm:'Move your worker',show:'line-user-round',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'turn',nm:'Turn a stack',show:'redeal building',get:'You put one face-up building under its stack and turn up the next.',need:'You have a taphouse on that line.',at:'You may do this once on each visit to the Build space.'}]},
  {nm:'Taphouses',of:[
@@ -69,6 +69,7 @@ const COMPLEX=[
 
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
+  [['line-user-round'],'Move your worker','The board shows nothing, and the app has only a plain drawn figure.'],
   [['cask'],'Serve a cask','The Market hall shows a cask and an arrow, so the cask itself has to mean “serve”.'],
   [['recipe'],'Learn a recipe','Only the recipe is drawn, not the act of learning it.'],
   [['redeal'],'Turn a stack','The app has an icon for this, but the board and the pieces do not.'],
