@@ -174,6 +174,18 @@ group('the guided opening');
   const S3=s.slots[3].ship,S4=s.slots[4].ship;
   t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===1&&a.at==='build'&&S3.line==='london'&&S3.b-S3.load.length===1&&S3.load[0].t==='kampen'&&S4.line==='riga'&&S4.b-S4.load.length===1&&S4.load[0].t==='danzig'&&E.brewable(a,'duckstein')&&a.line.join()==='kiln,granary'&&b.line.join()==='cold,exchange'&&a.recipes.join()==='gruit,hopped,duckstein'&&b.recipes.join()==='gruit,hopped,gose');}
 
+group('the icon glossary');
+{const fs=require('fs'),path=require('path'),at=f=>path.join(__dirname,'..',f),I=require('../icons.js'),by={};I.ALL.forEach(i=>by[i.id]=i);
+  const files=fs.readdirSync(at('art/icons')).filter(f=>/\.png$/.test(f)).map(f=>f.slice(0,-4)),extra=I.ALL.filter(i=>!i.drawn&&!files.includes(i.id)).map(i=>i.id),gone=files.filter(f=>!by[f]||by[f].drawn);
+  t('every icon file is in icons.js'+(gone.length?': '+gone:''),!gone.length);t('and every line has its file'+(extra.length?': '+extra:''),!extra.length);t('no label twice',Object.keys(by).length===I.ALL.length);
+  const map=new Function('return '+fs.readFileSync(at('components.js'),'utf8').match(/const ICON_ART=(\{[^}]*\})/)[1])(),miss=[];
+  const called=(f,re)=>[...fs.readFileSync(at(f),'utf8').matchAll(re)].map(m=>m[1]);
+  const need=(k,ids)=>new Set(ids).forEach(i=>{if(!by[i]||!by[i].on.includes(k))miss.push(I.PAGES[k]+' '+i);}),file=n=>map[n]||'line-'+n;
+  need('a',called('play.html',/(?:LU|stp|row)\('([a-z0-9-]+[a-z0-9])'/g).map(file));
+  need('p',called('print.html',/LU\('([a-z0-9-]+[a-z0-9])'/g).filter(n=>!['image','download','folder-down'].includes(n)).map(file));
+  need('r',called('rulebook.html',/art\/icons\/([a-z0-9-]+)\.png/g));
+  t('every icon a page calls says so'+(miss.length?': '+miss.join(', '):''),!miss.length);}
+
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn)rival++;E.apply(s,l[E.rnd(R)*l.length|0]);

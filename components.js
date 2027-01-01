@@ -570,6 +570,7 @@ var HC_CSS6=''
 +'.stile .st-hop{height:.3in;font-size:.17in;right:.04in;bottom:.04in}.stile .st-hop img.ai,.stile .st-hop .ic{width:.32in;height:.32in;margin:0 -.02in}'
 +'.kt1 img.ai,.kt1 .ic{width:.5in;height:.5in;margin:-.03in}.kt2{height:.32in}.kt2{gap:0}.kt2 img.ai,.kt2 .ic{width:.28in;height:.28in;margin:0 -.035in}.kt2 i{margin:0 .01in 0 .02in}.kt2 .w{margin-left:.01in}.kt2 em{width:.3in;height:.3in}'
 +'.tok img.ai{width:.66in;height:.66in}.wtok img.ai{width:.56in;height:.56in;margin:-.08in 0 -.05in}'
++'.ptdisc .pt-ic .ic{width:.5in;height:.5in;margin:-.08in 0 -.07in}'
 +'.gseat>img.ai{width:1.02in;height:1.02in}.gseat .gs-c img.ai{width:.36in;height:.36in}.gseat .gs-c .ic{width:.26in;height:.26in}.gseat .gs-c{font-size:.2in}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection

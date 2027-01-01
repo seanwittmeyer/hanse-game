@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="art/favicon.png">
+<title>Brew, the Merchant Brewers of the Hanse · Icons</title>
+<style>
+:root{
+  --parch:#f3e9d2; --parch2:#e9dcc0; --ink:#2b2018; --ink2:#5b4a37; --faint:#8a7a62;
+  --line:#c8b48a; --gold:#b8860b; --gold2:#d8a72a; --sea:#274b5c; --red:#9c3b2e;
+  --grain:#d9b44a; --hops:#6b8e3d;
+}
+*{box-sizing:border-box}
+html{background:#6f665a}
+body{margin:0; color:var(--ink); background:#6f665a;
+  font-family:Georgia,'Iowan Old Style','Times New Roman',serif; line-height:1.4}
+.topbar{position:sticky; top:0; z-index:30; background:var(--ink); color:var(--parch);
+  padding:9px 16px; display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.topbar h1{margin:0; font-size:.95rem; font-variant:small-caps; letter-spacing:.04em}
+.topbar .tb-sub{font-size:.78rem; opacity:.72}
+.tools{margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.seg{display:inline-flex; border:1px solid var(--gold); border-radius:6px; overflow:hidden}
+.seg button{font:inherit; font-size:.82rem; border:0; background:transparent; color:var(--parch); padding:5px 11px; cursor:pointer; white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--gold); color:var(--ink); font-weight:bold}
+#find{font:inherit; font-size:.85rem; width:170px; padding:5px 10px; border-radius:6px; border:1px solid var(--gold); background:var(--ink); color:var(--parch)}
+#find::placeholder{color:var(--parch); opacity:.6}
+.seg button:focus-visible,#find:focus-visible,.ico:focus-visible{outline:2px solid var(--gold2); outline-offset:2px}
+.sheet{width:calc(100% - 32px); max-width:1120px; margin:22px auto 60px; background:var(--parch); border-radius:10px;
+  box-shadow:0 6px 28px rgba(0,0,0,.45); padding:26px 34px 30px; border:1px solid #d9c9a3}
+.intro{margin:0; color:var(--ink2); font-size:.95rem; max-width:68ch}
+h2{font-variant:small-caps; font-size:1.25rem; letter-spacing:.03em; margin:1.5em 0 .2em; border-bottom:1.5px solid var(--line); padding-bottom:3px}
+.sub{margin:.3em 0 0; color:var(--ink2); font-size:.9rem; font-style:italic}
+.rows{display:flex; flex-wrap:wrap; gap:0 26px}
+.row{min-width:0}
+h3{font-variant:small-caps; font-size:1rem; letter-spacing:.03em; margin:1em 0 .4em; color:var(--ink2)}
+.set{display:flex; flex-wrap:wrap; gap:10px}
+.ico{width:164px; display:flex; flex-direction:column; align-items:center; text-align:center; font:inherit; color:inherit;
+  padding:12px 9px 11px; background:#fbf5e6; border:1px solid var(--line); border-radius:9px; cursor:pointer}
+.ico:hover{border-color:var(--gold)}
+.ico .pic{height:96px; display:flex; align-items:center; justify-content:center; margin-bottom:6px}
+.ico .pic>img{width:96px; height:96px; object-fit:contain}
+.ico .pic>svg,.ico .pic>span{flex:none}
+.ico b{font-size:.98rem; line-height:1.2}
+.ico code{font-size:.78rem; background:var(--parch2); border-radius:4px; padding:1px 6px; margin:4px 0 5px; overflow-wrap:anywhere}
+.ico .what{font-size:.82rem; line-height:1.3; color:var(--ink2)}
+.ico .on{font-size:.76rem; line-height:1.3; color:var(--sea); margin-top:auto; padding-top:6px}
+.ico.un .on{color:var(--red); font-weight:bold}
+.dark{background:var(--ink); border-radius:9px; padding:14px 18px; display:flex}
+.cube{width:46px; height:46px; border-radius:7px; box-shadow:inset 0 0 0 2px rgba(0,0,0,.28)}
+[hidden]{display:none!important}
+#none{margin:1.4em 0 0; color:var(--ink2)}
+@media(max-width:620px){.sheet{padding:18px 14px 22px;width:calc(100% - 16px);margin-top:10px}.topbar{position:static}.tools{margin-left:0;width:100%}#find{flex:1;min-width:0}
+  .row{width:100%}.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ico{width:auto}}
+@media print{.topbar{display:none}html,body{background:#fff}.sheet{box-shadow:none;border:0;max-width:none;width:auto;margin:0;padding:0}.ico{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>Brew</h1><span class="tb-sub">Icons</span>
+  <span id="hnav"></span>
+  <div class="tools">
+    <span class="seg" id="show" role="group" aria-label="Which icons to show"></span>
+    <input id="find" type="search" placeholder="Find an icon" aria-label="Find an icon">
+  </div>
+</div>
+<main class="sheet">
+  <p class="intro">This page shows every icon in the game, including the ones that are not used. Each icon has a label, such as <code>star-3</code>, that you can use to refer to it. Click an icon to copy its label. “In the app” means the game’s own buttons and messages, because the app also shows every piece.</p>
+  <div id="list"></div>
+  <p id="none" hidden>No icon matches.</p>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="nav.js"></script>
+<script src="rules-data.js"></script>
+<script src="geom.js"></script>
+<script src="components.js"></script>
+<script src="boards.js"></script>
+<script src="icons.js"></script>
+<script>
+// Which pieces print an icon is read from the pieces themselves, drawn here as text and never shown.
+const D=MBD,K=Object.keys,many=(a,f)=>a.map(f).join('');
+const PIECES=[
+  ['the board',BRD.mainBoard()],['player boards',BRD.prints()],
+  ['basic buildings',many(K(D.TILES),k=>HC.buildingTile(k,'A')+HC.buildingTile(k,'B'))],['prestige buildings',many(K(D.PRESTIGE),k=>HC.prestigeTile(k))],
+  ['beer tiles',many(K(D.BEERS),HC.beerTile)],['recipe cards',many(K(D.BEERS).filter(b=>b!=='jopenbier'),HC.recipeCard)],
+  ['Ships',many(D.LN,l=>HC.shipTile({line:l,b:3,g:5,h:0})+HC.shipTile({line:l,b:2,g:0,h:2})+HC.shipBack(l))],['the charter',HC.shipTile({line:null,ch:1,b:2})],
+  ['line tokens',many(D.LN,HC.lineToken)]];
+const M=BRD.MARKS,inner=s=>(s.match(/<path d="[^"]{20,}/)||[s])[0],HOME='<svg viewBox="0 -.45 4.46 3.65" width="90" height="74"><path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"/></svg>';
+const MARK={'mark-then':M.then,'mark-down':M.down,'mark-move':M.move,'mark-player':M.player,'mark-space':M.seat,'mark-home':'<path d="'+BRD.HOUSES[0].out+'" fill="#e8d6ac"'};
+const has=(id,html)=>MARK[id]?html.includes(id==='mark-home'||id==='mark-space'?MARK[id]:inner(MARK[id])):id.startsWith('line-')?html.includes('data-lucide="'+id.slice(5)+'"'):html.includes('art/icons/'+id+'.png');
+const sized=(svg,w,h)=>svg.replace(/ style="[^"]*"| width="100%"| height="100%"/g,'').replace('<svg','<svg width="'+w+'" height="'+h+'"'),dark=h=>'<span class="dark">'+h+'</span>';
+const DRAW={'mark-then':()=>dark(sized(M.then,36,40)),'mark-down':()=>dark(sized(M.down,62,36)),'mark-move':()=>dark(sized(M.move,76,48)),'mark-player':()=>dark(sized(M.player,40,46)),
+  'mark-space':()=>dark(sized(M.seat,56,56)),'mark-waiting':()=>dark(sized(BRD.house('#7c2128'),56,56).replace('<svg','<svg style="transform:rotate(90deg)"')),'mark-standing':()=>dark(sized(BRD.house('#7c2128'),56,56)),'mark-home':()=>dark(HOME),
+  'cube-grain':()=>'<span class="cube" style="background:var(--grain)"></span>','cube-hops':()=>'<span class="cube" style="background:var(--hops)"></span>'};
+const picture=i=>!i.drawn?'<img loading="lazy" src="art/icons/'+i.id+'.png" alt="">':DRAW[i.id]?DRAW[i.id]():'<i data-lucide="'+i.id.slice(5)+'" width="60" height="60" stroke-width="1.8"></i>';
+const where={};ICONS.ALL.forEach(i=>{where[i.id]=PIECES.filter(p=>has(i.id,p[1])).map(p=>p[0]).concat([...i.on].map(c=>ICONS.PAGES[c]));});
+const list=w=>{const a=w.map(x=>(x==='the app'||x==='the rulebook'?'in ':'on ')+x);return a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0];},by={};ICONS.ALL.forEach(i=>by[i.id]=i);
+const cell=id=>{const i=by[id],w=where[id];return '<button class="ico'+(w.length?'':' un')+'" data-id="'+id+'" data-find="'+(id+' '+i.nm+' '+i.what+' '+w.join(' ')).toLowerCase().replace(/"/g,'')+'"><span class="pic">'+picture(i)+'</span><b>'+i.nm+'</b><code>'+id+'</code><span class="what">'+i.what+'</span><span class="on">'+(w.length?'This is used '+list(w)+'.':'This is not used.')+'</span></button>';};
+document.getElementById('list').innerHTML=ICONS.GROUPS.map(g=>'<section><h2>'+g.nm+'</h2>'+(g.sub?'<p class="sub">'+g.sub+'</p>':'')+'<div class="rows">'+g.rows.map(r=>'<div class="row"><h3>'+r.nm+'</h3><div class="set">'+r.of.map(i=>cell(i[0])).join('')+'</div></div>').join('')+'</div></section>').join('');
+if(window.lucide)lucide.createIcons();
+HNAV.mount('#hnav','icons');
+const cells=[...document.querySelectorAll('.ico')],un=cells.filter(c=>c.classList.contains('un')).length,find=document.getElementById('find'),show=document.getElementById('show');
+let mode='all';
+show.innerHTML=[['all','All',cells.length],['used','In use',cells.length-un],['un','Not used',un]].map(([k,n,c])=>'<button data-k="'+k+'" aria-pressed="'+(k===mode)+'">'+n+' '+c+'</button>').join('');
+function filter(){const q=find.value.trim().toLowerCase().split(/\s+/);let n=0;
+  cells.forEach(c=>{const u=c.classList.contains('un'),ok=(mode==='all'||(mode==='un')===u)&&q.every(w=>c.dataset.find.includes(w));c.hidden=!ok;if(ok)n++;});
+  document.querySelectorAll('.row,section').forEach(r=>{r.hidden=!r.querySelector('.ico:not([hidden])');});document.getElementById('none').hidden=n>0;}
+show.onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;[...show.children].forEach(x=>x.setAttribute('aria-pressed',x===b));filter();};
+find.oninput=filter;
+function copied(c){const o=c.querySelector('code');o.textContent='Copied';setTimeout(()=>{o.textContent=c.dataset.id;},1100);}
+document.getElementById('list').onclick=e=>{const c=e.target.closest('.ico');if(c&&navigator.clipboard)navigator.clipboard.writeText(c.dataset.id).then(()=>copied(c),()=>{});};
+</script>
+</body>
+</html>

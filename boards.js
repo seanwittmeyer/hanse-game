@@ -11,6 +11,7 @@ const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6z
 const STEP='<svg viewBox="0 0 9 10" style="width:.13in;height:.15in;margin:0 .02in 0 .05in"><path d="M1 0l7 5-7 5z" fill="#ffe08a"/></svg>';
 // a player's worker, standing: one painted wooden figure a seat
 const worker=i=>'<img class="wkr" alt="" src="'+A+'worker-'+(i+1)+'.webp">';
+const MOVE=t=>'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+t+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>',DOWN='<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>';   // a worker may step here, turned t degrees · for that you get
 const none=()=>({c:'',a:''});
 // a taphouse: a small house in its player's colour; laid on its side while it waits on a Ship
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
@@ -46,7 +47,7 @@ function mainBoard(L,b){b=b||0;
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+.89+[-.47,.47,-.9,.9][i],r[1]+(low?.02:1.66),.72,.8],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none'));}   // either side of the arrow
   // a worker steps to a space beside its own: a mark across each side two spaces share
   for(const k in BESIDE)BESIDE[k].forEach(n=>{const a=g.spaces[k],b=g.spaces[n],h=a[1]===b[1],x=(a[0]+b[0]+a[2])/2,y=(a[1]+b[1]+a[3])/2;
-    if(k<n)put([x-.27,y-.17,.54,.34],'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+(h?0:90)+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>','','z-index:4;pointer-events:none;filter:drop-shadow(0 .02in .03in #000a)');});
+    if(k<n)put([x-.27,y-.17,.54,.34],MOVE(h?0:90),'','z-index:4;pointer-events:none;filter:drop-shadow(0 .02in .03in #000a)');});
   // the eight slots, each with its quay for a Ship and its place for the pilot
   g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
     put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
@@ -83,7 +84,7 @@ function mainBoard(L,b){b=b||0;
     if(t&&i!==mark)put([BX+i*BW+.05,14.62,BW-.1,.68],t+(i===LAST?'':MAN),'bay','pointer-events:none');
     if(i===mark)put([BX+i*BW+BW/2-.42,14.55,.84,.84],ic('sail',.84,'filter:drop-shadow(0 .03in .04in #000c)'),'','pointer-events:none');}}
   // the oak beams: how a Ship, a prestige building and a recipe are gained
-  const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],'<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>'),
+  const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],DOWN),
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
   plate(xl,.1,1.4);put2(xl,.38,.52,ic('station-harbor',.52));tri(xl,.74);put2(xl-.17,1.12,.6,ic('ship',.6));tx(xl+.13,1.36,.2,'+',.24);put2(xl+.25,1.2,.4,ic('goods',.4));
 {const x=11.38;put2(x,.4,.56,ic('build',.56));tri(x,.77);put2(x,1.12,.6,ic('hall',.6));}
@@ -193,5 +194,5 @@ const css=`
 .ck4{position:relative;width:2.4in;height:1in}.ck4in{width:2.4in;height:1in}
 `;
 if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
-window.BRD={cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
+window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
 })();

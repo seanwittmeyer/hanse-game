@@ -10,6 +10,7 @@ const PAGES=[
   {k:'learn',href:'play.html?learn=new',ic:'🎓',nm:'Learn',c:'#6b6256',tip:'Learn by playing — ten guided turns in the playable game'},
   {k:'play', href:'play.html',    ic:'▶', nm:'Play',    c:'#4a6b3a',tip:'Play it — hot-seat, with AI seats'},
   {k:'print',href:'print.html',   ic:'🖨',nm:'Print',   c:'#9c3b2e',tip:'The print-and-play kit — cut the prototype'},
+  {k:'icons',href:'icons.html',   ic:'★', nm:'Icons',   c:'#5b3a8e',tip:'Every icon in the game, with its name and where it is used'},
 ];
 // one chip; the current page is a <span> (nothing to click) carrying aria-current
 function chip(p,cur){
