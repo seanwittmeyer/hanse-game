@@ -193,7 +193,7 @@ const css=`
 .pb4 .pst{width:.8in;display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.09in;row-gap:.03in;align-items:center;color:#fff;font:bold .19in/1 Georgia,serif;background:#1d120ab0;border-radius:.12in;padding:.05in .05in}.pb4 .pst span{font-size:.15in;color:#fff4d8;text-align:right;white-space:nowrap}.pb4 .pst svg{width:.11in;height:.13in;margin-left:.02in;vertical-align:-.01in}.pb4 .cost2{display:flex;gap:.06in;align-items:center;color:#fff;font:bold .24in Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000;transform:translate(-50%,-50%);background:#1d120a99;border-radius:.2in;padding:0 .14in 0 .08in;white-space:nowrap}
 .mb .pile>.cnt.up,.cnt.up{right:auto;bottom:auto;left:1.02in;top:-.13in}
 .pb4 .num4{display:flex;align-items:center;justify-content:center;color:#fff;font:bold .36in/1 Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000}.pb4 .hot{border-radius:.08in}
-.ck4{position:relative;width:2.4in;height:1in}.ck4in{width:2.4in;height:1in}
+.ck4{position:relative;width:2.4in;height:1in}.ck4in{position:relative;z-index:0;width:2.4in;height:1in}
 `;
 if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
 window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
