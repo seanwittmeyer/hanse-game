@@ -86,9 +86,9 @@ const bface=(o,ring)=>'<div class="btile" style="--c:'+o.c+ringOf(ring)+'">'+art
   +'<div class="bt-does">'+iconLine(o.does,o.does.length>22?.36:o.does.length>18?.44:.5)+'</div>'
   +'<div class="bt-pts">'+im('star-'+o.pts,.5)+'</div></div>';
 // a BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone, B joins its owner's cellar line and prints no cost,
-// since the home site does. A line building wears its trade line's colour and crest, and on the wharf it lifts that line's taphouses; a basic one wears neither.
+// since the home site does. A line building has the name of its basic one and wears its trade line's colour and crest, which say the line; on the wharf it lifts that line's taphouses; a basic one wears neither.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',w=F.DIALS.wharfCost;
-  return bface({c:t.line?lineC(t.line):'#2e2721',art:t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:t.base?t.nm.replace(' ','<br>'):t.nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
+  return bface({c:t.line?lineC(t.line):'#2e2721',art:t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:(F.TILES[t.base]||t).nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
     pts:(A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0)},ring);}
 // a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet stands where the others print their cost
 function prestigeTile(k,ring){const t=F.PRESTIGE[k];

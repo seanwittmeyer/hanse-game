@@ -85,7 +85,7 @@ const TURNS=[
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open your taphouse',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'On the Wharf, a line building makes its line’s taphouses worth more.',go:'Click the <b>Riga granary’s home side</b>.'},
+  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'On the Wharf, a line building makes its line’s taphouses worth more.',go:'Click the <b>Granary’s home side</b>.'},
   {m:{k:'learn',b:'gose'},t:'Take a recipe',go:'Click <b>Gose</b>.'},
   {m:{k:'tile',s:6},t:'Use a building',x:'Greta raised it, but anyone may use it.',go:'Click the <b>Granary</b> beside Build.'}]},
  // ---- round 5
@@ -99,7 +99,7 @@ const TURNS=[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
   {m:{k:'up',c:0},t:'Age your beer',x:'Towns further away ask for older beer.',go:'Click the <b>Hopped</b>.'},
-  {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Riga granary</b>.'},
+  {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Granary on your own board</b>.'},
   {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
 ];
 const END={t:"The game is yours",x:"The game ends one round after the Ship piece reaches the end of its track. The most points wins."};

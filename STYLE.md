@@ -51,7 +51,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | the Ship stack | the face-down Ships; one that leaves before it is full goes back under it | | · no | deck |
 | the Ship track | the spaces on the jetty, where the **Ship piece** counts the Ships that sail full; its end brings the last round and one more. The cog with an arrow means *move it one space forward* | `ship-piece` · `move-ship` | · no | round track |
 | basic building | a two-sided tile that belongs to no line: wharf side, home side | building | basic buildings · no | Venture, Work |
-| line building | the better twin of a basic building, in one line's colour and with its shield: 1 hop and 1★ more, and on the Wharf it lifts its line. It lies under the basic ones in its stack and may stand over one on the Wharf. Named after its line: *Riga granary* | building | line buildings · no | medium, brick, level 2 |
+| line building | the better twin of a basic building, in one line's colour and with its shield: 1 hop and 1★ more, and on the Wharf it lifts its line. It lies under the basic ones in its stack and may stand over one on the Wharf. It prints the same name as its basic twin; the colour and the shield say the line. Where a text has to tell the two apart, it names the line: *Riga granary* | building | line buildings · no | medium, brick, level 2 |
 | prestige building | a one-sided tile with a goal and a power, 5★; at home for its owner, on the Wharf for everyone | hall | prestige buildings · no | level 2 |
 | stack | the buildings beside a far city, 3 basic ones over that line's 3 line buildings, the top one **face up** | | stacks · no | hand, deck |
 | feast tile | what a building raised over a Jopenbier tile earns: 9 · 6 · 4 · 2★ | | feast tiles · no | |

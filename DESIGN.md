@@ -217,7 +217,8 @@ A free Gruit is a mug with its name on a banner, since the numbered cask now onl
 *"The buildings redesign lost some of the clarity i had designed into the previous iterations. Title in the top left, cost top right, benefit bottom left, reward bottom right. Bottom right in
 a frame. The gradient on the bottom should be subtle enough to read the icons … The shield can be in the top left corner."* All three kinds now follow it. A basic building has no shield and no
 line color; a line building has both. The reward frame holds one icon, the building's own
-points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line. Each line building has
+points: *"this is too messy with 3 icons, only one goes here."* The shield is what says that it lifts its line, and with the color it also says which one: *"no need to show the city name … just
+the color and shield icon."* Each line building has
 its own painting, the same trade in a larger house at dusk, so the two kinds are told apart across the table. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
 
@@ -254,7 +255,7 @@ setting sail; the middle towns add 2 to a taphouse and the far cities more; a se
 three tiers, with the medium ones under the basic ones, building over on the Wharf and never at home; the game ends when the Ship deck is empty; bigger town spaces.
 And last: *"The medium buildings are associated with lines, basic buildings are generic (no modifier to the score of taphouses)."*
 
-**The rule.** `RULES.md` §4 to §8. The medium building is printed as the **line building**, named after its line.
+**The rule.** `RULES.md` §4 to §8. The medium building is the **line building**. It prints the name of its basic twin; its color and shield say the line.
 
 **What went away.** The building for whoever fills a Ship, and the choice by the beer's strength; the point for a Ship; the Ship track; goods covered by buildings; two dice
 a player; the charter's 1★ token.
