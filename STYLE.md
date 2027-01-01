@@ -93,14 +93,16 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | a wooden house | a taphouse: the piece itself |
 | the market stall | open a taphouse |
 | a tapped cask and a tankard | serve a cask |
-| a stack of tiles, the top one lifted | turn a stack |
+| a book with a quill | learn a recipe; the plain book is the recipe itself |
+| a roast chicken and a beer | hold a feast |
+| a wooden worker with an arrow | move your worker |
 | a number on an icon's corner | you gain that much, or you need that many. Never a loose number beside an icon |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
 | a number beside grain or hops | you pay that much |
 | the basket | grain or hops, as you choose |
 | four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
 | a house on the middle of three stops · an arc over it | a taphouse in a middle town · skip the middle town |
-| the cup | a prestige building, and nothing else. A feast is its platter |
+| the cup | a prestige building, and nothing else. A feast is the chicken and the beer |
 | four crests | any line |
 | a grain on a cream square | a grain slot |
 | a slash · a double arrow on a tile | or · swap, either way |

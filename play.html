@@ -384,7 +384,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'buy':return P+' buys '+wonGoods(0,DIALS.hopsSlot)+' for '+Gi(e.c);
     case 'up':return P+' ages a '+bn(e.b)+' '+e.a+' → <b>'+e.d+'</b>';
     case 'load':return P+' loads a '+bn(e.b)+' (age '+e.d+') for '+crest(e.line)+' '+LINES[e.line].nm+(e.t?', with a taphouse for <b>'+ton(e.t)+'</b>':', to fill a berth');
-    case 'learn':return P+' learns '+LU('scroll-text')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':e.c?', for '+goods(e.c[0],e.c[1])+', with a full cellar':'');
+    case 'learn':return P+' learns '+LU('learn')+' <b>'+bn(e.b)+'</b>'+(e.t?', for raising the '+tnm(e.t)+' at home':e.c?', for '+goods(e.c[0],e.c[1])+', with a full cellar':'');
     case 'fresh':return 'Neither face-up Ship could dock, so the next ones are laid out';
     case 'ship':return P+' brings in '+(e.ch?'the charter':'a Ship')+' for '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> ('+e.b+' berths)';
     case 'dock':return '';
@@ -402,7 +402,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'use':return P+' uses the '+LU('building-2')+' '+tnm(e.t)+(e.side==='B'?' at home':'');
     case 'serve':return P+' serves '+LU('serve')+' a '+bn(e.b);
     case 'cellar':return P+' runs the cellar line';
-    case 'feast':return P+' holds a '+LU('crown')+' feast and gains '+wonStar(e.v);
+    case 'feast':return P+' holds a '+LU('feast')+' feast and gains '+wonStar(e.v);
     case 'ending':return '<b style="color:var(--red)">The last Ship has sailed. Finish the round.</b>';
     case 'over':return '<b>The game is over.</b>';}
   return '';}
@@ -672,7 +672,7 @@ function renderScore(){
   lr=(lr||'<tr><td colspan="3" class="note">leading no line</td></tr>')+row('<b>Line tokens</b>','',sc.leads);
   const pr=p.line.filter(k=>PRESTIGE[k]).map(tnm).join(', ');
   const br=row(LU('building-2')+' Basic buildings',points(DIALS.wharfPts)+' on the Wharf, '+points(DIALS.homePts)+' at home',sc.build)+row(LU('crown')+' Prestige building',pr||'<span class="note">none</span>',sc.prestige);
-  const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('crown')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
+  const xr=row(LU('sail')+' Ships you filled',p.filled+' × '+DIALS.fillPts,sc.ships)+row(LU('feast')+' Feast',p.feast?'a Jopenbier served at 6':'<span class="note">none</span>',sc.feast);
   document.getElementById('scorecard').innerHTML='<button class="modal-x" onclick="closeScore()" aria-label="Close">×</button>'
     +'<h2>'+LU('star')+' Score breakdown</h2>'+tabs+T('Taphouses',or)+T('Leading a trade line',lr)+T('Buildings',br)+T('Ships and the feast',xr)
     +'<div class="asec" style="font-size:1.15rem"><b>Total: '+points(sc.total)+'</b>'+(p.ai?' <span class="note">('+aiLabel(p)+' AI)</span>':'')+' <span class="note">· tie: taphouses ('+E.pieces(p)+'), then grain and hops ('+(p.grain+p.hops)+')</span></div>';
@@ -902,7 +902,7 @@ function renderBar(){
       if(sel.t){raiseUI(true);break;}
       prompt=S.players[t.p].name+' loaded the last cask. Raise a '+LINES[t.line].nm+' building?';
       acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost')+Skip('Raise nothing');break;}
-    case 'move':{prompt='Move your worker.';
+    case 'move':{prompt=LU('move-worker')+' Move your worker.';
       if(UI.since.length&&UI.told)prompt='<span class="since" style="display:block;max-height:5em;overflow-y:auto">'+UI.since.slice(-9).join(' · ')+'</span>';
       acts=SPACES.map(c=>b(m=>m.to===c,LU(SPACE_IC[c])+' '+SPACE_NM[c],'primary',spaceTip(c))).join('')+(UI.since.length?btn('What happened?','UI.told=!UI.told;render()','ghost'):'');break;}
     case 'act':
@@ -925,7 +925,7 @@ function renderBar(){
           prompt=M.some(m=>m.k==='raise')?'Raise a building.':M.some(m=>m.k==='feast')?'Hold your feast.':any?'You can’t pay for a building.':'You have no taphouse open yet.';
           acts=hs.map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')
             +M.map((m,i)=>m.k==='raise'&&PRESTIGE[m.t]?btn(LU('crown')+' '+tnm(m.t)+' '+costIcons(c[0],c[1])+' · '+wonStar(DIALS.prestigePts),'play('+i+')','primary',prestigeTip(m.t)):'').join('')
-            +b(m=>m.k==='feast',LU('crown')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+(un.length?btn(LU('turn-stack')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
+            +b(m=>m.k==='feast',LU('feast')+' Hold a feast'+(S.feast[0]?' · '+wonStar(S.feast[0]):''),'primary')+(un.length?btn(LU('redeal')+' Turn a stack first',pickSel({turn:1}),'ghost','Once a visit, you may put one face-up building under its stack and turn up the next one.'):'')+Skip('Skip');}}
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'step')+' left.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
@@ -935,7 +935,7 @@ function renderBar(){
     case 'recipe':prompt='Take a recipe.';
       acts=M.map((m,i)=>btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b))).join('');break;
     case 'buy':{const c=costIcons(...DIALS.cellarRecipe);prompt='Buy a recipe for '+c+'?';
-      acts=M.map((m,i)=>m.k==='learn'?btn(LU('scroll-text')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b)):'').join('')+Skip('No recipe');break;}
+      acts=M.map((m,i)=>m.k==='learn'?btn(LU('learn')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b)):'').join('')+Skip('No recipe');break;}
     case 'more':loadUI('Load 1 more. ');acts+=Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}
@@ -970,7 +970,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
     +(won&&t.ship?'<div class="filled">'+fit(shipFace(Object.assign({},t.ship,{load:t.ship.load.slice(0,-1)})),2.5,3,150)+'<div>'+'<b style="color:'+p.color+'">'+p.name+'</b> loaded the last cask.</div></div>':'')
     +(guide()?'<div class="coachnote">'+learnText(guide().x||'')+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
-      return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+wonStar(DIALS.wharfPts))+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+wonStar(DIALS.homePts)+' '+LU('scroll-text'):'· no site left'))
+      return '<div class="pickrow">'+(won?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+costIcons(w[0],w[1])+' · '+wonStar(DIALS.wharfPts))+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?costIcons(h[0],h[1])+' · '+wonStar(DIALS.homePts)+' '+LU('learn'):'· no site left'))
         :side(k,'B',keep,LU('beer')+' Home')+side(k,'A',keep,LU('anchor')+' Wharf'))+'</div>';}).join('')
     +(none>=0?'<div style="text-align:center">'+btn('Raise nothing','play('+none+')')+'</div>':'');
   el.classList.remove('hidden');}

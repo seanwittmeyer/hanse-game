@@ -26,7 +26,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
   'star-minus1':'star-minus1','star-minus2':'star-minus2','star-minus3':'star-minus3',
   'star-1':'star-1','star-2':'star-2','star-3':'star-3','star-4':'star-4','star-5':'star-5','star-6':'star-6',
   'swap-dice':'swap-dice',taphouse:'taphouse',market:'station-market',
-  'grain-1':'grain-1','grain-2':'grain-2','grain-3':'grain-3','grain-4':'grain-4','grain-5':'grain-5','hops-1':'hops-1','hops-2':'hops-2','hops-3':'hops-3','star-9':'star-9','venture-build':'venture-build',redeal:'redeal',serve:'serve','turn-stack':'turn-stack',truck:'cart',crown:'hall',
+  'grain-1':'grain-1','grain-2':'grain-2','grain-3':'grain-3','grain-4':'grain-4','grain-5':'grain-5','hops-1':'hops-1','hops-2':'hops-2','hops-3':'hops-3','star-9':'star-9','venture-build':'venture-build',redeal:'redeal',serve:'serve',feast:'feast',learn:'learn','move-worker':'move-worker',truck:'cart',crown:'hall',
   compass:'chart',waves:'pilot','move-pilot':'move-pilot','sent-off':'sent-off','first-player':'first-player',closure:'closure',factor:'factor',post:'post',mail:'mail',
   'die-plus1':'die-plus1','die-plus2':'die-plus2','die-plus3':'die-plus3','die-minus1':'die-minus1'};
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
@@ -75,7 +75,7 @@ const rows4=s=>svg(92,30,s,F.LN.map((l,i)=>rail(6+i*23,16+i*23,25,lineC(l))+roof
 const towns3=(s,d,skip)=>svg(70,32,s,(skip?'<path d="M14 9C24 -1 46 -1 56 9" fill="none" stroke="#ffe08a" stroke-width="3.6" stroke-dasharray="6 4"/>':'')+rail(8,62,26,'#fbf1d6')+[8,35,62].map((x,i)=>d.includes(i)?roof(x-8,7):'<circle cx="'+x+'" cy="26" r="5" fill="#8d7650'+INK+'1.6"/>').join(''));
 const SWAP='<svg class="fsw" viewBox="0 0 54 34"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a'+INK+'3" stroke-linejoin="round"/></svg>';
 const SIGN={'>':()=>AR,'<>':()=>SWAP,'/':()=>'<b class="fsl">/</b>','house-line':s=>row4(s*.95),'house-lines':s=>rows4(s*.95),'house-middle':s=>towns3(s*.95,[1]),'house-skip':s=>towns3(s*.95,[0,2],1),
-  feast:s=>im('board/feast-9.webp',s),slot:s=>'<em>'+im('grain',s*.9)+'</em>'};
+  slot:s=>'<em>'+im('grain',s*.9)+'</em>'};
 const iconLine=(t,s)=>t.split(' ').map(w=>SIGN[w]?SIGN[w](s):/^[+−\d]/.test(w)?'<b>'+w+'</b>':im(w,s)).join('');
 const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
 
