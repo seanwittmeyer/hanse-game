@@ -102,7 +102,7 @@ you pay, an arrow, what you get. What sets it off is left out where nothing else
 | a wooden house | a taphouse: the piece itself |
 | the market stall | open a taphouse |
 | a tapped cask and a tankard | serve a cask |
-| a book with a quill | learn a recipe; the plain book is the recipe itself |
+| a book with a quill and a plus | learn a recipe; the plain book is the recipe itself |
 | a roast chicken and a beer | take the best feast tile left |
 | a wooden worker with an arrow | move your worker |
 | a number on an icon's corner | you gain that much, you pay that much, or you need that many. What is left of a gold arrow is paid. Never a loose number beside an icon |

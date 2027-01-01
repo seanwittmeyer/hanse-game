@@ -48,11 +48,9 @@ h3{font-variant:small-caps; font-size:1rem; letter-spacing:.03em; margin:1em 0 .
 .chip{display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px 7px; background:var(--ink); color:#fff; border-radius:9px; padding:7px 12px; font-size:1.35rem; line-height:1; min-height:54px}
 .chip b{font-weight:bold}
 .chip .own{display:flex}
-.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:12px 20px; margin-top:12px; grid-auto-flow:dense}
+.items{display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:12px 20px; margin-top:12px}
 .item{display:flex; gap:11px; align-items:center; font-size:.86rem; line-height:1.3; color:var(--ink2)}
 .item b{display:block; font-size:.98rem; color:var(--ink)}
-.item.many{grid-column:1/-1; flex-wrap:wrap; gap:8px 11px}
-.item.many>span:last-child{flex:1 1 220px}
 .mini{flex:none; width:46px; height:46px; display:flex; align-items:center; justify-content:center}
 .mini img{width:46px; height:46px; object-fit:contain}
 .mini .dark{padding:5px; border-radius:7px; width:46px; height:46px; align-items:center; justify-content:center} .mini .dark svg{width:36px!important; height:34px!important}
@@ -130,7 +128,7 @@ const MARK={...HC.SIGNS,'mark-then':M.then,'mark-down':M.down,'mark-move':M.move
 const has=(id,html)=>id==='mark-then'&&html.includes('class="far"')||(MARK[id]?html.includes(id==='mark-home'||id==='mark-space'?MARK[id]:SIGN[id]||inner(MARK[id])):id.startsWith('line-')?html.includes('data-lucide="'+id.slice(5)+'"'):html.includes('art/icons/'+id+'.png'));
 const sized=(svg,w,h)=>svg.replace(/ style="[^"]*"| width="100%"| height="100%"/g,'').replace('<svg','<svg width="'+w+'" height="'+h+'"'),dark=h=>'<span class="dark">'+h+'</span>';
 const DRAW={'mark-then':()=>dark(sized(M.then,36,40)),'mark-down':()=>dark(sized(M.down,62,36)),'mark-move':()=>dark(sized(M.move,76,48)),'mark-player':()=>dark(sized(M.player,40,46)),
-  'mark-space':()=>dark(sized(M.seat,56,56)),'mark-waiting':()=>'<img src="art/icons/taphouse.png" alt="" style="transform:rotate(90deg)">','mark-standing':()=>dark(BRD.house('#7c2128').replace('<img','<img style="width:56px;height:56px"')),'mark-home':()=>dark(HOME)};
+  'mark-space':()=>dark(sized(M.seat,56,56)),'mark-standing':()=>dark(BRD.house('#7c2128').replace('<img','<img style="width:56px;height:56px"')),'mark-home':()=>dark(HOME)};
 for(const k in HC.SIGNS)DRAW[k]=()=>dark(HC.SIGNS[k]);
 const picture=i=>!i.drawn?'<img loading="lazy" src="art/icons/'+i.id+'.png" alt="">':DRAW[i.id]?DRAW[i.id]():'<i data-lucide="'+i.id.slice(5)+'" width="60" height="60" stroke-width="1.8"></i>';
 const where={};ICONS.ALL.forEach(i=>{where[i.id]=PIECES.filter(p=>has(i.id,p[1])).map(p=>p[0]).concat([...i.on].map(c=>ICONS.PAGES[c]));});
@@ -139,13 +137,13 @@ const cell=id=>{const i=by[id],w=where[id];return '<button class="ico'+(w.length
 document.getElementById('list').innerHTML=ICONS.GROUPS.map(g=>'<section><h2>'+g.nm+'</h2>'+(g.sub?'<p class="sub">'+g.sub+'</p>':'')+'<div class="rows">'+g.rows.map(r=>'<div class="row"><h3>'+r.nm+'</h3><div class="set">'+r.of.map(i=>cell(i[0])).join('')+'</div></div>').join('')+'</div></section>').join('');
 // the three types, drawn with the icon lines of the pieces
 const A=ACTIONS,all={};A.BASIC.forEach(g=>g.of.forEach(a=>all[a.id]=a));A.COMPLEX.forEach(a=>all[a.id]=a);
-const SAID={land:'the die lands in that town',draw:'draw '+D.buildDraw+' buildings',place:'place a taphouse',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot',feast:'take the best feast tile left',load:'load it',cellar:'visit the Cellar'};
-const say=t=>t.replace(/\{(\w+)\}/g,(m,k)=>'<a href="#'+k+'">'+SAID[k]+'</a>'),OWN={'mark-waiting':[34,34],'mark-move':[54,34],'mark-down':[50,30]};
-const chip=t=>'<span class="chip">'+t.split(' ').map(w=>w.startsWith('line-')?'<i data-lucide="'+w.slice(5)+'" width="36" height="36"></i>':OWN[w]?'<span class="own">'+(w==='mark-waiting'?'<img src="art/icons/taphouse.png" alt="" style="width:38px;height:38px;transform:rotate(90deg)">':sized(w==='mark-move'?M.move:M.down,...OWN[w]))+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
+const SAID={land:'the die lands in that town',draw:'draw '+D.buildDraw+' buildings',place:'choose a town for the die',sail:'it sails',open:'opens their taphouse',raise:'raise a building',learn:'learn a recipe',age:'age beer',pilot:'move the pilot',feast:'take the best feast tile left',load:'load it',cellar:'visit the Cellar'};
+const say=t=>t.replace(/\{(\w+)\}/g,(m,k)=>'<a href="#'+k+'">'+SAID[k]+'</a>'),OWN={'mark-move':[54,34],'mark-down':[50,30]};
+const chip=t=>'<span class="chip">'+t.split(' ').map(w=>w.startsWith('line-')?'<i data-lucide="'+w.slice(5)+'" width="36" height="36"></i>':OWN[w]?'<span class="own">'+sized(w==='mark-move'?M.move:M.down,...OWN[w])+'</span>':HC.iconLine(w,.42)).join('')+'</span>';
 const mini=id=>'<span class="mini">'+picture(by[id])+'</span>',own=a=>a.icon&&!OWN[a.icon]?'<img src="art/icons/'+a.icon+'.png" alt="">':'',finds=t=>' data-find="'+t.toLowerCase().replace(/<[^>]*>|"/g,'')+'"',part=(n,t)=>t?'<p><b>'+n+'.</b> '+t+'</p>':'';
 const sect=(n,sub,h)=>'<section><h2>'+n+'</h2><p class="sub">'+sub+'</p>'+h+'</section>';
 document.getElementById('acts').innerHTML=
-  sect('1. Items','An item is a thing that you hold, pay, move or place.','<div class="items">'+A.ITEMS.map(i=>'<div class="item'+(Array.isArray(i[0])?' many':'')+'"'+finds(i[1]+' '+i[2])+'>'+[].concat(i[0]).map(mini).join('')+'<span><b>'+i[1]+'</b>'+i[2]+'</span></div>').join('')+'</div>')
+  sect('1. Items','An item is a thing that you hold, pay, move or place.','<div class="items">'+A.ITEMS.map(i=>'<div class="item"'+finds(i[1]+' '+i[2])+'>'+mini(i[0])+'<span><b>'+i[1]+'</b>'+i[2]+'</span></div>').join('')+'</div>')
   +sect('2. Basic actions','You gain something, or you pay and do one thing.',A.BASIC.map(g=>'<div class="grp"><h3>'+g.nm+'</h3><div class="acts">'+g.of.map(a=>'<article class="act" id="'+a.id+'"'+finds(a.nm+' '+[a.need,a.pay,a.get,a.at].join(' '))+'><div class="hd">'+own(a)+'<h4>'+a.nm+'</h4></div>'+chip(a.show)+part('Conditions',a.need)+part('Cost',a.pay)+part('Benefit',a.get)+'<p class="at">'+a.at+'</p></article>').join('')+'</div></div>').join(''))
   +sect('3. Complex actions','A complex action is a series of steps and conditions. In this game, no player has to decide anything on another player’s turn.',A.COMPLEX.map(a=>'<article class="act big" id="'+a.id+'"'+finds(a.nm+' '+a.sub+' '+a.steps.map(x=>x[1]).join(' ')+' '+(a.more||''))+'><div class="hd">'+own(a)+'<div><h4>'+a.nm+'</h4><p>'+a.sub+'</p></div></div><ol class="steps">'+a.steps.map(x=>'<li>'+chip(x[0])+'<span>'+say(x[1])+'</span></li>').join('')+'</ol>'+part('Who decides',a.by)+part('What changes it',a.more)+'</article>').join(''))
   +sect('What does not fit yet','These are the places where the icons and the three types disagree.',A.CHECK.map(g=>'<div class="grp"><h3>'+g.nm+'</h3>'+g.of.map(f=>'<div class="flag"'+finds(f[1]+' '+f[2])+'><span class="pics">'+f[0].map(mini).join('')+'</span><span><b>'+f[1]+'</b>'+f[2]+'</span></div>').join('')+'</div>').join(''));
