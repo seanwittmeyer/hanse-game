@@ -1,18 +1,19 @@
 // Brew — THE ACTIONS: every icon is one of three things, an item, a basic action or a complex action. icons.html shows this list.
 // Numbers come from rules-data.js. playtests/verify.js fails if a picture or a link here does not exist.
-//   ITEMS    [picture, name, sentence]
+//   ITEMS    [picture or pictures, name, sentence]
 //   BASIC    groups of {id, nm, icon, show, need, pay, get, at}   icon: the action's own picture, or nothing · show: a line for HC.iconLine
 //   COMPLEX  {id, nm, icon, sub, steps:[[show, sentence]], by, more}   {id} in a sentence links to that action
 //   CHECK    what has no icon, what means two things, what is none of the three: [pictures, name, sentence]
 (function(root){
 'use strict';
 const M=typeof module!=='undefined'&&module.exports?require('./rules-data.js'):root.MBD,D=M.DIALS;
-const pl=(n,w)=>n+' '+w+(n===1?'':'s'),cost=c=>c[0]+' grain and '+pl(c[1],'hop'),line=c=>c[0]+' grain '+c[1]+' hops';
+const pl=(n,w)=>n+' '+w+(n===1?'':'s'),cost=c=>c[0]+' grain and '+pl(c[1],'hop'),line=c=>'grain-'+c[0]+' hops-'+c[1];
 const cap=Math.max(...D.hopPrice),low=Math.min(...D.hopPrice);
 
 const ITEMS=[
- ['grain','Grain','You pay with it.'],['hops','Hops','You pay with them.'],['quality-die','Die','You have '+D.dice+'. In a cellar or on a Ship, a die is a cask and shows its age. In a town, it waits for its taphouse.'],['cask','Cask','It is a die on a beer tile.'],
- ['recipe','Recipe','You need it to brew that beer.'],['ship','Ship','It belongs to one line and holds 2 or 3 casks.'],['building','Building','It has a Wharf side and a home side. A basic one belongs to no line. A line building carries the shield of its line. It does what its basic building does, and gives a hop and a point more. On the Wharf, it makes every taphouse on its line worth 1 point more.'],['hall','Prestige building','It opens the far cities, to you from home or to everyone from the Wharf.'],
+ ['grain','Grain','You pay with it.'],['hops','Hops','You pay with them.'],['quality-die','Die','You have '+D.dice+'. In a cellar or on a Ship, a die is a cask and shows its age. In a town, it waits for its taphouse.'],
+ [['die-1','die-2','die-3','die-4','die-5','die-6'],'Die with a value','It shows the age of a cask, or the age that a town asks for. The labels are die-1 to die-6.'],['cask','Cask','It is a die on a beer tile.'],
+ ['recipe','Recipe','You need it to brew that beer.'],['ship','Ship','It belongs to one line and holds 2 or 3 casks.'],['building','Building','It has a Wharf side and a home side. A line building carries the shield of its line, and gives a hop more than the basic one.'],['hall','Prestige building','It opens the far cities, to you from home or to everyone from the Wharf.'],
  ['taphouse','Taphouse','You have '+D.offices+'. It stands in a town abroad.'],['kontor-london','London','This line runs to Kampen, Bruges and London.'],['kontor-bergen','Bergen','This line runs to Ribe and Bergen.'],['kontor-riga','Riga','This line runs to Rostock, Danzig and Riga.'],
  ['kontor-novgorod','Novgorod','This line runs to Lübeck, Visby and Novgorod.'],['kontor','Any line','It stands for any one of the four lines.'],['pilot','Pilot','It walks around the eight slots.'],['line-user-round','Worker','You have one.'],['star','Point','The most points win.']];
 
@@ -24,7 +25,7 @@ const BASIC=[
   {id:'trade',nm:'Trade goods',show:'grain-2 <> hops-2',pay:'You pay the goods on one side.',get:'You gain the goods on the other side.',at:'The Exchange and the Chandlery do this.'},
   {id:'serve',nm:'Serve a cask',icon:'serve',show:'cask > grain-2 hops-2',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
  {nm:'Beer',of:[
-  {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You set a die on the beer at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space. The Malt kiln and the Zerbster brew a Gruit for nothing.'},
+  {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You place the beer’s tile in your cellar and set a die on it, at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space. The Malt kiln and the Zerbster brew a Gruit for nothing.'},
   {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You turn its die up by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
   {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You turn the first die down by 1.',get:'You turn the second die up by 2.',at:'The Racking house does this.'},
   {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > recipe',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing anywhere else.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, when you raise a building at home, and when you open a taphouse in Kampen, Lübeck or Danzig.'},
@@ -39,7 +40,7 @@ const BASIC=[
 
 const COMPLEX=[
  {id:'load',nm:'Load a cask',icon:'bonus-load',sub:'You do this at a slot with a Ship. The Weigh house lets you load onto any Ship.',steps:[
-   ['cask > ship','You move a cask from your cellar to an empty berth.'],
+   ['cask > ship','You take a beer from your cellar and place it on an empty berth of the Ship.'],
    ['cask > mark-waiting','You may {place}.'],
    ['bonus-load > grain-2','Some beers give you something now. It is printed on the beer.'],
    ['sail','If the Ship is full, {sail}.']],by:'You make every choice.'},
@@ -53,11 +54,11 @@ const COMPLEX=[
    ['sail','The player who filled the Ship keeps it. It counts toward the Long quay and is worth no points. The charter goes back beside the board.']],by:'Nobody has a choice to make.',
    more:'The Long quay adds 3 grain for each Ship you fill.'},
  {id:'open',nm:'Open a taphouse',icon:'open-taphouse',sub:'You do this at the Build space, in a town where your die waits.',steps:[
-   ['2 grain','You pay the price on the town.'],
+   ['grain-2','You pay the price on the town.'],
    ['quality-die > taphouse','You take your die back and stand a taphouse in its place.'],
    ['taphouse-'+D.leadAt+' > star-'+D.leadPts,'If you are the first with '+D.leadAt+' open taphouses on the line, or now have more than its leader, you take the line’s token.'],
    ['building / learn','You take the town’s reward. It is a recipe, or a building of its line: you {draw}, and {raise} without paying. You may also leave the building.'],
-   ['2 grain > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.',
+   ['grain-'+D.againCost+' > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.',
    more:'At the end of the game, a taphouse scores '+D.officePts+' point in a near town, '+D.midPts+' in a middle town and '+D.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'},
  {id:'raise',nm:'Raise a building',icon:'build',sub:'You do this at the Build space, or when a town gives you a building.',steps:[
    ['building / hall','You {draw} and take 1, or you choose a prestige building whose goal you have met. You may raise one prestige building in the game. When a town gives you the building, you draw from that town’s line.'],
@@ -66,26 +67,23 @@ const COMPLEX=[
    ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. A line building scores '+D.linePts+' more. On the Wharf, a line building also makes every taphouse on its line worth 1 point more, for every player. A basic building belongs to no line.'],
    ['building > feast','If your Jopenbier tile lay on that site, you {feast}.'],
    ['learn','If you raised it at home, you {learn} for nothing.'],
-   ['2 grain > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.'},
+   ['grain-'+D.againCost+' > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.'},
  {id:'cellar',nm:'Run your cellar line',icon:'station-cellar',sub:'You do this at the Cellar space. You may skip any step except the last.',steps:[
    ['station-age-'+D.startAge,'You {age} by '+D.startAge+' in all.'],
    ['building building building','You use each building at home once, from left to right.'],
    ['quality-6','If your Jopenbier tile lies at home, you use its bonus.'],
-   [D.cellar+' cask > learn','If you have '+D.cellar+' casks, you may {learn}.'],
+   ['cask cask cask > learn','If you have '+D.cellar+' casks, you may {learn}.'],
    ['move-pilot','You {pilot}.']],by:'You make every choice.'},
  {id:'pilot',nm:'Move the pilot',icon:'move-pilot',sub:'This ends your cellar line. The Pilot house also does it.',steps:[
-   ['pilot +1','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
+   ['move-pilot','You move the pilot to the next slot, clockwise. At the end of your cellar line it moves '+D.pilotSteps[3]+' slot, or '+D.pilotSteps[2]+' with two players. The Pilot house always moves it 1.'],
    ['sent-off','If a Ship is docked there, it leaves at once.'],
    ['cask > grain-'+D.failGrain,'Every player with a cask aboard gets '+D.failGrain+' grain, and takes back their die and their taphouse. The beer is lost.'],
    ['ship','The Ship goes back to the box, or beside the board if it is the charter.']],by:'Nobody has a choice to make.'}];
 
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
-  [['mark-waiting'],'Place a taphouse','The board shows a taphouse on its side, but the action has no icon.'],
   [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
  {nm:'Icons that mean two things',of:[
-  [['bonus-load','station-brew'],'Load and Brew','On some pieces they tell you to do the action. On others they mean “when you do this action”.'],
-  [['building'],'Basic building','On the ribbons of the Wharf it means “use this building”. On a town it means “raise one, free”.'],
   [['quality-1'],'Cask 1','On a beer it means that the beer can reach age 1. On the Malt kiln and the Zerbster it means a Gruit.'],
   [['die-plus1'],'Die +1','It can mean that you turn a die up, that a beer starts older, or that a cask counts as older.'],
   [['die-minus1'],'Die −1','On the Racking house you turn a die down. On the Guildhall a town asks for younger beer.'],
