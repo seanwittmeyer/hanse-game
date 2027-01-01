@@ -197,6 +197,12 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### The wharf spaces, laid out again (2027-01-01, designer-asked — no rules change, same `KEY`)
+
+**What was asked.** The arrows come off the Wharf, the name of a space goes in the corner across from its ribbon and off the edge, the action's icon
+goes beside the ribbon, and that end is darkened so the icon stands out. The step to a space beside your own is now in the rules and on the player aid only,
+as the 2 by 2 shows it well enough.
+
 ### v9.8 — Plain Sight (2027-01-01, designer-asked — `KEY hanse-v98a`)
 
 **What was asked.** *"The thing i struggle with is the disconnect between what i read and what i see. if these conditions exist, they need to be
