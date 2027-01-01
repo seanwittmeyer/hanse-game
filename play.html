@@ -101,7 +101,7 @@
   .panel h3{margin:0 0 8px;font-variant:small-caps;color:var(--red);font-size:1.1rem;border-bottom:1px solid var(--line);padding-bottom:4px}
   .copybtn{float:right;font-family:inherit;font-variant:normal;font-size:.66rem;cursor:pointer;background:var(--ink);color:var(--parch);border:none;border-radius:5px;padding:2px 8px;letter-spacing:.3px}
   .copybtn:hover{background:var(--red2)}
-  .pawn{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .pawn{width:30px;height:34px;display:inline-block;flex:none;vertical-align:middle}
   /* what you may click glows */
   .stopgo{cursor:pointer;outline:3px solid #ffd23f;outline-offset:2px;animation:pulse 1s infinite}
   .mbstage .stopgo{outline:.085in solid #ffd23f;outline-offset:.02in;box-shadow:0 0 .3in .1in #ffe27a}
@@ -517,7 +517,7 @@ function pickCount(n){
   let h='<p class="note" style="margin:0 0 4px">Each seat: a name and who plays it.</p>';
   for(let i=0;i<n;i++){const sel=(keep[i]&&keep[i].ai!=null)?keep[i].ai:(SETUP_DEF[i]||'trader');
     h+='<div style="margin:4px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap">'
-    +'<span class="pawn" style="background:'+COLORS[i]+';display:inline-block;flex:none"></span>'
+    +'<span class="pawn">'+BRD.worker(i)+'</span>'
     +'<input id="nm'+i+'" placeholder="'+CNAMES[i]+'" style="padding:4px;border:1px solid var(--line);border-radius:5px;width:120px">'
     +'<select id="ai'+i+'" style="padding:4px;border:1px solid var(--line);border-radius:5px;font-family:inherit;background:var(--parch)">'
     +SETUP_OPTS.map(o=>'<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>').join('')
@@ -642,7 +642,7 @@ function gameOver(){
   if(!S.endedAt){S.endedAt=new Date().toISOString();save();}
   const {rows,same}=finalRows(),win=rows[0],N=v=>v||'·';
   let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Taphouses</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Ships</th><th>Feast</th><th>Total</th></tr>';
-  rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td><span class="pawn" style="background:'+r.p.color+';display:inline-block;vertical-align:middle"></span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.ships)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
+  rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td style="white-space:nowrap;text-align:left"><span class="pawn">'+BRD.worker(r.p.id)+'</span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.ships)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
   h+='</table><p class="note">A tie goes to the player with more taphouses, then more grain and hops.</p>'
     +'<button onclick="hideOver()">⚓ View the final board</button> <button onclick="openStudio()">⇪ Send to Studio'+(S.studioSent?' ✓':'')+'</button> <button class="primary" onclick="newGame()">New Game</button>';
   document.getElementById('overcard').innerHTML=h;document.getElementById('over').classList.remove('hidden');
@@ -969,7 +969,7 @@ function renderTable(){
     rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color}))
       .concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t&&L.w===r).map(L=>({c:S.players[L.p].color,laid:1})):[])));
   paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,
-    pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.color),
+    pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.id),
     slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
     stack:l=>({tile:E.faceUp(S,l),n:S.stacks[l].length}),

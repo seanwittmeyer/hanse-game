@@ -9,6 +9,8 @@ const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="widt
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
 const MAN='<svg viewBox="0 0 13 15"><path d="M6.5 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM1 15c0-5 2-8 5.5-8S12 10 12 15z" fill="#fff4d8"/></svg>';
 const STEP='<svg viewBox="0 0 9 10" style="width:.13in;height:.15in;margin:0 .02in 0 .05in"><path d="M1 0l7 5-7 5z" fill="#ffe08a"/></svg>';
+// a player's worker, standing: one painted wooden figure a seat
+const worker=i=>'<img class="wkr" alt="" src="'+A+'worker-'+(i+1)+'.webp">';
 const none=()=>({c:'',a:''});
 // a taphouse: a small house in its player's colour; laid on its side while it waits on a Ship
 const house=(c,laid)=>'<svg class="of'+(laid?' laid':'')+'" viewBox="0 0 20 20"><path d="M2 19V9L10 1l8 8v10z" fill="'+c+'" stroke="#fff" stroke-width="1.4"/></svg>';
@@ -23,7 +25,7 @@ const START={};for(const n in DIALS.shipsEnd)START[Math.max(...Object.values(DIA
 const LAST=Math.max(...Object.values(DIALS.shipsEnd));
 
 // ---- the one board. L is the live table, or nothing for the printed board:
-//   at(kind,value) the class and attributes of a place · pawns(space) · slot(i) {tile,ship,pilot,wait} · rows(town) the taphouses
+//   at(kind,value) the class and attributes of a place · pawns(space) the seats there · slot(i) {tile,ship,pilot,wait} · rows(town) the taphouses
 //   in each row [[{c,laid}]] · token(line) · stack(line) {tile,n} · track, the marker's space · feast, the tiles left · hop, the price now
 //   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
 function mainBoard(L,b){b=b||0;
@@ -36,12 +38,12 @@ function mainBoard(L,b){b=b||0;
   H+='<svg class="paint" viewBox="'+-b+' '+-b+' '+(28+2*b)+' '+(16+2*b)+'" style="left:'+-b+'in;top:'+-b+'in;width:'+(28+2*b)+'in;height:'+(16+2*b)+'in">'+sv+'</svg>';
   // the wharf: four spaces, and one ribbon a space that reads building / load
   for(const k in g.spaces){const r=g.spaces[k],R=k==='harbor'||k==='cellar',low=k==='build'||k==='cellar',G=at('space',k);
-    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png">'+ic(SPACE_LOOK[k][1],1.25,'position:absolute;top:.5in;filter:drop-shadow(0 .03in .06in #0009);'+(R?'left:.3in':'right:.3in'))+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir'),'',G);
+    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png">'+ic(SPACE_LOOK[k][1],1.25,'position:absolute;top:'+(low?.74:.5)+'in;filter:drop-shadow(0 .03in .06in #0009);'+(R?'left:.3in':'right:.3in'))+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir')+(low?'':' up'),'',G);
     put(r,'','fb','border-width:.115in;border-image:url('+A+'frame-wide.webp) 58 / .115in stretch');
-    const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.43;
+    const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
-    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+(R?.3:.72)+i*Math.min(.46,1.5/ps.length),r[1]+(low?.14:1.9),.44,.44],'','pawn4','background:'+c+';z-index:5;pointer-events:none'));}
+    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>put([r[0]+.89+[-.47,.47,-.9,.9][i],r[1]+(low?.02:1.66),.72,.8],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none'));}   // either side of the arrow
   // a worker steps to a space beside its own: a mark across each side two spaces share
   for(const k in BESIDE)BESIDE[k].forEach(n=>{const a=g.spaces[k],b=g.spaces[n],h=a[1]===b[1],x=(a[0]+b[0]+a[2])/2,y=(a[1]+b[1]+a[3])/2;
     if(k<n)put([x-.27,y-.17,.54,.34],'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+(h?0:90)+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>','','z-index:4;pointer-events:none;filter:drop-shadow(0 .02in .03in #000a)');});
@@ -62,16 +64,16 @@ function mainBoard(L,b){b=b||0;
   // the hop price: three harbours filling up, a price under each
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
-   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.33)+'<span style="font:small-caps bold .19in/1 Georgia,serif">cost</span>');
-   [['0–1',1],['2',2],['3+',3]].forEach(([s,n],i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.36),L&&L.hop===n?'now':'');
+   cell(.075,.09,.44,.14,'<span style="font-size:.24in">'+DIALS.hopsSlot+'</span>'+ic('hops',.42)+'<span style="font:small-caps bold .19in/1 Georgia,serif">cost</span>');
+   [['0–1',1],['2',2],['3+',3]].forEach(([s,n],i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
      put([X+(u+.263)*W-.42,Y+.655*Q-.21,.42,.23],s,'hs2');});}
   // the towns: a row of taphouse spaces for each age it asks
   for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.2,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
-    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.28)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
+    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
-      +(F?'<span class="key">'+ic('hall',.33)+ic('star-'+DIALS.farPts,.33)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.34)+'</span>')+'</span></div>'
+      +(F?'<span class="key">'+ic('hall',.42)+ic('star-'+DIALS.farPts,.42)+'</span><div class="pw"><div>'+row(AGES.far[0],0)+'</div><span class="seat"'+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.44)+'<span>'+DIALS.leadAt+ic('kontorhaus',.44)+'</span>')+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the Ship track: every player count starts on its own space, and every game ends on the last
@@ -162,13 +164,13 @@ function cask(b,d,pc){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(
 const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
 .mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
-.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.1in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .ir b{right:.16in}.mb .il b{left:.16in}
+.mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp b{position:absolute;bottom:.1in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 1px 4px #000}.mb .sp.up b{bottom:auto;top:.15in}.mb .ir b{right:.16in}.mb .il b{left:.16in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
 .mb .pl{border-radius:50%;background:#e8c87a40;color:#ffe08a;display:flex;align-items:center;justify-content:center;z-index:4}.mb .pl.w{background:#1d120ab0}.mb .pl b{font:bold .3in/1 Georgia,serif}
 .mb .pilot{width:.62in;height:.62in;border-radius:50%;background:#e8c87a;border:.045in solid #2b2018;box-shadow:0 .04in .08in #000a;display:flex;align-items:center;justify-content:center}
-.pawn4{border-radius:50%;border:.035in solid #fff;box-shadow:0 .03in .06in #000a}
+.wkr{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .03in .03in #000b) drop-shadow(0 0 .015in #fff8)}
 .mb .hh{border-radius:50%;background:radial-gradient(circle at 40% 30%,#4a3020,#1f130b);border:.05in solid #c9a45c;box-shadow:0 0 0 .02in #3a2412,inset 0 0 0 .02in #1b110a,0 .04in .09in #000a;color:#fff;font:.33in "Pirata One",Georgia,serif;display:flex;align-items:center;justify-content:center}
 .mb .bx{border-radius:.1in;display:flex;align-items:center;justify-content:center;gap:.08in;color:#f4ead0;font:small-caps bold .2in Georgia,serif;text-align:center}
 .mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .28in/1 Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Georgia,serif;text-align:center;pointer-events:none}
@@ -179,8 +181,8 @@ const css=`
 .mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
 .mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:6.6%;height:34%;background-repeat:no-repeat;background-color:#efe5cd}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:41.4%;bottom:6.4%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
 .mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:.235in/.32in "Pirata One",Georgia,serif;letter-spacing:.014in;display:flex;align-items:center;gap:.06in;white-space:nowrap}
-.mb .ot .rows{left:0;right:0;top:42.6%;bottom:6.4%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .155in}.mb .ot .row>img{margin-right:.05in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.4in;height:.385in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
-.mb .ot .key{right:.2in;top:.58in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.1in;display:flex;align-items:center;gap:.07in}.mb .ot .pw .row{padding:0}
+.mb .ot .rows{left:0;right:0;top:42.6%;bottom:6.4%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .155in}.mb .ot .row>img{margin:-.03in .02in -.03in -.03in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.4in;height:.385in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
+.mb .ot .key{right:.16in;top:.5in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.1in;display:flex;align-items:center;gap:.07in}.mb .ot .pw .row{padding:0}
 .mb .seat{flex:none;margin-left:auto;width:1.14in;height:.94in;border-radius:.18in;background:#1d120a66;box-shadow:inset 0 .02in .06in #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold .26in/1 Georgia,serif;color:#fff}.mb .seat>span{display:flex;align-items:center;gap:.04in}
 .mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
 .pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Georgia,serif}
@@ -191,5 +193,5 @@ const css=`
 .ck4{position:relative;width:2.4in;height:1in}.ck4in{width:2.4in;height:1in}
 `;
 if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
-window.BRD={cut,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
+window.BRD={cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
 })();

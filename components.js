@@ -556,7 +556,21 @@ var HC_CSS6=''
 +'.firsttok{display:inline-flex;vertical-align:middle}.firsttok img.ai{width:1.7em;height:1.7em;object-fit:contain}'
 /* the pilot */
 +'.pilotpawn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#f4ead0;border:3px solid #2b2018;box-shadow:0 2px 6px rgba(0,0,0,.55)}'
-+'.pilotpawn img.ai{width:26px;height:26px}';
++'.pilotpawn img.ai{width:26px;height:26px}'
+/* ICON SIZES on the printed faces. The art fills about four fifths of its square, so the margins tuck the empty edge away */
++'.btile .bt-top{padding:.06in .05in 0 .06in;gap:.03in}.btile .bt-crest{margin:-.01in -.02in -.1in -.02in}.btile .bt-crest .ic,.btile .bt-crest img.ai{width:.48in;height:.48in}.btile .bt-tcol{padding-top:.03in}'
++'.btile .bt-cost{padding:.025in .06in .025in .04in}.btile .bt-cost .gc{font-size:.17in;gap:.005in}.btile .bt-cost .gc svg,.btile .bt-cost .gc .ic{width:.21in;height:.21in}'
++'.btile .vt2{padding:.1in .7in .05in .05in}.btile .vt2 .ac,.btile .vt2 .ac svg,.btile .vt2 .ac .ic{width:.66in;height:.66in}.btile .vt2 .ac{margin:-.08in -.03in -.04in -.03in}'
++'.btile .vt-pub.vt-pts{width:.72in;height:.72in}.btile .vt-pts .starmark{width:.64in!important;height:.64in!important}'
++'.ctB .ct-hd2 img.ai{width:.5in;height:.5in;margin:-.06in -.02in -.06in -.03in}.ctile .ct-act2 .ac{width:.52in;height:.52in;margin:-.08in .01in -.08in -.04in}.ctile .ct-act2 .ac svg,.ctile .ct-act2 .ac .ic{width:.52in;height:.52in}.ctB .ct-seat img.ai{width:.5in;height:.5in}'
++'.rco .tag{gap:0;padding:.02in .07in .02in .02in;font-size:.115in;max-width:1.52in}.rco .tag img.ai{width:.42in;height:.42in;margin:-.06in 0 -.06in -.03in}.rco .tag.two{width:1.4in}'
++'.rco .nm{gap:.03in}.rco .nm img.q{width:.38in;height:.38in;margin:-.05in 0 0 -.06in}.rco .ln{gap:.06in;font-size:.23in}.rco .ln .gc{gap:0}.rco .ln .gc img.ai{width:.36in;height:.36in;margin:-.05in -.03in}.rco .ln img.d{width:.31in;height:.31in;margin:-.03in}'
++'.stile .st-k svg,.stile .st-k .ic{width:.34in;height:.34in;margin:-.04in -.03in -.04in -.04in}.stile .st-cost{font-size:.18in}.stile .gc svg,.stile .gc .ic{width:.22in;height:.22in}'
++'.stile .st-go{margin-right:.62in;gap:0}.stile .st-go svg,.stile .st-go .ic{width:.52in;height:.52in}.stile .st-ghost svg,.stile .st-ghost .ic{width:.66in;height:.66in}'
++'.stile .st-hop{height:.3in;font-size:.17in;right:.04in;bottom:.04in}.stile .st-hop img.ai,.stile .st-hop .ic{width:.32in;height:.32in;margin:0 -.02in}'
++'.kt1 img.ai,.kt1 .ic{width:.5in;height:.5in;margin:-.03in}.kt2{height:.32in}.kt2{gap:0}.kt2 img.ai,.kt2 .ic{width:.28in;height:.28in;margin:0 -.035in}.kt2 i{margin:0 .01in 0 .02in}.kt2 .w{margin-left:.01in}.kt2 em{width:.3in;height:.3in}'
++'.tok img.ai{width:.66in;height:.66in}.wtok img.ai{width:.56in;height:.56in;margin:-.08in 0 -.05in}'
++'.gseat>img.ai{width:1.02in;height:1.02in}.gseat .gs-c img.ai{width:.36in;height:.36in}.gseat .gs-c .ic{width:.26in;height:.26in}.gseat .gs-c{font-size:.2in}';
 if(typeof document!=='undefined'&&document.createElement){var st=document.createElement('style');st.id='hc-cards';st.textContent=HC_CSS+HC_CSS2+HC_CSS3+HC_CSS4+HC_CSS5+HC_CSS6;
   var hst=document.head||document.documentElement;if(hst&&typeof hst.appendChild==='function')hst.appendChild(st);}   // headless harness stubs skip the injection
 window.HC={LU,LUX,ICON_ART,cost,ART_ON,SHIP_H,QI,VP,DIE,slug,artLayer,ART_DIR,BEER_LOOK,LINE_LOOK,TILE_LOOK,PRESTIGE_LOOK,STEP_NM,GOODS,lineC,buildingTile,prestigeTile,goodSeat,beerTile,recipeCard,shipTile,shipBack,tok,disc,wtok,lineToken,pilotTok,FIRST,firstArt,firstTok};

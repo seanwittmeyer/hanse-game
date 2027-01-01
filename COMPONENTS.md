@@ -44,7 +44,7 @@
 |---|---|---|
 | **Dice, 12 mm** | 24 | 6 in each of 4 colours. A die is a cask and shows its age. |
 | **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses that lie on their side, about 0.36 in wide, to fit the house-shaped spaces. |
-| **Workers** | 4 | one a player |
+| **Workers** | 4 | One a player, a wooden figure 22 mm tall and 10 mm thick: merchant (Crimson), brewer (Azure), hop picker (Forest), cooper (Amber). |
 | **The pilot** | 1 | one pawn |
 | **Marker** | 1 | for the Ship track |
 
