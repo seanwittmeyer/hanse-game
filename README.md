@@ -1,7 +1,7 @@
 # Brew
 ### The Merchant Brewers of the Hanse
 
-A theme-first **medium euro** for **2–4 players**. It's c. 1350 in Hamburg: you are a **merchant brewer** building a trading house. You brew beer, fill shared Ships, and open taphouses town by town along four trade lines. The buildings on **the Wharf** (four spaces ringed by eight slots) serve everyone and set what each taphouse is worth. No money: grain and hops are the only currency.
+A theme-first **medium euro** for **2–4 players**. It's c. 1350 in Hamburg: you are a **merchant brewer** building a trading house. You brew beer, fill shared Ships that carry your casks abroad, and open taphouses there town by town along four trade lines. The buildings on **the Wharf** (four spaces ringed by eight slots) serve everyone and set what each open taphouse is worth. No money: grain and hops are the only currency.
 
 **A print-and-play tabletop game under active development.** Values and components change between versions; `play.html`'s `KEY` marks the live build. Published from `main` via GitHub Pages.
 

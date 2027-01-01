@@ -6,8 +6,8 @@
 
 | Component | Count | Size | What it prints |
 |---|---|---|---|
-| **The board** | 1 | 28 × 16 in (711 × 406 mm), six panels of 9⅓ × 8 in | One painting. **Left, the Wharf**: four spaces in a 2×2 (Brew, Harbor over Build, Cellar), the cost of a Wharf building on Build, a ribbon on each reading *building / load*, with the action's icon beside it and the name in the corner across; eight slots, each with a printed good; a place to dock beside each slot; the pilot's eight steps; the hop price; the banquet table for the feast tiles; the Ship track, a jetty of 13 steps to one End, with the start for 4, 3 and 2 players. **Right, the trade map**: Hamburg, four lines, seven towns and four far cities, each a panel with its house-shaped taphouse spaces in rows and the age each row asks; at a far city also the cup, for the prestige building it asks; the seat where each line token waits, which shows the crest; a place for each line's building stack. **Edges**: 10 mm notches, four on the left for Ships, five along the top for prestige buildings (the rightmost with 4 players), four on the right for recipes. |
-| **Player boards** | 4 | 11 in wide, two layers | Each its own house front and roof: Lübeck, Bruges, Brunswick, Bergen. Wells for 3 casks, the last with a step of the cellar line above it (2 grain 1 hop, a recipe), 6 dice, taphouses, grain and hops. The cellar line: Age 2, printed, then three home sites, the first with no cost printed (the starting building stands there), then 2 grain 1 hop, then 3 and 2 (raising on either earns a recipe), and at the right end, in a small tower, the pilot: how far it steps for each number of players. A notch below for the recipe cards. |
+| **The board** | 1 | 28 × 16 in (711 × 406 mm), six panels of 9⅓ × 8 in | One painting. **Left, the Wharf**: four spaces in a 2×2 (Brew, Harbor over Build, Cellar), the cost of a Wharf building on Build, a ribbon on each reading *building / load*, with the action's icon beside it and the name in the corner across; eight slots, each with a printed good; a place to dock beside each slot; the pilot's eight steps; the hop price; the banquet table for the feast tiles. **Right, the trade map**: Hamburg, four lines, seven towns and four far cities, each a panel with its house-shaped spaces in rows, big enough for a 12 mm die, and the age each row asks; over its painting, the price of opening a taphouse there and the reward; in the corner, what the town adds to the score (+2★ in a middle town, 5★ in a far city); at a far city also the cup, for the prestige building it asks; the seat where each line token waits, which shows the crest; a place for each line's building stack. **Edges**: 10 mm notches, four on the left for Ships, five along the top for prestige buildings (the rightmost with 4 players), four on the right for recipes. |
+| **Player boards** | 4 | 11 in wide, two layers | Each its own house front and roof: Lübeck, Bruges, Brunswick, Bergen. Wells for 3 casks, the last with a step of the cellar line above it (2 grain 1 hop, a recipe), 4 dice, taphouses, grain and hops. The cellar line: Age 2, printed, then three home sites, the first with no cost printed (the starting building stands there), then 2 grain 1 hop, then 3 and 2 (raising on either earns a recipe), and at the right end, in a small tower, the pilot: how far it steps for each number of players. A notch below for the recipe cards. |
 
 ## Tiles (chipboard)
 
@@ -15,9 +15,10 @@
 |---|---|---|---|
 | **Beer tiles** | 36 | 2.4 × 1 in | Nine beers, four each: name, seat for the die with its start age, the age it reaches, its trick in icons. |
 | **Jopenbier tiles** | 6 | 2.4 × 1 in, two sides | Six different bonuses: 3 grain · 2 hops · a die up 2 · 2★ · load 1 cask onto any Ship · a free Gruit. Front: the beer, its seat, and the age at which it is loaded for the bonus. Back: the bonus, large, and the feast tile that a building over it earns. Lay them out above the board, back side up, one more than the players. |
-| **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, cargo, and its berths; the last one prints what filling the Ship gives, 1★ and a building for its grain. Back: the line only. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
-| **The charter** | 1 | 2.5 × 3 in | Two berths, all four crests, no cargo; the last berth prints 1★. |
-| **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, three designs a line. Each side: name, line, effect in icons, points (3★ on the Wharf, 1★ at home). |
+| **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, cargo, and its berths; the last one prints the sail. Back: the line only. A game uses 8 with 2 players, 11 with 3 and 14 with 4. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
+| **The charter** | 1 | 2.5 × 3 in | Two berths, all four crests, no cargo. |
+| **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, belonging to no line. Each side: name, effect in icons, points (3★ on the Wharf, 1★ at home). |
+| **Line buildings** | 12 | 2.5 × 1.32 in, two sides | Three for each line, in its colour and with its shield: one of each basic design, with 1 hop and 1★ more (4★ on the Wharf, 2★ at home). |
 | **Prestige buildings** | 5 | 2.5 × 1.32 in | Guildhall · Counting house · Great cellar · Overseas hall · Long quay. Goal and power in icons, 5★. |
 
 ## Cards (cardstock)
@@ -35,8 +36,7 @@
 | **Grain · hops** | 50 · 40 | cubes, or the printed tokens |
 | **Line tokens** | 4 | 1.14 × 0.94 in: what it asks and gives (3 taphouses, 3★), then the power of leading the line, in icons over its crest |
 | **First player marker** | 1 | 1.47 × 1.73 in, cut to its own outline: a carved oak tankard with foam. It stays with the first player all game |
-| **Wharf tokens** | 8 | 3★, taken as you raise a building on the Wharf |
-| **Charter tokens** | 4 | 1★, for filling the charter |
+| **Wharf tokens** | 8 · 8 · 4 | 3★ for a basic building, 4★ for a line building and 5★ for a prestige one, taken as you raise it on the Wharf |
 | **Jopenbier tokens** | 6 | 2★, for the Jopenbier tile that gives points |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
 
@@ -44,14 +44,15 @@
 
 | Component | Count | Notes |
 |---|---|---|
-| **Dice, 12 mm** | 24 | 6 in each of 4 colours. A die is a cask and shows its age. |
-| **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses with a chimney, eaves and an open door, about 0.36 in wide. They lie on their side or stand in the house-shaped spaces. |
+| **Dice, 12 mm** | 16 | 4 in each of 4 colours. A die is a cask and shows its age; in a town it waits for its taphouse. |
+| **Taphouses** | 60 | 15 in each of 4 colours. Wooden houses with a chimney, eaves and an open door, about 0.36 in wide. They lie on their side while the cask is at sea, and stand once you open them. |
 | **Workers** | 4 | One a player, a wooden figure 22 mm tall and 10 mm thick: merchant (Crimson), brewer (Azure), hop picker (Forest), cooper (Amber). |
 | **The pilot** | 1 | one pawn |
-| **Marker** | 1 | for the Ship track |
 
 **Player colours:** Crimson · Azure · Forest · Amber. **Line colours:** London sand · Bergen teal · Riga plum · Novgorod rust. No line shares a player's colour.
 
 ## The print kit
+
+*The kit has not been changed for the line buildings, the new tokens or the smaller number of dice: it waits for the designer's notes on printing and cutting.*
 
 The board prints alone, in one piece. Everything else fills sheets 24 in wide and at most 18 in long, with nothing outside 23 in: two of punchboard printed on one side, one of punchboard printed on both, one of cards, also printed on both. Each two-sided sheet has a mirrored sheet of backs. The art runs 2 mm past every cut, so cut lines lie 4 mm apart.

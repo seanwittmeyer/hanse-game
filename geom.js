@@ -14,7 +14,6 @@ g.slots=[[a,cy-far-B,S,B,0,a,cy-out-SH,a-k,cy-m],[b,cy-far-B,S,B,0,b,cy-out-SH,b
  .map(v=>({rect:v.slice(0,4),turn:v[4],ship:[v[5],v[6],v[4]?SH:SW,v[4]?SW:SH],pilot:[v[7],v[8],.31]}));
 g.deck=[cx-out,cy-out,2*out,2*out];g.arm=h+.12;                // the quay: a cross inside this square, arms this wide each way from the centre
 g.jetty=[1.15,14.55,15.09,1.25];
-g.track=[BM+.16,14.72,12.92,.92];                              // the Ship track lies on the jetty below the wharf
 g.table=[11.35,11.35,2.6,2.6];g.feast=[[.3,.29],[.703,.29],[.3,.703],[.703,.703]].map(p=>[g.table[0]+p[0]*2.6,g.table[1]+p[1]*2.6]);g.feastR=.43; // the banquet table and its four platters
 g.hopkey=[1.7,11.5,3.2,2.4];g.title=[1.95,.95,2.7,1.27]; // the framed hop price in the bottom left corner; the logo with open water round it
 // ---- notches: 10 mm deep, as tall as the piece that sits in them, centred on the edge
@@ -28,12 +27,12 @@ g.recipes=g.notch.recipes.map(([y])=>[W-nd+gp,y+gp,1.85,2.55]);
 g.jopen=[0,1,2,3,4].map(i=>[-.35+i*2.5,-1.08,2.4,1]);             // the Jopenbier tiles on show, in a row above the board
 g.icons={ship:[.065,.1,.92,1.4],prestige:[10.94,.1,.88,1.4],recipe:[W-.985,13.72,.92,2.18]}; // one plate a side: how a Ship or a recipe is gained
 // ---- the map
-g.seats={near:[4,3,2],mid:[3,2,1],far:[2]};g.TWmid=1.86; // taphouse spaces per row, lowest die first; a second town's panel is narrower
-g.TW=2.66;g.TH=2.27;g.CH=2.13;g.hamburg=[20.3,11.75,.6];
+g.seats={near:[4,3,2],mid:[3,2,1],far:[2]};g.TWmid=2.16; // taphouse spaces per row, lowest die first; a second town's panel is narrower
+g.TW=2.66;g.TH=2.4;g.CH=2.13;g.hamburg=[20.3,11.75,.6];
 g.towns={kampen:{port:[18.9,12.4],panel:[18.42,13.42]},bruges:{port:[16.98,12.6],panel:[15.62,13.42]},london:{port:[18.1,10.75],panel:[16.46,8.08]},
- ribe:{port:[19.86,8.75],panel:[20.12,6.04]},bergen:{port:[18.81,3.2],panel:[15.62,2.36]},
+ ribe:{port:[19.86,8.75],panel:[20.12,6.1]},bergen:{port:[18.81,3.2],panel:[15.62,2.36]},
  rostock:{port:[22.58,12.5],panel:[21.22,13.42]},danzig:{port:[24.94,12.5],panel:[24.02,13.42]},riga:{port:[25.38,10.55],panel:[24.02,7.84]},
- luebeck:{port:[21.74,11.1],panel:[22.16,10.03]},visby:{port:[23.4,6.4],panel:[21.28,3.65]},novgorod:{port:[25.55,4.85],panel:[24.02,2.36]}};
+ luebeck:{port:[21.74,11.1],panel:[22.16,9.84]},visby:{port:[23.4,6.4],panel:[21.28,3.5]},novgorod:{port:[25.55,4.85],panel:[24.02,2.36]}};
 g.stacks={london:[16.46,6.52],bergen:[15.62,.8],riga:[24.02,6.3],novgorod:[24.02,.8]};for(const l in g.stacks)g.stacks[l].push(S+2*gp,B+2*gp); // the seat, 2 mm bigger than a tile all round
 g.routes={london:['M19.86 11.9C19.43 11.5 19.08 11.7 18.9 12.4','M18.9 12.4C18.46 11.9 17.76 12 16.98 12.6','M16.98 12.6C16.9 11.7 18.3 11.7 18.1 10.75'],
  bergen:['M19.95 11.35C19.35 10.7 19.4 9.6 19.86 8.75','M19.86 8.75C19.5 7.4 19.75 5.4 18.81 3.2'],

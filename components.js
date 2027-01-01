@@ -80,10 +80,10 @@ const iconLine=(t,s)=>t.split(' ').map(w=>SIGN[w]?SIGN[w](s):/^[+−\d]/.test(w)
 const pts=n=>'<div class="bt-pts">'+im('star-'+n,.52)+'</div>',ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
 
 // a BASIC BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone,
-// B joins its owner's cellar line. Its foot is the trade line's colour; the crest names the line.
+// B joins its owner's cellar line. A line building wears its trade line's colour, its crest and a gold edge; a basic one is plain oak, with no crest.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',show=A?t.a:t.b||t.a;
-  return '<div class="btile" style="--c:'+lineC(t.line)+ringOf(ring)+'">'+artLayer(TILE_LOOK[k])+'<div class="bt-wash"></div>'
-  +'<div class="bt-head">'+im('kontor-'+t.line,.42)+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.46:.56)+'</div>'+pts(A?F.DIALS.wharfPts:F.DIALS.homePts)+'</div>';}
+  return '<div class="btile'+(t.base?' trade':'')+'" style="--c:'+(t.line?lineC(t.line):'#5d5346')+ringOf(ring)+'">'+artLayer(TILE_LOOK[t.base||k])+'<div class="bt-wash"></div>'
+  +'<div class="bt-head">'+(t.line?im('kontor-'+t.line,.42):'')+'<span>'+t.nm+'</span></div><div class="bt-does">'+iconLine(show,show.length>20?.46:.56)+'</div>'+pts((A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0))+'</div>';}
 // a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet under its name, the power at the foot, the points
 function prestigeTile(k,ring){const t=F.PRESTIGE[k];
   return '<div class="btile" style="--c:#4a3a6e'+ringOf(ring)+'">'+artLayer(PRESTIGE_LOOK[k])+'<div class="bt-wash"></div>'
@@ -109,11 +109,11 @@ function recipeCard(b){const B=F.BEERS[b];
   +'<svg viewBox="0 0 10 12"><path d="M1 1L9 6L1 11z" fill="#8a6a3c"/></svg>'+LU('dice-'+B.start,'d')+'</div></div></div>';}
 
 // the SHIP TILE (2.5×3in): the port painting under the line's colour, the cargo it brings top right,
-// one 1in berth a cask; the top berth is the last to fill, so it prints what filling the Ship gives
+// one 1in berth a cask; the top berth is the last to fill, and the Ship sails with it
 const SHIP_H=()=>3;
 const shipHead=(l,cargo)=>'<div class="st-head">'+im(l?'kontor-'+l:'kontor',.38)+'<span>'+(l?F.LINES[l].nm:'')+'</span><em>'+(cargo||'')+'</em></div>';
 function shipTile(d){const ch=d.ch||!d.line;
-  let rows='<div class="st-in"><div class="st-berth last">'+im('sail',.5)+AR+im('star-'+F.DIALS.fillPts,.5)+(d.ch?'':'<i></i>'+im('grain',.4)+AR+im('building',.48))+'</div></div>';
+  let rows='<div class="st-in"><div class="st-berth last">'+im('sail',.62)+'</div></div>';
   for(let i=d.b-1;i>=1;i--)rows+='<div class="st-in"><div class="st-berth">'+im('cask',.62)+'</div></div>';
   return '<div class="stile" style="--c:'+(d.line?lineC(d.line):'#5d5346')+';height:'+SHIP_H()+'in">'+artLayer(ch?'ship-back.png':LINE_LOOK[d.line].art)+'<div class="st-wash"></div>'
     +shipHead(d.line,d.ch?'':iconLine((d.g?'grain-'+d.g:'')+(d.h?'hops-'+d.h:''),.48))+rows+'</div>';}
@@ -468,6 +468,7 @@ var HC_CSS6=''
 +'.btile *,.ctile *,.stile *,.kchit,.kchit *{box-sizing:border-box}.fi{overflow:visible;object-fit:contain;flex:none;display:block;filter:drop-shadow(0 .012in .02in #0008)}.far{width:.13in;height:.16in;flex:none}.fsw{width:.34in;height:.22in;flex:none}.fsl{font-weight:400;padding:0 .02in}'
 +'.btile,.ctile,.stile,.gseat,.kchit{font-family:Georgia,serif;text-align:left}.btile b,.stile b,.ctile b,.gseat b,.kchit b{font-weight:bold}.btile u,.stile u,.kchit u{text-decoration:none;color:#ffd75e}'
 +'.bt-wash{position:absolute!important;left:0;right:0;bottom:0;height:62%;background:linear-gradient(transparent,var(--c) 78%);opacity:.88}.btile>.bt-head,.btile>.bt-need,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff;text-shadow:0 0 .05in #000,0 .01in .03in #000}'
++'.btile.trade{box-shadow:inset 0 0 0 .05in #e0b64c}'
 +'.btile>.bt-head{left:.07in;top:.05in;gap:.05in;font:small-caps bold .2in/1 Georgia,serif}.btile>.bt-need{left:.14in;top:.47in;gap:.04in;font-size:.28in;line-height:1}.btile>.bt-does{left:.1in;bottom:.09in;height:.5in;gap:.035in;font-size:.31in;line-height:1}.btile>.bt-does.low{bottom:.02in}.btile>.bt-pts{right:.05in;bottom:.06in}'
 +'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:.5in;line-height:1}'
 +'.ctB.jback .ct-art{left:0;right:0;width:auto;-webkit-mask:none;mask:none}.bl>.ctB.jback>.ct-art{left:-.08in;right:-.08in}.ctB.jback .ct-art img{position:absolute;inset:0;transform:none;margin:0;max-width:none;width:100%;height:100%;object-fit:cover;-webkit-mask:none;mask:none}.jback .ct-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0f0bd0 42%,#1a0f0b00 62%)}.jback .jb{position:absolute;left:.08in;top:.05in;bottom:.05in;width:1.15in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in}.jback .jb>div{display:flex;align-items:center;gap:.05in}'

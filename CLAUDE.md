@@ -150,10 +150,10 @@ and no rulings.** A comment says what the code does; the story is `DESIGN.md`'s 
 medium weight, for players who like Lacerda and want it faster and lighter; print-and-play. You are a
 merchant brewer, and **beer is the means to building a trading house**. At **the Wharf** you move to one of
 four spaces (Brew · Harbor · Build · Cellar), do its action, then use one of its two slots. A cask is a die
-that ages; loaded onto a shared Ship it places a **taphouse** on its side in a town on one of four lines. **Only a full
-Ship opens its taphouses**, and whoever fills it may raise one of its line at once, for grain alone. At Build you draw 2 buildings
-from a line where you have a taphouse and raise 1; nobody holds a hand. A building: on the Wharf it serves everyone and lifts
-its line's value, at home it joins your cellar line. The rules: `RULES.md`. The shape and the state of
+that ages; you have 4. Loaded onto a shared Ship it is bound for a town on one of four lines. **Only a full
+Ship lands its dice**, and each waits in its town until you open a **taphouse** there at Build, for the town's price and its reward. At Build you may also draw 2 buildings
+from the stack of a line where you have an open taphouse and raise 1; nobody holds a hand. A building on the Wharf serves everyone, and a **line building** there lifts
+its line's value; at home it joins your cellar line. The rules: `RULES.md`. The shape and the state of
 play: `DESIGN.md` §6 and §10.
 
 Canonical terms: *the board* = the one board, the Wharf on its left and the trade map on its right · *the Wharf* = the whole core area · *spaces* = the four action spaces · *slots* = the

@@ -4,7 +4,7 @@
 `DESIGN.md`.*
 
 Any seat may be a person or an AI, in any mix, 2 to 4 players. **No tier cheats**: no bonus goods, no
-extra moves, and none sees the order of the Ship deck or of the building stacks below the face-up tile. All of them play
+extra moves, and none sees the order of the Ship stack or of the building stacks. All of them play
 `engine.js` through the same `legal` and `apply` as a person does. The code is `ai.js`.
 
 ## The four tiers
@@ -28,9 +28,9 @@ extra moves, and none sees the order of the Ship deck or of the building stacks 
 - **In the page it thinks in a worker** (`ai-worker.js`), so the table stays live. Where a page can't
   start a worker, such as a file opened from disk, the same search runs in short slices.
 
-**How strong it is.** On the current rules, with 2 players, a Guildmaster at its normal pace won 20 of 20 games against a Trader, on equal deals
+**How strong it is.** Measured on v9.10, before dice stayed in the towns. With 2 players, a Guildmaster at its normal pace won 20 of 20 games against a Trader, on equal deals
 with each going first ten times, by about 47 points to 29. Two Guildmasters against each other can leave Ships empty for a long time: see
-`DESIGN.md` §10. The Cellarmaster, and games of 3 and 4, are not measured on these rules. No person has played it yet.
+`DESIGN.md` §10. The Cellarmaster, and games of 3 and 4, were not measured. No person has played it yet.
 
 ## The harnesses
 
@@ -51,12 +51,12 @@ than the one below it, and thinks twice as long, by a fixed number of playouts, 
 | Level | What it values in a position | Playouts a choice |
 |---|---|---|
 | 1 **Peddler** | the points on the table | 120 |
-| 2 **Brewer** | also goods, and casks that can open a taphouse | 240 |
+| 2 **Brewer** | also goods, casks that can be loaded, and dice waiting in towns | 240 |
 | 3 **Shipper** | also casks aboard a Ship | 480 |
 | 4 **Merchant** | also recipes, home buildings, the Jopenbier and prestige | 960 |
 | 5 **Alderman** | the same, with prestige and far cities weighed higher, and one round further ahead | 1,920 |
 
-In 90 mixed games, wins against a fair share (1.0): Peddler 0, Brewer 0.6, Shipper 0.6, Merchant 1.6, Alderman 2.3. The
+In 90 mixed games on v9.10, wins against a fair share (1.0): Peddler 0, Brewer 0.6, Shipper 0.6, Merchant 1.6, Alderman 2.3. The
 Brewer and the Shipper play level, so valuing casks aboard adds nothing by itself. Values and thinking time rise together,
 so the ladder does not say which of the two makes a level stronger.
 

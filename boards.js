@@ -23,14 +23,12 @@ const turned=(html,w,h,t)=>'<div class="turn" style="width:'+w+'in;height:'+h+'i
 const SPACE_LOOK={brew:['scene-brewhouse','station-brew'],harbor:['scene-harbor','station-harbor'],build:['building-workshop','build'],cellar:['scene-cellar','station-cellar']};
 const FAR=t=>TOWNS[t].kind==='far';
 // where a town's panel lies: narrower for a middle town
-function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&&Math.max(...n)===3?1.78:g.TW,h=FAR(t)?g.CH:g.TH;
+function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&&Math.max(...n)===3?g.TWmid:g.TW,h=FAR(t)?g.CH:g.TH;
   return [P[0]+(v.port[0]>P[0]+g.TW/2?g.TW-w:0),P[1],w,h];}
-const START={};for(const n in DIALS.shipsEnd)START[Math.max(...Object.values(DIALS.shipsEnd))-DIALS.shipsEnd[n]]=n;   // each player count starts on its own space of the Ship track
-const LAST=Math.max(...Object.values(DIALS.shipsEnd));
 
 // ---- the one board. L is the live table, or nothing for the printed board:
-//   at(kind,value) the class and attributes of a place · pawns(space) the seats there · slot(i) {tile,ship,pilot,wait} · rows(town) the taphouses
-//   in each row [[{c,laid}]] · token(line) · stack(line) {tile,n} · track, the marker's space · feast, the tiles left · hop, the price now
+//   at(kind,value) the class and attributes of a place · pawns(space) the seats there · slot(i) {tile,ship,pilot,wait} · rows(town) what stands in
+//   each row [[{c,laid,die}]]: a taphouse, one on its side, or a die · token(line) · stack(line) {tile,n} · feast, the tiles left · hop, the price now
 //   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
 function mainBoard(L,b){b=b||0;
   const at=L&&L.at||none;let H='';const put=(...x)=>{H+=box(...x);};
@@ -56,7 +54,7 @@ function mainBoard(L,b){b=b||0;
     put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
     put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
     if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',Gs);
-    put(b,turned(x.tile?HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
+    put(b,turned(x.tile?PRESTIGE[x.tile]?HC.prestigeTile(x.tile):HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
     const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sent-off',.4,'opacity:.9'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
   put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
   // the feast table
@@ -71,20 +69,17 @@ function mainBoard(L,b){b=b||0;
    [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,n+ic('grain',.46),L&&L.hop===n?'now':'');
      if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks
-  for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.2,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
-    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
+  for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.3,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
+    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?o.die?'<div class="die4" style="background:'+o.c+'">'+o.die+'</div>':house(o.c,o.laid):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;
-    put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp);background-size:auto '+(nar?1.62:1.72)+'in;background-position:50% -.09in"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
-      +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+TOWNS[t].nm+'</div>'
-      +(F?'<span class="key">'+ic('star-'+DIALS.farPts,.46)+'</span><div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
-        :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot','--c:'+C(l),at('town',t));}
+    // under the name, what opening a taphouse here costs and brings; at the corner, what the town itself is worth
+    const T=TOWNS[t],bar='<div class="bar">'+T.cost.map((n,i)=>n?'<b>'+n+'</b>'+ic(i?'hops':'grain',.34):'').join('')+STEP+ic(T.gift==='recipe'?'learn':'building',.42)+'</div>',
+      worth=F?ic('star-'+DIALS.farPts,.5):k==='middle'?ic('star-plus'+(DIALS.midPts-DIALS.officePts),.44):'';
+    put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp)"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
+      +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+T.nm+'</div>'+bar+(worth?'<span class="key">'+worth+'</span>':'')
+      +(F?'<div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
+        :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot'+(F?' fc':''),'--c:'+C(l),at('town',t));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
-  // the Ship track: every player count starts on its own space, and every game ends on the last
-  const mark=L&&L.track!=null?L.track:-1;
-  put(g.track,'','','',at('track'));
-  {const BX=1.15,BW=(15.72-BX)/(LAST+1);for(let i=0;i<=LAST;i++){const t=i===LAST?'End':START[i];   // a space is a bay of the jetty, between two posts
-    if(t&&i!==mark)put([BX+i*BW+.05,14.62,BW-.1,.68],t+(i===LAST?'':MAN),'bay','pointer-events:none');
-    if(i===mark)put([BX+i*BW+BW/2-.42,14.55,.84,.84],ic('sail',.84,'filter:drop-shadow(0 .03in .04in #000c)'),'','pointer-events:none');}}
   // the oak beams: how a Ship, a prestige building and a recipe are gained
   const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],DOWN),
     tx=(x,y,w,t,s)=>put([x-w/2,y-.2,w,.4],t,'tx','font-size:'+s+'in'),plate=(x,y,h)=>put([x-.46,y,.92,h],'','','border-radius:.12in;'+(x<5?'background:#10303cc4;box-shadow:inset 0 .03in .07in #0009':'background:#1d120ab8;box-shadow:inset 0 .03in .07in #000c,0 .015in 0 #c49a6a55')),xl=.525,xr=28-.525;
@@ -109,11 +104,12 @@ function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'
 // ==== THE PLAYER BOARD: the gabled street, 11 in wide. Two layers of card: the top one is cut away wherever a piece sits.
 const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.5,4.46,7.42],
   rr=(x,y,w,h,r)=>'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+r+'h'+-(w-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+-r+'v'+-(h-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+-r+'Z';
+const DX=Array.from({length:DIALS.dice},(_,i)=>2.205-DIALS.dice*.31+.035+i*.62);   // one seat a die, centred left of the taphouses
 const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.93]),age:[.75,1.62],pilot:[10.52,1.19],end:10.08,cask:CK.map(x=>[x+q,3.76]),
-  dice:[0,1,2,3,4,5].map(i=>[.38+i*.62,2.33]),off:[4.3,2.22,2.85,.8],grain:[7.35,2.22,1.6,.8],hops:[9.12,2.22,1.55,.8],card:NX+q,
+  dice:DX.map(x=>[x,2.33]),off:[4.3,2.22,2.85,.8],grain:[7.35,2.22,1.6,.8],hops:[9.12,2.22,1.55,.8],card:NX+q,
   shelf:SITE.map(x=>[x-.05,1.25,T+.1,.5]),
   wells:CK.map(x=>'M'+x+' 4.75V3.68C'+x+' 3.2 '+(x+.75)+' 3.17 '+(x+1.28)+' 3.17S'+(x+2.56)+' 3.2 '+(x+2.56)+' 3.68V4.75Z')
-    .concat([0,1,2,3,4,5].map(i=>rr(.38+i*.62,2.33,.55,.55,.09)),[[4.3,2.22,2.85,.8],[7.35,2.22,1.6,.8],[9.12,2.22,1.55,.8]].map(r=>rr(...r,.2)),['M'+NX+' 5V'+(PH-ND+.08)+'a.08 .08 0 0 1 .08 -.08h1.85a.08 .08 0 0 1 .08 .08V5Z'])};
+    .concat(DX.map(x=>rr(x,2.33,.55,.55,.09)),[[4.3,2.22,2.85,.8],[7.35,2.22,1.6,.8],[9.12,2.22,1.55,.8]].map(r=>rr(...r,.2)),['M'+NX+' 5V'+(PH-ND+.08)+'a.08 .08 0 0 1 .08 -.08h1.85a.08 .08 0 0 1 .08 .08V5Z'])};
 const HOUSES=[
  {k:'a',nm:'Lübeck',end:'V.65H10.245V.395H10.39V.13H10.7V.395H10.845V.65H11',front:'M0 .95H.157V.6H.331V.25H.488V-.1H.61V-.4H.89V-.1H1.012V.25H1.169V.6H1.343V.95H1.5V1.7',post:(x,w)=>'V1.02H'+(x+.07)+'V.8H'+(x+w-.07)+'V1.02H'+(x+w)},
  {k:'c',nm:'Bruges',end:'V.26H10.275V.43H10.445V.26H10.64V.43H10.815V.26H11',front:'M0 -.35H.262V-.12H.488V-.35H.872V-.12H1.012V-.35H1.5V1.7',post:(x,w)=>'V.82H'+(x+.09)+'V.96H'+(x+w-.09)+'V.82H'+(x+w)},
@@ -167,7 +163,7 @@ const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:"Iowan Old Style",Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
 .mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
 .mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp .gr{position:absolute;inset:0;background:linear-gradient(#170d05e0,#170d0599 28%,#170d0500 58%)}.mb .sp.up .gr{transform:scaleY(-1)}.mb .sp b{position:absolute;bottom:.27in;font:.38in/1 "Pirata One",Georgia,serif;color:#fff;text-shadow:0 0 .03in #000,0 .015in .07in #000,0 0 .14in #000a}.mb .sp.up b{bottom:auto;top:.27in}.mb .ir b{right:.3in}.mb .il b{left:.3in}
-.mb .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05in;text-shadow:0 0 .05in #000;color:#fff;font:bold .26in/1 Georgia,serif;z-index:4;pointer-events:none}.mb .bp span{display:flex;align-items:center;gap:.03in}.mb .bp .ic{position:static;margin:0}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.05in}
+.mb .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05in;text-shadow:0 0 .05in #000;color:#fff;font:bold .26in/1 Georgia,serif;z-index:4;pointer-events:none}.mb .bp span{display:flex;align-items:center;gap:.03in}.mb .bp .ic{position:static;margin:0}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.02in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
@@ -181,11 +177,11 @@ const css=`
 .mb .cn{display:flex;align-items:center;justify-content:center}.mb .tx{color:#fff;font:bold .24in/.4in Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
 .fn{position:absolute;left:0;right:0;bottom:.02in;text-align:center;line-height:0}.fn.off{opacity:.6;bottom:.18in}
 .platter{position:relative;width:.86in;height:.86in}.platter>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
-.mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
-.mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:6.6%;height:34%;background-repeat:no-repeat;background-color:#efe5cd}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:41.4%;bottom:6.4%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
+.mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .st .die4,.mb .st .of{z-index:1}.mb .of.laid{transform:rotate(90deg)}.pb4 .of{width:.36in;height:.36in}
+.mb .ot{border-radius:.05in;filter:drop-shadow(0 .035in .06in #0009)}.mb .ot>*{position:absolute}.mb .ot .win{left:5%;right:5%;top:5%;height:29%;background:#efe5cd 50% 45%/cover no-repeat}.mb .ot.fc .win{height:36%}.mb .ot .fr{inset:0;width:100%;height:100%;display:block}.mb .ot .tint{left:4.6%;right:4.6%;top:32%;bottom:5%;background:var(--c);mix-blend-mode:color;opacity:.6}.mb .ot .tint+.tint{mix-blend-mode:multiply;opacity:.42}
 .mb .ot .nm{left:50%;top:-.07in;transform:translateX(-50%);height:.33in;padding:0 .16in;border-radius:.05in;background:linear-gradient(#fff3,#0000 45%,#0003),var(--c);box-shadow:0 0 0 .018in #c9a45c,0 0 0 .03in #3a2412,0 .03in .05in #000a;color:#fff;font:.235in/.32in "Pirata One",Georgia,serif;letter-spacing:.014in;display:flex;align-items:center;gap:.06in;white-space:nowrap}
-.mb .ot .rows{left:0;right:0;top:42.6%;bottom:6.4%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .155in}.mb .ot .row>img{margin:-.03in .02in -.03in -.03in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.4in;height:.385in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
-.mb .ot .key{right:.16in;top:.5in;display:flex;gap:.02in;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.17in;top:44%;bottom:7%;right:.1in;display:flex;align-items:center;gap:.07in}.mb .ot .pw .row{padding:0}
+.mb .ot.fc .tint{top:40%}.mb .ot .bar{left:.13in;right:.13in;top:.3in;height:.54in;display:flex;align-items:center;justify-content:center;gap:.04in;background:linear-gradient(#1a0f0b00,#1a0f0bd0 28%,#1a0f0bd0 82%,#1a0f0b30);color:#fff;font:bold .29in/1 Georgia,serif;text-shadow:0 .01in .03in #000}.mb .ot.fc .bar{top:.34in}.mb .ot .bar svg{margin:0 .05in}.mb .ot .rows{left:0;right:0;top:34.5%;bottom:5.5%;display:flex;flex-direction:column;justify-content:space-evenly}.mb .ot .row{display:flex;align-items:center;padding:0 0 0 .14in}.mb .ot .row>img{margin:-.03in .02in -.03in -.03in;filter:drop-shadow(0 .01in .02in #0008)}.mb .ot .st{width:.495in;height:.485in;margin-left:.01in;display:flex;align-items:center;justify-content:center;position:relative}.mb .ot .hs{position:absolute;inset:0;width:100%;height:100%}
+.mb .ot .key{right:-.1in;top:-.16in;z-index:3;display:flex;filter:drop-shadow(0 .01in .03in #000)}.mb .ot .pw{left:.14in;top:42%;bottom:6%;right:.06in;display:flex;align-items:center;gap:.03in}.mb .ot .pw .row{padding:0}
 .mb .seat{flex:none;margin-left:auto;width:1.14in;height:.94in;border-radius:.18in;background:#1d120a66;box-shadow:inset 0 .02in .06in #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold .26in/1 Georgia,serif;color:#fff}.mb .seat>span{display:flex;align-items:center;gap:.04in}
 .mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
 .pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Georgia,serif}
@@ -196,5 +192,5 @@ const css=`
 .ck4{position:relative;width:2.4in;height:1in}.ck4in{position:relative;z-index:0;width:2.4in;height:1in}
 `;
 if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
-window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,START,LAST,PAINTING};
+window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,PAINTING};
 })();

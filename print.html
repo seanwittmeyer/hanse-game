@@ -176,6 +176,7 @@ const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,LN,BN}=MBD;
 const PLAYERS=[{nm:'Crimson',c:'#7c2128'},{nm:'Azure',c:'#274b5c'},{nm:'Forest',c:'#4a6b3a'},{nm:'Amber',c:'#b8860b'}];
 const NP=[2,3,4];
 const PER={beer:4,building:2,recipe:Math.max(...NP.map(n=>DIALS.recipeCopies(n))),wharfTok:8,charterTok:4,jopenTok:6};   // copies of each
+const copies=k=>TILES[k].base?1:PER.building;   // one copy of a line building
 const START_CARDS=DIALS.startRecipes.concat('jopenbier');   // the recipe cards every player starts with
 const LEARNED=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
 
@@ -262,12 +263,12 @@ function buildPages(){
     ...BN.filter(b=>b!=='jopenbier').map(b=>rep(PER.beer,()=>T('caskc','Beer tiles',bl(beerTile(b))))),
     rep(PER.wharfTok,()=>T('pd','Point tokens',rnd(ptTok('Wharf',DIALS.wharfPts),PT))),
     Object.keys(PRESTIGE).map(k=>T('bld','Prestige buildings',bl(prestigeTile(k)))),LN.map(l=>T('line','Line tokens',bl(lineToken(l)))),{w:FIRST.w+2*BLEED,h:FIRST.h+2*BLEED,ox:BLEED,oy:BLEED,path:FIRST.path,fam:'First player marker',html:firstArt(BLEED)},DIALS.feast.map(n=>T('ft','Feast tiles',rnd(feastTile(n),'#4a2c17'))),
-    rep(PER.charterTok,()=>T('pd','Point tokens',rnd(ptTok('Charter',DIALS.fillPts),PT))),rep(PER.jopenTok,()=>T('pd','Point tokens',rnd(ptTok('Jopenbier',DIALS.jopenPts,'quality-6'),PT))),
+    rep(PER.jopenTok,()=>T('pd','Point tokens',rnd(ptTok('Jopenbier',DIALS.jopenPts,'quality-6'),PT))),
     ...GOODS.map(d=>rep(d.n,()=>T('tok','Goods tokens',rnd(tok(d),d.c))))),famPages);
   // --- PUNCHBOARD, printed on both sides ---
   const ships=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>rep(c[li],()=>ships.push(T('shipc','Ships',bl(shipTile({line:l,b,g,h})),bl(shipBack(l)))))));
   ships.push(T('shipc','Ships',bl(shipTile({b:DIALS.charterBerths,ch:1})),bl(shipBack(null))));
-  packSheets(pages,'punch','Punchboard, two sides',ships.concat(Object.keys(JOPEN).map(j=>T('caskc','Jopenbier tiles',bl(beerTile('jopenbier',j)),bl(jopenBack(j)))),...Object.keys(TILES).map(k=>rep(PER.building,()=>T('bld','Basic buildings',bl(buildingTile(k,'A')),bl(buildingTile(k,'B')))))),famPages);
+  packSheets(pages,'punch','Punchboard, two sides',ships.concat(Object.keys(JOPEN).map(j=>T('caskc','Jopenbier tiles',bl(beerTile('jopenbier',j)),bl(jopenBack(j)))),...Object.keys(TILES).map(k=>rep(copies(k),()=>T('bld','Basic buildings',bl(buildingTile(k,'A')),bl(buildingTile(k,'B')))))),famPages);
   // --- CARDS ---
   const A=aidFaces(),aid=h=>bl('<div class="aidc">'+h+'</div>');
   packSheets(pages,'cards','Cards',rep(PLAYERS.length,()=>T('aid','Player aids',aid(A.front),aid(A.back))).concat(
@@ -294,16 +295,16 @@ function checklist(pages,famPages){
     +R('Player boards','Two layers each: wells for casks, dice, taphouses and goods; Age 2 and three home sites',P,'Player boards')+'</table>'
   +T('Tiles (chipboard)')+R('Beer tiles',BN.slice(0,-1).map(b=>BEERS[b].nm).join(' · ')+', '+PER.beer+' of each',(BN.length-1)*PER.beer,'Beer tiles')+R('Jopenbier tiles','Six different bonuses. Beer side and bonus side',Object.keys(JOPEN).length,'Jopenbier tiles')
     +R('Ships','Six a line: '+SHIPS.map(s=>s[0]+' berths with '+(s[1]?s[1]+' grain':s[2]+' hops')).join(' · '),nS,'Ships')+R('The charter','Two berths, any line, no cargo',1)
-    +R('Basic buildings',Object.keys(TILES).map(k=>TILES[k].nm).join(' · ')+', '+PER.building+' of each. Wharf side and home side',Object.keys(TILES).length*PER.building,'Basic buildings')
+    +R('Basic buildings',Object.keys(TILES).map(k=>TILES[k].nm).join(' · ')+', two of each basic one and one of each line building. Wharf side and home side',Object.keys(TILES).reduce((a,k)=>a+copies(k),0),'Basic buildings')
     +R('Prestige buildings',Object.keys(PRESTIGE).map(k=>PRESTIGE[k].nm).join(' · '),Object.keys(PRESTIGE).length,'Prestige buildings')+'</table>'
   +T('Cards (cardstock)')+R('Starting recipes',START_CARDS.map(b=>BEERS[b].nm).join(' · ')+', one of each a player',P*START_CARDS.length,'Recipe cards')
     +R('Recipes to learn',LEARNED.map(b=>BEERS[b].nm).join(' · ')+', '+PER.recipe+' of each',LEARNED.length*PER.recipe,'Recipe cards')
     +R('Player aids','Two sides: the turn, and the lines and score',P,'Player aids')+'</table>'
   +T('Tokens')+R('Grain','',GOODS[0].n,'Goods tokens')+R('Hops','',GOODS[1].n,'Goods tokens')+R('Line tokens',LN.map(l=>LINES[l].nm).join(' · ')+', '+DIALS.leadPts+' points and the power of leading',LN.length,'Line tokens')+R('First player marker','Cut to its own outline',1,'First player marker')
-    +R('Wharf tokens',DIALS.wharfPts+' points, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Charter tokens',DIALS.fillPts+' point, for filling the charter',PER.charterTok,'Point tokens')+R('Jopenbier tokens',DIALS.jopenPts+' points, for the Jopenbier tile that gives them',PER.jopenTok,'Point tokens')
+    +R('Wharf tokens',DIALS.wharfPts+' points, taken as you raise a wharf building',PER.wharfTok,'Point tokens')+R('Jopenbier tokens',DIALS.jopenPts+' points, for the Jopenbier tile that gives them',PER.jopenTok,'Point tokens')
     +R('Feast tiles',DIALS.feast.join(' · ')+' points',DIALS.feast.length,'Feast tiles')+'</table>'
   +T('To source')+R('Dice, 12 mm',DIALS.dice+' in each of '+P+' colours',P*DIALS.dice)+R('Taphouses, small wooden houses',DIALS.offices+' in each of '+P+' colours',P*DIALS.offices)
-    +R('Workers','Merchant red · brewer blue · hop picker green · cooper yellow, 22 mm tall',P)+R('The pilot','one pawn',1)+R('A marker','for the Ship track',1)+'</table></div>'
+    +R('Workers','Merchant red · brewer blue · hop picker green · cooper yellow, 22 mm tall',P)+R('The pilot','one pawn',1)+'</table></div>'
   +'<p style="font-size:.092in;color:#5b4a37;border-top:1px solid #c8b48a;padding-top:.05in;margin:.04in 0 0"><b>Print and cut.</b> The big sheets are 24 in wide and under 20 in long, and nothing prints outside 23 in. The art runs 2 mm past every cut. Mount punchboard sheets on chipboard and print cards on cardstock, then cut along the Cut layer. A sheet with two sides has a mirrored sheet of backs: glue it to the other face, then cut once. Recipes print the same on both sides. Print at 100%, never “fit to page”.</p></div>';}
 
 //==================================================================
@@ -376,7 +377,7 @@ function exportItems(){
   Object.keys(TILES).forEach(k=>{B('building',slug(TILES[k].nm),'wharf',2.5,1.32,buildingTile(k,'A'));B('building',slug(TILES[k].nm),'home',2.5,1.32,buildingTile(k,'B'));});
   Object.keys(PRESTIGE).forEach(k=>B('prestige',slug(PRESTIGE[k].nm),'',2.5,1.32,prestigeTile(k)));
   LN.forEach(l=>B('token','line-'+l,'',1.14,.94,lineToken(l)));DIALS.feast.forEach(n=>B('token','feast-'+n,'',.86,.86,feastTile(n)));
-  B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));B('token','charter','',1.1,1.1,ptTok('Charter',DIALS.fillPts));B('token','jopenbier','',1.1,1.1,ptTok('Jopenbier',DIALS.jopenPts,'quality-6'));
+  B('token','wharf','',1.1,1.1,ptTok('Wharf',DIALS.wharfPts));B('token','jopenbier','',1.1,1.1,ptTok('Jopenbier',DIALS.jopenPts,'quality-6'));
   BN.forEach(b=>B('recipe',b,'',1.85,2.55,recipeCard(b)));
   {const A=aidFaces();B('aid','card','front',3.4,7.9,A.front);B('aid','card','back',3.4,7.9,A.back);}
   return it;
