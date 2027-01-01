@@ -21,7 +21,7 @@ const BASIC=[
  {nm:'Grain and hops',of:[
   {id:'gain-grain',nm:'Gain grain',show:'grain-'+D.grainSlot,get:'You gain the grain shown.',at:'Grain slots, the Granary, the Guild house and some Ships give grain.'},
   {id:'gain-hops',nm:'Gain hops',show:'hops-2',get:'You gain the hops shown.',at:'The Hop yard, the Guild house and some Ships give hops.'},
-  {id:'buy-hops',nm:'Buy hops',show:'grain > hops-'+D.hopsSlot,pay:'You pay 1 grain for each Ship docked on the Wharf, but never less than '+low+' or more than '+cap+'.',get:'You gain '+D.hopsSlot+' hops.',at:'You do this at a hops slot.'},
+  {id:'buy-hops',nm:'Buy hops',show:'grain-q > hops-'+D.hopsSlot,pay:'You pay 1 grain for each Ship docked on the Wharf, but never less than '+low+' or more than '+cap+'.',get:'You gain '+D.hopsSlot+' hops.',at:'You do this at a hops slot.'},
   {id:'trade',nm:'Trade goods',show:'grain-2 <> hops-2',pay:'You pay the goods on one side.',get:'You gain the goods on the other side.',at:'The Exchange and the Chandlery do this.'},
   {id:'serve',nm:'Serve a cask',icon:'serve',show:'cask > grain-2 hops-2',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
  {nm:'Beer',of:[
@@ -84,7 +84,7 @@ const CHECK=[
  {nm:'Actions with no icon of their own',of:[
   [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
  {nm:'Icons that mean two things',of:[
-  [['quality-1'],'Cask 1','On a beer it means that the beer can reach age 1. On the Malt kiln and the Zerbster it means a Gruit.'],
+  [['quality-1'],'Ready at 1','On a beer it means that the beer is ready at age 1. On the Malt kiln and the Zerbster it means a Gruit.'],
   [['die-plus1'],'Die +1','It can mean that you turn a die up, that a beer starts older, or that a cask counts as older.'],
   [['die-minus1'],'Die −1','On the Racking house you turn a die down. On the Guildhall a town asks for younger beer.'],
   [['ship'],'Ship','It marks the place where a Ship docks, and on the Shipyard it tells you to bring one in.'],
