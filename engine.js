@@ -381,10 +381,23 @@ const townPts=t=>DIALS[{near:'officePts',middle:'midPts',far:'farPts'}[TOWNS[t].
 // best first: points, then offices, then goods; still level is shared
 function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,off:pieces(p),goods:p.grain+p.hops})).sort((a,b)=>b.total-a.total||b.off-a.off||b.goods-a.goods);}
 
+// what move m costs the player to decide, [grain, hops], as apply() will take it. null: a move that never has a price; [0,0]: one that has, and is free now
+function price(s,m){const t=top(s),p=s.players[t.p];
+  switch(m.k){
+    case 'brew':return m.free?FREE:[BEERS[m.b].g,BEERS[m.b].h];
+    case 'open':return TOWNS[m.t].cost;
+    case 'raise':return costOf(p,m.at==='home',t.free);
+    case 'again':return [DIALS.againCost,0];
+    case 'hops':return [hopPrice(s,p),0];
+    case 'learn':return t.k==='buy'?DIALS.cellarRecipe:FREE;
+    case 'use':{const b=TILES[m.t].base||m.t;return b==='chandlery'?[1,0]:b==='exchange'?(m.to==='hops'?[2,0]:[0,2]):b==='kiln'?FREE:null;}
+  }
+  return null;}
+
 // how many Cellar visits until the pilot reaches each slot
 const pilotNext=(s,i)=>Math.ceil((((i-s.pilot+8)%8)||8)/DIALS.pilotSteps[s.np]);
 
 const E={D,newGame,ships,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,needs,targets,pieces,met,has,room,leads,
-  brewable,crafts,startDie,beerAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,isLine,dice,canOpen,farKey,townPts};
+  brewable,crafts,startDie,beerAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,price,pilotNext,isLine,dice,canOpen,farKey,townPts};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.MBE=E;
 })(typeof self!=='undefined'?self:this);

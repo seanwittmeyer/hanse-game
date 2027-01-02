@@ -2,6 +2,7 @@
 // one thing that stands in the way, in a short sentence. The page shows both, so no action ever goes missing without a reason.
 //   list(s)       the blocked actions of the decision on the table: {k, and what it is about, why}
 //   space(s, x)   why the action of Wharf space x would hold nothing for the player to move, or ''
+//   raise(s, p, t, at)  what keeps building t from being bought for that place, 'home' or 'wharf', or ''
 //   use(s, p, t)  why the effect of building t can't be used now, or ''
 // playtests/verify.js checks it against engine.js: every action is either legal or listed here, and never both.
 (function(root){
@@ -82,6 +83,6 @@ function list(s){
   return o;}
 function space(s,x){const t=E.top(s),p=s.players[t.p],was=p.at;if(t.k!=='move'||x==='cellar')return '';
   p.at=x;s.q.push({k:'act',p:t.p});const none=E.legal(s).length<2,w=!none?'':x==='harbor'?port(s):x==='brew'?room(p)||'You can’t pay for a beer.':'You have nothing to build.';s.q.pop();p.at=was;return w;}
-const W={list,space,use};
+const W={list,space,use,raise};
 if(inNode)module.exports=W;else root.MBW=W;
 })(typeof self!=='undefined'?self:this);

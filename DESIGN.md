@@ -130,7 +130,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (310 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (311 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -203,6 +203,15 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 - The lower card held only the bottom third of a building, so the tile hung over its edge. The bar now runs 1.48 in deep behind all three home sites, with 2 mm of air above and below a building. The board's outer size is the same.
 - The costs of the second and third sites and the recipe they earn moved from the painted roof to the foot of the bar. A building covers them. A Jopenbier tile waiting on a site sits above them, because its owner still has to pay that cost.
 - `print.html` draws from the same outline, so the lower card of each player board has a new cut line. Kits cut before this have the old one.
+
+### Every button says what it costs (2027-01-02, designer-asked — no rules change)
+*"What i want is for the cost to be included in the buttons in the action bar. that way i know when i am paying for something. what is confusing is how much a building costs in various places."*
+
+- A dark pill on a button says *Pay*, with the goods. A pale one says *Free* where such a thing costs goods at other times. No pill, no cost. The same pill stands under the tiles to choose from and on the actions that are not possible now.
+- A building has one button for home and one for the Wharf, each with its own price. Drawing buildings shows both prices first, since a draw has to be followed by a building.
+- A recipe's button used to show the cost of the beer, which read as the price of the recipe. The price stands in the pill now, and the cost of a brew is a line below it.
+- `price` in `engine.js` gives the amount. The battery plays 30 games and compares it with what every possible move takes.
+
 
 ### Why did that happen? (2027-01-02, designer-asked — no rules change, same `KEY`)
 

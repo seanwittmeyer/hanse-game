@@ -112,6 +112,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | a roast chicken and a beer | take the best feast tile left |
 | a wooden worker with an arrow | move your worker |
 | a number on an icon's corner | you gain that much, you pay that much, or you need that many. What is left of a gold arrow is paid. Never a loose number beside an icon |
+| a dark pill that says *Pay*, in the app | what you pay when you press that button, always the full price. A pale pill that says *Free* means that this costs something at other times and nothing now. A button without a pill costs no goods |
 | a number with a plus or a minus on the corner | it changes another gain, a cost or a die |
 | the basket | grain or hops, as you choose |
 | four houses on one rail · on four coloured rails | four taphouses on one line · one on every line |
