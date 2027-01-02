@@ -196,6 +196,14 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Buildings lie flat on the player boards (2027-01-02, designer-asked — no rules change, same `KEY`)
+
+*"Move the cost to build and gain a recipe to the red bar where the tiles are placed. You can make the player color bar taller, right now the tiles sit tilted and it would be nice to have them lay flat."*
+
+- The lower card held only the bottom third of a building, so the tile hung over its edge. The bar now runs 1.48 in deep behind all three home sites, with 2 mm of air above and below a building. The board's outer size is the same.
+- The costs of the second and third sites and the recipe they earn moved from the painted roof to the foot of the bar. A building covers them. A Jopenbier tile waiting on a site sits above them, because its owner still has to pay that cost.
+- `print.html` draws from the same outline, so the lower card of each player board has a new cut line. Kits cut before this have the old one.
+
 ### Why did that happen? (2027-01-02, designer-asked — no rules change, same `KEY`)
 
 *"why did i get a recipe? why did i get a building? i'd like the app to have a button to show why something happens to me."* He had opened a taphouse in Ribe, whose reward is a building, and raised it on his second home site, which brings a recipe.

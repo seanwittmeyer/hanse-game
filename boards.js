@@ -117,9 +117,9 @@ function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'
 const T=2.66,q=2/25.4,NX=8.6,ND=1.5,PH=4.72,TOP=-.45,CK=[.3,3.08,5.86],SITE=[1.5,4.46,7.42],
   rr=(x,y,w,h,r)=>'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+r+'h'+-(w-2*r)+'a'+r+' '+r+' 0 0 1 '+-r+' '+-r+'v'+-(h-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+-r+'Z';
 const DX=Array.from({length:DIALS.dice},(_,i)=>2.205-DIALS.dice*.31+.035+i*.62);   // one seat a die, centred left of the taphouses
-const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.93]),age:[.75,1.62],pilot:[10.52,1.19],end:10.08,cask:CK.map(x=>[x+q,3.76]),
+const PB={W:11,H:PH,top:TOP,step:.75,build:SITE.map(x=>[x+q,1.7-q-1.32]),cost:SITE.map(x=>[x+T/2,1.375]),age:[.75,1.62],pilot:[10.52,1.19],end:10.08,cask:CK.map(x=>[x+q,3.76]),
   dice:DX.map(x=>[x,2.33]),off:[4.3,2.22,2.85,.8],grain:[7.35,2.22,1.6,.8],hops:[9.12,2.22,1.55,.8],card:NX+q,
-  shelf:SITE.map(x=>[x-.05,1.25,T+.1,.5]),
+  bar:1.7-2*q-1.32,   // the top of the color bar: a whole building lies on it, 2 mm of air above and below
   wells:CK.map(x=>'M'+x+' 4.75V3.68C'+x+' 3.2 '+(x+.75)+' 3.17 '+(x+1.28)+' 3.17S'+(x+2.56)+' 3.2 '+(x+2.56)+' 3.68V4.75Z')
     .concat(DX.map(x=>rr(x,2.33,.55,.55,.09)),[[4.3,2.22,2.85,.8],[7.35,2.22,1.6,.8],[9.12,2.22,1.55,.8]].map(r=>rr(...r,.2)),['M'+NX+' 5V'+(PH-ND+.08)+'a.08 .08 0 0 1 .08 -.08h1.85a.08 .08 0 0 1 .08 .08V5Z'])};
 const HOUSES=[
@@ -127,24 +127,28 @@ const HOUSES=[
  {k:'c',nm:'Bruges',end:'V.26H10.275V.43H10.445V.26H10.64V.43H10.815V.26H11',front:'M0 -.35H.262V-.12H.488V-.35H.872V-.12H1.012V-.35H1.5V1.7',post:(x,w)=>'V.82H'+(x+.09)+'V.96H'+(x+w-.09)+'V.82H'+(x+w)},
  {k:'b',nm:'Brunswick',end:'V.98L10.51 .15Q10.585 .05 10.67 .15L11 .74',front:'M0 1C.262 .72 .48 .2 .663 -.32Q.75 -.5 .837 -.32C1.02 .2 1.238 .72 1.5 1V1.7',post:(x,w)=>'V1.05C'+x+' .72 '+(x+w)+' .72 '+(x+w)+' 1.05'},
  {k:'d',nm:'Bergen',end:'V.78L10.565 -.23Q10.597 -.29 10.629 -.23L11 .54',front:'M0 1.12L.209 .78V.42L.698 -.36Q.75 -.44 .802 -.36L1.291 .42V.78L1.5 1.12V1.7',post:(x,w)=>'V1.12L'+(x+w/2-.05)+' .76Q'+(x+w/2)+' .71 '+(x+w/2+.05)+' .76L'+(x+w)+' 1.12'}];
-HOUSES.forEach(v=>{v.out=v.front+[[4.16,.3],[7.12,.3]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('')+'H'+PB.end+v.end+'V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';});
+const FOOT='V4.6a.12 .12 0 0 1 -.12 .12H.12a.12 .12 0 0 1 -.12 -.12Z';
+HOUSES.forEach(v=>{v.out=v.front+[[4.16,.3],[7.12,.3]].map(([x,w])=>'H'+x+v.post(x,w)+'V1.7').join('')+'H'+PB.end+v.end+FOOT;
+  // the plain card below: one straight bar behind the three home sites, from the house front to the tower
+  v.low=v.front.replace(/V1\.7$/,'V'+(PB.bar+.08)+'a.08 .08 0 0 1 .08 -.08H'+PB.end)+v.end+FOOT;});
 const notch='<rect x="'+NX+'" y="'+(PH-ND)+'" width="2.01" height="3" fill="#000"/>';
 // one of its two layers, as cut: 'lo' the plain card under the wells, 'hi' the painted one with the wells cut through
 // where the knife goes round each of the two layers
-const cut=(i,which)=>which==='lo'?HOUSES[i].out.replace(/V1\.7(?=\D|$)/g,'V1.25')+'M'+NX+' '+PH+'V'+(PH-ND)+'h2.01V'+PH:HOUSES[i].out+PB.wells.join('').replace('M'+NX+' 5','M'+NX+' '+PH).replace(/V5Z$/,'V'+PH);
+const cut=(i,which)=>which==='lo'?HOUSES[i].low+'M'+NX+' '+PH+'V'+(PH-ND)+'h2.01V'+PH:HOUSES[i].out+PB.wells.join('').replace('M'+NX+' 5','M'+NX+' '+PH).replace(/V5Z$/,'V'+PH);
 // b: the print bleed in inches; the ink then runs that far past every cut, and the painting comes from its own file with the bleed on it
 function layer(i,which,pc,b){const v=HOUSES[i],id='pb'+i+which+(b?'b':''),out=b?' stroke="#fff" stroke-width="'+2*b+'" stroke-linejoin="round"':'';
-  return '<svg width="1152" height="547.2" viewBox="-.5 -.6 12 5.7" style="display:block"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1" y="-1" width="13" height="8"><path d="'+(b?cut(i,which).split('M')[1].replace(/^/,'M'):v.out)+'" fill="#fff"'+out+'/>'
-    +(which==='lo'?b?'':PB.shelf.map(r=>'<rect x="'+r[0]+'" y="'+r[1]+'" width="'+r[2]+'" height="'+r[3]+'" fill="#fff"/>').join('')+notch:PB.wells.map(p=>'<path d="'+p+'" fill="#000"'+out+'/>').join(''))+'</mask></defs><g mask="url(#'+id+')">'
+  return '<svg width="1152" height="547.2" viewBox="-.5 -.6 12 5.7" style="display:block"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="-1" y="-1" width="13" height="8"><path d="'+(b?cut(i,which).split('M')[1].replace(/^/,'M'):which==='lo'?v.low:v.out)+'" fill="#fff"'+out+'/>'
+    +(which==='lo'?b?'':notch:PB.wells.map(p=>'<path d="'+p+'" fill="#000"'+out+'/>').join(''))+'</mask></defs><g mask="url(#'+id+')">'
     +(which==='lo'?'<rect x="-1" y="-1" width="13" height="8" style="fill:color-mix(in srgb,'+pc+' 72%,#000)"/>':b?'<image href="'+A+'player-'+v.k+'-bleed.webp" x="-.1" y="'+(TOP-.1)+'" width="11.2" height="'+(PH-TOP+.2)+'" preserveAspectRatio="none"/>':'<image href="'+A+'player-'+v.k+'.webp" x="0" y="'+TOP+'" width="11" height="'+(PH-TOP)+'" preserveAspectRatio="none"/>')+'</g></svg>';}
-// what the top layer prints: the home sites' costs, Age 2, and a ghost of each piece in its well
+// what each layer prints: Age 2 and the pilot on top; below, the home sites' costs and a ghost of each piece in its well
 function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="left:'+x+'in;top:'+y+'in;'+(st||'')+'">'+h+'</div>';
-  if(which!=='lo'){PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2">'+cost(c,.5)+STEP+ic('learn',.46)+'</div>','z-index:4');});
-    p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
+  if(which!=='lo'){p(PB.age[0]-.47,PB.age[1]-.47,ic('station-age-2',.94),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     // the line ends in the turret on the right: the pilot steps, so many slots for so many players
     p(PB.pilot[0]-.4,PB.pilot[1]-.4,ic('move-pilot',.8),'z-index:4;filter:drop-shadow(0 .03in .05in #000a)');
     p(PB.pilot[0]-.4,PB.pilot[1]+.41,'<div class="pst">'+Object.entries(Object.entries(DIALS.pilotSteps).reduce((o,[n,k])=>((o[k]=o[k]||[]).push(n),o),{})).reverse().map(([k,n])=>'<span>'+n[0]+(n[1]?'–'+n[n.length-1]:'')+MAN+'</span><b>'+k+'</b>').join('')+'</div>','z-index:4');
-    [PB.shelf[0][0]+.02,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
+    [SITE[0]-.03,SITE[1]-.15,SITE[2]-.15,PB.end-.02].forEach(x=>p(x-.09,1.83,'<svg viewBox="0 0 9 10" style="width:.18in;height:.2in;display:block"><path d="M1.5 1l6 4-6 4z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="1.2" stroke-linejoin="round"/></svg>','z-index:4'));}
+  // what a home site costs and the recipe it earns: on the bar, along its foot, so a waiting Jopenbier tile leaves it in sight and a building covers it
+  if(which!=='hi')PB.cost.forEach(([x,y],i)=>{const c=DIALS.siteCost[i];if(c[0]||c[1])p(x,y,'<div class="cost2" style="padding:0;background:none">'+cost(c,.44)+STEP+ic('learn',.44)+'</div>','z-index:3');});
   if(which!=='hi'){const [x,y]=PB.cask[DIALS.cellar-1],c=DIALS.cellarRecipe;   // above the last cask, so the price shows with the beer in place: the step of the cellar line before the pilot
     p(x+1.2,y-.2,'<div class="cost2" style="font-size:.26in;gap:.04in;padding:0;background:none">'+ic('grain',.38)+c[0]+'&nbsp;'+ic('hops',.38)+c[1]+STEP+ic('learn',.46)+'</div>','z-index:5');
     PB.cask.forEach(([x,y])=>p(x+.86,y+.22,ic('cask',.56),'z-index:3;opacity:.45'));PB.dice.forEach(d=>p(d[0]+.09,d[1]+.09,ic('die-1',.37),'z-index:3;opacity:.3'));
@@ -160,7 +164,7 @@ function playerBoard(d,L){
   if(L){
     // the strip of each recipe that shows is what a hand reaches for
     cards.forEach((c,n)=>{put(PB.card,PH-ND+.11+PB.step*n,1.85,PB.step,'','z-index:5','hot',at('beer',c));});
-    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',tag(at('jopenTile',L.jopen),'p'+d.i+'jt'));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k,'B'):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',tag(G,'p'+d.i+'site'+i));});
+    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,PB.bar-.07,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',tag(at('jopenTile',L.jopen),'p'+d.i+'jt'));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k,'B'):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',tag(G,'p'+d.i+'site'+i));});
     PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc,c.b==='jopenbier'?L.jop:null),'z-index:4;'+Sh,'pc2',tag(at('cask',i),'p'+d.i+'cask'+i));});
     for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4','',me('die'+i));
     const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4','',me('of'+i));
