@@ -19,7 +19,7 @@ By number of players:
 - **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space. Clockwise from the top left they print: 1 Brew, grain · 2 Harbor, grain · 3 Harbor, hops · 4 Cellar, hops · 5 Cellar, grain · 6 Build, hops · 7 Build, grain · 8 Brew, hops.
 - **The board** holds the Wharf on the left and the trade map on the right.
 - **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The rest are the **stack**, face down. Put the **Ship piece** on the space of the **Ship track** that shows your number of players. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
-- **Basic buildings**: shuffle the 24. Keep the 12 line buildings apart. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack beside each far city: that line's 3 **line buildings**, shuffled, and 3 basic buildings on top of them. Turn the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
+- **Basic buildings**: shuffle the 24. Keep the 12 line buildings apart. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack beside each far city: that line's 3 **line buildings**, shuffled, and 3 basic buildings on top of them. Set the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
 - **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
 - **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer. If none of them is a strong beer, put the last one at the end of the waiting pile and lay out the next instead.
 - **Jopenbier tiles**: shuffle the 6 and lay out one more than the players above the board, **bonus side up**. Put the others in the box. Nothing refills them.
@@ -58,7 +58,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 |---|---|---|---|---|---|---|
 | Gruit | house | 1 | 0 | 1 | 1 | |
 | Hopped | house | 1 | 1 | 1 | 2 | |
-| Broyhan | town | 1 | 2 | 2 | 3 | As you brew it, turn another of your dice up 1 |
+| Broyhan | town | 1 | 2 | 2 | 3 | As you brew it, increase another of your dice by 1 |
 | Keut | town | 2 | 1 | 1 | 3 | As you load it, gain 2 grain |
 | Gose | town | 2 | 0 | 1 | 3 | As you load it, gain 1 hop |
 | Duckstein | town | 1 | 1 | 1 | 2 | As you load it, it counts as 1 older |
@@ -79,7 +79,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 
 Everyone has its recipe from the start, but you can brew it only once you own a strong beer recipe, and only once in the game.
 
-1. **Brew it.** Choose one of the Jopenbier tiles on show, turn it beer side up in your cellar and set a die on it.
+1. **Brew it.** Choose one of the Jopenbier tiles on show, put it beer side up in your cellar and set a die on it.
 2. **Load it** once it has reached **age 4**. It is loaded like any other cask, but its own tile goes home, so fill its berth with any beer tile from the supply.
 3. **Use its bonus at once.** Then turn the tile over onto your **next empty home site**. If you have no empty site, the tile goes to the box.
 4. **While it lies there, use its bonus on every Cellar visit**, after your buildings.
@@ -91,7 +91,7 @@ A tile that nobody built over scores nothing at the end. A Jopenbier served at a
 |---|---|
 | Grain | Gain 3 grain |
 | Hops | Gain 2 hops |
-| Age | Turn one die up 2, never past the age its beer can reach |
+| Age | Increase one die by 2, never past the age its beer can reach |
 | Points | Take 2★ in tokens |
 | Load | Load 1 cask onto any docked Ship |
 | Gruit | Brew a free Gruit |
@@ -161,7 +161,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 
 ## 6. Buildings
 
-**Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building. If one is left in the stack, draw that one. Then turn up the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also lifts its line (§8).
+**Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building. If one is left in the stack, draw that one. Then reveal the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also lifts its line (§8).
 
 - **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on a slot without a building. The slot keeps its good. Take a 3★ token, or a 4★ token for a line building. **A line building may also stand over a basic one**: put the basic one in the box. Its builder keeps their token.
 - **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★, or 2★ for a line building. Nothing is ever built over at home. If your Jopenbier tile lies on that site, the building takes its place and earns a feast tile (§3).
@@ -180,9 +180,9 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 | Shipyard | Bergen | Dock the charter for a line with no docked Ship, if there is room | the same |
 | Granary | Riga | Gain 3 grain | Gain 1 grain |
 | Exchange | Riga | Swap 2 grain for 2 hops, or 2 hops for 2 grain | the same |
-| Racking house | Riga | Turn one die down 1, not below 1, and another up 2 | the same |
+| Racking house | Riga | Decrease one die by 1, not below 1, and increase another by 2 | the same |
 | Malt kiln | Novgorod | Brew a free Gruit | the same |
-| Cold cellar | Novgorod | Turn one die up 1 | the same |
+| Cold cellar | Novgorod | Increase one die by 1 | the same |
 | Guild house | Novgorod | Gain 1 grain and 1 hop | Gain 1 grain or 1 hop |
 
 | Prestige building | Goal | Power |

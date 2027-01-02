@@ -14,7 +14,7 @@ archived at `archive/records/ICON-ROUNDS.md`.*
 |---|---|---|
 | `grain` · `hops` · `goods` | `grain` · `hops` · `coins` | the two goods, and goods together (cargo) |
 | `die-1` … `die-6` | `dice-N` | the age on a cask, or the age a town asks for |
-| `die-plus1` | `die-plus1` | turn a die up 1 |
+| `die-plus1` | `die-plus1` | increase a die by 1 |
 | `quality-die` | `dices` | a die, a cask you can still brew |
 | `cask` | `beer` | a cask, a beer, the cellar |
 | `star` · `star-N` | `star` · `star-N` | ★ · printed points |

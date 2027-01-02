@@ -223,7 +223,7 @@ function doBrew(s,p,b,free){const B=BEERS[b];if(!free){p.grain-=B.g;p.hops-=B.h;
   p.cellar.push({b,d:startDie(p,b)});
   say(s,{k:'brew',p:p.id,b,free:!!free});}
 function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why});}
-function turnUp(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
+function increase(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
 function doLoad(s,p,m){
   const h=s.slots[m.s].ship,c=p.cellar.splice(m.c,1)[0];p.aboard++;
   h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1});
@@ -274,7 +274,7 @@ function useTile(s,p,m){
     case 'tavern':{const c=p.cellar.splice(m.c,1)[0];say(s,{k:'serve',p:p.id,b:c.b});gain(s,p,A?2:1,A?2:1);break;}
     case 'pilothouse':movePilot(s,1);break;
     case 'exchange':if(m.to==='hops'){p.grain-=2;p.hops+=2;}else{p.hops-=2;p.grain+=2;}break;
-    case 'racking':p.cellar[m.c].d--;turnUp(s,p,m.to,2);break;
+    case 'racking':p.cellar[m.c].d--;increase(s,p,m.to,2);break;
     case 'kiln':doBrew(s,p,'gruit',true);break;
   }
 }
@@ -299,7 +299,7 @@ function apply(s,m){
       if(p.jopAt)s.q.push({k:'jopen',p:p.id,j:p.jopAt});   // a Jopenbier tile lies on the first empty site, so it comes after the buildings
       for(let i=p.line.length-1;i>=0;i--)if(TILES[p.line[i]])s.q.push({k:'line',p:p.id,b:p.line[i]});
       s.q.push({k:'age',p:p.id,n:DIALS.startAge});break;}
-    case 'up':turnUp(s,p,m.c,t.k==='jopen'?2:1);if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;
+    case 'up':increase(s,p,m.c,t.k==='jopen'?2:1);if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;
     case 'raise':{
       const c=costOf(p,m.at==='home',t.free);p.grain-=c[0];p.hops-=c[1];if(!t.n)second(s,t);
       if(PRESTIGE[m.t]){s.prestige.splice(s.prestige.indexOf(m.t),1);p.halls++;if(m.at!=='home')for(const q of s.players)q.pub.push(m.t);}

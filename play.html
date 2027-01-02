@@ -495,7 +495,7 @@ const you=()=>{const h=S.players.filter(p=>!p.ai);return h.length===1?h[0]:cur()
 const pop=(name,tag,o)=>'<div class="tt">'+name+(tag?'<small>'+tag+'</small>':'')+'</div>'
   +[['You need',o.need],['You pay',o.pay],['You get',o.get]].map(([w,x])=>x?'<p><b>'+w+'</b> '+x+'</p>':'').join('')+(o.more?'<p>'+o.more+'</p>':'');
 const visitWord=n=>n===1?'next Cellar visit':['','','2nd','3rd','4th','5th','6th','7th','8th'][n]+' Cellar visit from now';
-const TRICK={broyhan:'When you brew it, turn another die up 1.',keut:'When you load it, you gain 2 grain.',gose:'When you load it, you gain 1 hop.',duckstein:'When you load it, it counts as 1 older.',
+const TRICK={broyhan:'When you brew it, increase another die by 1.',keut:'When you load it, you gain 2 grain.',gose:'When you load it, you gain 1 hop.',duckstein:'When you load it, it counts as 1 older.',
   zerbster:'When you load it, you brew a Gruit for free.',mumme:'When you load it, you may load 1 more cask onto the same Ship.',jopenbier:'You can load it at age '+DIALS.jopenAge+'. Its bonus works as you load it, and again on every Cellar visit until you build over its tile.'};
 // what a building asks, costs and gives, on its Wharf side (A) or its home side
 const USES={
@@ -503,15 +503,15 @@ const USES={
   tavern:A=>({ask:'Which cask will you serve?',pay:'with one cask from your cellar.',get:A?'2 grain and 2 hops.':'1 grain and 1 hop.'}),
   weigh:()=>({ask:'Load 1 cask onto any docked Ship.',get:'to load 1 cask onto any docked Ship.'}),pilothouse:()=>({ask:'Will you move the pilot 1 slot?',get:'to move the pilot 1 slot.'}),shipyard:()=>({ask:'Which line will the charter sail for?',get:'to dock the charter.'}),
   granary:A=>({ask:'Take your grain.',get:A?'3 grain.':'1 grain.'}),exchange:()=>({ask:'Will you swap 2 goods?',pay:'2 grain or 2 hops.',get:'2 hops for the grain, or 2 grain for the hops.'}),
-  racking:()=>({ask:'Which die goes down 1, and which goes up 2?',pay:'by turning one die down 1.',get:'to turn another die up 2.'}),kiln:()=>({ask:'Brew a Gruit for free.',get:'to brew a Gruit for free.'}),
-  cold:()=>({ask:'Which die will you turn up 1?',get:'to turn one die up 1.'}),guild:A=>({ask:'Take your goods.',get:A?'1 grain and 1 hop.':'1 grain or 1 hop.'})};
+  racking:()=>({ask:'Which die do you decrease by 1, and which do you increase by 2?',pay:'by decreasing one die by 1.',get:'to increase another die by 2.'}),kiln:()=>({ask:'Brew a Gruit for free.',get:'to brew a Gruit for free.'}),
+  cold:()=>({ask:'Which die will you increase by 1?',get:'to increase one die by 1.'}),guild:A=>({ask:'Take your goods.',get:A?'1 grain and 1 hop.':'1 grain or 1 hop.'})};
 // a line building does what its basic one does, and gives a hop more
 for(const k in TILES)if(TILES[k].base)USES[k]=A=>Object.assign({},USES[TILES[k].base](A),{more:'You also gain '+plural(DIALS.lineHops,'hop')+'.'});
 const POWER={guildhall:'After the first taphouse in a town, the next ones there accept a cask that is 1 younger.',counting:'Buying hops always costs you 1 grain.',great:'Every beer you brew starts 1 older.',
   overseas:'You may skip the middle town of a line and go straight to its far city.',quay:'You gain 3 grain each time you fill a Ship.'};
 const GOAL={guildhall:'4 taphouses on one line.',counting:'a taphouse on all 4 lines.',
   great:'a cask aged 3.',overseas:'a taphouse in a middle town.',quay:'to have filled 3 Ships.'};
-const JOPGET={grain:'3 grain.',hops:'2 hops.',age:'to turn one die up 2.',star:'2 points.',load:'to load 1 cask onto any docked Ship.',gruit:'to brew a Gruit for free.'};
+const JOPGET={grain:'3 grain.',hops:'2 hops.',age:'to increase one die by 2.',star:'2 points.',load:'to load 1 cask onto any docked Ship.',gruit:'to brew a Gruit for free.'};
 const jopenTip=(j,home)=>pop('Jopenbier',home?'at home':'choose it when you brew',{get:JOPGET[j],more:home?'You get this on every Cellar visit. Build over it to take the best feast tile left.':'You get this when you load it, and on every Cellar visit after that until you build over it.'});
 const useTip=(k,A)=>pop(tnm(k),A?'on the Wharf':'at home',USES[k](A));
 // a building not yet raised: both of its sides, told apart only when they differ
@@ -941,7 +941,7 @@ function renderBar(){
       else{prompt='Run your cellar line.';acts=b(m=>m.k==='cellar',LU('cellar')+' Run the cellar line')+Skip('Skip');}
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'step')+' left.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
-    case 'other':prompt='Turn another die up 1.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
+    case 'other':prompt='Increase another die by 1.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
     case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship.';break;
     case 'good':prompt=crest('bergen')+' Take 1 more good.';acts=b(m=>m.g==='grain',wonGoods(1,0))+b(m=>m.g==='hops',wonGoods(0,1));break;
     case 'recipe':prompt='Take a recipe.';
@@ -950,7 +950,7 @@ function renderBar(){
       acts=M.map((m,i)=>m.k==='learn'?btn(LU('learn')+' '+bn(m.b)+' '+costIcons(BEERS[m.b].g,BEERS[m.b].h)+' · to age '+BEERS[m.b].max,'play('+i+')','go',recipeTip(m.b)):'').join('')+Skip('No recipe');break;}
     case 'more':loadUI('Load 1 more. ');acts+=Skip();break;
     case 'jopen':if(L){loadUI('<b>Jopenbier.</b> ');acts+=Skip();break;}
-      prompt='<b>Jopenbier.</b> '+(t.j==='age'?'Turn one die up 2.':'Brew a Gruit for free?');
+      prompt='<b>Jopenbier.</b> '+(t.j==='age'?'Increase one die by 2.':'Brew a Gruit for free?');
       acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+Math.min(BEERS[p.cellar[m.c].b].max,p.cellar[m.c].d+2),'play('+i+')','go'):m.k==='brew'?btn(LU('beer')+' Brew a Gruit','play('+i+')','go'):'').join('')+Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}

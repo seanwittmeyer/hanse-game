@@ -67,7 +67,7 @@ group('build');
   let s=table(3),p=rich(s);S0(s);go(s,{k:'move',to:'build'});t('no taphouse, no building',E.top(s).k==='slot');
   s=table(3);p=rich(s);S0(s);p.off.kampen=1;go(s,{k:'move',to:'build'});t('draw from the lines with your taphouse',E.legal(s).filter(m=>m.k==='draw').map(m=>m.l).join()==='london'&&!can(s,{k:'raise'}));
   go(s,{k:'draw',l:'london'});t('draw 2, take 1, and one must be taken',can(s,{k:'raise',t:'hopyard'})&&can(s,{k:'raise',t:'tavern'})&&!can(s,{k:'skip'}));
-  go(s,{k:'raise',t:'hopyard',at:3});t('wharf 3 grain 1 hop, 3 points',p.grain===17&&p.hops===19&&p.pts.build===3&&s.slots[3].tile==='hopyard');t('the next one is turned up',E.faceUp(s,'london')==='tavern');
+  go(s,{k:'raise',t:'hopyard',at:3});t('wharf 3 grain 1 hop, 3 points',p.grain===17&&p.hops===19&&p.pts.build===3&&s.slots[3].tile==='hopyard');t('the next one is revealed',E.faceUp(s,'london')==='tavern');
   t('a basic building lifts no line',LN.every(l=>E.lineValue(s,l)===0));s.slots[5].tile='hopyard2';t('a line building lifts its own line by 1',E.lineValue(s,'london')===1&&E.lineValue(s,'riga')===0);s.slots[5].tile=null;t('a basic one needs an empty slot',E.wharfSlots(s,'tavern').length===7);t('a line building may stand over a basic one',E.wharfSlots(s,'tavern2').length===8);s.slots[2].tile='weigh2';t('but not over another',E.wharfSlots(s,'tavern2').length===7);t('a prestige one over anything',E.wharfSlots(s,'quay').length===8);
   go(s,{k:'again'});t('a second time for 2 grain',p.grain===15&&E.top(s).k==='build');go(s,{k:'draw',l:'london'});go(s,{k:'raise',t:'tavern',at:'home'});go(s,{k:'learn'});t('and no third',E.top(s).k==='slot');
   s=table(3);p=rich(s);S0(s);p.off.ribe=p.off.rostock=1;s.stacks.riga=['granary','racking','exchange'];go(s,{k:'move',to:'build'});t('a line with no taphouse or no stack gives none',!can(s,{k:'draw',l:'london'})&&!can(s,{k:'draw',l:'novgorod'}));
@@ -155,7 +155,7 @@ group('the Jopenbier');
   p.off.riga=1;p.at='build';s.q=[{k:'act',p:0}];go(s,{k:'draw',l:'riga'});go(s,{k:'raise',at:'home'});t('a building covers it for the best feast tile',p.jopAt===null&&p.feast===DIALS.feast[0]&&s.feast.length===3&&p.line.length===2);
   [s,p]=set('hops');let h=p.hops;go(s,{k:'load',c:0,t:null});t('2 hops, with no taphouse too',p.hops===h+2);
   [s,p]=set('star');go(s,{k:'load',c:0,t:null});t('2 points',p.feast===2&&E.score(s,0).feast===2);
-  [s,p]=set('age');go(s,{k:'load',c:0,t:null});go(s,{k:'up',c:0});t('one die up 2',p.cellar[0].d===3);
+  [s,p]=set('age');go(s,{k:'load',c:0,t:null});go(s,{k:'up',c:0});t('one die increased by 2',p.cellar[0].d===3);
   [s,p]=set('load');go(s,{k:'load',c:0,t:null});t('load one more',E.top(s).k==='jopen');go(s,{k:'load',c:0,t:'rostock'});t('on any Ship',s.slots[1].ship.load.length===2&&E.top(s).k==='move');
   [s,p]=set('gruit');g=p.grain;go(s,{k:'load',c:0,t:null});go(s,{k:'brew',b:'gruit'});t('a free Gruit',p.grain===g&&p.cellar.some(c=>c.b==='gruit'));
   [s,p]=set('grain',(s,p)=>{p.line=['granary','cold','kiln'];});g=p.grain;go(s,{k:'load',c:0,t:null});t('no empty site: the bonus once, no tile',p.grain===g+3&&p.jopAt===null);}

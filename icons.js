@@ -18,8 +18,8 @@ const GROUPS=[
   {nm:'Goods that change another gain or cost',of:[['goods-plus1','Goods +1','You gain 1 good more than you would, grain or hops.'],['grain-plus1','Grain +1','You gain 1 grain more than you would.'],['grain-minus1','Grain −1','You pay 1 grain less than you would.']]}]},
  {nm:'Age and dice',rows:[
   {nm:'The age on a die',of:num('die-',[1,2,3,4,5,6],(s,n)=>[s,'Die '+n,n<6?'This is a cask of age '+n+', or the age that a town asks for.':'This is a cask of age 6, which only the Jopenbier can reach.','a'])},
-  {nm:'Turning a die',of:[['die-plus1','Die +1','You turn a die up by one, or your beer is one older.'],['die-plus2','Die +2','You turn a die up by two.'],['die-plus3','Die +3','You turn a die up by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
-  {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You turn one die down and another one up.']]}]},
+  {nm:'Changing a die',of:[['die-plus1','Die +1','You increase a die by one, or your beer is one older.'],['die-plus2','Die +2','You increase a die by two.'],['die-plus3','Die +3','You increase a die by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
+  {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You decrease one die and increase another.']]}]},
  {nm:'Beer and recipes',rows:[
   {nm:'The free beer',of:[['gruit','Free Gruit','You brew a Gruit and pay nothing for it.']]},
   {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Ready at '+n,'This beer is fully aged and ready at '+n+'.']:[s,'Ready at 6','This beer is fully aged and ready at 6, so it is the Jopenbier.','ap'])},
@@ -31,7 +31,7 @@ const GROUPS=[
   {nm:'Points you lose',of:num('star-minus',[1,2,3],(s,n)=>[s,'Star −'+n,'You lose '+pl(n,'point')+'.'])}]},
  {nm:'The Wharf',rows:[
   {nm:'The four spaces',of:[['station-brew','Brew','This marks the Brew space, and anything that lets you brew a beer.','apr'],['station-harbor','Harbor','This marks the Harbor space, where you bring in a Ship.','apr'],['build','Build','This marks the Build space, where you raise a building.','apr'],['station-cellar','Cellar','This marks the Cellar space, where you run your whole cellar line.','apr']]},
-  {nm:'Aging',of:[['station-age','Age','You turn a die up as the beer ages.','apr'],['station-age-1','Age 1','You turn a die up one step.'],['station-age-2','Age 2','You turn dice up two steps. This is the first step of your cellar line.','ap'],['station-age-3','Age 3','You turn dice up three steps.']]},
+  {nm:'Aging',of:[['station-age','Age','You increase a die as the beer ages.','apr'],['station-age-1','Age 1','You increase a die by one.'],['station-age-2','Age 2','You increase dice by two in all. This is the first step of your cellar line.','ap'],['station-age-3','Age 3','You increase dice by three in all.']]},
   {nm:'The Wharf and its pilot',of:[['wharf','The Wharf','This stands for the Wharf and its slots.','apr'],['pilot','Pilot','The pilot walks around the slots and sends Ships away.','ap'],['move-pilot','Move the pilot','You move the pilot. This is the last step of your cellar line.','ap']]}]},
  {nm:'Ships',rows:[
   {nm:'The Ship track',of:[['ship-piece','Ship piece','This is the wooden piece that counts the full Ships.','ap'],['move-ship','Move the Ship piece','You move the Ship piece one space forward on the Ship track.','ap']]},

@@ -306,7 +306,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
         <div class="spine">
           <div class="sn"><img class="si" src="art/icons/station-brew.png" alt=""><span class="sl">Brew</span><span class="sv">a die on its tile</span></div>
           <div class="ar">&rsaquo;</div>
-          <div class="sn"><img class="si" src="art/icons/station-age.png" alt=""><span class="sl">Age</span><span class="sv">turn the die up</span></div>
+          <div class="sn"><img class="si" src="art/icons/station-age.png" alt=""><span class="sl">Age</span><span class="sv">increase the die</span></div>
           <div class="ar">&rsaquo;</div>
           <div class="sn"><img class="si" src="art/icons/bonus-load.png" alt=""><span class="sl">Load</span><span class="sv">pick the town</span></div>
           <div class="ar">&rsaquo;</div>
@@ -340,7 +340,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <li><span>Dock that Ship at the slot above <b>Brew</b>, on the left. Nobody takes its cargo. Stand the
             <b>pilot</b> at the slot below <b>Cellar</b>.</span></li>
           <li><span>Shuffle the 24 <b>basic buildings</b>, without the 12 line buildings. Deal 2 to each player. Each keeps 1 and stands it, home side up, on the
-            first home site; shuffle the others back in. Then make one <b>stack for each line</b> beside its far city: that line&rsquo;s 3 <b>line buildings</b>, shuffled, under 3 basic ones. Turn
+            first home site; shuffle the others back in. Then make one <b>stack for each line</b> beside its far city: that line&rsquo;s 3 <b>line buildings</b>, shuffled, under 3 basic ones. Set
             its top tile <b>face up</b>. Box the rest.</span></li>
           <li><span>Lay out <b>prestige buildings</b> face up along the top, one more than the players. Nothing refills them.</span></li>
           <li><span>Shuffle the 7 other <b>recipes</b> and lay <b>4</b> face up on the right, at least one a town beer: one copy of each fewer
@@ -363,7 +363,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ages to</th><th>Trick</th></tr>
       <tr><td>Gruit</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
       <tr><td>Hopped</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
-      <tr><td>Broyhan</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, turn another of your dice up 1</td></tr>
+      <tr><td>Broyhan</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, increase another of your dice by 1</td></tr>
       <tr><td>Keut</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 2 grain</td></tr>
       <tr><td>Gose</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-2.png" alt="2 grain"></td><td class="n">1</td><td class="n">3</td><td>As you load it, gain 1 hop</td></tr>
       <tr><td>Duckstein</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>As you load it, it counts as 1 older</td></tr>
@@ -571,7 +571,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <li><span><b>Raise any building on that site</b>, paid for or free. It covers the Jopenbier: box the tile and take the <b>best feast tile left</b>.</span></li>
     </ol>
     <table style="margin:2pt 0 0"><tr><th>The six bonuses</th><th></th><th></th></tr>
-      <tr><td>Gain 3 grain</td><td>Turn one die up 2</td><td>Load 1 cask onto any docked Ship</td></tr>
+      <tr><td>Gain 3 grain</td><td>Increase one die by 2</td><td>Load 1 cask onto any docked Ship</td></tr>
       <tr><td>Gain 2 hops</td><td>Take 2 points in tokens</td><td>Brew a free Gruit</td></tr></table>
   </div>
   </div>
@@ -612,9 +612,9 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <tr><td><img class="ic b" src="art/icons/kontor-bergen.png" alt="Bergen"> <b>Shipyard</b></td><td>Dock the charter for a line with no docked Ship</td><td>the same</td></tr>
           <tr><td><img class="ic b" src="art/icons/kontor-riga.png" alt="Riga"> <b>Granary</b></td><td>Gain 3 grain</td><td>Gain 1 grain</td></tr>
           <tr><td><img class="ic b" src="art/icons/kontor-riga.png" alt="Riga"> <b>Exchange</b></td><td>Swap 2 grain for 2 hops, or 2 hops for 2 grain</td><td>the same</td></tr>
-          <tr><td><img class="ic b" src="art/icons/kontor-riga.png" alt="Riga"> <b>Racking house</b></td><td>Turn one die down 1 and another up 2</td><td>the same</td></tr>
+          <tr><td><img class="ic b" src="art/icons/kontor-riga.png" alt="Riga"> <b>Racking house</b></td><td>Decrease one die by 1 and increase another by 2</td><td>the same</td></tr>
           <tr><td><img class="ic b" src="art/icons/kontor-novgorod.png" alt="Novgorod"> <b>Malt kiln</b></td><td>Brew a free Gruit</td><td>the same</td></tr>
-          <tr><td><img class="ic b" src="art/icons/kontor-novgorod.png" alt="Novgorod"> <b>Cold cellar</b></td><td>Turn one die up 1</td><td>the same</td></tr>
+          <tr><td><img class="ic b" src="art/icons/kontor-novgorod.png" alt="Novgorod"> <b>Cold cellar</b></td><td>Increase one die by 1</td><td>the same</td></tr>
           <tr><td><img class="ic b" src="art/icons/kontor-novgorod.png" alt="Novgorod"> <b>Guild house</b></td><td>Gain 1 grain and 1 hop</td><td>Gain 1 grain or 1 hop</td></tr>
         </table>
       </div>

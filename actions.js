@@ -27,14 +27,14 @@ const BASIC=[
  {nm:'Beer',of:[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You place the beer’s tile in your cellar and set a die on it, at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space.'},
   {id:'gruit-free',nm:'Brew a free Gruit',icon:'gruit',show:'gruit',need:'You have an empty cellar space and a die.',get:'You place a Gruit tile in your cellar and set a die on it.',at:'The Malt kiln and the Zerbster do this.'},
-  {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You turn its die up by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
-  {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You turn the first die down by 1.',get:'You turn the second die up by 2.',at:'The Racking house does this.'},
+  {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You increase its die by the number shown. You may split Age '+D.startAge+' between two casks.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
+  {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You decrease the first die by 1.',get:'You increase the second die by 2.',at:'The Racking house does this.'},
   {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > learn',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing anywhere else.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, when you raise a building at home, and when you open a taphouse in Kampen, Lübeck or Danzig.'},
   {id:'feast',nm:'Take a feast tile',icon:'feast',show:'building > feast',need:'Your Jopenbier tile lies on your next home site.',pay:'The tile goes back to the box.',get:'You take the best feast tile left.',at:'This happens when you raise any building on that site.'}]},
  {nm:'Ships and the Wharf',of:[
   {id:'step',nm:'Move your worker',icon:'move-worker',show:'move-worker',get:'You move to a space beside your own.',at:'You start every turn this way.'},
   {id:'use',nm:'Use a building',icon:'use-building',show:'use-building',need:'The building stands in one of the two slots beside your space. You choose one of them.',get:'You do what the building shows. It serves every player, whoever raised it.',at:'After the action of your space, you do this or load a cask.'},
-  {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and turn up two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
+  {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and reveal two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
   {id:'place',nm:'Choose a town',show:'cask > land-die',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You set the die on that town’s ring on the sea lane. The space it will take is kept for you.',at:'You do this as you load a cask.'},
@@ -87,8 +87,8 @@ const CHECK=[
  {nm:'Actions with no icon of their own',of:[
   [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
  {nm:'Icons that mean two things',of:[
-  [['die-plus1'],'Die +1','It can mean that you turn a die up, that a beer starts older, or that a cask counts as older.'],
-  [['die-minus1'],'Die −1','On the Racking house you turn a die down. On the Guildhall a town asks for younger beer.'],
+  [['die-plus1'],'Die +1','It can mean that you increase a die, that a beer starts older, or that a cask counts as older.'],
+  [['die-minus1'],'Die −1','On the Racking house you decrease a die. On the Guildhall a town asks for younger beer.'],
   [['ship'],'Ship','It marks the place where a Ship docks, and on the Shipyard it tells you to bring one in.'],
   [['kontor'],'Any line','On the Weigh house it means any docked Ship. On the Shipyard it means the charter.']]},
  {nm:'Things that are none of the three',of:[

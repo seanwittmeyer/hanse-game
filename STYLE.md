@@ -68,7 +68,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **gain / pay** | goods in and out: *Gain 2 grain*, *pay 1 grain: 2 hops* | source, collect, spend |
 | **swap** | goods for goods, at the Exchange | trade |
 | **brew** | pay a beer's cost and set a die on its tile. Prints **Brew** | make |
-| **age** | turn a die up, never past its beer's limit. Prints **Age 2**; one die by one prints **+1** | mature |
+| **age** | increase a die, never past its beer's limit. Prints **Age 2**; one die by one prints **+1** | mature |
 | **run** | work through your cellar line, left to right | activate |
 | **bring in** | take a Ship at the Harbor and dock it | commission, buy a ship |
 | **dock** | stand a Ship at a slot; one docked Ship a line | place (for Ships) |
@@ -84,6 +84,8 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **lead** | hold a line's token | dominate |
 | **learn** | take a recipe: free for a building raised on home site 2 or 3 or as a town's reward, or for 2 grain 1 hop on a Cellar visit with every cellar space filled. You need to **own** a town recipe for a strong beer | buy |
 | **serve** | use up a cask at a Market hall | sell |
+
+**Dice.** The number on a die is **increased** or **decreased**: *Increase one die by 1*. No other verb says it. A face-down piece is **revealed**.
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 

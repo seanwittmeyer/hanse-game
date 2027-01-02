@@ -223,7 +223,7 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 *"The paintings behind should be standalone buildings when they go on the wharf … and internal views when they go on a player board (think an internal room of the brewhouse)."* So the
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
-icons. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
 
 ### v10.2 — Full Sail (2027-01-01, designer-ruled — `KEY hanse-v102a`)
 
@@ -534,7 +534,7 @@ lowest row with room is the one you fill.
 
 **Four recipes.** Four of the seven are in play; an empty pile is replaced by the next one waiting.
 
-**No hand.** The co-designer's answer, waiting for review. The stacks turn their top tile up. Build raises one from a line
+**No hand.** The co-designer's answer, waiting for review. Each stack shows its top tile. Build raises one from a line
 where you have an office, after turning one stack if you like. Filling a Ship raises one of its line at once, for grain
 alone. The starting building begins the game on the first home site. What this buys: the office is now the way to the
 building, as the building is the way to a better office, and there is nothing to hold, forget or hide.
