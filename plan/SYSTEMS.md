@@ -13,7 +13,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | Change | Check |
 |---|---|
 | **Costs in grain and hops** (beer, sites, wharf) | goods in slots · Ship cargo · the hop price · Granary, Hop yard, Exchange, Chandlery, Guild house · the Riga and London powers · the town prices · prestige buildings, which pay the same costs · the site costs printed on the player boards |
-| **Town prices and rewards** | the price printed on the town · goods in slots and cargo · which lines give recipes and which give buildings · the free building, on the Wharf or at home, and the recipe it may bring · who opens what first · the guided opening |
+| **Town prices and rewards** | the price printed on the town · goods in slots and cargo · which lines give recipes and which give buildings · the building, free on the Wharf and for the site's price at home, and the recipe it may bring there · who opens what first · the guided opening |
 | **The number of dice** | how soon a player runs short · dice waiting abroad · the second Build for 2 grain · free Gruit · the wells on the player board · casks in the cellar |
 | **A second Build** | what it may do: a taphouse or a prestige building, never a draw, so nobody takes from a stack twice except through a town's reward · its price · dice home at once · two taphouses in one turn · the length of a turn |
 | **The hop price** (Ships docked) | room in the port · Harbor · the charter and Shipyard · the pilot · every strong beer · sites 2 and 3 · Counting house · London |

@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.10 “Raise the Line”** — `play.html`, KEY `hanse-v1010a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.11 “Pay the Mason”** — `play.html`, KEY `hanse-v1011a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.10 “Raise the Line”
+## 6. The current architecture — v10.11 “Pay the Mason”
 
 **In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -130,7 +130,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (302 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (310 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -268,6 +268,29 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.11 — Pay the Mason (2027-01-02, designer-ruled — `KEY hanse-v1011a`)
+
+**What was asked.** In the designer's game a taphouse in Ribe gave a building for nothing, and raised at home it brought a recipe for nothing too. *"But the player board implies that I pay 2 grain and 1 hop to gain the recipe. Is it free or do I pay?"*
+
+**What was ruled.** You always pay the price printed on a home site, also for a building that a town gives. On the Wharf that building stays free. The recipe still comes with the second and third home sites.
+
+**Why.** The board already said so. A rule that makes the print true needs no icon for an exception, and a town no longer pays twice, with a building and a recipe. So the reward is now a choice: free for everyone, or paid for and yours.
+
+**What a two-minute test showed**, on the same deals. Clues only, and the search players had very little thinking time:
+
+| A player | 2 players, before · after | 3 players, before · after |
+|---|---|---|
+| Recipes gained, 6 games of search players | 6.3 · 5.8 | 4.0 · 4.2 |
+| Buildings at home, the same games | 1.6 · 1.5 | 1.8 · 1.6 |
+| Round of the first recipe, the same games | 7 · 7 | 7 · 7 |
+| Recipes gained, 40 games of quick Traders | 1.7 · 1.8 | 2.9 · 2.8 |
+| Buildings at home, 40 games of Traders | 0.8 · 0.6 | 1.2 · 1.0 |
+| Round of the first recipe, 40 games of Traders | 9 · 11 | 10 · 12 |
+
+With search players, 25 to 42% of town buildings came when the player could not pay for a home site.
+
+**In the app**, a game begun under v10.10 goes on under this rule. In the guided opening Hinrich pays for his second site.
 
 ### v10.10 — Raise the Line (2027-01-02, designer-ruled — `KEY hanse-v1010a`)
 
@@ -750,7 +773,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.10 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.11 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

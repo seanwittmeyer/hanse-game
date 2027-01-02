@@ -76,12 +76,12 @@ const TURNS=[
  {p:0,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open a taphouse',x:'You pay the town’s price, and your die comes home.',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary',at:6},t:'Take the town’s reward',x:'You draw 2 and take 1 for free. On the Wharf, everyone may use it.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
+  {m:{k:'raise',t:'granary',at:6},t:'Take the town’s reward',x:'You draw 2 and take 1. It is free on the Wharf, where everyone may use it.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
   {m:{k:'tile',s:6},t:'Use a building',x:'The slot still gives its grain, and then the building works too.',go:'Click the <b>Granary</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open your taphouse',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'On the Wharf, this shield would add 2 points to each taphouse on its line.',go:'Click the <b>Granary’s home side</b>.'},
+  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'At home you pay the price printed on the site: 2 grain and 1 hop.',go:'Click the <b>Granary’s home side</b>.'},
   {m:{k:'learn',b:'gose'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Gose</b>.'},
   {m:{k:'tile',s:6},t:'Use a building',x:'Greta raised it, but anyone may use it.',go:'Click the <b>Granary</b> beside Build.'}]},
  // ---- round 5

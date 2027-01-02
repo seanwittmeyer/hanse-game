@@ -866,7 +866,7 @@ function renderBar(){
     case 'pick':prompt='Keep one building.';acts=t.opts.map(k=>b(m=>m.t===k,LU('building-2')+' '+tnm(k),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost');break;
     case 'take':{const won=t.free;
       if(sel.t){raiseUI(won);break;}
-      prompt=won?'For opening the taphouse, raise one of these buildings for free.':'Raise one of these buildings.';
+      prompt=won?'For opening the taphouse, raise one of these buildings. It is free on the Wharf, and at home you pay for its site.':'Raise one of these buildings.';
       acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost')+(won?Skip('Raise nothing'):'');break;}
     case 'again':prompt='Open another taphouse or raise a prestige building?';acts=b(m=>m.k==='again',LU('hammer')+' Build again '+Gi(DIALS.againCost))+Skip('No');break;
     case 'build':buildUI();break;
@@ -947,7 +947,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
 function place(js,tip,face,cls){const G=glow(js,cls);return {c:G.c,a:G.a+(tip?' data-tip="'+attr(tip)+'"':'')+(face?' data-face="'+face+'"':'')};}
 const townTip=t=>{const p=you(),T=TOWNS[t],far=T.kind==='far',mine=p.off[t]||0,row=E.nextRow(S,p,t),die=p.land.some(a=>a.t===t),
     a=row<0?0:Math.max(1,AGES[T.kind][row]-(mine&&E.has(p,'guildhall')?1:0)),shut=far&&mine?'Your taphouse is already open here.':row<0?'There is no space left for you here.':'',
-    gift=T.gift==='recipe'?'a recipe':'a building from the '+LINES[T.line].nm+' stack, free';
+    gift=T.gift==='recipe'?'a recipe':'a building from the '+LINES[T.line].nm+' stack, free on the Wharf';
   return pop(ton(t),far?'far city':LINES[T.line].nm+' line',die?{pay:goods(...T.cost)+' at Build to open your taphouse.',get:'your die back, and '+gift+'.'}:{need:shut?'':'a die of '+a+' or more on a Ship that sails full'+(far&&!E.farKey(p)?', and a prestige building.':'.'),pay:shut?'':goods(...T.cost)+' later at Build, to open it.',get:shut?'':gift+'.',more:shut});};
 const LEAD={london:'hops for 1 grain less.',bergen:'1 more good with every Ship you bring in.',riga:'1 more grain at every grain slot.',novgorod:'1 more building to choose from when you draw.'};
 const tokenTip=l=>{const p=you(),o=S.tokens[l],q=o!=null?S.players[o]:null;

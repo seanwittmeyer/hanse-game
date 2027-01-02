@@ -4,7 +4,7 @@
 (function(root){
 'use strict';
 // the build: its name on the homepage and in the log, and the key its saved games go under. A change to the rules gets a new one
-const VERSION={n:'v10.10',nm:'Raise the Line',key:'hanse-v1010a'};   // add was:'<key>' to let the games of that earlier build go on under these rules
+const VERSION={n:'v10.11',nm:'Pay the Mason',key:'hanse-v1011a',was:'hanse-v1010a'};   // was: the games of this earlier build go on under these rules
 const DIALS={
   // --- each player ---
   dice:4,                    // casks a player can have at once: in the cellar, aboard Ships and waiting in towns
@@ -163,7 +163,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     ['package-plus','Or load a cask','Put a ready beer, with its die, on the lowest free berth of the Ship there. You choose its town when the Ship sails.']]},
   {t:'At Build',ic:'hammer',rows:[
     ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
-    ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. One with a shield asks for '+d.lineNeed+' taphouses on its line. A town’s reward is free and asks for none. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
+    ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. One with a shield asks for '+d.lineNeed+' taphouses on its line. A town’s reward asks for none and is free on the Wharf, not at home. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
     ['crown','Raise a prestige building','Meet its goal and pay as for any building. You may raise only one. To reach a far city, you need your own at home or any on the Wharf.']]},
   {t:'When a Ship Leaves',ic:'sail',rows:[
     ['sail','A full Ship sails at once','The dice land in the order they were loaded. You choose the town for your own: the next town along, or one where you have an open taphouse. The die must be as old as the row asks. If no town is possible, take it back.'],
