@@ -4,10 +4,10 @@
 // until the copy arrives. So a click never has to wait: the next move ends every journey that is still under way.
 // boards.js names the pieces and places (data-mv); nothing here knows a rule or changes the game.
 //   w0 a worker · dock3 plot3 pl3 a slot's Ship, its building, its pilot place · sp-visby-0-1 the piece of player 1 in the first row of Visby
-//   nship npr nrec njo the notches · stk- a building stack · held a Ship not yet docked · p0… the pieces on the player board of seat 0
+//   nship npr nrec njo the notches · stk- a building stack · ab3-0 the cask on the first berth of the Ship at slot 3, docked or sailing · held a Ship not yet docked · p0… the pieces on the player board of seat 0
 (function(root){
 'use strict';
-const E=root.MBE,D=root.MBD,g=root.GEOM,{DIALS,SLOTS,PRESTIGE}=D,PACE={human:1,slow:.8,normal:1.35};
+const E=root.MBE,D=root.MBD,g=root.GEOM,STAGE=root.BRD.STAGE,{DIALS,SLOTS,PRESTIGE}=D,PACE={human:1,slow:.8,normal:1.35};
 const $=q=>document.querySelector(q),live=k=>$('#stage [data-mv="'+k+'"],#houses [data-mv="'+k+'"]');
 const calm=root.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{};
 let page=null,glass=null,running=[],timers=[],undo=[],endsAt=0,rate=1;
@@ -18,12 +18,16 @@ function layers(){if(!page){const mk=st=>{const d=document.createElement('div');
   page.style.height='0';page.style.height=document.documentElement.scrollHeight+'px';}
 
 // ---- where a piece lies: its middle on the page, its scale, its turn, and a copy of its face
-function face(el){const t=el.querySelector(':scope>.turn');return t?t.firstElementChild:/\b(pc\d?|pl)\b/.test(el.className)?el.firstElementChild||el:el;}
+function face(el){const t=el.querySelector(':scope>.turn');return t?t.firstElementChild:/\b(pc\d?|pl|aboard)\b/.test(el.className)?el.firstElementChild||el:el;}
 function look(el){const f=face(el),n=f.cloneNode(true);n.removeAttribute('data-mv');n.removeAttribute('onclick');
   const w=f.offsetWidth,h=f.offsetHeight;n.style.cssText+=';position:absolute;left:0;top:0;margin:0;transform:none;width:'+w+'px;height:'+h+'px';
   return {n,w,h,c:el.closest('.pb4')?'pb4':'mb mbo'};}
-function spot(el){const r=el.getBoundingClientRect(),m=/^(?:dock|plot)(\d)$/.exec(el.dataset.mv||'');
-  return {x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY,k:r.width/(el.offsetWidth||1),r:m?g.slots[m[1]].turn:0};}
+function spot(el){const r=el.getBoundingClientRect(),m=/^(dock|plot|ab)(\d)/.exec(el.dataset.mv||''),turn=m&&(m[1]!=='ab'||el.closest('.turn'))?g.slots[m[2]].turn:0,side=turn&&m[1]==='ab';
+  return {x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY,k:(side?r.height:r.width)/(el.offsetWidth||1),r:turn};}
+// a point of the board, in inches, on the page
+function onBoard(x,y,z){const e=$('#stage>.mbstage'),r=e.getBoundingClientRect(),k=r.width/e.offsetWidth;return {x:r.left+scrollX+(x+STAGE.x)*96*k,y:r.top+scrollY+(y+STAGE.y)*96*k,k:k*(z||1),r:0};}
+// berth i of a Ship that lies at a, or the seat of the die on it
+function berth(h,i,a,die){const x=(die?-.785:0)*96*a.k,y=(h.b-i-2)*96*a.k,t=(a.r||0)*Math.PI/180;return {x:a.x+x*Math.cos(t)-y*Math.sin(t),y:a.y+x*Math.sin(t)+y*Math.cos(t),k:a.k,r:a.r||0};}
 const at=k=>{const el=live(k);return el?Object.assign(spot(el),{el}):null;};
 // a place out of sight counts as the nearest edge of the window, so a piece is always seen to come or go
 function inView(p){const b=$('#bar').getBoundingClientRect().bottom;return Object.assign({},p,{x:Math.max(-12,Math.min(innerWidth+12,p.x-scrollX)),y:Math.max(b-20,Math.min(innerHeight+16,p.y-scrollY))});}
@@ -37,6 +41,7 @@ function ghost(L,o){const d=document.createElement('div'),put=(l)=>{const i=docu
   (o.glass?glass:page).appendChild(d);return d;}
 function run(el,frames,t,ms,wait){running.push(el.animate(frames,{delay:t/rate,duration:Math.max(1,ms/rate),fill:wait?'backwards':'none'}));until(t+ms);}
 function hide(el,t){if(el)run(el,[{opacity:0},{opacity:0}],0,t);}
+function gone(el,t){if(el)running.push(el.animate([{opacity:0},{opacity:0}],{delay:t/rate,duration:6e4}));}   // from t on, until the move is over
 const trip=(a,b)=>Math.min(820,420+Math.hypot(a.x-b.x,a.y-b.y)*.35);
 // fly a copy from a to b, leaving at t; returns when it lands. o: wait (it lies at a until it leaves) · hide (what stays hidden at b until then) ·
 // look2 (the other side: it turns over on the way) · fade · ms · glass (over the bar) · lift
@@ -56,7 +61,8 @@ function counts(was){held={};was.players.forEach((p,i)=>{const shown=barId()===i
     const b=live('p'+i+k),c=shown&&document.querySelectorAll('#barres .chip')[GOOD[k]].querySelector('b');held[i+k]={v:p[k],els:[b,c].filter(Boolean)};
     held[i+k].els.forEach(el=>{const end=el.textContent;undo.push(()=>{if(el.isConnected)el.textContent=end;});});show(i+k,0);}});}
 function show(k,d){const h=held[k];if(!h)return;h.v+=d;h.els.forEach(el=>{el.textContent=h.v;});}
-let barId=()=>-1,S_=()=>null;
+let barId=()=>-1,S_=()=>null,shipFace=()=>'';
+function shipLook(h){const d=document.createElement('div');d.innerHTML=shipFace(h);return {n:d.firstElementChild,w:240,h:288,c:'mb mbo'};}
 function pay(p,k,n,t,was){const a=was.at['p'+p+k];if(!a||n<=0)return t;const from=Object.assign(inView(a),{k:1});let e=t;
   for(let i=0;i<n;i++){const s=t+i*150;e=fly(icon(k),from,chip(k),s,{glass:1});later(()=>show(p+k,-1),e);}
   return t+(n-1)*150+330;}
@@ -109,17 +115,44 @@ function story(was,m,ev){
     run(d,f,t,T,1);hide(end.querySelector('.pilot'),t+T);
     const back={};
     for(const [,y,,,s,h] of stops)if(h&&!now.slots[s].ship){const a=A['dock'+s],b=at(h.ch?'nship3':'nship0')||Object.assign({},A.nship0||a,{k:a.k*.3});
-      fly(a.L,a,Object.assign({},b,{r:0}),t+y+(h.load.length?350:60),{wait:1,fade:1,ms:800});
-      h.load.forEach((l,i)=>{take(l.p,'grain',DIALS.failGrain,a,t+y+i*180);const c=dieLook(l.p,l.d);back[l.p]=(back[l.p]||0)+1;dieHome(l.p,Object.assign({},a,{r:0}),c,t+y+i*180,back[l.p]-1);});}
+      fly(shipLook(Object.assign({},h,{at:9})),a,Object.assign({},b,{r:0}),t+y+(h.load.length?350:60),{wait:1,fade:1,ms:800});
+      h.load.forEach((l,i)=>{take(l.p,'grain',DIALS.failGrain,a,t+y+i*180);const c=dieLook(l.p,l.d);back[l.p]=(back[l.p]||0)+1;dieHome(l.p,berth(h,i,a,1),c,t+y+i*180,back[l.p]-1);});}
     t+=T;};
   const dieLook=(p,d)=>{const q=Object.values(A).find(x=>x.L.n.classList&&x.L.n.classList.contains('die4'));const n=document.createElement('div');n.className='die4';n.textContent=d;n.style.cssText='background:'+now.players[p].color;return {n,w:45,h:45,c:'mb'};};
-  for(const e of ev)switch(e.k){
+  // a full Ship rises from its slot and waits, large, over the Wharf while its dice leave one by one, the one loaded first going first; then it sails out along its line
+  let trip=null;const up=()=>{const a=g.spaces.brew,b=g.spaces.cellar;return onBoard((a[0]+b[0]+b[2])/2,a[1]+2.25,1.5);};
+  const embark=(h,load,a,first)=>{const L=shipLook(Object.assign({},h,{load,at:null})),d=ghost(L,{}),on=[...d.querySelectorAll('.aboard')],die=i=>on[i]&&on[i].querySelector('.die4');
+    for(let i=0;i<first;i++)if(die(i))die(i).style.visibility='hidden';
+    trip={h,d,on,die,f:[[0,a,1]],at:a,landed:{}};return trip;};
+  const sailTo=(b,ms)=>{trip.f.push([t,trip.at,1],[t+ms,b,1]);trip.at=b;t+=ms;};
+  const leave=()=>{if(!trip||now.sail||trip.gone)return;trip.gone=1;t+=150;trip.f.push([t,trip.at,1]);
+    const pts=[onBoard(g.hamburg[0],g.hamburg[1],.5)];for(const q of g.routes[trip.h.line]){const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',q);const n=e.getTotalLength();for(let i=1;i<=4;i++){const c=e.getPointAtLength(n*i/4);pts.push(onBoard(c.x,c.y,.5));}}
+    pts.forEach((c,i)=>trip.f.push([t+620+i*95,c,i>pts.length-3?i>pts.length-2?0:.7:1]));
+    const k=at('track'),o=A.track;if(k&&o&&Math.abs(k.x-o.x)>4){moved.track=1;fly(o.L,o,k,t+500,{hide:k.el,wait:1,ms:520});}
+    t+=700;};
+  const finish=()=>{if(!trip)return;const E=Math.max(t,trip.f[trip.f.length-1][0]);if(!trip.gone)trip.f.push([E,trip.at,1]);
+    run(trip.d,trip.f.map(([x,c,o])=>({transform:tf(c),opacity:o,offset:Math.min(1,x/E),easing:'ease-in-out'})),0,E,1);
+    if(now.sail){hide($('.sailing .hull'),E);hide($('.sailing .calls'),E);if(!was.s.sail)run($('.sailing .shade'),[{opacity:0},{opacity:1}],0,500,1);}};
+  const ashore=e=>{if(!trip&&was.s.sail)embark(was.s.sail,was.s.sail.load,up(),was.s.sail.at);if(!trip)return;
+    const from=berth(trip.h,e.i,trip.at,1),L=dieLook(e.p,e.d),real=trip.die(e.i),n=trip.landed[e.p+e.k]=(trip.landed[e.p+e.k]||0)+1;gone(real,t);let to;
+    if(e.k==='land'){const w=now.players[e.p].land[was.s.players[e.p].land.length+n-1],b=w&&at('sp-'+w.t+'-'+w.w+'-'+e.p);if(b){moved['sp-'+w.t+'-'+w.w+'-'+e.p]=1;to=b;}}
+    else to=at('p'+e.p+'die'+(E.dice(now.players[e.p])-n));
+    if(to)t=Math.max(t+450,fly(L,from,to,t,{hide:to.el,ms:780})-180);};
+  const board=e=>{const a=A[home('cask'+m.c)],h=was.s.slots[e.s].ship,i=h.load.length,b=at('ab'+e.s+'-'+i),dock=A['dock'+e.s];if(!a||!dock)return;
+    if(b&&!now.sail){t=fly(e.b==='jopenbier'?look(b.el):a.L,a,b,t,{hide:b.el,wait:1});return;}
+    const x=embark(h,h.load.concat({p:e.p,b:e.b,d:e.d}),dock,0),L=x.on[i].firstElementChild.cloneNode(true);
+    t=fly({n:L,w:230.4,h:96,c:'mb mbo'},a,berth(h,i,dock),t,{wait:1});hide(x.on[i],t);};
+  if(m.k==='dock')t=go('held','dock'+m.s,t);
+  for(const e of ev){if(!['sail','land','back','load'].includes(e.k)&&trip&&trip.up)leave();switch(e.k){
     case 'move':{const a=A['w'+e.p]||Object.assign({},A['p'+e.p+'grain']),b=at('w'+e.p);if(b){moved['w'+e.p]=1;t=fly(look(b.el),Object.assign({},a,{k:b.k}),b,t,{hide:b.el,wait:!!A['w'+e.p],ms:620});}break;}
     case 'ship':{const i=e.src==='deck'?0:typeof e.src==='number'?e.src+1:3,h=live('held');src=A['nship'+i];
       if(h){const e0=go('nship'+i,'held',t,i?{}:{look2:look(h)});
         if(i===1||i===2){const b=at('nship'+i);if(b&&was.s.deck.length)fly(face1('nship0'),A.nship0,b,t+260,{look2:look(b.el),hide:b.el});}
         src=at('held');t=e0;}break;}
-    case 'dock':t=go('held','dock'+e.s,t);break;
+    case 'load':board(e);break;
+    case 'flip':{const a=A[home('cask'+m.c)],b=at(home('jt'));if(a&&b)t=fly(look(b.el),Object.assign({},a),b,t,{hide:b.el});break;}
+    case 'sail':{const h=was.s.slots[e.s].ship;if(!trip&&h&&A['dock'+e.s])embark(h,h.load,A['dock'+e.s],0);if(trip){trip.up=1;sailTo(up(),620);}break;}
+    case 'land':case 'back':ashore(e);if(trip)trip.up=1;break;
     case 'brew':{const i=P.cellar.length-1,b=at(home('cask'+i)),j=was.s.jopen.findIndex(x=>!now.jopen.includes(x)),a=e.b==='jopenbier'?A['njo'+j]:A[home('rec-'+e.b)];if(!b)break;
       const die=dieOf(b.el),L=look(b.el),x=L.n.querySelector('.die4');if(x)x.style.visibility='hidden';
       const e1=a?fly(L,a,b,t,{hide:b.el,ms:520}):t;moved[home('cask'+i)]=1;
@@ -139,12 +172,12 @@ function story(was,m,ev){
     case 'office':{const a=old.land.find(x=>x.t===e.t),k='sp-'+e.t+'-'+a.w+'-'+e.p,left=Math.min(11,DIALS.offices-E.pieces(old)-1);
       dieHome(e.p,A[k],face1(k),t);t=go('p'+e.p+'of'+left,k,t+260,{wait:0});break;}
     case 'lead':{const b=at('lead-'+e.line),a=e.from==null?A['tok-'+e.line]:A['lead-'+e.line];if(a&&b)t=fly(e.from==null?look(b.el):a.L,Object.assign({},a,{k:b.k*1.6}),b,t,{hide:b.el});break;}
-  }
-  pilot();
+  }}
+  if(trip&&trip.up)leave();finish();pilot();
   // what only made room slides along: a worker beside another, a piece in its row, the casks after one that left
-  const gone=old.cellar.length>P.cellar.length||m.k==='load'?m.c:-1;
-  P.cellar.forEach((c,i)=>{const k=home('cask'+i),a=gone>=0&&i>=gone?A[home('cask'+(i+1))]:null,b=at(k);if(a&&b&&!moved[k]&&Math.abs(a.k-b.k)<.01)fly(look(b.el),a,b,0,{hide:b.el,wait:1,lift:0,ms:380});});
+  const left1=old.cellar.length>P.cellar.length||m.k==='load'?m.c:-1;
+  P.cellar.forEach((c,i)=>{const k=home('cask'+i),a=left1>=0&&i>=left1?A[home('cask'+(i+1))]:null,b=at(k);if(a&&b&&!moved[k]&&Math.abs(a.k-b.k)<.01)fly(look(b.el),a,b,0,{hide:b.el,wait:1,lift:0,ms:380});});
   for(const k in A)if(/^(w\d|sp-|track)/.test(k)&&!moved[k]){const b=at(k);if(b&&Math.hypot(b.x-A[k].x,b.y-A[k].y)>4&&Math.abs(b.k-A[k].k)<.01)fly(A[k].L,A[k],b,0,{hide:b.el,wait:1,lift:0,ms:380});}
 }
-root.MOVING={before,after,stop,left,bind(state,bar){S_=state;barId=bar;}};
+root.MOVING={before,after,stop,left,bind(state,bar,ship){S_=state;barId=bar;shipFace=ship;}};
 })(window);

@@ -340,7 +340,7 @@ function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'cellar'};
 const AI_TIERS={apprentice:'Apprentice',trader:'Trader',guildmaster:'Guildmaster',cellarmaster:'Cellarmaster'};
 const E=MBE;
-MOVING.bind(()=>S,()=>S.over?-1:cur().id);
+MOVING.bind(()=>S,()=>S.over?-1:cur().id,h=>shipFace(h));
 
 
 //==================================================================
@@ -546,8 +546,8 @@ const caskTip=c=>{const z=BEERS[c.b].max;  return pop(bn(c.b),'aged '+c.d+(c.d<z
 const scoreTip=p=>{const s=E.score(S,p.id),a=[[s.offices+s.lines,'taphouses'],[s.leads,'line tokens'],[s.build,'buildings'],[s.prestige,'a prestige building'],[s.feast,'the feast']].filter(x=>x[0]);
   return pop(p.name,points(s.total),{more:a.length?sayList(a.map((x,i)=>i?x[0]+' from '+x[1]:points(x[0])+(x[0]===1?' comes':' come')+' from '+x[1]))+'.':''});};
 // a Ship and the beer aboard: a tile and its die on each berth. A Jopenbier tile has gone home, so a Gruit tile fills its berth. While the Ship sails, `at` is the berth whose die lands now; the dice before it are ashore
-function shipFace(h){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
-    return '<div class="aboard'+(h.at===i?' now':'')+'" style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b==='jopenbier'?'gruit':L.b,i<h.at?0:L.d,o.color)+'</div>';}).join('')+'</div>';}
+function shipFace(h,mv){return '<div style="position:relative;width:2.5in;height:3in">'+HC.shipTile(h)+(h.load||[]).map((L,i)=>{const o=S.players[L.p];
+    return '<div class="aboard'+(h.at===i?' now':'')+'"'+(mv?' data-mv="ab'+mv+'-'+i+'"':'')+' style="top:'+(h.b-1-i)+'in">'+BRD.cask(L.b==='jopenbier'?'gruit':L.b,i<h.at?0:L.d,o.color)+'</div>';}).join('')+'</div>';}
 const shipTip=h=>{const nm=h.line?LINES[h.line].nm:'';return pop((nm?nm+' ':'')+(h.ch?'charter':'Ship'),'',{more:h.load.length+' of its '+h.b+' berths '+(h.load.length===1?'is':'are')+' filled.'});};
 const newShipTip=x=>pop(LINES[x.line].nm+' Ship',x.b+' berths',{get:goods(x.g,x.h)+(E.leads(S,you(),'bergen')?', and 1 more good because you lead Bergen.':'.')});
 // a bigger look at a piece, in its tooltip
@@ -1043,9 +1043,9 @@ function renderTable(){
   const top=S.deck[S.deck.length-1],
     rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color,p:p.id}))
       .concat(...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d,p:p.id})))));
-  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,sail:S.sail?{html:shipFace(S.sail),say:S.players[E.actor(S)].name+' chooses a town',c:S.players[E.actor(S)].color}:null,
+  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,sail:S.sail?{html:shipFace(S.sail,String(S.sail.s)),say:S.players[E.actor(S)].name+' chooses a town',c:S.players[E.actor(S)].color}:null,
     pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.id),
-    slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
+    slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship,String(i)):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
     stack:l=>({tile:E.faceUp(S,l),n:S.stacks[l].length}),
     held:E.top(S)&&E.top(S).k==='dock'?shipFace(Object.assign({load:[]},E.top(S).ship)):'',
