@@ -83,16 +83,16 @@ const ringOf=r=>r?';box-shadow:inset 0 0 0 .055in '+r:'';
 // EVERY BUILDING reads the same way: the name top left, what it asks top right, what it does bottom left, what it earns in the frame bottom right.
 const bface=(o,ring)=>'<div class="btile" style="--c:'+o.c+ringOf(ring)+'">'+artLayer(o.art)+'<div class="bt-wash"></div>'
   +'<div class="bt-head'+(!o.asks?' wide':o.goal?' goal':'')+'">'+(o.crest?im(o.crest,.34):'')+'<span>'+o.nm+'</span></div>'+(o.asks?'<div class="bt-asks">'+o.asks+'</div>':'')
-  +'<div class="bt-does">'+iconLine(o.does,o.does.length>22?.36:o.does.length>18?.44:.5)+'</div>'
+  +'<div class="bt-does">'+iconLine(o.does,o.does.length>22?.36:o.does.length>18?.44:.5)+'</div><div class="bt-say">'+o.say+'</div>'
   +'<div class="bt-pts">'+im('star-'+o.pts,.5)+'</div></div>';
 // a BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone, B joins its owner's cellar line and prints no cost,
 // since the home site does. A line building has the name of its basic one and wears its trade line's colour and crest, which say the line; on the wharf it lifts that line's taphouses; a basic one wears neither.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',w=F.DIALS.wharfCost;
-  return bface({c:t.line?lineC(t.line):'#2e2721',art:!A?'room-'+(t.base||k)+'.webp':t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:(F.TILES[t.base]||t).nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
+  return bface({c:t.line?lineC(t.line):'#2e2721',art:!A?'room-'+(t.base||k)+'.webp':t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:(F.TILES[t.base]||t).nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,say:F.SAYS[t.base||k][(t.base?2:0)+(A?0:1)],
     pts:(A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0)},ring);}
 // a PRESTIGE BUILDING, 2.5×1.32in, two sides that differ only in the painting: the goal to meet stands where the others print their cost
 function prestigeTile(k,side,ring){const t=F.PRESTIGE[k];
-  return bface({c:'#4a3a6e',art:side==='B'?'room-'+k+'.webp':PRESTIGE_LOOK[k],crest:'hall',nm:t.nm,goal:1,asks:iconLine(t.goal,.26),does:t.show,pts:F.DIALS.prestigePts},ring);}
+  return bface({c:'#4a3a6e',art:side==='B'?'room-'+k+'.webp':PRESTIGE_LOOK[k],crest:'hall',nm:t.nm,goal:1,asks:iconLine(t.goal,.26),does:t.show,say:F.SAYS[k],pts:F.DIALS.prestigePts},ring);}
 // the GOOD printed on a wharf slot; a building raised there covers it
 function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 
@@ -474,7 +474,7 @@ var HC_CSS6=''
 +'.btile,.ctile,.stile,.gseat,.kchit{font-family:Georgia,serif;text-align:left}.btile b,.stile b,.ctile b,.gseat b,.kchit b{font-weight:bold}.btile u,.stile u,.kchit u{text-decoration:none;color:#ffd75e}'
 +'.bt-wash{position:absolute!important;inset:0;background:linear-gradient(#0009,#0000 36%),linear-gradient(#0000 34%,color-mix(in srgb,var(--c) 72%,transparent) 82%)}.btile>.bt-head,.btile>.bt-asks,.btile>.bt-does,.btile>.bt-pts{position:absolute;display:flex;align-items:center;color:#fff}'
 +'.btile>.bt-head{left:.1in;top:.08in;gap:.05in;max-width:1.62in;font:small-caps bold .185in/1 Georgia,serif;text-shadow:0 0 .05in #000,0 .01in .03in #000}.btile>.bt-head.wide{max-width:2.2in}.btile>.bt-head.goal{max-width:1.42in}.btile>.bt-asks{right:.07in;top:.07in;height:.34in;padding:0 .05in;gap:.01in;border-radius:.17in;background:#1a0f0bb8;font-size:.16in;line-height:1}'
-+'.btile>.bt-does{left:.1in;bottom:.08in;height:.5in;gap:.02in;font-size:.28in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.btile>.bt-pts{right:0;bottom:0;width:.68in;height:.64in;justify-content:center;border-radius:.09in 0 0 0;background:#fff4dc3d;box-shadow:inset .012in .012in 0 #fff6e08c}'
++'.btile>.bt-say{position:absolute;left:.1in;bottom:.07in;color:#fff;font:.101in/1 Georgia,serif;white-space:nowrap;text-shadow:0 0 .03in #000,0 0 .06in #000,0 .01in .02in #000}.btile>.bt-does{left:.1in;bottom:.205in;height:.5in;gap:.02in;font-size:.28in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.btile>.bt-pts{right:0;bottom:0;width:.68in;height:.64in;justify-content:center;border-radius:.09in 0 0 0;background:#fff4dc3d;box-shadow:inset .012in .012in 0 #fff6e08c}'
 +'.gseat{width:2.5in;height:1.32in;box-sizing:border-box;color:#f4ead0;display:flex;align-items:center;justify-content:center;gap:.1in;text-shadow:0 1px 3px rgba(0,0,0,.85);font-size:.5in;line-height:1}'
 +'.ctB.jback .ct-art{left:0;right:0;width:auto;-webkit-mask:none;mask:none}.bl>.ctB.jback>.ct-art{left:-.08in;right:-.08in}.ctB.jback .ct-art img{position:absolute;inset:0;transform:none;margin:0;max-width:none;width:100%;height:100%;object-fit:cover;-webkit-mask:none;mask:none}.jback .ct-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0f0bd0 42%,#1a0f0b00 62%)}.jback .jb{position:absolute;left:.08in;top:.05in;bottom:.05in;width:1.15in;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.03in}.jback .jb>div{display:flex;align-items:center;gap:.05in}'
 +'.ctB .ct-die{position:absolute;left:.135in;top:.22in;width:.56in;height:.56in;border-radius:.08in;background:#0005;display:grid;place-items:center}.ctB .ct-lines{position:absolute;left:.79in;top:.05in;bottom:.05in;display:flex;flex-direction:column;justify-content:center;gap:.03in;font-size:.2in;line-height:1;text-shadow:0 0 .05in #000,0 .01in .03in #000}.ct-lines>div{display:flex;align-items:center;gap:.03in}.ct-lines span{font-variant:small-caps;font-weight:bold;white-space:nowrap}.ct-lines .fi{margin-top:-.02in;margin-bottom:-.02in}'

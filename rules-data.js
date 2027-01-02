@@ -102,6 +102,26 @@ const TILES={
 // the line buildings: one of each basic building, with a hop and a point more. Only these belong to a trade line and lift its taphouses; on the wharf one may stand over a basic building
 for(const k of Object.keys(TILES)){const t=TILES[k],b=x=>x&&x+' hops-'+DIALS.lineHops;
   TILES[k+'2']=Object.assign({},t,{base:k,nm:LINES[t.line].nm+' '+t.nm.toLowerCase(),A:t.A+', and 1 hop',B:t.B+', and 1 hop',a:b(t.a),b:b(t.b)});delete t.line;}
+// the one line printed under each building's icons: [basic on the wharf, basic at home, line on the wharf, line at home]
+const SAYS={
+  hopyard:['Gain 2 hops.','Gain 1 hop.','Gain 3 hops in total.','Gain 2 hops in total.'],
+  chandlery:['Pay 1 grain to gain 2 hops.','Pay 1 grain to gain 2 hops.','Pay 1 grain for 2 hops. Gain 1 hop.','Pay 1 grain for 2 hops. Gain 1 hop.'],
+  tavern:['Serve a cask for 2 grain and 2 hops.','Serve a cask for 1 grain and 1 hop.','Serve a cask for goods. Gain 1 hop.','Serve a cask for goods. Gain 1 hop.'],
+  weigh:['Load a cask on any Ship.','Load a cask on any Ship.','Load a cask on any Ship. Gain 1 hop.','Load a cask on any Ship. Gain 1 hop.'],
+  pilothouse:['Move the pilot 1 slot.','Move the pilot 1 slot.','Move the pilot 1 slot. Gain 1 hop.','Move the pilot 1 slot. Gain 1 hop.'],
+  shipyard:['Dock the charter for any free line.','Dock the charter for any free line.','Dock the charter. Gain 1 hop.','Dock the charter. Gain 1 hop.'],
+  granary:['Gain 3 grain.','Gain 1 grain.','Gain 3 grain and 1 hop.','Gain 1 grain and 1 hop.'],
+  exchange:['Swap 2 grain and 2 hops, either way.','Swap 2 grain and 2 hops, either way.','Swap 2 grain and 2 hops. Gain 1 hop.','Swap 2 grain and 2 hops. Gain 1 hop.'],
+  racking:['Turn one die down 1, another up 2.','Turn one die down 1, another up 2.','One die down 1, one up 2. Gain 1 hop.','One die down 1, one up 2. Gain 1 hop.'],
+  kiln:['Brew a free Gruit.','Brew a free Gruit.','Brew a free Gruit. Gain 1 hop.','Brew a free Gruit. Gain 1 hop.'],
+  cold:['Turn one die up 1.','Turn one die up 1.','Turn one die up 1. Gain 1 hop.','Turn one die up 1. Gain 1 hop.'],
+  guild:['Gain 1 grain and 1 hop.','Gain 1 grain or 1 hop.','Gain 1 grain and 2 hops.','Gain 1 grain or hop, and 1 more hop.'],
+  guildhall:'Later taphouses in a town ask 1 less.',
+  counting:'2 hops always cost you 1 grain.',
+  great:'Your beers start 1 older.',
+  overseas:'Skip a middle town to its far city.',
+  quay:'Gain 3 grain when you fill a Ship.'
+};
 const PRESTIGE={
   guildhall:{nm:'Guildhall',need:'4 taphouses on one line',power:'later taphouses in a town ask 1 less',goal:'house-line',show:'taphouse taphouse > die-minus1'},
   counting: {nm:'Counting house',need:'a taphouse on all 4 lines',power:'hops always cost you 1 grain',goal:'house-lines',show:'grain-1 > hops-2'},
@@ -153,7 +173,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one.',
   'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the Ship piece reaches the end of its track, finish the round and play one more. More open taphouses break a tie.']};
-const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
+const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

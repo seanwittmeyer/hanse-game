@@ -222,7 +222,8 @@ the color and shield icon."* Each line building has
 its own painting, the same trade in a larger house at dusk, so the two kinds are told apart across the table.
 *"The paintings behind should be standalone buildings when they go on the wharf … and internal views when they go on a player board (think an internal room of the brewhouse)."* So the
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
-its goal there instead. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
+icons. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
 
 ### v10.2 — Full Sail (2027-01-01, designer-ruled — `KEY hanse-v102a`)
 

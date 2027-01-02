@@ -94,8 +94,10 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 **Every building reads the same way.** The name is top left, after its shield if it has one. What it asks is top right: its cost, or a prestige building's goal. What it does is bottom left. What it
 earns is bottom right, in a frame. A line building takes its line's colour and shield; a basic one takes neither. The gradient stays light enough to see the painting behind the icons.
 
-**Faces in icons.** A building, beer, Ship or token prints its name and icons, never a sentence, and nothing that a common rule already says. The order is: what sets it off, or what
+**Faces in icons.** A building, beer, Ship or token prints its name and icons, and nothing that a common rule already says. The order is: what sets it off, or what
 you pay, an arrow, what you get. What sets it off is left out where nothing else could. The lines are `a`, `b`, `goal` and `show` in `rules-data.js`.
+**One line under the icons, on buildings only.** Each side of a building says in one short, whole sentence what its icons do (`SAYS` in `rules-data.js`), to teach the icons. It fits on one line
+beside the reward frame: 38 characters at most. It adds no rule that the icons leave out.
 
 | Sign | Says |
 |---|---|

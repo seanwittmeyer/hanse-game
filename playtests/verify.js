@@ -217,6 +217,11 @@ group('the icon glossary');
     (a.steps||[]).forEach(x=>(x[1].match(/\{(\w+)\}/g)||[]).forEach(r=>ids.includes(r.slice(1,-1))&&said.includes(r.slice(1,-1)+':')||lost.push(r)));});
   t('the actions name only icons and actions that exist'+(lost.length?': '+lost:''),!lost.length&&new Set(ids).size===ids.length);}
 
+group('the line under the icons of a building');
+{const bad=[];for(const k in TILES){const b=TILES[k].base||k,x=D.SAYS[b];(x&&x.length===4?x:['']).forEach(l=>{if(!l||l.length>38||!l.endsWith('.'))bad.push(b+': '+l);});}
+  for(const k in D.PRESTIGE){const l=D.SAYS[k];if(!l||l.length>38||!l.endsWith('.'))bad.push(k+': '+l);}
+  t('every building says what it does in one short line'+(bad.length?' ('+bad.join(' | ')+')':''),!bad.length);}
+
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn)rival++;E.apply(s,l[E.rnd(R)*l.length|0]);
