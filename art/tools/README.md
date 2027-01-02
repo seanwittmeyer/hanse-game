@@ -39,6 +39,7 @@ templates are in its "WORKING PROMPT TEMPLATES" section); **rulings and lessons 
   - `sheet(paths, out, …)` — contact sheet on parchment `(233,220,192)`, letter labels,
     **`title=` the concept name (the designer picks by name + letter — never send an untitled
     sheet)**, `tiny=(58,32)` rows for icons, aspect-preserving cells.
+- **`trim.py`** — the app's copies of the icons for lines of text, in `art/ui/`, with no empty space around the drawing. Run it after any icon changes.
 - **`marks.py`** — the standing numeral recipe: `mark(base, "3")`, `mark(base, "-1", fill=RED)`.
   Exact numbers in the module. Validate before landing: re-render a mark that already shipped
   (e.g. `mark(star, "+1")` vs the landed `star-plus1.png`) and require mean channel diff < 8.

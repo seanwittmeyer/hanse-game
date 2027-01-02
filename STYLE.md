@@ -122,7 +122,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | one shield in four stripes | any line |
 | a green check beside the number on a cask | the age at which the beer is ready |
 | a question mark on an icon's corner | the amount varies |
-| an icon in a line of the app's text | one size, with or without a number, and its middle on the middle of the capitals; the number stays inside its pill or button |
+| an icon in a line of the app's text | the trimmed copy in `art/ui/` (`art/tools/trim.py` makes it), so the drawing fills its height; its middle on the middle of the capitals, one size with or without a number; it never makes the line, pill or button taller |
 | a mug with a *Gruit* banner | a Gruit that you brew without paying (`gruit`) |
 | a signpost with two boards | use the building in one of the space's two slots, this way or that way (`use-building`). The building alone is only the piece |
 | a trade line's shield on a building | it is a line building: on the Wharf it lifts its line. The reward frame prints only its points |

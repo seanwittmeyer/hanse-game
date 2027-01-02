@@ -251,6 +251,7 @@ group('the icon glossary');
   const files=fs.readdirSync(at('art/icons')).filter(f=>/\.png$/.test(f)).map(f=>f.slice(0,-4)),extra=I.ALL.filter(i=>!i.drawn&&!files.includes(i.id)).map(i=>i.id),gone=files.filter(f=>!by[f]||by[f].drawn);
   t('every icon file is in icons.js'+(gone.length?': '+gone:''),!gone.length);t('and every line has its file'+(extra.length?': '+extra:''),!extra.length);t('no label twice',Object.keys(by).length===I.ALL.length);
   const map=new Function('return '+fs.readFileSync(at('components.js'),'utf8').match(/const ICON_ART=(\{[^}]*\})/)[1])(),miss=[];
+  const cut=Object.values(map).filter(n=>!fs.existsSync(at('art/ui/'+n+'.webp')));t('every icon has its trimmed copy in art/ui'+(cut.length?': '+cut+' (run art/tools/trim.py)':''),!cut.length);
   const called=(f,re)=>[...fs.readFileSync(at(f),'utf8').matchAll(re)].map(m=>m[1]);
   const need=(k,ids)=>new Set(ids).forEach(i=>{if(!by[i]||!by[i].on.includes(k))miss.push(I.PAGES[k]+' '+i);}),file=n=>map[n]||'line-'+n;
   need('a',called('play.html',/(?:LU|stp|row)\('([a-z0-9-]+[a-z0-9])'/g).map(file));
