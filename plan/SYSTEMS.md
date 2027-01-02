@@ -4,7 +4,7 @@
 
 ## The loop
 
-A turn is one step along the Wharf, the space's action, and one slot. The Cellar, where the whole home line runs, is the one space that does more.
+A turn is a move to another space of the Wharf, the space's action, and one slot. The Cellar, where the whole home line runs, is the one space that does more.
 
 Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), which names the town → a full Ship **sails** and its dice **land** → at **Build** you **open** a taphouse: the town's price, the die back, and a building or a recipe → or you draw 2 buildings from a stack your taphouse reaches and raise 1, on the Wharf (a slot effect for everyone, line value from a line building) or at home (your cellar line, and a **recipe**) → better goods, ageing and loading. Dice are the brake: 4, and each one abroad waits for a Build. Ships that sail full are the clock.
 
@@ -34,7 +34,8 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | **What filling a Ship gives** | nothing but the landing, and a step to the Long quay · who will open a Ship · turn order with 2 players · part-full Ships · game length |
 | **A Ship that leaves part full** | dice coming home from the Ship · the Ship goes under the stack and the track stands still · Keut and Gose, which already paid |
 | **One beer a visit to Brew** | trips to Brew · goods · dice and cellar room · how often a cellar is full · game length |
-| **Moving only to a space beside yours** | which two spaces follow each one, `BESIDE` · turns where neither has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there next · Brew to the Cellar, two turns · the guided opening |
+| **Moving to any space but your own** | going back and forth between two spaces · how often Brew is visited · turns where no other space has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there · the guided opening |
+| **What a player may do, and when** | `why.js`, which says why each action is not possible · the battery compares it with `legal` |
 | **Two choices a turn** | any effect that adds a decision outside the Cellar · a slot with a building and a Ship, which gives one of them · the good and the building of one slot · bonuses, the only extras: beer tricks, a town's reward, a recipe for building at home, a second Build for 2 grain |
 | **The player aid** | one set of words, `AID` in `rules-data.js`, drawn by `play.html` and `print.html`. It restates any rule about docking, building, loading, leading, Ships leaving and the score |
 | **The Jopenbier** | the tiles on show, one more than the players · the age at which it is ready, and time enough to reach it · its place in the cellar line, after the buildings · the next home site, which a building then covers: sites, their costs, recipes, prestige · the feast tiles · each bonus beside the building that does the same (Granary, Hop yard, Cold cellar, Weigh house, Malt kiln) · `JOPEN` in `rules-data.js` |

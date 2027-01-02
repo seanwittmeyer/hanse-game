@@ -31,7 +31,7 @@ for(const n of [2,3,4]){const s=E.newGame({players:seats(n),seed:n});
 group('a turn');
 {const s=table(3);t('any space first',E.legal(s).length===4);go(s,{k:'move',to:'harbor'});t('the action comes first',can(s,{k:'ship'}));go(s,{k:'skip'});
   t('then its two slots',can(s,{k:'grain',s:1})&&can(s,{k:'hops',s:2})&&E.legal(s).length===3);go(s,{k:'grain'});t('one slot, then the next player',s.turn===1&&s.players[0].grain===5);
-  go(s,{k:'move',to:'harbor'});t('rivals may share a space',s.players[1].at==='harbor');done(s);go(s,{k:'move',to:'brew'});done(s);t('never stay',E.legal(s).length===2&&!can(s,{to:'harbor'}));}
+  go(s,{k:'move',to:'harbor'});t('rivals may share a space',s.players[1].at==='harbor');done(s);go(s,{k:'move',to:'brew'});done(s);t('never stay',E.legal(s).length===3&&!can(s,{to:'harbor'}));}
 
 group('hop price');
 {const s=table(4),p=s.players[0];[1,1,2,3,3].forEach((c,n)=>{s.slots.forEach((x,i)=>x.ship=i<n?ship('london',2):null);t(n+' docked costs '+c,E.hopPrice(s,p)===c);});
@@ -140,7 +140,7 @@ group('loading and sailing');
   [s,p]=cel([G(),G()],(s,p)=>{p.line=['kiln'];});go(s,{k:'use'});t('a free Gruit counts',p.cellar.length===3&&E.top(s).k==='buy');
   [s,p]=cel([G(),G(),G()],(s,p)=>{p.grain=0;p.hops=0;});go(s,{k:'use'});t('not without the goods',E.top(s).k==='slot');
   {const s=table(3,{row:1}),p=rich(s);p.at='brew';p.cellar=[G(),G()];s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'brew',b:'gruit'});t('and never at Brew',E.top(s).k==='slot');}
-  {const s=table(3),p=s.players[0];t('the first move: any space',E.legal(s).length===4);for(const [a,b] of [['brew','harbor build'],['harbor','brew cellar'],['build','brew cellar'],['cellar','harbor build']]){p.at=a;t('from '+a+', only '+b,E.legal(s).map(m=>m.to).join(' ')===b);}}
+  {const s=table(3),p=s.players[0];t('the first move: any space',E.legal(s).length===4);for(const [a,b] of [['brew','harbor build cellar'],['harbor','brew build cellar'],['build','brew harbor cellar'],['cellar','brew harbor build']]){p.at=a;t('from '+a+', any of '+b,E.legal(s).map(m=>m.to).join(' ')===b);}}
   let ok1=0;for(let i=0;i<200;i++){const z=E.newGame({players:seats(2),seed:i});if(['town','strong'].every(k=>z.row.some(x=>BEERS[x].step===k))&&new Set(z.row.concat(z.wait)).size===7)ok1++;}t('never all town beers or all strong ones',ok1===200);}
 {let s=table(3),p=s.players[0];s.slots[1].ship=ship('riga',3);p.cellar=[{b:'mumme',d:5},{b:'keut',d:3},{b:'zerbster',d:5}];p.off.rostock=1;p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load',c:0});t('Mumme: 1 more',E.top(s).k==='more');go(s,{k:'load',c:1});t('Zerbster brews a Gruit',p.cellar.some(c=>c.b==='gruit'));
   s=table(3);p=s.players[0];p.cellar=[{b:'duckstein',d:2}];p.off.rostock=1;s.slots[1].ship=ship('riga',2);p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load'});t('a Duckstein’s die increases by 1 as it is loaded',s.slots[1].ship.load[0].d===3);p.cellar=[{b:'duckstein',d:6}];s.q=[{k:'slot',p:0}];s.slots[1].ship=ship('riga',3);go(s,{k:'load'});t('never past 6',s.slots[1].ship.load[0].d===6);s.slots[1].ship=ship('riga',2);s.q=[{k:'slot',p:0}];
@@ -235,6 +235,36 @@ group('the guided opening');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===7);
   t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='cellar'&&!s.slots[3].ship&&s.slots[2].ship.line==='bergen'&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&a.land[0].w!==undefined&&s.slots[6].tile==='granary'&&a.line.join()==='kiln,exchange'&&b.line.join()==='cold,granary2'&&a.recipes.join()==='gruit,hopped,duckstein'&&b.recipes.join()==='gruit,hopped,gose');}
+
+group('what is not possible says why');
+{const W=require('../why.js'),sig=x=>x.map(String).join(':'),bad=[],kinds={};let n=0,shown=0;
+  // every action a decision could hold, legal or not
+  const all=(s,t,p)=>{const o=[],SP=D.SPACES,sl=i=>D.SLOTS[i].sp===p.at;
+    if(t.k==='move')return SP.map(x=>['move',x]);
+    if(t.k==='act'&&p.at==='brew')return [...new Set(p.recipes.concat('jopenbier',s.row))].filter(b=>b!=='jopenbier'||!p.jop).map(b=>['brew',b]);
+    if(t.k==='act'&&p.at==='harbor')return s.show.map((x,i)=>['ship',i]).concat(s.deck.length?[['ship','deck']]:[],[['ship','charter']]);
+    if(t.k==='act'&&p.at==='build'||t.k==='build')return [...new Set(p.land.map(a=>a.t))].map(x=>['open',x]).concat(LN.map(l=>['draw',l]),s.prestige.map(k=>['raise',k]));
+    if(t.k==='slot')D.SLOTS.forEach((x,i)=>{if(!sl(i))return;o.push(['good',i]);if(s.slots[i].ship)o.push(['load',i]);});
+    if(t.k==='recipe'||t.k==='buy'&&p.cellar.length===3&&p.grain>1&&p.hops)return s.row.map(b=>['learn',b]);
+    if(t.k==='land')return D.LINES[s.sail.line].towns.map(x=>['land',x]);
+    if(t.k==='take')new Set(s.stacks[t.line].slice(-t.n)).forEach(k=>o.push(['raise',k,'home'],['raise',k,'wharf']));
+    return o;};
+  const id=(m,t)=>{switch(m.k){case 'move':return [['move',m.to]];case 'brew':return [['brew',m.b]];case 'ship':return [['ship',LN.includes(m.src)?'charter':m.src]];case 'open':return m.t?[['open',m.t]]:[];case 'draw':return m.ls?m.ls.map(l=>['draw',l]):[['draw',m.l]];
+    case 'raise':return [t.k==='take'?['raise',m.t,m.at==='home'?'home':'wharf']:['raise',m.t]];case 'grain':case 'hops':case 'tile':return t.k==='slot'?[['good',m.s]]:[];case 'load':return t.k==='slot'&&m.s!=null?[['load',m.s]]:[];case 'learn':return [['learn',m.b]];case 'land':return [['land',m.t]];}return [];};
+  const look=s=>{const t=E.top(s),p=s.players[t.p],before=JSON.stringify(s.q),can=new Set([].concat(...E.legal(s).map(m=>id(m,t))).map(sig)),l=W.list(s),not=new Set([].concat(...l.map(x=>x.k==='buy'?s.row.map(b=>['learn',b]):id(x,t))).map(sig));n++;shown+=l.length;
+    if(t.k==='move')D.SPACES.forEach(x=>{const w=x===p.at?'':W.space(s,x);if(w){const z=E.clone(s);E.apply(z,{k:'move',to:x});if(E.top(z).k==='act')bad.push('space '+x);}else if(x!==p.at&&x!=='cellar'){const z=E.clone(s);E.apply(z,{k:'move',to:x});if(E.top(z).k!=='act')bad.push('no word for space '+x);}});
+    if(JSON.stringify(s.q)!==before)bad.push('it changed the table');
+    all(s,t,p).map(sig).forEach(x=>{if(can.has(x)===not.has(x))bad.push(t.k+' '+p.at+' '+x+(can.has(x)?' both':' neither'));});
+    l.forEach(x=>{kinds[x.k]=1;if(!/^[A-Z].*\.$/.test(x.why)||x.why.length>52||/undefined|NaN/.test(x.why))bad.push(t.k+' says '+x.why);});return l;};
+  for(const np of [2,3,4])for(let g=0;g<8;g++){const s=E.newGame({players:seats(np),seed:60+g}),R={rng:g*31+np};if(g%2)s.players.forEach(p=>{p.grain=p.hops=25;p.recipes=p.recipes.concat(s.row);for(const x of ['kampen','ribe','rostock','luebeck']){p.off[x]=1;p.rows[x]=1;}});let k=0;
+    while(!s.over&&k++<4000){if(s.phase==='play')look(s);const l=E.legal(s);s.ev=[];E.apply(s,l[E.rnd(R)*l.length|0]);for(const e of s.ev)if(e.k==='pass'&&!look(e.was).length)bad.push('passed over without a word: '+e.step+' '+JSON.stringify(E.top(e.was)));}}
+  t('every action is possible or says why not, '+n+' decisions, '+shown+' reasons'+(bad.length?': '+bad.length+' wrong, '+[...new Set(bad)].slice(0,6).join(' | '):''),!bad.length&&shown>1000);
+  const s=table(3),p=s.players[0];p.off.ribe=1;p.land=[{t:'ribe',w:1,d:2}];p.grain=9;s.stacks.bergen=[];s.q=[{k:'act',p:0}];p.at='build';s.ev=[];go(s,{k:'open',t:'ribe'});t('a town whose stack is empty says so',s.ev.some(e=>e.k==='nostack'&&e.line==='bergen'));}
+
+group('one version, stated once');
+{const fs=require('fs'),path=require('path'),rd=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8'),V=D.VERSION;
+  t('RULES.md names the key',rd('RULES.md').includes('`'+V.key+'`'));t('DESIGN.md names the version and the key',rd('DESIGN.md').includes('|**'+V.n+' “'+V.nm+'”** — `play.html`, KEY `'+V.key+'`'));
+  t('the homepage, the game and the rulebook print no number of their own',['index.html','play.html','rulebook.html'].every(f=>!/\bv10\.\d|hanse-v1\d/.test(rd(f))));t('the homepage reads it',/MBD\.VERSION/.test(rd('index.html')));}
 
 group('the icon glossary');
 {const fs=require('fs'),path=require('path'),at=f=>path.join(__dirname,'..',f),I=require('../icons.js'),by={};I.ALL.forEach(i=>by[i.id]=i);

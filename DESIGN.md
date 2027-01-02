@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.8 “Ports of Call”** — `play.html`, KEY `hanse-v108a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.9 “Free to Roam”** — `play.html`, KEY `hanse-v109a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,9 +84,9 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.8 “Ports of Call”
+## 6. The current architecture — v10.9 “Free to Roam”
 
-**In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
+**In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2 and ends by moving the pilot. A **slot** gives its good and the building on it, or a **load**: a ready
 beer goes onto a shared Ship with its die on it. When the Ship is **full** it sails at
@@ -99,7 +99,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
 **The shape, system by system:**
 
 - **The turn** — one action and one slot, always in that order. A second Build can be bought; the Cellar is where your engine runs.
-- **The walk** — the four spaces are a ring, and a worker takes one step, so where you stand is a plan.
+- **The move** — any space but the one you are on, so no space can be worked twice in a row.
 - **The puzzle of the dice** — a die is the cask, and there are only 4. One sent abroad is lost to you until you spend a Build and the
   town's price on it. Brew, send and open have to be kept in step: a house that only brews runs out of dice, and one that only builds has nothing to open.
 - **The goods** — grain and hops, from slots and cargo. They pay for beer, buildings and taphouses. Hops
@@ -130,7 +130,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (288 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (294 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -254,6 +254,22 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.9 — Free to Roam (2027-01-02, designer-ruled — `KEY hanse-v109a`)
+
+**What was ruled**, after the designer's first game. *"Let's allow users to go to any of the 4 wharf spaces when moving, as long as they choose a new space."* *"Show all actions, including those the player can't take, and show why the player can't take an
+action that is disabled."*
+
+**What changed.** A worker moves to any space but its own; this replaces the one step of v9.5 and keeps its aim, that nobody stays on one space. In the app, each action that is not possible stays in the row with one short reason, and a step that the
+game passes over says so too. `why.js` holds the reasons, and the battery compares it with the engine at every decision. The version is set once, in `rules-data.js`, and the homepage reads it. A game begun under v10.8 goes on under these rules.
+
+**What the first game showed.** The log was replayed move by move, to the same end state. The engine kept the rules at every turn, but the page hid what they did. Two of three visits to the Harbor found a full port, and the action was passed
+over without a word. Two taphouses in Ribe brought no building, because the rivals had emptied the Bergen stack by round 5, and nothing said so. With every taphouse on that line, no later visit to Build could raise a building, and so no recipe came from one.
+In round 5 the worker stood at the Harbor with the price of Ribe in hand and two buildings left in the stack, one corner away from Build.
+
+**Open, for the designer.** An emptied stack takes away a town's reward and the only way to build for a player who trades on that line alone. In 60 games between Traders at each
+player count, v10.8 lost the town's building in 22% of openings with 2 players, 48% with 3 and 52% with 4, and nearly every player spent some turns with every line of theirs empty; free movement changes little in it (47% with 3). Proposed, not in the game: *when a line's
+stack is empty, draw from the stack of any other line instead*. In 60 test games with 3 players no reward was lost, and the games stayed 23 rounds long.
 
 ### v10.8 — Ports of Call (2027-01-02, designer-ruled — `KEY hanse-v108a`)
 
@@ -695,8 +711,8 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.8 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
-players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
+**Where the build stands (2027-01-02).** v10.9 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
 **Figures for v10.0**, which ended with the Ship stack; v10.2's pace is in its log entry. Twenty games of the Merchant, the fourth level of `playtests/ladder.js`, which searches ahead. These are clues from computer

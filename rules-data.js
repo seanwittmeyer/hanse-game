@@ -3,6 +3,8 @@
 // every surface follows; plan/SYSTEMS.md says what else each value touches.
 (function(root){
 'use strict';
+// the build: its name on the homepage and in the log, and the key its saved games go under. A change to the rules gets a new one
+const VERSION={n:'v10.9',nm:'Free to Roam',key:'hanse-v109a',was:'hanse-v108a'};   // was: the games of this earlier build go on under these rules
 const DIALS={
   // --- each player ---
   dice:4,                    // casks a player can have at once: in the cellar, aboard Ships and waiting in towns
@@ -132,8 +134,6 @@ const PRESTIGE={
 const SHIPS=[[2,3,0,[2,2,1,1]],[2,0,2,[1,1,2,2]],[3,5,0,[1,1,2,2]],[3,0,3,[2,2,1,1]]];
 // the four spaces and the eight slots, clockwise from the top left: which space a slot flanks, what it prints
 const SPACES=['brew','harbor','build','cellar'];
-// the 2 by 2 of the Wharf: a worker steps to a space beside its own, never to the one across the corner
-const BESIDE={brew:['harbor','build'],harbor:['brew','cellar'],build:['brew','cellar'],cellar:['harbor','build']};
 const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
@@ -146,7 +146,7 @@ const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops<
 const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
  front:[
   {t:'Your Turn',ic:'list-ordered',steps:[
-    ['Move your worker','one space, never across the corner.'],
+    ['Move your worker','to any space but the one it is on.'],
     ['Take the action','of that space, if you want to.'],
     ['Use one slot','of the two beside that space, or neither.']]},
   {t:'The Cask',ic:'dices',path:[['flask-conical','Brew'],['hourglass','Age'],['check','Ready'],['package-plus','Load'],['land-die','Land'],['store','Open']],
@@ -194,7 +194,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
   ['serve','Serve','Give up a cask and take its die back.'],
   ['draw-building','Draw','Take 1. The rest go under the stack.'],
   ['kontor','Any line','Any of the four lines.']]}};})();
-const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,SLOT_SHOW,
+const D={VERSION,STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,SLOT_SHOW,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

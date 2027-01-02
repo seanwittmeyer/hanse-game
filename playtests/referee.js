@@ -44,7 +44,7 @@ const mayLoad=c=>c.d>=BEERS[c.b].max;
 function loads(s,p,slots){const o=[];for(const i of slots){const h=s.slots[i].ship;if(!h||fullShip(h))continue;
     p.cellar.forEach(c=>{if(mayLoad(c))o.push('load '+i+' '+c.b+c.d);});}
   return o;}
-const ALL8=[0,1,2,3,4,5,6,7],BESIDE={brew:[0,7],harbor:[1,2],cellar:[3,4],build:[5,6]},GRAIN=[0,1,4,6],STEPS={brew:['harbor','build'],harbor:['brew','cellar'],build:['brew','cellar'],cellar:['harbor','build']};
+const ALL8=[0,1,2,3,4,5,6,7],BESIDE={brew:[0,7],harbor:[1,2],cellar:[3,4],build:[5,6]},GRAIN=[0,1,4,6];
 const berth=s=>ports(s).length<{2:2,3:3,4:3}[s.np];
 const charter=s=>berth(s)&&!ports(s).some(h=>h.ch)?LN.map(l=>'ship '+l):[];
 const SITE=[[0,0],[2,1],[3,2]],can=(p,g,h)=>p.grain>=g&&p.hops>=h;
@@ -76,7 +76,7 @@ const teach=(s,p)=>s.row.filter(b=>s.recs[b]>0&&!p.recipes.includes(b)&&(BEERS[b
 function allowed(s){const t=E.top(s),p=s.players[t.p],skip=o=>o.concat('skip');
   switch(t.k){
     case 'pick':return t.opts.map(k=>'keep '+k);
-    case 'move':return (p.at?STEPS[p.at]:['brew','harbor','build','cellar']).map(x=>'move '+x);
+    case 'move':return ['brew','harbor','build','cellar'].filter(x=>x!==p.at).map(x=>'move '+x);
     case 'act':switch(p.at){
       case 'brew':{const o=[];if(space(s,p)){p.recipes.forEach(b=>{if(can(p,BEERS[b].g,BEERS[b].h))o.push('brew '+b);});if(step(p,'strong')&&!p.jop&&can(p,3,3))s.jopen.forEach(j=>o.push('brew jopenbier '+j));}return skip(o);}
       case 'harbor':{let o=[];if(berth(s)){s.show.forEach((x,i)=>o.push('ship '+i));if(s.deck.length)o.push('ship deck');o=o.concat(charter(s));}return skip(o);}

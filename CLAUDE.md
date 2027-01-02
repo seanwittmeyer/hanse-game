@@ -61,7 +61,7 @@ Read the canon in full at the top of every session, in this order:
 | `STYLE.md` | the term registry — every word printed on a component |
 | `plan/SYSTEMS.md` | what each rule touches: find your change, then check everything beside it |
 | `rules-data.js` · `engine.js` | the rules as data and as code; every page, the AI and the tests read them |
-| `play.html` | the **mirror** — the playable game; its `KEY` marks the live version |
+| `play.html` | the **mirror** — the playable game; `VERSION` in `rules-data.js` names the live version, and the homepage reads it |
 | `components.js` | the shared card faces, edited here and never per page |
 | `boards.js` · `geom.js` | the main board and the player boards, drawn once for the app and the kit · their measures |
 
@@ -86,7 +86,7 @@ every surface, never just one side.
 4. **Land the whole set in one pass** — the docs, the data and the engine, then the pages.
 5. **Gates:** `node playtests/verify.js` always; `node playtests/referee.js 4` if a rule or the engine changed; `node playtests/match.js 5 trader,trader,trader` if
    the engine changed (every game finishes is the bar); `node playtests/render-check.js` if a page or
-   `components.js` or `boards.js` changed; bump the save `KEY` on any rules change, never on
+   `components.js` or `boards.js` changed; bump `VERSION` in `rules-data.js` (its `key` is the save `KEY`) on any rules change, never on
    doc-only work.
 6. **Publish to `main` the same turn** (§6).
 
@@ -111,7 +111,7 @@ weight; the common good against your own house) · **components** (counts, faces
   review); a plan is never a rules source.
 - `archive/` — everything before v9: the frozen, playable builds v5.8 (`archive/v5/`), v6.5b
   (`archive/v6/`) and v8.2b (`archive/v8/`), and the older records (`archive/records/`). Never edit it.
-- The code: `rules-data.js` (every number and printed line) · `engine.js` (`legal`, `apply`, `score`) ·
+- The code: `rules-data.js` (every number and printed line) · `engine.js` (`legal`, `apply`, `score`) · `why.js` (why an action is not possible now; the battery compares it with `legal`) ·
   `ai.js` and `ai-worker.js` (the AI players) · `learn.js` (the guided opening: its dealt table, its ten turns and their
   words). They know nothing of the page.
 - The pages: `index.html` (landing) · `rulebook.html` (the printed rulebook, a player-facing

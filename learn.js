@@ -54,7 +54,7 @@ const TURNS=[
   {m:{k:'load',s:0},t:'Load the last berth',x:'A full Ship sails at once. Both dice land in Rostock, the only town in reach.',go:'Click the <b>Ship</b>.'}]},
  // ---- round 2
  {p:0,steps:[
-  {m:{k:'move',to:'harbor'},t:'Move',x:'You move to a space beside your own.',go:'Click <b>Harbor</b>.'},
+  {m:{k:'move',to:'harbor'},t:'Move',x:'You may go to any space but the one you are on.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'Bring in a Ship',x:'You gain its cargo.',go:'Click the <b>Bergen</b> Ship.'},
   {m:{k:'dock',s:2},t:'Dock it',go:'Click the <b>hops</b> slot beside the Harbor.'},
   {m:{k:'grain',s:1},t:'Use a slot',go:'Click the <b>grain</b> beside the Harbor.'}]},

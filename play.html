@@ -60,6 +60,12 @@
   button.ghost{background:transparent;color:var(--parch);border-color:rgba(255,255,255,.4)}
   button.ghost:hover{background:rgba(255,255,255,.15)}
   button:disabled{opacity:.4;cursor:not-allowed}
+  /* what a player can't do now stays in the row, with its reason */
+  #bar .acts{align-items:stretch}
+  #bar .acts button small{display:block;font-size:.76rem;font-weight:normal;line-height:1.25;opacity:.95}
+  #bar .acts button.no{opacity:1;background:#3d3127;color:#cbbd9f;border:1px dashed #7d6c54;padding:4px 10px;font-size:.84rem;text-align:left}
+  #bar .acts button.no img{opacity:.6}
+  #bar .acts button.no small{color:#f0c987}
   /* THE TABLE — the one board fills the window; ships, prestige buildings and recipes hang in its notches */
   #felt{background:#b5a482;overflow-x:auto;overflow-y:hidden}
   #stage{position:relative;overflow:hidden;margin:0 auto}
@@ -77,7 +83,7 @@
   #mine .cap{font-size:1.2rem}
   /* UNDER THE TABLE — the log and the settings */
   #under{margin-top:18px;display:grid;gap:12px}
-  @media(max-width:860px){#houses{grid-template-columns:1fr;padding:10px 12px 18px}#bar{padding:5px 8px}#bar .who{max-width:38vw;font-size:1.02rem}#bar .acts{gap:5px}#bar .acts button{padding:7px 9px;font-size:.84rem}#bar .logo{display:none}#barres .chip{margin-right:1px;padding:1px 4px;gap:2px;font-size:.78rem}}
+  @media(max-width:860px){#houses{grid-template-columns:1fr;padding:10px 12px 18px}#bar{padding:5px 8px}#bar .who{max-width:38vw;font-size:1.02rem}#bar .acts{gap:5px;max-height:192px;overflow-y:auto}#bar .acts button{padding:7px 9px;font-size:.84rem}#bar .logo{display:none}#barres .chip{margin-right:1px;padding:1px 4px;gap:2px;font-size:.78rem}}
   #bar .logo{height:34px;width:auto;flex:none;margin-right:2px}
   #bar .acts{min-height:35px}
   /* a wide window: the prompt and its choices share one row, so the board keeps the height */
@@ -300,6 +306,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="nav.js"></script><!-- the shared SITE NAV: one roster of pages for all four surfaces -->
 <script src="rules-data.js"></script><!-- the facts: every cost, count and printed line -->
 <script src="engine.js"></script><!-- the rules -->
+<script src="why.js"></script><!-- what is not allowed now, and why -->
 <script src="learn.js"></script><!-- the guided opening: its table, its moves and its words -->
 <script src="ai.js"></script><!-- the AI seats -->
 <script src="geom.js"></script><!-- where everything lies on the board, in inches -->
@@ -348,7 +355,7 @@ MOVING.bind(()=>S,()=>S.over?-1:cur().id,h=>shipFace(h));
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v108a';  // bump on any rules change (clears in-progress saves)
+const KEY=MBD.VERSION.key;  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -360,7 +367,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v10.8 “Ports of Call” · '+KEY;
+const APP_VERSION=MBD.VERSION.n+' “'+MBD.VERSION.nm+'” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -407,6 +414,9 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'empty':return LU('sent-off')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
     case 'start':return P+' starts with the '+LU('building-2')+' <b>'+tnm(e.t)+'</b> at home';
     case 'draw':return P+' draws '+plural(e.n,'building')+' from the '+crest(e.line)+' '+LINES[e.line].nm+' stack';
+    case 'nostack':return 'The '+crest(e.line)+' '+LINES[e.line].nm+' stack is empty, so there is no building for '+P;
+    case 'pass':{if(e.step!=='act')return '';const at=e.was.players[e.p].at;
+      return P+(at==='harbor'?' brings in no Ship, because the port is full':at==='brew'?' can’t brew a beer now':' can’t build anything now');}
     case 'norecipe':return P+' finds no recipe to take';
     case 'pile':return 'The '+LU('scroll-text')+' '+bn(e.b)+' recipes are gone, and <b>'+bn(e.n)+'</b> takes their place';
     case 'raise':return P+' raises the '+(PRESTIGE[e.t]?LU('crown'):LU('hammer'))+' <b>'+tnm(e.t)+'</b> '+(e.at==='home'?'at home':'on the Wharf')+' and gains '+wonStar(raisePts(e.t,e.at==='home'));
@@ -440,7 +450,7 @@ const pickSel=o=>'choose('+attr(JSON.stringify(o))+')';
 function choose(o){Object.assign(UI.sel,o);render();}
 function back(k){if(k)delete UI.sel[k];else UI.sel={};render();}
 function play(i){const m=M[i];if(!m)return;snapshot();const own=S.turn,setup=S.phase==='setup';
-  UI.sel={};const was=MOVING.before();E.apply(S,m);const ev=S.ev;if(S.ev.some(e=>e.k==='reveal'))undoStack=[];if(guide()){MBL.after(S);S.learn.n++;}drain();
+  UI.sel={};const was=MOVING.before();E.apply(S,m);const ev=S.ev;if(S.ev.some(e=>e.k==='reveal'))undoStack=[];if(guide()){MBL.after(S);S.learn.n++;}S.missed=missed(ev);drain();
   if(!setup&&!S.over&&S.turn!==own)holdTurn(own);
   if(!setup&&S.players[own].ai)undoStack=[];   // a town chosen in a computer's turn is final
   if(setup&&S.phase!=='setup'){undoStack=[];UI.since=[];}
@@ -448,6 +458,9 @@ function play(i){const m=M[i];if(!m)return;snapshot();const own=S.turn,setup=S.p
   save();
   if(S.over){gameOver();render();MOVING.after(was,m,ev);return;}
   render();MOVING.after(was,m,ev);maybeRunAI();}
+// what the last move passed over because nothing in it was possible: S.missed keeps it for the page to show, with the reason
+const missed=ev=>[].concat(...ev.filter(e=>(e.k==='pass'||e.k==='nostack')&&!S.players[e.p].ai).map(e=>e.k==='nostack'?[{k:'gift',l:e.line,why:'This stack is empty.'}]
+  :MBW.list(e.was).map(x=>Object.assign(x,{from:e.step==='act'?e.was.players[e.p].at:null}))));
 // the turn is over: hold it until End Turn, or until its clock runs out. A computer's turn is never held
 function holdTurn(own){if(!S.players[own].ai){UI.hold=own;endMs=0;}}
 // End Turn presses itself after ten seconds, and its background fills as they pass. The clock stands still while something
@@ -460,7 +473,7 @@ function endTick(now){endRaf=0;if(UI.hold==null){endMs=0;return;}
   if(!endBusy())endMs+=Math.max(0,Math.min(250,now-endAt));endAt=now;
   if(endMs>=END_MS){endTurn();return;}
   endPaint();endRaf=requestAnimationFrame(endTick);}
-function endTurn(){if(UI.hold==null)return;endMs=0;UI=freshUI();undoStack=[];save();render();maybeRunAI();}
+function endTurn(){if(UI.hold==null)return;endMs=0;S.missed=[];UI=freshUI();undoStack=[];save();render();maybeRunAI();}
 
 const atBuild=t=>t.k==='build'||t.k==='act'&&cur().at==='build';   // building, for the first or the second time
 const loads=()=>M.map((m,i)=>[m,i]).filter(x=>x[0].k==='load');
@@ -668,7 +681,7 @@ function maybeRunAI(){aiCancel();if(!aiTurn())return;
   aiThink(m=>{if(id!==aiSeq)return;aiStop=null;
     aiTimer=setTimeout(()=>{aiTimer=null;if(id===aiSeq&&aiTurn())aiPlay(m);},Math.max(0,AI_DELAYS[aiSpeed()]-(Date.now()-t0),MOVING.left()));});}
 function aiPlay(m){const p=E.actor(S),own=S.turn,setup=S.phase==='setup';activeTab=setup?activeTab:p;
-  const was=MOVING.before(aiSpeed());E.apply(S,m);const ev=S.ev;drain();if(!setup&&!S.over&&S.turn!==own&&p!==own)holdTurn(own);   // it chose a town in someone else's turn, and that turn is over
+  const was=MOVING.before(aiSpeed());E.apply(S,m);const ev=S.ev,no=missed(ev);if(no.length)S.missed=no;drain();if(!setup&&!S.over&&S.turn!==own&&p!==own)holdTurn(own);   // it chose a town in someone else's turn, and that turn is over
   if(!S.over&&!S.players[seat()].ai)activeTab=seat();
   save();if(S.over){gameOver();render();MOVING.after(was,m,ev);return;}
   render();MOVING.after(was,m,ev);maybeRunAI();}
@@ -893,7 +906,19 @@ function fitAll(){const f=document.getElementById('felt'),st=document.getElement
   document.querySelectorAll('#houses .fit').forEach(e=>{const W=+e.dataset.w,H=+e.dataset.h,z=e.parentElement.clientWidth/(W*96);e.style.width=W*96*z+'px';e.style.height=H*96*z+'px';e.style.setProperty('--k',z);
     if(e.closest('#mine')){const u=document.getElementById('under').style,tuck=innerWidth>860&&e.dataset.tail>0;u.marginTop=tuck?18-e.dataset.tail*96*z+'px':'';u.width=tuck?'76%':'';}});}   // the log sits beside the hanging recipes
 function btn(label,fn,cls,tip){return '<button class="'+(cls||'')+'"'+(tip?' data-tip="'+attr(tip)+'"':'')+' onclick="'+fn+'">'+label+'</button>';}
-function btnOff(label,why){if(guide())why='Not this time: follow the guide.';return '<button disabled style="opacity:.42;cursor:not-allowed" data-tip="'+attr(why||'Not available right now.')+'">'+label+'</button>';}
+const note=w=>w?'<small>'+w+'</small>':'';
+// an action that is not possible now: what it is, and why not
+function btnNo(x,p){const ship=h=>LU('sailboat')+' '+LINES[h.line].nm+' · '+h.b+' berths',c=x.c!=null&&p.cellar[x.c],all=x.ls&&x.ls.length===LN.length;
+  const l=x.k==='move'?LU(SPACE_IC[x.to])+' '+SPACE_NM[x.to]:x.k==='brew'?LU('beer')+' '+bn(x.b)+' '+costIcons(BEERS[x.b].g,BEERS[x.b].h)
+    :x.k==='ship'?x.src==='charter'?LU('sailboat')+' The charter':x.src==='deck'?LU('redeal')+' Hidden Ship':S.show[x.src]?ship(S.show[x.src]):LU('sailboat')+' Ship'
+    :x.k==='open'?LU('market')+' '+(x.t?ton(x.t)+' '+costIcons(...TOWNS[x.t].cost):'Open a taphouse'):x.k==='draw'?LU('draw-building')+' '+(all?'Draw buildings':x.ls.map(l=>crest(l)+' '+LINES[l].nm).join(' '))
+    :x.k==='raise'?x.at?LU(x.at==='home'?'beer':'anchor')+' '+(x.at==='home'?'At home':'On the Wharf'):LU('crown')+' '+tnm(x.t)
+    :x.k==='load'?LU('package-plus')+' '+(x.s!=null&&S.slots[x.s].ship?'Load for '+LINES[S.slots[x.s].ship.line].nm:'Load a cask')
+    :x.k==='hops'?wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)):x.k==='tile'?LU('building-2')+' '+tnm(S.slots[x.s].tile):x.k==='use'?LU('building-2')+' '+tnm(x.t)
+    :x.k==='up'?LU('beer')+(c?bn(c.b)+' · age '+c.d:'Cask'):x.k==='age'?LU('hourglass')+' Age '+DIALS.startAge:x.k==='other'?LU('dices')+' Another die':x.k==='jopen'?LU('quality-6')+' Jopenbier'
+    :x.k==='again'?LU('hammer')+' Build again '+Gi(DIALS.againCost):x.k==='buy'?LU('learn')+' Buy a recipe '+costIcons(...DIALS.cellarRecipe):x.k==='learn'?LU('learn')+' '+bn(x.b)
+    :x.k==='gift'?LU('building-2')+' '+crest(x.l)+' Building':x.k==='land'?LU('land-die')+' '+ton(x.t):'';
+  return '<button class="no" disabled>'+l+note(x.why)+'</button>';}
 
 function renderBar(){
   const p=cur(),W=document.getElementById('wholbl'),A=document.getElementById('acts'),Pr=document.getElementById('prompt');
@@ -907,7 +932,7 @@ function renderBar(){
     A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> '+(S.sail?'is choosing a town…':'is taking a turn…');A.innerHTML='';return;}
   let prompt='',acts='';const undo=undoStack.length?btn('↶ Undo','doUndo()','ghost'):'';
-  if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary').replace('<button','<button id="endbtn"')+undo;endClock();return;}
+  if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary').replace('<button','<button id="endbtn"')+undo+(guide()?'':(S.missed||[]).map(x=>btnNo(x,p)).join(''));endClock();return;}
   if(guide()&&!M.length){Pr.innerHTML=S.phase==='setup'?'The table is dealt.':'<b>'+p.name+'</b> to play.';A.innerHTML=undo;return;}
   const t=task(),sel=UI.sel,skip=findI(m=>m.k==='skip'),L=loadSel();
   const b=(f,label,cls,tip)=>{const i=typeof f==='number'?f:findI(f);return i<0?'':btn(label,'play('+i+')',cls||'go',tip);};
@@ -926,9 +951,9 @@ function renderBar(){
       +(findI(m=>m.k==='raise'&&m.t===k&&m.at!=='home')>=0?'<span class="note" style="align-self:center">'+LU('anchor')+' Wharf '+free(w)+'</span>':'')+Back('t');};
   // open a taphouse, draw from a stack or raise a prestige building
   const buildUI=()=>{if(sel.t){raiseUI(0);return;}
-    const o=M.some(m=>m.k==='open'),d=M.some(m=>m.k==='draw'),any=LN.some(l=>S.stacks[l].length&&E.lineCount(p,l));
-    prompt=o&&d?'Open a taphouse, or draw '+DIALS.buildDraw+' buildings and raise 1.':o?'Open a taphouse.':d?'Draw '+DIALS.buildDraw+' buildings and raise 1.':M.some(m=>m.k==='raise')?'Raise a prestige building.':p.land.length||any?'You can’t pay to build anything.':'You have no die waiting in a town, and no taphouse open yet.';
-    acts=M.map((m,i)=>m.k==='open'?btn(LU('market')+' '+ton(m.t)+' '+costIcons(...TOWNS[m.t].cost)+' ▸ '+LU(TOWNS[m.t].gift==='recipe'?'learn':'building-2'),'play('+i+')','primary'):'').join('')
+    const o=M.some(m=>m.k==='open'),d=M.some(m=>m.k==='draw');
+    prompt=o&&d?'Open a taphouse, or draw '+DIALS.buildDraw+' buildings and raise 1.':o?'Open a taphouse.':d?'Draw '+DIALS.buildDraw+' buildings and raise 1.':'Raise a prestige building.';
+    acts=M.map((m,i)=>m.k==='open'?btn(LU('market')+' '+ton(m.t)+' '+costIcons(...TOWNS[m.t].cost)+' ▸ '+(TOWNS[m.t].gift==='recipe'?LU('learn'):S.stacks[TOWNS[m.t].line].length?LU('building-2'):'no reward'+note('The '+LINES[TOWNS[m.t].line].nm+' stack is empty.')),'play('+i+')','primary'):'').join('')
       +LN.map(l=>b(m=>m.k==='draw'&&m.l===l,LU('draw-building')+' '+crest(l)+' '+LINES[l].nm,'go')).join('')
       +[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('crown')+' '+tnm(k)+' · '+wonStar(DIALS.prestigePts),pickSel({t:k}),'go',prestigeTip(k))).join('')+Skip('Skip');};
   switch(t.k){
@@ -944,15 +969,14 @@ function renderBar(){
     case 'also':prompt='Buy the slot’s hops too?';acts=b(m=>m.k==='hops',wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)))+Skip('No hops');break;
     case 'move':{prompt=LU('move-worker')+' Move your worker.';
       if(UI.since.length&&UI.told)prompt='<span class="since" style="display:block;max-height:5em;overflow-y:auto">'+UI.since.slice(-9).join(' · ')+'</span>';
-      acts=SPACES.map(c=>b(m=>m.to===c,LU(SPACE_IC[c])+' '+SPACE_NM[c],'primary',spaceTip(c))).join('')+(UI.since.length?btn('What happened?','UI.told=!UI.told;render()','ghost'):'');break;}
+      acts=SPACES.map(c=>b(m=>m.to===c,LU(SPACE_IC[c])+' '+SPACE_NM[c]+(guide()?'':note(MBW.space(S,c))),'primary',spaceTip(c))).join('')+(UI.since.length?btn('What happened?','UI.told=!UI.told;render()','ghost'):'');break;}
     case 'act':
       if(p.at==='brew'&&sel.jo){prompt='Choose a Jopenbier tile.';acts=S.jopen.map(j=>b(m=>m.j===j,HC.iconLine(MBD.JOPEN[j].show,.24),'go jopb',jopenTip(j))).join('')+Back('jo');}
       else if(p.at==='brew'){prompt='Brew a beer.';
-        acts=p.recipes.concat(p.jop?[]:['jopenbier']).filter(k=>E.crafts(p,k)).map(k=>{const lbl=LU('beer')+' '+bn(k)+' '+costIcons(BEERS[k].g,BEERS[k].h)+' <span class="actchip" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:inherit">'+LU('dice-'+E.startDie(p,k))+' '+E.startDie(p,k)+'→'+BEERS[k].max+'</span>';
-          return (k==='jopenbier'&&findI(m=>m.j)>=0?btn(lbl,pickSel({jo:1}),'go'):b(m=>m.b===k,lbl))||btnOff(lbl,!E.room(p)?'You have no room. Your cellar holds 3 casks, and each cask needs a free die.':'You need more grain or hops.');}).join('')+Skip('Skip');}
+        acts=p.recipes.concat(p.jop?[]:['jopenbier']).map(k=>{const lbl=LU('beer')+' '+bn(k)+' '+costIcons(BEERS[k].g,BEERS[k].h)+' <span class="actchip" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:inherit">'+LU('dice-'+E.startDie(p,k))+' '+E.startDie(p,k)+'→'+BEERS[k].max+'</span>';
+          return (k==='jopenbier'&&findI(m=>m.j)>=0?btn(lbl,pickSel({jo:1}),'go'):b(m=>m.b===k,lbl))||'';}).join('')+Skip('Skip');}
       else if(p.at==='harbor'){
         if(sel.ch){prompt='Choose its line.';acts=LN.map(l=>b(m=>m.src===l,crest(l)+' '+LINES[l].nm)).join('')+Back('ch');}
-        else if(!M.some(m=>m.k==='ship')&&!guide()){prompt=E.docked(S)>=DIALS.portRoom[S.np]?'The port is full, so no Ship can come in.':'No Ship can dock now.';acts=Skip('Skip');}
         else{prompt='Bring in a Ship.';
           const one=(src,h,tip)=>b(m=>m.src===src,h,'go',tip),d=S.deck[S.deck.length-1];
           acts=S.show.map((x,i)=>one(i,LU('sailboat')+' '+LINES[x.line].nm+' · '+x.b+' berths · '+wonGoods(x.g,x.h))).join('')
@@ -975,11 +999,11 @@ function renderBar(){
       acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+Math.min(DIALS.topDie,p.cellar[m.c].d+2),'play('+i+')','go'):m.k==='brew'?btn(LU('beer')+' Brew a Gruit','play('+i+')','go'):'').join('')+Skip();break;
     case 'slot':
       if(L&&sel.s!=null){loadUI('');break;}
-      prompt='Use a slot.';
+      {const no=guide()?null:(S.missed||[]).find(x=>x.from);prompt=(no?{harbor:'No Ship can come in.',brew:'You can’t brew now.',build:'You can’t build now.'}[no.from]+' ':'')+'Use a slot.';}
       acts=M.map((m,i)=>{const at='';
         return m.k==='grain'?btn(LU('grain')+' Gain '+(DIALS.grainSlot+(E.leads(S,p,'riga')?1:0))+' grain'+at,'play('+i+')','go')
           :m.k==='hops'?btn(LU('hops')+' Buy '+DIALS.hopsSlot+' hops for '+E.hopPrice(S,p)+' grain'+at,'play('+i+')','go')
-          :m.k==='tile'?btn(LU('building-2')+' '+tnm(S.slots[m.s].tile)+(SLOTS[m.s].good==='grain'?' + '+wonGoods(DIALS.grainSlot,0):p.grain>=E.hopPrice(S,p)?' + '+wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)):''),'play('+i+')','go'):'';}).join('')
+          :m.k==='tile'?btn(LU('building-2')+' '+tnm(S.slots[m.s].tile)+(SLOTS[m.s].good==='grain'?' + '+wonGoods(DIALS.grainSlot,0):p.grain>=E.hopPrice(S,p)?' + '+wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)):'')+(guide()?'':note(MBW.use(S,p,S.slots[m.s].tile))),'play('+i+')','go'):'';}).join('')
         +(L?L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('package-plus')+' Load for '+LINES[x.line].nm,loadOn(s),'primary');}).join(''):'')+Skip('Skip');break;
     case 'line':case 'tileA':{const k=t.b,side=t.k==='line'?'B':'A',pre='<b>'+tnm(k)+'.</b> ';
       const hop=b(m=>m.k==='hop',M.some(m=>m.k!=='hop'&&m.k!=='skip')?'Only '+wonGoods(0,DIALS.lineHops):'Gain '+wonGoods(0,DIALS.lineHops));
@@ -991,7 +1015,9 @@ function renderBar(){
           :LU('building-2')+' '+TILES[k][side];
         return btn(l,'play('+i+')','go');}).join('')+hop+Skip();break;}
   }
-  Pr.innerHTML=prompt;A.innerHTML=acts+undo;
+  // then what is not possible now: first what this turn has just passed over, then what this decision leaves out
+  const no=guide()||sel.ch||sel.jo||sel.s!=null?[]:(t.k==='slot'||t.k==='line'||t.k==='buy'||t.k==='tileA'?S.missed||[]:[]).concat(MBW.list(S)).filter(x=>x.k!=='raise'||!x.at||x.t===sel.t&&(x.at==='home'||findI(m=>m.k==='raise'&&m.t===sel.t&&m.at!=='home')<0)).filter(x=>!sel.t||x.at);
+  Pr.innerHTML=prompt;A.innerHTML=acts+undo+no.map(x=>btnNo(x,p)).join('');
 }
 // the tiles to choose from, big, both sides (setup, at Build, and as a town's gift)
 let choiceShut=null;
@@ -1001,12 +1027,12 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
   if(!t||!canClick()||!(t.k==='pick'||t.k==='take')||(guide()&&!M.length)){el.classList.add('hidden');choiceShut=null;return;}
   if(UI.sel.t||choiceShut===JSON.stringify(t)){el.classList.add('hidden');return;}
   const p=S.players[t.p],won=t.free,price=c=>c[0]||c[1]?costIcons(c[0],c[1]):'free',up=t.k!=='pick',side=(k,s,js,lbl)=>'<div class="side">'+fit(HC.buildingTile(k,s),2.5,1.32,250,js?'stopgo':'',js?' onclick="'+js+'"':'')+'<span class="lbl">'+lbl+'</span></div>';
-  const opts=up?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip');
+  const opts=up?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip'),off=MBW.list(S),no=(k,at)=>{const x=off.find(x=>x.k==='raise'&&x.t===k&&x.at===at);return x?' · '+x.why:'';};
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close">×</button>'
     +'<h2>'+(up?'Raise a building':p.name+': keep one building')+'</h2>'
     +(guide()?'<div class="coachnote">'+learnText(guide().x||'')+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
-      return '<div class="pickrow">'+(up?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+price(w)+' · '+wonStar(raisePts(k,0)))+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?price(h)+' · '+wonStar(raisePts(k,1))+' '+LU('learn'):'· no site left'))
+      return '<div class="pickrow">'+(up?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' Wharf '+price(w)+' · '+wonStar(raisePts(k,0))+no(k,'wharf'))+side(k,'B',go(at(1)),LU('beer')+' Home '+(h?price(h)+' · '+wonStar(raisePts(k,1))+' '+LU('learn'):'')+no(k,'home'))
         :side(k,'B',keep,LU('beer')+' Home')+side(k,'A',keep,LU('anchor')+' Wharf'))+'</div>';}).join('')
     +(none>=0?'<div style="text-align:center">'+btn('Raise nothing','play('+none+')')+'</div>':'');
   el.classList.remove('hidden');}
@@ -1134,10 +1160,13 @@ function renderAid(){const A=MBD.AID;
 //==================================================================
 // BOOT
 //==================================================================
+// a game begun under the build before this one goes on under these rules
+function carried(){const was=MBD.VERSION.was,o=was&&load(was);if(!o||o.schema!==was||o.over||!o.players)return null;
+  o.schema=KEY;o.log.unshift('<div>This game goes on in '+MBD.VERSION.n+'. A worker may now move to any other space.</div>');return o;}
 (function boot(){
   const want=new URLSearchParams(location.search).get('learn'),lg=want==='1'?load(LEARN_KEY):null;   // ?learn=new starts the guide, ?learn=1 goes on with it
   if(want&&!(lg&&lg.schema===KEY)){startLearn();return;}
-  const saved=lg||load(KEY);
+  const saved=lg||load(KEY)||carried();
   if(saved&&saved.players&&saved.schema===KEY){S=saved;S.ev=[];UI=freshUI();activeTab=Math.max(0,S.over?0:E.actor(S));
     render();if(S.over)gameOver();else maybeRunAI();
   } else openSetup();

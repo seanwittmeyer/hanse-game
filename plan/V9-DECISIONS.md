@@ -25,7 +25,7 @@
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
 - No taphouse lies on its side any more: you place the die in the town (your note, 2027-01-01). Whoever fills the Ship does all the moving.
-- A worker moves only to a space beside its own. One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
+- A worker moves to any space but the one it is on (2027-01-02; before, only to a space beside its own). One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
 - Bringing in a Ship gives its cargo.
 - An office is now a **taphouse**: a place abroad where your beer is sold.
 - Several Ships of one line may be docked. This is a test, to be reviewed: *players want to ship now*. Owning a recipe is enough for the next step. A first player marker, the tankard.
@@ -81,7 +81,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
-| 1 | The first move of the game may be to any space | The worker comes on from off the board, and it lets players start apart | All start on one space | `BESIDE`, and `move` in `engine.js` |
+| 1 | The first move of the game may be to any space | The worker comes on from off the board, and it lets players start apart | All start on one space | `move` in `engine.js` |
 | 2 | A basic Wharf building pays 3★ at once, a home one 1★ | When home paid more, almost nobody built on the Wharf and lines stayed worthless | 1, 2, 3★ by home site | `wharfPts`, `homePts` |
 | 3 | The key to a far city is a prestige building. It needs no taphouse on a line, only its own goal | It is the hard-won one | Any building at home | `targets` in `engine.js` |
 | 5 | A part-full Ship pays 2 grain a cask; the beer is gone | Minor, as you asked | A small benefit printed on each Ship | `failGrain` |

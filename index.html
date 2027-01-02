@@ -51,8 +51,8 @@ a{color:var(--sea)}
   hopped beer keeps, so it can travel, and towns across the sea are asking for it. That is how you build a trading house. Brew it, age it in your cellar, and load it onto a Ship you share with your rivals. <b>A full Ship sails at once and carries every
   cask aboard to its town</b>, on one of four trade lines: London, Bergen, Riga and Novgorod. There it waits until you build a taphouse in its place.
   The buildings on the Wharf at home serve everyone and set what those taphouses are worth, so each one you raise
-  is a choice: <b>build for the common good, or for your own brewery</b>. <b>This is the v10.3 test
-  build</b>: the rules, the rulebook, the print kit and the playable game all state it.</p>
+  is a choice: <b>build for the common good, or for your own brewery</b>. <b>This is the <span id="ver">current</span> test
+  build</b>: the rules, the rulebook and the playable game all state it. The print kit is older and waits for its next edition.</p>
 
   <div class="pages">
     <a class="pg rules" href="rulebook.html"><span class="t">📖 Rulebook</span>
@@ -77,10 +77,12 @@ a{color:var(--sea)}
   </ul>
 
   <div class="foot">
-    <span>The live build is <code>play.html</code> — its <code>KEY</code> marks the version.</span>
+    <span>The live build is <code>play.html</code> — its version is set once, in <code>rules-data.js</code>.</span>
     <span><a href="archive/v5/play.html">Archive — v5.8</a> · <a href="archive/v6/play.html">v6.5b</a> · <a href="archive/v8/play.html">v8.2</a> (all playable)</span>
     <span><a href="https://github.com/seanwittmeyer/hanse-game">GitHub</a></span>
   </div>
 </div>
+<script src="rules-data.js"></script>
+<script>document.getElementById('ver').textContent=MBD.VERSION.n+' “'+MBD.VERSION.nm+'”';</script>
 </body>
 </html>

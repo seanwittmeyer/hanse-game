@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v108a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v109a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -29,7 +29,7 @@ By number of players:
 
 ## 2. A turn
 
-1. **Move** your worker to a space beside its own, never across the corner: Brew and Cellar are not beside each other, nor are Harbor and Build. You may not stay. Rivals there do not matter. Your first move of the game may be to any space.
+1. **Move** your worker to any of the other three spaces. You may not stay. Rivals there do not matter. Your first move of the game may be to any space.
 2. Do that space's **action**, if you can and want to.
 3. Use **one** of that space's two **slots**, or none.
 

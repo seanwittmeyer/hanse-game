@@ -2,13 +2,14 @@
 //   legal(s)      every move the player to decide may make now
 //   apply(s, m)   makes that move, then runs on to the next decision
 //   score(s, p)   a player's points, by where they come from
+// The log line {k:'pass'} marks a step that held nothing this player could do, with the table as it was: why.js says what stood in the way.
 // The log line {k:'reveal'} marks a move that turned up something hidden from every player: the page lets nobody undo past it.
 // No page, no clock and no hidden state: play.html, the AI and the test harness all drive this file.
 // The facts (costs, counts, tiles, beers) live in rules-data.js.
 (function(root){
 'use strict';
 const D=(typeof module!=='undefined'&&module.exports)?require('./rules-data.js'):root.MBD;
-const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,BESIDE,SLOTS,LN,BN}=D;
+const {DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,PRESTIGE,SHIPS,SPACES,SLOTS,LN,BN}=D;
 const TN=Object.keys(TOWNS),LEARN=BN.filter(b=>BEERS[b].step==='town'||BEERS[b].step==='strong');
 
 const isLine=k=>!!(TILES[k]&&TILES[k].base);
@@ -191,7 +192,7 @@ function legal(s){
   const t=top(s);if(!t||s.over)return [];const p=s.players[t.p];
   switch(t.k){
     case 'pick':return t.opts.map(x=>({k:'keep',t:x}));
-    case 'move':return (p.at?BESIDE[p.at]:SPACES).map(x=>({k:'move',to:x}));
+    case 'move':return SPACES.filter(x=>x!==p.at).map(x=>({k:'move',to:x}));
     case 'act':{let o;
       if(p.at==='brew')o=brewMoves(s,p);else if(p.at==='harbor')o=shipMoves(s);else if(p.at==='build')o=buildMoves(s,p);else o=[{k:'cellar'}];
       return o.concat(SKIP);}
@@ -287,7 +288,7 @@ function useTile(s,p,m){
   }
 }
 // the top buildings of a stack, to raise one: paid for, or free as a town's gift
-function drawFrom(s,p,l,free){const n=Math.min(DIALS.buildDraw+(leads(s,p,'novgorod')?1:0),s.stacks[l].length);if(!n)return;say(s,{k:'draw',p:p.id,line:l,n});if(n>1)say(s,{k:'reveal'});s.q.push({k:'take',p:p.id,line:l,n,free});}
+function drawFrom(s,p,l,free){const n=Math.min(DIALS.buildDraw+(leads(s,p,'novgorod')?1:0),s.stacks[l].length);if(!n){say(s,{k:'nostack',p:p.id,line:l});return;}say(s,{k:'draw',p:p.id,line:l,n});if(n>1)say(s,{k:'reveal'});s.q.push({k:'take',p:p.id,line:l,n,free});}
 // once you have built, you may pay to build again
 function second(s,t){if(t.k==='act')s.q.push({k:'again',p:t.p});}
 function apply(s,m){
@@ -344,7 +345,7 @@ function settle(s){
     if(t.k==='jopen'&&(t.j==='grain'||t.j==='hops'||t.j==='star')){s.q.pop();const p=s.players[t.p];if(t.j==='star'){p.feast+=DIALS.jopenPts;say(s,{k:'jopstar',p:p.id});}else gain(s,p,t.j==='grain'?3:0,t.j==='hops'?2:0,'jopen');continue;}
     const o=legal(s);
     if(t.k==='recipe'&&!o.length){s.q.pop();say(s,{k:'norecipe',p:t.p});continue;}
-    if(!o.length||(o.length===1&&o[0].k==='skip')){s.q.pop();if(t.k==='take')tidy(s,t);continue;}
+    if(!o.length||(o.length===1&&o[0].k==='skip')){if(s.ev)say(s,{k:'pass',p:t.p,step:t.k,was:clone(s)});s.q.pop();if(t.k==='take')tidy(s,t);continue;}
     if(o.length===1&&(t.k==='recipe'||t.k==='land'||(t.k==='tileA'&&PLAIN.includes(TILES[t.b].base||t.b)))){apply(s,o[0]);return;}
     return;
   }

@@ -63,7 +63,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 | Verb | Means | Banned |
 |---|---|---|
-| **move** | take your worker to a space **beside** its own; the pilot moves too | walk |
+| **move** | take your worker to **any other** space; the pilot moves too | walk |
 | **gain / pay** | goods in and out: *Gain 2 grain*, *pay 1 grain: 2 hops* | source, collect, spend |
 | **swap** | goods for goods, at the Exchange | trade |
 | **brew** | pay a beer's cost and set a die on its tile. Prints **Brew** | make |
