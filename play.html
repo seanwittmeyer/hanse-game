@@ -135,6 +135,12 @@
   :is(#bar,#coach,.coachnote,.cap,#log,.side .lbl,#tip,.won) img.ui{width:auto;height:var(--i);vertical-align:calc(.84em - var(--i)/2);margin:-.5em 0}
   #bar .chip,#houses .cap .chip,#bar .chip .won{--i:1.3em}
   .chip .iw,.chip .won{display:inline-flex;align-items:center}   /* in a pill, on the middle of the pill */
+  /* THE WORDS IN A PILL OR A BUTTON stand --d lower than the font puts them, which is the middle to the eye beside an icon. Only the words move: the padding gives below what it takes above, and the icons go back up by as much */
+  .chip b,.chip .note{position:relative;top:.5px}.cap .chip b{top:.9px}
+  #bar,#coach{--d:.5px}#bar .barbtn{--d:.7px;padding:calc(5px + var(--d)) 11px calc(5px - var(--d))}#bar .who{padding:calc(2px + var(--d)) 10px calc(2px - var(--d))}
+  #bar .acts button{padding:calc(6px + var(--d)) 12px calc(6px - var(--d))}
+  #bar .acts button :is(img.ai,svg){position:relative;top:calc(0px - var(--d))}
+  @media(max-width:860px){#bar .acts button{padding:calc(7px + var(--d)) 9px calc(7px - var(--d))}}
   /* LOG */
   #log{font-size:.78rem;max-height:300px;overflow:auto;line-height:1.4}
   #log div{padding:2px 0;border-bottom:1px solid rgba(0,0,0,.06)}
@@ -1051,10 +1057,10 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards,jop:p.jop,jopen:p.jopAt});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="This player has the first player marker, so every round starts here.">'+HC.firstTok()+'</span>':'')
-    +chip(LU('star')+' '+sc.total,scoreTip(p))
-    +chip(LU('taphouse')+' '+E.pieces(p),'This player has '+plural(E.pieces(p),'open taphouse')+'.')+(p.aboard?chip(LU('sailboat')+' '+p.aboard,'This player has '+plural(p.aboard,'cask')+' aboard docked Ships.'):'')
-    +(p.land.length?chip(LU('dices')+' '+p.land.length,'This player has '+(p.land.length===1?'1 die':p.land.length+' dice')+' waiting in towns.'):'')
-    +(p.filled?chip(LU('sail')+' '+p.filled,'This player has filled '+plural(p.filled,'Ship')+'.'):'')
+    +chip(LU('star')+'<b>'+sc.total+'</b>',scoreTip(p))
+    +chip(LU('taphouse')+'<b>'+E.pieces(p)+'</b>','This player has '+plural(E.pieces(p),'open taphouse')+'.')+(p.aboard?chip(LU('sailboat')+'<b>'+p.aboard+'</b>','This player has '+plural(p.aboard,'cask')+' aboard docked Ships.'):'')
+    +(p.land.length?chip(LU('dices')+'<b>'+p.land.length+'</b>','This player has '+(p.land.length===1?'1 die':p.land.length+' dice')+' waiting in towns.'):'')
+    +(p.filled?chip(LU('sail')+'<b>'+p.filled+'</b>','This player has filled '+plural(p.filled,'Ship')+'.'):'')
     +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr(tokenTip(l))+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
 function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.filter(p=>p!==me),R=document.getElementById('rivals');
