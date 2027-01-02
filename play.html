@@ -53,6 +53,7 @@
     padding:6px 12px;font-size:.9rem;background:var(--parch2);color:var(--ink);transition:.12s}
   button:hover{background:var(--gold2)}
   button.primary{background:var(--gold);font-weight:bold}
+  #endbtn{background:linear-gradient(90deg,#f0cb62 var(--t,0%),var(--gold) var(--t,0%));color:var(--ink)}
   button.go{background:var(--green);color:var(--parch)}
   button.go:hover{background:#5d8549}
   button.go .i-grain,button.primary .i-grain{color:#ffe08a!important}button.go .i-hops,button.primary .i-hops{color:#d3f0b4!important}
@@ -439,13 +440,23 @@ function choose(o){Object.assign(UI.sel,o);render();}
 function back(k){if(k)delete UI.sel[k];else UI.sel={};render();}
 function play(i){const m=M[i];if(!m)return;snapshot();const own=S.turn,setup=S.phase==='setup';
   UI.sel={};E.apply(S,m);if(S.ev.some(e=>e.k==='reveal'))undoStack=[];if(guide()){MBL.after(S);S.learn.n++;}drain();
-  if(!setup&&!S.over&&S.turn!==own)UI.hold=own;   // the turn is over: hold it until End Turn
+  if(!setup&&!S.over&&S.turn!==own){UI.hold=own;endMs=0;}   // the turn is over: hold it until End Turn, or until its clock runs out
   if(setup&&S.phase!=='setup'){undoStack=[];UI.since=[];}
   if(!setup||S.phase!=='setup')activeTab=UI.hold!=null?UI.hold:Math.max(0,E.actor(S));
   save();
   if(S.over){gameOver();render();return;}
   render();maybeRunAI();}
-function endTurn(){if(UI.hold==null)return;UI=freshUI();undoStack=[];save();render();maybeRunAI();}
+// End Turn presses itself after ten seconds, and its background fills as they pass. The clock stands still while something
+// is open to read or to choose, and while the page is out of sight (the browser draws no frames then)
+const END_MS=10000;let endMs=0,endAt=0,endRaf=0;
+const endBusy=()=>!!document.querySelector('.modal:not(.hidden),#topmenu:not(.hidden),#tip.on')||!!(S.learn&&!S.learn.off&&S.learn.back!=null);
+function endPaint(){const b=document.getElementById('endbtn');if(b)b.style.setProperty('--t',(endMs/END_MS*100).toFixed(2)+'%');}
+function endClock(){endPaint();if(!endRaf){endAt=performance.now();endRaf=requestAnimationFrame(endTick);}}
+function endTick(now){endRaf=0;if(UI.hold==null){endMs=0;return;}
+  if(!endBusy())endMs+=Math.max(0,Math.min(250,now-endAt));endAt=now;
+  if(endMs>=END_MS){endTurn();return;}
+  endPaint();endRaf=requestAnimationFrame(endTick);}
+function endTurn(){if(UI.hold==null)return;endMs=0;UI=freshUI();undoStack=[];save();render();maybeRunAI();}
 
 const atBuild=t=>t.k==='build'||t.k==='act'&&cur().at==='build';   // building, for the first or the second time
 const loads=()=>M.map((m,i)=>[m,i]).filter(x=>x[0].k==='load');
@@ -892,7 +903,7 @@ function renderBar(){
     A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> is taking a turn…';A.innerHTML='';return;}
   let prompt='',acts='';const undo=undoStack.length?btn('↶ Undo','doUndo()','ghost'):'';
-  if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary')+undo;return;}
+  if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary').replace('<button','<button id="endbtn"')+undo;endClock();return;}
   if(guide()&&!M.length){Pr.innerHTML=S.phase==='setup'?'The table is dealt.':'<b>'+p.name+'</b> to play.';A.innerHTML=undo;return;}
   const t=task(),sel=UI.sel,skip=findI(m=>m.k==='skip'),L=loadSel();
   const b=(f,label,cls,tip)=>{const i=typeof f==='number'?f:findI(f);return i<0?'':btn(label,'play('+i+')',cls||'go',tip);};
