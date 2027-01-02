@@ -40,14 +40,14 @@ function mainBoard(L,b){b=b||0;
   H+='<svg class="paint" viewBox="'+-b+' '+-b+' '+(28+2*b)+' '+(16+2*b)+'" style="left:'+-b+'in;top:'+-b+'in;width:'+(28+2*b)+'in;height:'+(16+2*b)+'in">'+sv+'</svg>';
   // the wharf: four spaces, and one ribbon a space that reads: use a building in one of its two slots / load
   for(const k in g.spaces){const r=g.spaces[k],R=k==='harbor'||k==='cellar',low=k==='build'||k==='cellar',G=at('space',k);
-    // the ribbon's end of the space is darkened under the ribbon and the icon beside it; the name is in the corner across from the ribbon
-    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png"><i class="gr"></i>'+ic(SPACE_LOOK[k][1],1.14,'position:absolute;'+(low?'bottom':'top')+':.17in;'+(R?'right':'left')+':.78in;filter:drop-shadow(0 .03in .06in #0009)')+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir')+(low?' up':''),'',G);
+    // the ribbon's end of the space is darkened under the ribbon and the icon beside it; the icon stands in the middle of what the ribbon leaves open, and the name is in the corner across
+    put(r,'<img class="s" alt="" src="art/'+SPACE_LOOK[k][0]+'.png"><i class="gr"></i>'+ic(SPACE_LOOK[k][1],1.14,'position:absolute;'+(low?'bottom':'top')+':.17in;'+(R?'right':'left')+':.98in;filter:drop-shadow(0 .03in .06in #0009)')+'<b>'+SPACE_NM[k]+'</b>','sp '+(R?'il':'ir')+(low?' up':''),'',G);
     put(r,'','fb','border-width:.115in;border-image:url('+A+'frame-wide.webp) 58 / .115in stretch');
     const w=.52,h=w*2.952,x=R?r[0]+2.5-w-.2:r[0]+.2,y=low?r[1]+2.5-h+.09:r[1]-.09,z=.52;
     put([x,y,w,h],'<img alt="" src="'+A+'ribbon.webp" style="position:absolute;inset:0;width:100%;height:100%;'+(low?'transform:rotate(180deg)':'')+'"><i style="position:absolute;left:.01in;right:.015in;height:.2in;'+(low?'bottom:0;transform:rotate(180deg)':'top:0')+';background:linear-gradient(#2b1a0ce0,#4a321a80 28%,#fff6 52%,#fff0);border-radius:.03in"></i>'
       +['use-building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
-    if(k==='build')put([r[0]+1.8,r[1]+1.45,.6,.95],cost(DIALS.wharfCost,.5),'bp');   // what a building on the Wharf costs
-    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],[1.72,1],[1.2,1.08]][i],w=.66,h=.73;   // clear of the name and the icon
+    if(k==='build')put([r[0]+1.26,r[1]+.76,.94,.4],cost(DIALS.wharfCost,.42),'bp');   // what a building on the Wharf costs, under the name
+    const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],k==='build'?[.95,1.5]:[.98,1.18],k==='build'?[.4,1.2]:[1.5,1.18]][i],w=.66,h=.73;   // beside the name and under the icon; at Build, clear of the cost
       put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none');});}
   // the eight slots, each with its quay for a Ship and its place for the pilot
   g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
@@ -172,7 +172,7 @@ const css=`
 .mb,.mbstage,.pb4{position:relative;font-family:Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;color:#2b2018;line-height:normal;font-size:16px}.mb{width:28in;height:16in}.mbin{position:absolute;inset:0;overflow:hidden}.mb *,.mbstage *,.pb4 *{box-sizing:border-box}
 .mb .paint{position:absolute;left:0;top:0;width:28in;height:16in}.mb .i,.mbo .i,.pb4 .i{position:absolute}.mb img.ai,.pb4 img.ai{object-fit:contain;vertical-align:0}
 .mb .sp{border-radius:.05in;overflow:hidden;box-shadow:0 3px 10px #0006}.mb .sp img.s{width:100%;height:100%;object-fit:cover}.mb .sp .gr{position:absolute;inset:0;background:linear-gradient(#170d05e0,#170d0599 28%,#170d0500 58%)}.mb .sp.up .gr{transform:scaleY(-1)}.mb .sp b{position:absolute;bottom:.27in;font:.38in/1 "Pirata One",Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;color:#fff;text-shadow:0 0 .03in #000,0 .015in .07in #000,0 0 .14in #000a}.mb .sp.up b{bottom:auto;top:.27in}.mb .ir b{right:.3in}.mb .il b{left:.3in}
-.mb .bp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05in;text-shadow:0 0 .05in #000;color:#fff;font:bold .26in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;z-index:4;pointer-events:none}.mb .bp span{display:flex;align-items:center;gap:.03in}.mb .bp .ic{position:static;margin:0}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.02in}
+.mb .bp{display:flex;align-items:center;justify-content:center;gap:.03in;border-radius:.2in;background:#1a0f0bb8;text-shadow:0 0 .05in #000;color:#fff;font:bold .26in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;z-index:4;pointer-events:none}.mb .bp span{display:flex;align-items:center;gap:.03in}.mb .bp .ic{position:static;margin:0}.mb .ot .ask{display:flex;flex-direction:column;gap:.03in;margin-right:.02in}
 .mb .fb{pointer-events:none;border-style:solid;border-color:transparent;z-index:2;border-radius:.05in}
 .mb .turn{position:absolute;left:50%;top:50%}.mb .turn>*{border-style:none;outline:none}
 .mb .dk{background:radial-gradient(closest-side,#06191f1c,#06191f00);border-radius:.12in;display:flex;align-items:center;justify-content:center}
