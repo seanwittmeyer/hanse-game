@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.6 “No Exceptions”** — `play.html`, KEY `hanse-v106a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.7 “Ship Now”** — `play.html`, KEY `hanse-v107a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.6 “No Exceptions”
+## 6. The current architecture — v10.7 “Ship Now”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -111,7 +111,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   tile over at home, use it on every Cellar visit, then build over it for a feast tile.
 - **The four lines** — near, middle, far, with rows that ask for older beer. Two lines start with a recipe and two with a building, and each town has its own price,
   so the lines are different roads. Leading a line pays 3★ and a power.
-- **The Ship as a contract** — shared berths, one docked Ship a line, cargo for whoever brings it in. Filling it pays no points: it lands
+- **The Ship as a contract** — shared berths, several Ships of a line in port at once, cargo for whoever brings it in. Filling it pays no points: it lands
   everyone's dice, yours among them.
 - **Three kinds of building** — *basic* ones belong to no line and bring goods and effects. *Line* buildings come later, give more, and are the only thing that
   makes taphouses worth more. *Prestige* ones open the far cities: at home for you, on the Wharf for everybody.
@@ -130,7 +130,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (280 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (288 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -254,6 +254,18 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.7 — Ship Now (2027-01-02, designer-asked, a test to review — `KEY hanse-v107a`)
+
+**What was asked.** *"i wonder if it's ok that the same ship can be docked. this would allow players to try and load up their own ship creating a mini race to get your beer delivered. remember, players want to ship now. i want to test this way, we can review later."*
+
+**What changed.** Any Ship may dock while the port has room, whatever its line, and the Shipyard docks the charter for any line. The step that put both face-up Ships under the stack is gone, since either can always dock.
+
+**What the table needed**, both the co-designer's picks. *Ship discs*: a second Ship of a line gets a white disc and a third a black one, and each of its dice on a ring stands on a disc of that color, so nobody has to remember which die
+sails with which Ship. *Held spaces*: the dice on a ring hold their spaces in the order they were loaded, whichever Ship sails first, so a later Ship can't push an older die out of its space.
+
+**Watch.** Whether people race to fill a Ship of their own, whether the port jams with Ships nobody fills, and whether the discs are worth their fuss. **Clue**, 40 games between Traders a count: two Ships of a line are in port on 6, 25 and 22 turns in a hundred
+with 2, 3 and 4 players. Length, points and full Ships stay about the same, and Ships filled by one player alone do not become more common. The Trader looks one turn ahead and does not plan a race, so only a table can answer.
 
 ### v10.6 — No Exceptions (2027-01-02, designer-ruled — `KEY hanse-v106a`)
 
@@ -665,7 +677,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.6 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.7 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

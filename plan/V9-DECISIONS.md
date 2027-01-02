@@ -28,7 +28,7 @@
 - A worker moves only to a space beside its own. One beer a visit to Brew. Two choices a turn, the action and one slot, except where a bonus is set off and at the Cellar.
 - Bringing in a Ship gives its cargo.
 - An office is now a **taphouse**: a place abroad where your beer is sold.
-- One docked Ship a line. Owning a recipe is enough for the next step. A first player marker, the tankard.
+- Several Ships of one line may be docked. This is a test, to be reviewed: *players want to ship now*. Owning a recipe is enough for the next step. A first player marker, the tankard.
 - The Cellar is a track of things to do that ends on moving the pilot, printed on the player board.
 - The boards and pieces say what they do in icons, with no rule text and nothing that is implied.
 - Three small rules are gone: a far city counting as two taphouses, no two of the same building, and 2 grain when no recipe is left to take.
@@ -57,6 +57,8 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T18 | You may draw buildings only if you can pay for one and have a place for the face-up one | Otherwise a draw is a free look at a stack | Let anyone draw and put both back | `RULES.md` §6 |
 | T19 | A Jopenbier's bonus comes before a Ship that it fills sails | It is the order of things on the table: load, bonus, sail | After the Ship has sailed | `RULES.md` §3 |
 | T17 | If a die is already on a town's ring, yours goes behind it | The order of loading has to show on the table, and a beer tile doesn't say whose it is | Put a marker on the berth | `RULES.md` §4 |
+| T20 | Ship discs: when a second Ship of a line docks it gets a white disc, a third a black one, and its dice on a ring stand on discs of that color. 4 white and 4 black | With two Ships of a line docked, nothing else shows which die sails with which | Leave the dice on the Ships; or go back to one docked Ship a line | `freeDisc` in `engine.js` |
+| T21 | The dice on a ring hold their spaces in the order they were loaded, whichever Ship sails first | A later Ship can't push an older die out of a space, and the ring itself shows the order | The dice of the Ship that sails first take the lowest free spaces, so the race is also for the space | `ring` and `closeUp` in `engine.js` |
 | T12 | The charter counts on the Ship track. A Ship that leaves part full or empty goes under the stack | The stack never runs out, so the end needs no second rule. In 80 searched games none got stuck | A charter that doesn't count | `sailFull`, `sendOff` in `engine.js` |
 | T13 | Whoever fills a Ship keeps it, for the Long quay's goal only. The charter doesn't count | You took the points off setting sail | A small good for the last cask | `engine.js` |
 | T14 | Novgorod's power: draw 1 more building each time you draw | Its old power was about filling Ships | | `LINES` |
@@ -87,11 +89,10 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | # | Decision | Why |
 |---|---|---|
 | G | One piece a row for each player, a taphouse or a die, always in the lowest row with room | It keeps your 2nd and 3rd taphouse asking for older beer, and a full row pushes you up |
-| H | A die on a ring counts as filling the space it will take, until its Ship leaves | You can see on the board what is taken |
+| H | A die on a ring holds the space it will take, until its Ship leaves | You can see on the board what is taken |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. | The craft never stops |
 | 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, paid for or given by a town. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
 | 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |
-| 6c | If neither face-up Ship can dock, both go under the stack and two more come out | Otherwise a quarter of Harbor visits had no face-up Ship to take |
 | 6d | The Great cellar asks for a cask aged 3, not a strong recipe | A strong recipe now takes your last home site, or a full cellar: the building would have come too late |
 | 6f | The Tavern is now the **Market hall** | A Tavern and a taphouse would blur. It trades a cask for grain and hops, which is what a market does |
 | 6e | The Guild house at home gives 1 grain or 1 hop, no longer a recipe | A recipe every Cellar visit would have made the other two ways pointless. **The other way**: keep it as a place to buy one. It added a little with 2 players |

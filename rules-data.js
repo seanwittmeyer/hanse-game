@@ -108,7 +108,7 @@ const SAYS={
   tavern:['Serve a cask for 2 grain and 2 hops.','Serve a cask for 1 grain and 1 hop.','Serve a cask for goods. Gain 1 hop.','Serve a cask for goods. Gain 1 hop.'],
   weigh:['Load a cask on any Ship.','Load a cask on any Ship.','Load a cask on any Ship. Gain 1 hop.','Load a cask on any Ship. Gain 1 hop.'],
   pilothouse:['Move the pilot 1 slot.','Move the pilot 1 slot.','Move the pilot 1 slot. Gain 1 hop.','Move the pilot 1 slot. Gain 1 hop.'],
-  shipyard:['Dock the charter for any free line.','Dock the charter for any free line.','Dock the charter. Gain 1 hop.','Dock the charter. Gain 1 hop.'],
+  shipyard:['Dock the charter for any line.','Dock the charter for any line.','Dock the charter. Gain 1 hop.','Dock the charter. Gain 1 hop.'],
   granary:['Gain 3 grain.','Gain 1 grain.','Gain 3 grain and 1 hop.','Gain 1 grain and 1 hop.'],
   exchange:['Swap 2 grain and 2 hops, either way.','Swap 2 grain and 2 hops, either way.','Swap 2 grain and 2 hops. Gain 1 hop.','Swap 2 grain and 2 hops. Gain 1 hop.'],
   racking:['Decrease one die, increase another.','Decrease one die, increase another.','Change two dice. Gain 1 hop.','Change two dice. Gain 1 hop.'],
@@ -153,12 +153,12 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     note:['You have '+d.dice+' dice.','A die that lands in a town comes home when you open a taphouse there.']},
   {t:'The Four Spaces',ic:'anchor',rows:[
     ['flask-conical','Brew','Pay the cost of a beer whose recipe you have. You need a free die and a free cellar space.'],
-    ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players.'],
+    ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players. A second Ship of a line gets a disc.'],
     ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to do one more.'],
     ['cellar','Cellar','Work along your cellar line from left to right. Only the pilot’s step is required. If you have '+d.cellar+' casks, you may also pay for a recipe.']]},
   {t:'At One of the Two Slots',ic:'use-building',rows:[
     ['building-2','Goods and building','You may gain the grain or buy the hops, and then use the building there, whoever raised it.'],
-    ['package-plus','Or load a cask','Put a ready beer on the Ship there. Set its die on the ring of the next town along, or of one where you have an open taphouse. It must be as old as the row asks. You may also choose no town.']]},
+    ['package-plus','Or load a cask','Put a ready beer on the Ship there. Set its die on the ring of the next town along, or of one where you have an open taphouse. It must be as old as the row asks. If the Ship has a disc, stand the die on one of the same color. You may also choose no town.']]},
   {t:'At Build',ic:'hammer',rows:[
     ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
     ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. A town’s reward is free. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],

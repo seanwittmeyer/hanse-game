@@ -24,7 +24,7 @@ function ships(s){const o=[];LN.forEach((l,li)=>SHIPS.forEach(([b,g,h,c])=>{if(s
 function newGame(opts){
   const n=opts.players.length;
   const s={np:n,rng:(opts.seed==null?Math.random()*4294967296:opts.seed)|0,round:1,first:0,turn:0,phase:'setup',ending:false,over:false,
-    slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,full:0,lastRound:0,charterOut:false,
+    slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,full:0,lastRound:0,charterOut:false,loaded:0,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],jopen:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
       at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,land:[],pub:[],halls:0,filled:0,jop:null,jopAt:null,feast:0,pts:{build:0},turns:0}))};
@@ -38,7 +38,7 @@ function newGame(opts){
   s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));
   s.prestige=shuffle(s,Object.keys(PRESTIGE)).slice(0,DIALS.prestigeDeal(n));
   s.jopen=shuffle(s,Object.keys(JOPEN)).slice(0,DIALS.jopenShow(n));
-  const c=s.deck.pop();s.slots[DIALS.firstShip].ship={line:c.line,b:c.b,g:c.g,h:c.h,ch:0,load:[]};s.pilot=DIALS.firstPilot;
+  const c=s.deck.pop();s.slots[DIALS.firstShip].ship={line:c.line,b:c.b,g:c.g,h:c.h,ch:0,disc:0,load:[]};s.pilot=DIALS.firstPilot;
   while(s.show.length<DIALS.show)s.show.push(s.deck.pop());
   for(let i=n-1;i>=0;i--){const j=(s.first+i)%n;s.q.push({k:'pick',p:j,opts:deal[j]});}
   settle(s);return s;
@@ -47,8 +47,8 @@ function newGame(opts){
 // ---- a fast copy, for undo and for the AI's look ahead ----
 function clone(s){
   const o={np:s.np,rng:s.rng,round:s.round,first:s.first,turn:s.turn,phase:s.phase,ending:s.ending,over:s.over,
-    slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w}))}:null})),
-    box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,full:s.full,lastRound:s.lastRound,charterOut:s.charterOut,
+    slots:s.slots.map(x=>({tile:x.tile,ship:x.ship?{line:x.ship.line,b:x.ship.b,g:x.ship.g,h:x.ship.h,ch:x.ship.ch,disc:x.ship.disc,load:x.ship.load.map(l=>({p:l.p,b:l.b,d:l.d,t:l.t,w:l.w,o:l.o}))}:null})),
+    box:s.box.slice(),deck:s.deck.slice(),show:s.show.slice(),stacks:{},pilot:s.pilot,sailed:s.sailed,full:s.full,lastRound:s.lastRound,charterOut:s.charterOut,loaded:s.loaded,
     tokens:Object.assign({},s.tokens),row:s.row.slice(),recs:Object.assign({},s.recs),wait:s.wait.slice(),feast:s.feast.slice(),prestige:s.prestige.slice(),jopen:s.jopen.slice(),
     q:s.q.map(t=>t.opts?Object.assign({},t,{opts:t.opts.slice()}):Object.assign({},t)),ev:null,
     players:s.players.map(p=>({id:p.id,name:p.name,color:p.color,ai:p.ai,grain:p.grain,hops:p.hops,at:p.at,cellar:p.cellar.map(c=>({b:c.b,d:c.d})),
@@ -92,10 +92,12 @@ function lying(s,pid,t){let n=0;for(const x of s.slots)if(x.ship)for(const l of 
 function nextRow(s,p,t){
   const cap=SPOTS[TOWNS[t].kind],used=cap.map(()=>0);let mine=p.rows[t]||0;
   for(const q of s.players){const m=q.rows[t]||0;for(let r=0;r<cap.length;r++)if(m>>r&1)used[r]++;}
-  for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.t===t){used[a.w]++;if(a.p===p.id)mine|=1<<a.w;}
+  for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.t===t&&a.w>=0){used[a.w]++;if(a.p===p.id)mine|=1<<a.w;}
   for(const q of s.players)for(const a of q.land)if(a.t===t){used[a.w]++;if(q===p)mine|=1<<a.w;}
   for(let r=0;r<cap.length;r++)if(!(mine>>r&1)&&used[r]<cap[r])return r;
   return -1;}
+// the dice on the ring of a town, in the order they were loaded, whatever Ship they sail with
+const ring=(s,t)=>[].concat(...s.slots.map(x=>x.ship?x.ship.load.filter(l=>l.t===t):[])).sort((a,b)=>a.o-b.o);
 // the taphouses a player could open on a line now: [town, the age it asks]
 function targets(s,p,l){
   const out=[],ts=LINES[l].towns;let sent=0;for(const x of s.slots)if(x.ship)for(const a of x.ship.load)if(a.p===p.id&&a.t)sent++;
@@ -142,15 +144,12 @@ function loadMoves(s,p,only){
       o.push({k:'load',s:i,c:ci,t:null});});}
   return o;
 }
-const lineOpen=(s,l)=>!s.slots.some(x=>x.ship&&x.ship.line===l);   // one docked Ship a line
+// Ships of one line are told apart by a disc: none, white (1) or black (2), the first that no docked Ship of the line has
+function freeDisc(s,l){let n=0;while(s.slots.some(x=>x.ship&&x.ship.line===l&&(x.ship.disc||0)===n))n++;return n;}
 function shipMoves(s){const o=[];if(docked(s)>=DIALS.portRoom[s.np])return o;
-  s.show.forEach((x,i)=>{if(x&&lineOpen(s,x.line))o.push({k:'ship',src:i});});const c=s.deck[s.deck.length-1];if(c&&lineOpen(s,c.line))o.push({k:'ship',src:'deck'});
+  s.show.forEach((x,i)=>{if(x)o.push({k:'ship',src:i});});if(s.deck.length)o.push({k:'ship',src:'deck'});
   return o.concat(charterMoves(s));}
-// neither face-up Ship can dock: both go under the deck and the next ones are laid out, until one can
-function freshShips(s){const can=a=>a.some(x=>lineOpen(s,x.line));if(docked(s)>=DIALS.portRoom[s.np]||can(s.show)||!can(s.deck))return;
-  while(!can(s.show)){s.deck.unshift.apply(s.deck,s.show.splice(0));while(s.show.length<DIALS.show&&s.deck.length)s.show.push(s.deck.pop());}
-  say(s,{k:'fresh'});say(s,{k:'reveal'});}
-function charterMoves(s){if(s.charterOut||docked(s)>=DIALS.portRoom[s.np])return [];return LN.filter(l=>lineOpen(s,l)).map(l=>({k:'ship',src:l}));}
+function charterMoves(s){if(s.charterOut||docked(s)>=DIALS.portRoom[s.np])return [];return LN.map(l=>({k:'ship',src:l}));}
 // aging stops at the beer's ready age; an increase takes any die up to 6
 const agesTo=c=>BEERS[c.b].max;
 function upMoves(p,aging,not){const o=[],seen={};p.cellar.forEach((c,i)=>{if(i===not||c.d>=(aging?agesTo(c):DIALS.topDie)||seen[c.b+c.d])return;seen[c.b+c.d]=1;o.push({k:'up',c:i});});return o;}
@@ -233,8 +232,8 @@ function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why})
 function increase(s,p,i,n,aging){const c=p.cellar[i],a=c.d;c.d=Math.min(aging?agesTo(c):DIALS.topDie,a+n);say(s,{k:aging?'age':'up',p:p.id,b:c.b,a,d:c.d});}
 function doLoad(s,p,m){
   const h=s.slots[m.s].ship,c=p.cellar.splice(m.c,1)[0];p.aboard++;
-  h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1});
-  say(s,{k:'load',p:p.id,b:c.b,d:c.d,line:h.line,t:m.t||null,s:m.s});
+  h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1,o:++s.loaded});
+  say(s,{k:'load',p:p.id,b:c.b,d:c.d,line:h.line,disc:h.disc||0,t:m.t||null,s:m.s});
   const pid=p.id;s.q.push({k:'full',p:pid,s:m.s});
   if(c.b==='jopenbier'){s.q.push({k:'jopen',p:pid,j:p.jop});if(p.line.length<DIALS.siteCost.length){p.jopAt=p.jop;say(s,{k:'flip',p:pid,j:p.jop});}}
   if(c.b==='mumme')s.q.push({k:'more',p:pid,s:m.s});
@@ -245,8 +244,8 @@ function doLoad(s,p,m){
 function putBack(s,i){const h=s.slots[i].ship;s.slots[i].ship=null;if(h.ch)s.charterOut=false;return h;}
 function sailFull(s,i){
   const h=putBack(s,i),by=h.load[h.load.length-1],f=s.players[by.p];s.sailed++;s.full++;
-  say(s,{k:'sail',line:h.line,p:f.id,s:i});
-  for(const l of h.load){const p=s.players[l.p];p.aboard--;if(l.t){p.land.push({t:l.t,w:nextRow(s,p,l.t),d:l.d});say(s,{k:'land',p:l.p,t:l.t,d:l.d});}}   // the die loaded first lands first, and each waits in its town
+  say(s,{k:'sail',line:h.line,p:f.id,s:i,disc:h.disc||0});
+  for(const l of h.load){const p=s.players[l.p];p.aboard--;if(l.t){p.land.push({t:l.t,w:l.w,d:l.d});say(s,{k:'land',p:l.p,t:l.t,d:l.d});}}   // each lands in the space it held, and waits there
   if(!h.ch)f.filled++;   // the filler keeps the Ship; the charter goes back beside the board
   if(has(f,'quay'))gain(s,f,3,0,'quay');
   if(s.full>=DIALS.track[s.np]&&!s.ending){s.ending=true;s.lastRound=s.round+1;say(s,{k:'ending',p:f.id});}   // the track is full: this round, and one more
@@ -256,6 +255,11 @@ function sendOff(s,i){                                   // the pilot reaches a 
   if(!h.load.length){say(s,{k:'empty',line:h.line});return;}
   s.sailed++;say(s,{k:'early',line:h.line,n:h.load.length,b:h.b});
   for(const l of h.load){const p=s.players[l.p];p.aboard--;gain(s,p,DIALS.failGrain,0,'early');}
+  closeUp(s,h.load);
+}
+// dice left a ring: those still on it take their spaces again, in the order they were loaded
+function closeUp(s,gone){
+  for(const t of new Set(gone.map(l=>l.t)))if(t){const on=ring(s,t);on.forEach(l=>{l.w=-1;});on.forEach(l=>{l.w=nextRow(s,s.players[l.p],t);});}
 }
 function movePilot(s,n){for(let k=0;k<n;k++){s.pilot=(s.pilot+1)%8;if(s.slots[s.pilot].ship)sendOff(s,s.pilot);}}
 function takeShip(s,p,src){
@@ -295,11 +299,11 @@ function apply(s,m){
     case 'skip':if(t.k==='take')tidy(s,t);break;
     case 'keep':{const o=t.opts.find(x=>x!==m.t);s.box.push(o);   // the other goes back in the box
       p.line.push(m.t);p.pts.build+=DIALS.homePts;say(s,{k:'start',p:p.id,t:m.t});break;}
-    case 'move':p.at=m.to;say(s,{k:'move',p:p.id,to:m.to});if(m.to==='harbor')freshShips(s);s.q.push({k:'slot',p:p.id},{k:'act',p:p.id});break;
+    case 'move':p.at=m.to;say(s,{k:'move',p:p.id,to:m.to});s.q.push({k:'slot',p:p.id},{k:'act',p:p.id});break;
     case 'brew':if(m.j){p.jop=m.j;s.jopen.splice(s.jopen.indexOf(m.j),1);}doBrew(s,p,m.b,m.free);
       if(m.b==='broyhan')s.q.push({k:'other',p:p.id,c:p.cellar.length-1});break;
     case 'ship':takeShip(s,p,m.src);break;
-    case 'dock':s.slots[m.s].ship=Object.assign({},t.ship,{load:[]});say(s,{k:'dock',p:p.id,s:m.s,line:t.ship.line});break;
+    case 'dock':{const disc=freeDisc(s,t.ship.line);s.slots[m.s].ship=Object.assign({},t.ship,{disc,load:[]});say(s,{k:'dock',p:p.id,s:m.s,line:t.ship.line,disc});}break;
     case 'good':gain(s,p,m.g==='grain'?1:0,m.g==='hops'?1:0,'bergen');break;
     case 'cellar':{say(s,{k:'cellar',p:p.id});s.q.push({k:'pilot',p:p.id},{k:'buy',p:p.id});   // the last two steps: a full cellar may buy a recipe, then the pilot moves
       s.q.push({k:'homeJopen',p:p.id});   // a Jopenbier tile lies on the first empty site, so it comes after the buildings
@@ -371,6 +375,6 @@ function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,
 const pilotNext=(s,i)=>Math.ceil((((i-s.pilot+8)%8)||8)/DIALS.pilotSteps[s.np]);
 
 const E={D,newGame,ships,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,targets,pieces,met,has,room,leads,
-  brewable,crafts,startDie,beerAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,lineOpen,isLine,dice,canOpen,farKey,townPts};
+  brewable,crafts,startDie,beerAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,ring,freeDisc,isLine,dice,canOpen,farKey,townPts};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.MBE=E;
 })(typeof self!=='undefined'?self:this);

@@ -17,7 +17,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | **The number of dice** | how soon a player runs short · dice waiting abroad · the second Build for 2 grain · free Gruit · the wells on the player board · casks in the cellar |
 | **A second Build** | its price · dice home at once · two taphouses in one turn · the length of a turn |
 | **The hop price** (Ships docked) | room in the port · Harbor · the charter and Shipyard · the pilot · every strong beer · sites 2 and 3 · Counting house · London |
-| **One docked Ship a line** | which Ship the dice on a line’s rings belong to · Harbor choices, and the rule for when neither face-up Ship can dock · the charter and Shipyard · room in the port |
+| **Several docked Ships of a line** | the Ship discs, which show whose Ship a die on a ring sails with · the order of dice on a ring and the spaces they hold, also when a later Ship sails first or one leaves early · the charter and Shipyard · room in the port |
 | **Room in the port, pilot steps** | how long a Ship waits · part-full Ships · the hop price · who can load · an all-covered Wharf, where the pilot is what frees the port |
 | **The Ship track** | its spaces by number of players · the charter counts, Ships sent off early don't and go under the stack · the last round and one more, so equal turns · turns · whether Jopenbier can age in time · the last dice, which need a Build before the end |
 | **Berths and cargo** | the share of solo Ships · goods income · the 2-player Ships, which leaves out the 3-berth Ships |

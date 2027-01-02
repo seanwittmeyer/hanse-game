@@ -47,13 +47,27 @@ group('brew');
   s=table(3);p=rich(s);p.aboard=2;p.land=[{t:'ribe',w:0,d:1}];p.cellar=[{b:'gruit',d:1}];t('four dice in all: cellar, Ships and towns',!E.room(p));
   s=table(3);p=rich(s);p.line.push('great');t('Great cellar: 1 older, to the limit',E.startDie(p,'hopped')===2&&E.startDie(p,'gruit')===1);}
 
-group('one docked Ship a line');
-{const at=(show,deck,n)=>{const s=table(n||3);s.slots[0].ship=ship('london',2);s.show=show.map(l=>ship(l,2));s.deck=deck.map(l=>ship(l,2));go(s,{k:'move',to:'harbor'});return s;};
-  let s=at(['london','riga'],['bergen']);t('not the docked line, face up',!can(s,{k:'ship',src:0})&&can(s,{k:'ship',src:1}));t('nor the charter for it',!can(s,{k:'ship',src:'london'})&&can(s,{k:'ship',src:'riga'}));t('the deck, if its back shows a free line',can(s,{k:'ship',src:'deck'}));
-  s=at(['riga','bergen'],['london']);t('nor off the deck',!can(s,{k:'ship',src:'deck'}));
-  s=at(['london','london'],['riga','bergen','london','london']);t('neither can dock: both go under, until one can',s.show.map(x=>x.line).join()==='bergen,riga'&&s.deck.length===4&&s.deck.every(x=>x.line==='london'));
-  s=at(['london','london'],['london']);t('none left: the charter still comes',s.show.length===2&&E.legal(s).filter(m=>m.k==='ship').length===3);
-  s=table(3);s.slots[0].ship=ship('london',2);s.q=[{k:'tileA',p:0,b:'shipyard'}];t('the Shipyard too',!can(s,{src:'london'})&&can(s,{src:'riga'}));}
+group('several docked Ships of a line');
+{let s=table(3);s.slots[0].ship=ship('london',2);s.show=[ship('london',2),ship('london',3)];s.deck=[ship('riga',2),ship('london',2)];go(s,{k:'move',to:'harbor'});
+  t('a second Ship of the line, from anywhere',[0,1,'deck','london'].every(x=>can(s,{k:'ship',src:x}))&&s.show.length===2&&s.deck.length===2);
+  go(s,{k:'ship',src:0});go(s,{k:'dock',s:2});t('the second gets a white disc',s.slots[2].ship.disc===1&&!s.slots[0].ship.disc);
+  s.q=[{k:'tileA',p:0,b:'shipyard'}];t('the Shipyard too',LN.every(l=>can(s,{src:l})));go(s,{src:'london'});go(s,{k:'dock',s:3});t('the third a black one',s.slots[3].ship.disc===2);
+  s.slots[0].ship=null;t('the first disc not in use',E.freeDisc(s,'london')===0);s.slots[0].ship=ship('london',2);s.slots[2].ship=null;t('white again once its Ship has left',E.freeDisc(s,'london')===1&&E.freeDisc(s,'riga')===0);
+  s.q=[{k:'act',p:0}];s.players[0].at='harbor';s.slots[5].ship=ship('riga',2);t('a full port still takes none',!E.legal(s).some(m=>m.k==='ship'));}
+// Kampen's first row has one space left. P1 waits for it on the first Ship, P2 is behind on the second, P0 behind both
+{const set=()=>{const s=table(4),[a,b,c,d]=s.players;[a,d].forEach(q=>{q.off.kampen=1;q.rows.kampen=1;});const o=E.newGame({players:seats(4),seed:1});
+    s.slots[1].ship=Object.assign(ship('london',3),{disc:0});s.slots[2].ship=Object.assign(ship('london',2),{disc:1});s.slots[0].tile=null;
+    const load=(q,i,d)=>{q.cellar=[{b:'gruit',d}];q.at='harbor';s.q=[{k:'move',p:3},{k:'slot',p:q.id}];go(s,{k:'load',s:i,t:'kampen'});};
+    a.off.kampen=2;a.rows.kampen=3;load(b,1,1);load(c,1,1);return {s,a,b,c,d,load};};
+  let {s,a,b,c,d,load}=set();t('held in the order of loading',b&&E.ring(s,'kampen').map(l=>l.w).join()==='0,0');
+  load(d,2,2);d.cellar=[];t('behind them, on the other Ship',E.ring(s,'kampen').map(l=>l.p+':'+l.w).join()==='1:0,2:0,3:1');
+  s.slots[2].ship.load.push({p:0,b:'gruit',d:1,t:null,w:-1,o:++s.loaded});s.slots[2].ship.load.pop();a.cellar=[{b:'gruit',d:1}];a.at='harbor';s.q=[{k:'move',p:3},{k:'slot',p:0}];go(s,{k:'load',s:2,t:null});
+  t('the later Ship sails first, and its die takes the space it held',d.land.length===1&&d.land[0].w===1&&a.land.length===0);t('the dice of the other Ship stay',E.ring(s,'kampen').length===2&&s.slots[1].ship.load.length===2&&b.aboard===1);}
+{const s=table(4),[a,b,c,d]=s.players,put=(q,i,d)=>{q.cellar=[{b:'gruit',d}];q.at='harbor';s.q=[{k:'move',p:3},{k:'slot',p:q.id}];go(s,{k:'load',s:i,t:'bruges'});};
+  for(const q of s.players){q.off.kampen=1;q.rows.kampen=1;}c.off.bruges=d.off.bruges=1;c.rows.bruges=d.rows.bruges=1;s.slots[1].ship=ship('london',2);s.slots[2].ship=Object.assign(ship('london',2),{disc:1});
+  put(a,1,3);put(b,2,4);t('pushed up a row by a die ahead of it',E.ring(s,'bruges').map(l=>l.w).join()==='0,1');const z=E.clone(s);t('a copy keeps the discs and the order',z.slots[2].ship.disc===1&&E.ring(z,'bruges').map(l=>l.p).join()==='0,1');
+  s.pilot=0;s.q=[{k:'move',p:3},{k:'pilot',p:0}];b.at='brew';s.slots[2].ship.b=3;const P=s.slots[1].ship;P.b=3;s.q=[{k:'move',p:3},{k:'tileA',p:0,b:'pilothouse'}];go(s,{k:'use'});
+  t('a Ship ahead leaves, and the die behind moves up to the space it freed',!s.slots[1].ship&&E.ring(s,'bruges').map(l=>l.p+':'+l.w).join()==='1:0');}
 
 group('harbor');
 {let s=table(2),p=s.players[0];const c=s.show[0];go(s,{k:'move',to:'harbor'});go(s,{k:'ship',src:0});t('cargo is yours',p.grain===3+c.g&&p.hops===1+c.h);t('refilled',s.show.length===2);
@@ -158,7 +172,7 @@ group('two dice for one space');
 group('the computer players');
 {const A=require('../ai.js');let n=0,bad=0,back=0;for(let g=0;g<160;g++){const s=E.newGame({players:seats(3),seed:g,first:0});while(E.top(s).k==='pick')E.apply(s,E.legal(s)[0]);const top=s.deck[s.deck.length-1].line,z=E.clone(s);E.reshuffle(z,g);if(z.deck[z.deck.length-1].line===top&&z.deck.length===s.deck.length)back++;
     if(s.slots[0].ship.line!==top)continue;E.apply(s,{k:'move',to:'harbor'});if(E.top(s).k!=='act')continue;n++;const m=A.decide(s,'guildmaster',{ms:4000,iters:120});if(!E.legal(s).some(x=>JSON.stringify(x)===JSON.stringify(m)))bad++;}
-  t('they see the line on the back of the top Ship, as everyone does',back===160);t('they never bring in a second Ship of a line ('+bad+' of '+n+')',n>10&&!bad);}
+  t('they see the line on the back of the top Ship, as everyone does',back===160);t('their moves at a second Ship of a line are legal ('+bad+' of '+n+')',n>10&&!bad);}
 
 group('the Jopenbier');
 {const s=table(3),p=rich(s);p.jop='grain';p.line=['weigh'];p.cellar=[{b:'jopenbier',d:6}];s.slots[1].ship=ship('riga',3);p.at='harbor';s.q=[{k:'move',p:0}];go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});if(E.top(s).k==='age')go(s,{k:'skip'});const g=p.grain;go(s,{k:'load',t:null});
@@ -260,7 +274,7 @@ group('the line under the icons of a building');
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn)rival++;E.apply(s,l[E.rnd(R)*l.length|0]);
-      if(new Set(s.slots.filter(x=>x.ship).map(x=>x.ship.line)).size!==E.docked(s))inv++;if(s.players.some(p=>new Set(p.recipes).size!==p.recipes.length))inv++;
+      if(new Set(s.slots.filter(x=>x.ship).map(x=>x.ship.line+x.ship.disc)).size!==E.docked(s))inv++;if(s.players.some(p=>new Set(p.recipes).size!==p.recipes.length))inv++;
       for(const p of s.players){let ab=0;s.slots.forEach(x=>x.ship&&x.ship.load.forEach(c=>{if(c.p===p.id)ab++;}));if(ab!==p.aboard||p.cellar.length>3||ab+p.cellar.length>6||p.grain<0||p.hops<0||p.cellar.some(c=>c.d<1||c.d>DIALS.topDie))inv++;}
       if(E.docked(s)>DIALS.portRoom[np])inv++;if(s.row.length!==4||LN.some(l=>s.stacks[l].some(k=>E.isLine(k)&&TILES[k].line!==l)))inv++;for(const t in D.TOWNS)D.SPOTS[D.TOWNS[t].kind].forEach((cap,r)=>{let c=0;s.players.forEach(p=>{if((p.rows[t]||0)>>r&1)c++;});s.slots.forEach(x=>x.ship&&x.ship.load.forEach(l=>{if(l.t===t&&l.w===r)c++;}));if(c>cap)inv++;});
       for(const b of s.row){let c=s.recs[b];s.players.forEach(p=>{if(p.recipes.includes(b))c++;});if(c>DIALS.recipeCopies(np)||c<1)inv++;}}
