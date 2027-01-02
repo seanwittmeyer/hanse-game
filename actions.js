@@ -26,7 +26,7 @@ const BASIC=[
   {id:'serve',nm:'Serve a cask',icon:'serve',show:'cask > grain-2 hops-2',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
  {nm:'Beer',of:[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You place the beer’s tile in your cellar and set a die on it, at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space.'},
-  {id:'gruit-free',nm:'Brew a free Gruit',icon:'gruit',show:'gruit',need:'You have an empty cellar space and a die.',get:'You place a Gruit tile in your cellar and set a die on it.',at:'The Malt kiln and the Zerbster do this.'},
+  {id:'gruit-free',nm:'Brew a free Gruit',icon:'gruit',show:'gruit',need:'You have an empty cellar space and a die.',get:'You place a Gruit tile in your cellar and set a die on it.',at:'The Malt kiln and the Zerbster do this. With the Zerbster you must, if you have room.'},
   {id:'age',nm:'Age beer',icon:'station-age',show:'station-age-'+D.startAge,need:'The beer is not ready yet.',get:'You spread the age points across your casks, and none goes past ready.',at:'Only the start of your cellar line does this.'},
   {id:'increase',nm:'Increase a die',show:'die-plus1 / die-plus2',need:'The die is in your cellar and shows less than '+D.topDie+'.',get:'You increase it by the number shown. It may go past ready.',at:'The Cold cellar, the Broyhan, the Racking house and one Jopenbier tile do this.'},
   {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You decrease the first die by 1.',get:'You increase the second die by 2, past ready too.',at:'The Racking house does this.'},
@@ -34,7 +34,7 @@ const BASIC=[
   {id:'feast',nm:'Take a feast tile',icon:'feast',show:'building > feast',need:'Your Jopenbier tile lies on your next home site.',pay:'The tile goes back to the box.',get:'You take the best feast tile left.',at:'This happens when you raise any building on that site.'}]},
  {nm:'Ships and the Wharf',of:[
   {id:'step',nm:'Move your worker',icon:'move-worker',show:'move-worker',get:'You move to a space beside your own.',at:'You start every turn this way.'},
-  {id:'use',nm:'Use a building',icon:'use-building',show:'use-building',need:'The building stands in one of the two slots beside your space. You choose one of them.',get:'You do what the building shows. It serves every player, whoever raised it.',at:'After the action of your space, you do this or load a cask.'},
+  {id:'use',nm:'Use a building',icon:'use-building',show:'use-building',need:'The building stands in one of the two slots beside your space. You choose one of them.',get:'You do what the building shows. Each benefit is a choice, so you may take the extra hop of a line building alone. It serves every player, whoever raised it.',at:'After the action of your space, you do this or load a cask.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and reveal two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
@@ -47,15 +47,15 @@ const COMPLEX=[
    ['cask > land-die','You may {place}.'],
    ['bonus-load > grain-2','Some beers give you something now. It is printed on the beer.'],
    ['sail','If the Ship is full, {sail}.']],by:'You make every choice.'},
- {id:'jopen',nm:'Load your Jopenbier',icon:'quality-6',sub:'You load it like any other cask, once it has reached age '+D.jopenAge+'.',steps:[
-   ['bonus-load die-'+D.jopenAge+' > die-plus2','You use the bonus printed on its tile. There are six different ones.'],
+ {id:'jopen',nm:'Load your Jopenbier',icon:'quality-6',sub:'You load it like any other cask, once it is ready.',steps:[
+   ['bonus-load > die-plus2','You use the bonus printed on its tile. There are six different ones.'],
    ['quality-6 > building','You turn the tile over onto your next empty home site. If you have none, it goes back to the box.'],
    ['station-cellar > die-plus2','Each time you {cellar}, you use the bonus again.'],
    ['building > feast','When you raise a building on that site, you {feast}.']],by:'You make every choice.'},
  {id:'sail',nm:'A full Ship sails',icon:'sail',sub:'This happens at once when somebody fills the last berth.',steps:[
    ['sail > land-die','For every cask that was bound for a town, {land}. Any other die comes home.'],
    ['sail','The player who filled the Ship keeps it. It counts toward the Long quay and is worth no points. The charter goes back beside the board.'],
-   ['sail > move-ship','The Ship piece moves one space forward on the Ship track. At the last space, you finish the round and play one more.']],by:'If two dice want the same space in a town, the player who filled the Ship chooses which goes first. Nobody else has a choice to make.',
+   ['sail > move-ship','The Ship piece moves one space forward on the Ship track. At the last space, you finish the round and play one more.']],by:'The dice land in the order they were loaded. Nobody has a choice to make.',
    more:'The Long quay adds 3 grain for each Ship you fill.'},
  {id:'open',nm:'Open a taphouse',icon:'open-taphouse',sub:'You do this at the Build space, in a town where your die waits.',steps:[
    ['grain-2','You pay the price on the town.'],

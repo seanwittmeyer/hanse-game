@@ -41,7 +41,6 @@ const DIALS={
   cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
   recipeCopies:n=>Math.max(2,n-1),
   feast:[9,6,4,2],          // what a building raised over a Jopenbier tile earns, best first
-  jopenAge:4,                // the age a Jopenbier must reach to be loaded
   jopenPts:2,                // points from the tile that gives points
   jopenShow:n=>n+1           // Jopenbier tiles laid out, bonus side up
 };
@@ -160,10 +159,10 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['package-plus','Load a cask','The beer is ready, and as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
   ['Your Jopenbier',[
    ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
-   ['quality-6','Load it','It has reached age '+DIALS.jopenAge+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
+   ['quality-6','Load it','It is ready, at '+BEERS.jopenbier.max+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
    ['feast','Build over its tile','','','Take the best feast tile left.']]],
   ['When a Ship leaves',[
-   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there. If two want the same space, whoever filled the Ship chooses which goes first.'],
+   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there. The die loaded first lands first.'],
    ['sent-off','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
   ['At the end',[
    ['taphouse','Each open taphouse','','','Score '+DIALS.officePts+' point in a near town, '+DIALS.midPts+' in a middle town or '+DIALS.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'],

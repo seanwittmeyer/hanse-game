@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v105a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v106a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -21,7 +21,7 @@ By number of players:
 - **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The rest are the **stack**, face down. Put the **Ship piece** on the space of the **Ship track** that shows your number of players. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
 - **Basic buildings**: shuffle the 24. Keep the 12 line buildings apart. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack beside each far city: that line's 3 **line buildings**, shuffled, and 3 basic buildings on top of them. Set the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
 - **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
-- **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** At least one of the four is always a town beer. If none of them is a strong beer, put the last one at the end of the waiting pile and lay out the next instead.
+- **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** If all four are of one kind, all town beers or all strong beers, shuffle the 7 and deal again.
 - **Jopenbier tiles**: shuffle the 6 and lay out one more than the players above the board, **bonus side up**. Put the others in the box. Nothing refills them.
 - **Feast tiles**: 9, 6, 4 and 2★, on the banquet table.
 - **Each player** takes a worker (off the board), 4 dice, 15 taphouses, 3 grain, 1 hop, the Gruit, Hopped and Jopenbier recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
@@ -74,14 +74,14 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
   - **Open a taphouse in Kampen, Lübeck or Danzig** (§5). The recipe is free, on the same terms.
   - **Keep a full cellar.** On a Cellar visit, after your buildings and your Jopenbier tile and before the pilot, if all 3 of your cellar spaces are filled, you may pay **2 grain and 1 hop** for a recipe. Any cask counts, and you may do it on every such visit.
 - You are always ready for a town beer. You are ready for a **strong beer** once you own a town beer recipe.
-- A free Gruit still needs a free die and a free cellar space.
+- A free Gruit still needs a free die and a free cellar space. If you have both, you **must** brew the Zerbster's Gruit.
 
 ### The Jopenbier
 
 Everyone has its recipe from the start, but you can brew it only once you own a strong beer recipe, and only once in the game.
 
 1. **Brew it.** Choose one of the Jopenbier tiles on show, put it beer side up in your cellar and set a die on it.
-2. **Load it** once it has reached **age 4**, before it is ready. It is loaded like any other cask, but its own tile goes home, so fill its berth with any beer tile from the supply.
+2. **Load it** once it is **ready**, like any other cask. Its own tile goes home, so fill its berth with any beer tile from the supply.
 3. **Use its bonus at once**, before a Ship that it fills sails. Then turn the tile over onto your **next empty home site**. If you have no empty site, the tile goes to the box.
 4. **While it lies there, use its bonus on every Cellar visit**, after your buildings.
 5. **Raise a building on that site**, basic or prestige, and it covers the tile: put the tile in the box and take the **best feast tile left**. You still pay for the site, and you still learn a recipe.
@@ -99,9 +99,9 @@ A tile that nobody built over scores nothing at the end. A Jopenbier served at a
 
 ## 4. Loading
 
-**A beer must be ready before you can load it**, whatever town it is for, and also if it only fills a berth: its die shows the beer's ready age or more (§3). The Jopenbier is the one exception: you can load it from age 4.
+**A beer must be ready before you can load it**, whatever town it is for, and also if it only fills a berth: its die shows the beer's ready age or more (§3).
 
-Move the beer tile from your cellar to a free berth. **Choose its town now**: set the die on the **ring** of a town on the Ship’s line. The ring is the round mark on the sea lane beside each town. Or choose no town and only fill the berth; then the die stays on its tile.
+Move the beer tile from your cellar to a free berth. **Choose its town now**: set the die on the **ring** of a town on the Ship’s line. The ring is the round mark on the sea lane beside each town. If a die is there already, set yours behind it, so that the order of loading stays visible. Or choose no town and only fill the berth; then the die stays on its tile.
 
 | Line | Near town | Middle town | Far city |
 |---|---|---|---|
@@ -127,9 +127,9 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 
 ## 5. Sailing, opening, and the pilot
 
-**A full Ship sails at once.** The player who filled the last berth does all of this. **Nobody else chooses or does anything until their own turn.**
+**A full Ship sails at once.** The player who filled the last berth does all of this. **Nobody has a choice to make, and nobody else does anything until their own turn.**
 
-1. **The dice land.** Move each die on the line’s rings into its town, in the lowest row where its owner has nothing and a space is free. If two dice want the same space, you choose which goes first, as long as each finds a space. The die keeps its number and waits there. Give back a die that is still aboard. The beer tiles go back to the supply.
+1. **The dice land.** Move each die on the line’s rings into its town, in the lowest row where its owner has nothing and a space is free. **The die that was loaded first lands first.** The die keeps its number and waits there. Give back a die that is still aboard. The beer tiles go back to the supply.
 2. **The player who filled the Ship keeps it.** It is worth no points; it counts toward the Long quay. A charter goes back beside the board and doesn't count for the quay.
 3. **Move the Ship piece one space forward on the Ship track**, for a charter too. Only a Ship that sails full moves it.
 
@@ -165,6 +165,8 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 ## 6. Buildings
 
 **Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building and have a place for the face-up one. If one is left in the stack, draw that one. Then reveal the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also lifts its line (§8).
+
+**Each benefit of a building is optional.** When you use a line building, you may take its effect, its extra hop, or both, the effect first. You can still take the hop when the effect can't be done.
 
 - **On the Wharf**: 3 grain and 1 hop. Put it, wharf side up, on a slot without a building. The slot keeps its good. Take a 3★ token, or a 4★ token for a line building. **A line building may also stand over a basic one**: put the basic one in the box. Its builder keeps their token.
 - **At home**: put it, home side up, on your next empty site. The first site holds your starting building. The second costs 2 grain and 1 hop, the third 3 and 2. It scores 1★, or 2★ for a line building. Nothing is ever built over at home. If your Jopenbier tile lies on that site, the building takes its place and earns a feast tile (§3).

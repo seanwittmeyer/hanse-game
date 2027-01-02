@@ -32,10 +32,10 @@ function value(s,pid,ff,see){
   v+=S.goods*((g*.22+h*.3)*(.25+f)+Math.min(3,Math.max(0,p.grain-7))*.04);
   let tg=null,dead=0;
   if(S.casks)for(const c of p.cellar){const B=BEERS[c.b];
-    if(c.b==='jopenbier')v+=S.craft*((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/DIALS.jopenAge))*(f>.15||c.d>=DIALS.jopenAge?1:.25);
+    if(c.b==='jopenbier')v+=S.craft*((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/B.max))*(f>.15||E.ready(c)?1:.25);
     // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
     if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)+(TOWNS[t].kind==='far'?4*(S.plan-1):0)]);}
-    let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max),wait=Math.max(0,E.loadAge(c.b)-c.d);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a>Math.max(now,max)?0:wait?x*(.48-.06*wait):x*.5;if(y>w){w=y;bi=i;}}
+    let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max),wait=Math.max(0,B.max-c.d);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a>Math.max(now,max)?0:wait?x*(.48-.06*wait):x*.5;if(y>w){w=y;bi=i;}}
     if(bi>=0)tg.splice(bi,1);   // one taphouse, one cask
     if(!w)dead++;else v+=S.casks*(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
@@ -81,8 +81,9 @@ function weight(s,p,m,t){
     case 'hops':return p.hops<2?2.2:p.hops<4?1:.2;
     case 'tile':return 1.3;
     case 'cellar':return 3;
-    case 'up':{const c=p.cellar[m.c],B=BEERS[c.b];return 1+c.d*.35+(B.max-c.d>0?.4:0)+(E.loadAge(c.b)-c.d===1?1:0)+(c.b==='jopenbier'?2:0);}
+    case 'up':{const c=p.cellar[m.c],B=BEERS[c.b];return 1+c.d*.35+(B.max-c.d>0?.4:0)+(B.max-c.d===1?1:0)+(c.b==='jopenbier'?2:0);}
     case 'use':{const k=TILES[m.t].base||m.t;return k==='tavern'?.15:k==='exchange'?(m.to==='hops'?(p.hops<2&&p.grain>3?1.5:.1):(p.grain<1?1:.05)):k==='racking'?(p.cellar[m.c].d>p.cellar[m.to].d?.1:.6):2;}
+    case 'hop':return p.hops<4?.5:.2;
     case 'learn':return BEERS[m.b].step==='strong'?3:1.5;
     case 'keep':return {granary:1.3,cold:1.3,kiln:1.2,hopyard:1.2}[m.t]||1;
     case 'good':return m.g==='hops'?1.4:1;

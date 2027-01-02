@@ -7,7 +7,7 @@
 - Brew only brews. The Cellar sits opposite and only runs your cellar line, which starts with Age 2.
 - Grain and hops pay for buildings as well as beer. Buildings score. There are basic and prestige ones.
 - Aging and increasing are different. Age points are spread over dice, up to ready. An increase works on any die, past ready too.
-- A beer must be ready before it can be loaded. A building at home works only when you run your cellar line.
+- A beer must be ready before it can be loaded, the Jopenbier too, at 6: *no one-off edge cases*. A building at home works only when you run your cellar line.
 - The number of docked Ships sets the hop price.
 - Only a full Ship takes casks to their towns. The die waits there until a Build opens the taphouse, at a price of the town's own, for a reward that depends on the town. No points for landing or for setting sail. Beer on a Ship that leaves part full gives a minor benefit.
 - You choose the town, a closer one or a farther one that you can reach with the beer. A middle town adds 2★ to its taphouse, and a far city more.
@@ -17,7 +17,10 @@
 - A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn.
 - One board, 711 × 406 mm, six panels, in the painted coast look, with the ornate city panels and recipe cards.
 - Up to 4 players. Taphouse spaces taper: 4, 3, 2 in near towns (you set 5, 3, 2 for five players; see 32), 3, 2, 1 in middle ones, 2 in far cities.
-- Four recipes in play each game, any mix.
+- Four recipes in play each game, any mix, dealt again if all are town beers or all strong.
+- Each benefit of a building is optional, so the extra hop of a line building may be taken without its effect. The Zerbster's Gruit must be brewed if there is room.
+- Undo works up to the moment when something hidden is shown.
+- The die that was loaded first lands first, so the order of loading matters.
 - The power of leading a line is shown on the leader's token.
 - The shifted line colours, and the painted Riga crest: castle gate and crossed keys.
 - The name *Brew*, the subtitle, and the quill logo.
@@ -50,12 +53,10 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T9 | Four stacks, one beside each far city: 3 generic basic buildings on top, that line's 3 line buildings beneath. An open taphouse on the line lets you draw there | It keeps your "medium under basic in each stack". To lift a line, you first have to trade on it | One shared stack of basic ones, open to all | `stackDeal` |
 | T10 | A slot gives its good first, and then its building. Hops there still cost the hop price | This is how buildings give goods, for every slot alike, and it speeds up as the Wharf fills | Print goods on each building | `engine.js` |
 | T11 | Prestige on the Wharf gives its power and the key to the far cities to **everyone**, and 5★ to its builder. At home both are yours alone | A reason for each side, as with other buildings | Power for the builder only | `has`, `farKey` in `engine.js` |
-| T17 | A beer must be ready even if it only fills a berth. The Jopenbier is the one exception: it is still loaded from age 4, though it is ready at 6 | One rule for every load. At 6 the Jopenbier came too late to pay out more than once (row 10) | Print 4 as its ready age, or make it wait for 6 | `loadAge`, `jopenAge` |
 | T16 | An increase stops at 6 and works on dice in your cellar, not on one aboard a Ship or in a town. The Great cellar still starts a beer no older than its ready age | 6 is the highest face, and a die abroad has left your hands | Let the Great cellar go past ready | `topDie`, `startDie` in `engine.js` |
 | T18 | You may draw buildings only if you can pay for one and have a place for the face-up one | Otherwise a draw is a free look at a stack | Let anyone draw and put both back | `RULES.md` §6 |
 | T19 | A Jopenbier's bonus comes before a Ship that it fills sails | It is the order of things on the table: load, bonus, sail | After the Ship has sailed | `RULES.md` §3 |
-| T20 | **Open, the rules don't say.** When a line building's main effect can't be done, it gives no extra hop either | How the game was first built | Give the hop anyway, which I suggest: it is printed beside the effect, not behind it | `engine.js` |
-| T21 | **Open.** The Zerbster's free Gruit must be brewed when there is room, and the Malt kiln's may be | The Zerbster's line in §3 has no "may" | "May" for both, which I suggest | `engine.js` |
+| T17 | If a die is already on a town's ring, yours goes behind it | The order of loading has to show on the table, and a beer tile doesn't say whose it is | Put a marker on the berth | `RULES.md` §4 |
 | T12 | The charter counts on the Ship track. A Ship that leaves part full or empty goes under the stack | The stack never runs out, so the end needs no second rule. In 80 searched games none got stuck | A charter that doesn't count | `sailFull`, `sendOff` in `engine.js` |
 | T13 | Whoever fills a Ship keeps it, for the Long quay's goal only. The charter doesn't count | You took the points off setting sail | A small good for the last cask | `engine.js` |
 | T14 | Novgorod's power: draw 1 more building each time you draw | Its old power was about filling Ships | | `LINES` |
@@ -87,7 +88,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 |---|---|---|
 | G | One piece a row for each player, a taphouse or a die, always in the lowest row with room | It keeps your 2nd and 3rd taphouse asking for older beer, and a full row pushes you up |
 | H | A die on a ring counts as filling the space it will take, until its Ship leaves | You can see on the board what is taken |
-| I | When a recipe pile runs out, the next recipe waiting takes its place. One of the four is always a town beer, and one always a strong beer | The craft never stops, and neither step can be shut to you |
+| I | When a recipe pile runs out, the next recipe waiting takes its place. | The craft never stops |
 | 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, paid for or given by a town. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
 | 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |
 | 6c | If neither face-up Ship can dock, both go under the stack and two more come out | Otherwise a quarter of Harbor visits had no face-up Ship to take |
@@ -97,7 +98,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 7 | Copies of each recipe: one fewer than the players, at least 2. | With 2 copies and 4 players someone could be shut out of town beers for good |
 | 8 | The 3★ for a Wharf building is a token | Nothing on the Wharf shows who built what, and nobody should have to remember |
 | 9 | One prestige building each, players + 1 on show, never refilled, paid at your next site's cost | A race, with no new price to learn |
-| 10 | **Your ruling:** the Jopenbier is brewed, aged and loaded, its tile turns over onto a home site, pays on every Cellar visit, and becomes a feast tile when a building covers it. The tiles lie bonus side up and you choose one. **Mine:** it is loaded from age 4 | At 6 it came too late to pay out more than once. At 4 it fits a middle town's second row, and a patient brewer can still age it for a far city |
+| 10 | **Your ruling:** the Jopenbier is brewed, aged and loaded, its tile turns over onto a home site, pays on every Cellar visit, and becomes a feast tile when a building covers it. The tiles lie bonus side up and you choose one. It is loaded at 6, when it is ready | |
 | 10b | Six bonuses: 3 grain, 2 hops, a die increased by 2, 2★, load 1 onto any Ship, a free Gruit | Each is a building's effect you already know, a little stronger |
 | 10c | The bonus also works once as you load it | Without it the tile could be covered before it paid anything, and computer players seldom brewed it |
 | 10d | With no empty home site you get the bonus once and the tile goes to the box | It gives a reason to hold a site back |
@@ -122,7 +123,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 22 | Online tables stay on v8.2 for now | The online bridge drives the old engine's insides. An old table link opens the archived game |
 | 23 | Four AI players: Apprentice, Trader, Guildmaster, Cellarmaster. The last two are MCTS | Four clear steps are easier to choose between than five |
 | 24 | The MCTS players never peek at the Ship deck or under the stacks | Same information as you |
-| 25 | Undo goes back to the start of your turn | |
+| 25 | Undo goes back to the start of your turn, or to the last draw in it. A draw is a hidden Ship, a refill of the face-up Ships, or a building seen for the first time | You ruled that undo stops at a draw |
 | 26 | Send to Studio works, but the score categories are new | v9 scores different things, so averages do not mix with v8.2 |
 | 27 | The Riga Ships still carry the painting of Bruges, and most buildings borrow older paintings | They wait for their own. The briefs are in `art/PROMPTS.md` |
 | 28 | In the app the board fills the width; your own player board sits large below it, your rivals smaller beside it, and the log beside your recipes | You asked for the full width. Click a rival's board to see it large |

@@ -97,8 +97,8 @@ function prestigeTile(k,side,ring){const t=F.PRESTIGE[k];
 function goodSeat(good){return '<div class="gseat">'+iconLine(F.SLOT_SHOW[good],good==='grain'?.78:.67)+'</div>';}
 
 // the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age at which it is ready,
-// the trick sits at the foot. A Jopenbier tile j prints the age it is loaded at and its own bonus
-function beerTile(b,j){const B=F.BEERS[b],show=j?'bonus-load die-'+F.DIALS.jopenAge+' > '+F.JOPEN[j].show:B.show;
+// the trick sits at the foot. A Jopenbier tile j prints its own bonus
+function beerTile(b,j){const B=F.BEERS[b],show=j?'bonus-load > '+F.JOPEN[j].show:B.show;
   return '<div class="ctile ctB" style="--c:'+BEER_LOOK[b]+'"><div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
     +'<div class="ct-die">'+im('die-'+B.start,.46)+'</div><div class="ct-lines"><div>'+im('quality-'+B.max,.4)+'<span>'+B.nm+'</span></div>'
     +(show?'<div>'+iconLine(show,j&&F.JOPEN[j].show.length>10?.3:.42)+'</div>':'')+'</div></div>';}
