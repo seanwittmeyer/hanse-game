@@ -27,7 +27,7 @@
 |---|---|---|---|
 | **Starting recipes** | 12 | 1.85 × 2.55 in, the same on both sides | Gruit, Hopped and Jopenbier, one of each a player. |
 | **Recipes to learn** | 21 | 1.85 × 2.55 in, the same on both sides | Seven beers, three each; four beers are in play each game. A carved frame: the trick in icons above, and the name, the age it reaches, the cost and the start age at the foot, the edge that shows when cards are stacked. Strong beers have a frame of black oak and gold. |
-| **Player aids** | 4 | 3.56 × 8.1 in, two sides | Every action with its conditions, cost and benefit · Ships leaving, the score, good to know. |
+| **Player aids** | 4 | 3.56 × 8.1 in, two sides | Front: the turn, the cask’s path, the four spaces, the two slots, building, Ships leaving. Back: the trade lines, the Jopenbier, the end and the score, things easily forgotten, the icons. |
 
 ## Tokens
 

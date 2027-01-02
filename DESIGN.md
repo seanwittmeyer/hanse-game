@@ -196,6 +196,15 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### The player aid in its old format (2027-01-02, designer-ruled — no rules change, same `KEY`)
+
+*"It needs to go back to the previous format."* The table of conditions, cost and benefit is gone. The aid again has headings with an icon, the turn as numbered steps, the cask's
+path in icons, one icon with a bold name and a short line for each action, the trade lines with their shields, a frame of things easily forgotten, and the icons on the printed back.
+
+- The words are new and say today's rules. They still give what an action asks, costs and brings, in whole sentences, and leave out the prices and ages that the board prints.
+- One set of words, `AID` in `rules-data.js`, draws the app and the card. The app leaves out the icon key, since the icon page has it.
+- The card keeps its size. It was fitted in Georgia, the widest of the fonts that can stand in, so nothing runs off in Iowan Old Style.
+
 ### Ships show their spaces again, and one font (2027-01-02, designer-ruled — no rules change, same `KEY`)
 
 *"Previous ship tiles were easier to read [...] what we have is cleaner but it lost some of the legibility."*

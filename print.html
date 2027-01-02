@@ -88,11 +88,7 @@
   .aid h5 img.ai{width:.21in;height:.21in;margin:-.05in 0;vertical-align:-.055in}
   .aid .ahd .abi img.ai{width:.24in;height:.24in;margin:-.02in}
   /* ---- .a3: the aid PANEL tier (one COMPLETE aid per third of the letter sheet) — the .105in body floor */
-  .aid.a3{border-width:2px;border-radius:.09in;padding:.13in .15in;font-size:.105in;line-height:1.22;letter-spacing:0}
-  .aid .at3{width:100%;border-collapse:collapse;table-layout:fixed}.aid .at3 th{font-weight:normal;font-style:italic;color:var(--ink2);text-align:left;font-size:.095in;padding:0 .05in .02in 0}
-  .aid .at3 th:nth-child(1){width:25%}.aid .at3 th:nth-child(2){width:26%}.aid .at3 th:nth-child(3){width:17%}.aid .at3 td{vertical-align:top;padding:.032in .05in .03in 0;border-top:1px solid rgba(0,0,0,.14)}.aid .at3 td.an{padding-left:.25in;position:relative}
-  .aid .at3.one td.an{width:38%}.aid .at3.one tr:first-child td{border-top:0}
-  .aid.a3 .at3 .an .ic,.aid.a3 .at3 .an svg{position:absolute;left:-.03in;top:.02in;width:.26in;height:.26in;margin:0}
+  .aid.a3{border-width:2px;border-radius:.09in;padding:.13in .15in;font-size:.105in;line-height:1.19;letter-spacing:0}
   .aid.a3 .ic,.aid.a3 svg{width:.12in;height:.12in;vertical-align:-.015in}
   .aid.a3 .ahd{border-bottom-width:2px;padding-bottom:.04in;margin-bottom:.06in;gap:.06in}
   .aid.a3 .ahd .at{font-size:.17in}
@@ -100,12 +96,20 @@
   .aid.a3 .ahd .abi{width:.26in;height:.26in}
   .aid.a3 .ahd .abi svg,.aid.a3 .ahd .abi .ic{width:.18in;height:.18in}
   .aid.a3 .ahd .abi img.ai{width:.24in;height:.24in;margin:-.02in}
-  .aid.a3 h5{font-size:.125in;margin:.11in 0 .04in;padding-bottom:.015in;gap:.04in}   /* the wide top margin IS the previous section's bottom padding */
-  .aid.a3.front h5{margin-top:.085in}
+  .aid.a3 h5{font-size:.125in;margin:.085in 0 .035in;padding-bottom:.015in;gap:.04in}   /* the wide top margin IS the previous section's bottom padding */
   .aid.a3 h5 svg,.aid.a3 h5 .ic{width:.13in;height:.13in}
   .aid.a3 .ln{margin-bottom:.045in}
   .aid.a3 img.ai{width:.2in;height:.2in;margin:-.05in -.008in;vertical-align:-.055in}
   .aid.a3 h5 img.ai{width:.22in;height:.22in;margin:-.05in 0;vertical-align:-.06in}
+  .aid.a3 .step,.aid.a3 .lr{display:flex;gap:.06in;margin-bottom:.028in}.aid.a3 .step{align-items:center}.aid.a3 .lr{align-items:flex-start}
+  .aid.a3 .step .sn{flex:0 0 auto;width:.19in;height:.19in;border-radius:50%;background:var(--sea);color:#fff;font-size:.105in;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .aid.a3 .lr .lic{flex:0 0 .24in;height:.2in;display:flex;align-items:center;justify-content:center}.aid.a3 .lr .lic img.ai{width:.28in;height:.28in;margin:-.04in -.02in}.aid.a3 .lx,.aid.a3 .sx{min-width:0;flex:1}
+  .aid.a3 .dstrip{display:flex;align-items:flex-start;margin-bottom:.04in}.aid.a3 .dch{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+  .aid.a3 .dch img.ai{width:.28in;height:.28in;margin:-.03in 0 -.02in}.aid.a3 .darr{flex:0 0 auto;padding-top:.05in;font-weight:bold;opacity:.65}
+  .aid.a3 .kt{width:100%;border-collapse:collapse;margin-bottom:.05in}.aid.a3 .kt th{font-variant:small-caps;text-align:left;border-bottom:1px solid var(--gold);padding:0 .06in .01in 0}
+  .aid.a3 .kt td{padding:.026in .06in .026in 0;line-height:1.12;vertical-align:middle}.aid.a3 .kt td.kn{font-variant:small-caps;font-weight:bold;white-space:nowrap}.aid.a3 .kt img.ai{width:.24in;height:.24in;margin:-.05in .02in -.05in -.02in;vertical-align:middle}
+  .aid.a3 .dontf{border:1.6px solid var(--red);border-radius:.04in;padding:.04in .07in;background:rgba(124,33,40,.05);margin:.05in 0 .02in}.aid.a3 .dontf div{padding-left:.07in;text-indent:-.07in;margin-top:.015in}.aid.a3 .dontf div::before{content:"· ";font-weight:bold}
+  .aid.a3 .leg2{columns:2;column-gap:.12in}.aid.a3 .leg2 .lr{break-inside:avoid}
   /* ====================== CHECKLIST ====================== */
   .check{position:absolute;left:.35in;top:.38in;width:9.7in;height:7.42in;font-size:.094in;display:flex;flex-direction:column;gap:.05in}
   .check h2{margin:0;font-variant:small-caps;color:var(--red);font-size:.2in;border-bottom:2px solid var(--gold);padding-bottom:.03in}
@@ -207,12 +211,15 @@ function aid3(face,ic,title,body){return '<div class="aid a3 '+face+'">'
   +'<div class="at">'+title+'</div><div class="as">Brew</div></div>'
   +body+'</div>';}
 function aidFaces(){const A=MBD.AID;
-  const part=([t,rows])=>{const one=rows.every(r=>!r[2]&&!r[3]);   // benefits only: no heads, and the words run the full width
-    return '<h5>'+t+'</h5><table class="at3'+(one?' one':'')+'">'+(one?'':'<tr><th></th>'+A.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>')
-      +rows.map(r=>'<tr><td class="an">'+LU(r[0])+'<b>'+r[1]+'</b></td>'+r.slice(one?4:2).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';};
-  const know=n=>'<h5>Good to know</h5>'+n.map(x=>'<div class="ln">'+x+'</div>').join('');
-  return {front:aid3('front','beer','Player Aid','<div class="ln">'+A.turn+'</div>'+A.parts.slice(0,2).map(part).join('')+know(A.notes.slice(0,3))),
-    back:aid3('back','book-open','Ships and Score',A.parts.slice(2).map(part).join('')+know(A.notes.slice(3)))};
+  const row=r=>'<div class="lr"><span class="lic">'+LU(r[0])+'</span><span class="lx"><b>'+r[1]+'.</b> '+r[2]+'</span></div>';
+  const sec=x=>'<h5>'+LU(x.ic)+x.t+'</h5>'
+    +(x.steps?x.steps.map((r,i)=>'<div class="step"><span class="sn">'+(i+1)+'</span><span class="sx"><b>'+r[0]+'</b> '+r[1]+'</span></div>').join(''):'')
+    +(x.path?'<div class="dstrip">'+x.path.map(r=>'<span class="dch">'+LU(r[0])+'<b>'+r[1]+'</b></span>').join('<span class="darr">→</span>')+'</div>':'')
+    +(x.table?'<table class="kt"><tr>'+x.table.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+x.table.rows.map(r=>'<tr><td class="kn">'+LU(r[0])+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>':'')
+    +(x.rows?x.rows.map(row).join(''):'')+(x.note?'<div class="ln"><span class="em">'+x.note[0]+'</span> '+x.note[1]+'</div>':'');
+  const box='<div class="dontf"><b>Don’t forget</b>'+A.box.map(n=>'<div>'+n+'</div>').join('')+'</div>';
+  return {front:aid3('front','beer','Player Aid',A.front.map(sec).join('')),
+    back:aid3('back','book-open','Lines, Score and Icons',A.back.map(sec).join('')+box+'<h5>'+LU(A.key.ic)+A.key.t+'</h5><div class="leg2">'+A.key.rows.map(row).join('')+'</div>')};
 }
 //==================================================================
 // THE SHEETS — absolutely positioned items and their cuts, both from one box, so they cannot drift apart

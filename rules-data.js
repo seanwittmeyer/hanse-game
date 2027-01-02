@@ -48,7 +48,7 @@ const LINES={
   london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],show:'hops grain-minus1',power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
   bergen:{nm:'Bergen',c:'#3f8074',towns:['ribe','bergen'],show:'station-harbor > goods-plus1',power:'Take 1 more good when you bring in a Ship',icon:'goods'},
   riga:{nm:'Riga',c:'#97567f',towns:['rostock','danzig','riga'],show:'slot > grain-plus1',power:'Take 1 more grain at a grain slot',icon:'grain'},
-  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],show:'draw-building +1',power:'Draw 1 more building',icon:'building'}
+  novgorod:{nm:'Novgorod',c:'#a8502e',towns:['luebeck','visby','novgorod'],show:'draw-building +1',power:'Draw 1 more building each time you draw',icon:'building'}
 };
 // cost: grain and hops to open a taphouse there · gift: what opening one brings, a building of the line or a recipe
 const TOWNS={
@@ -141,40 +141,59 @@ const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',go
 const SLOT_SHOW={grain:'grain-'+DIALS.grainSlot,hops:'grain-q > hops-'+DIALS.hopsSlot};
 // how every game opens: who you are, what you build, how you win
 const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most points, wins.';
-// the player aid, for the app and the printed card: [icon, action, conditions, cost, benefit]. An empty cell stays empty; what every row shares is said once in `notes`; what a piece prints is left out
-const AID={turn:'On your turn, move your worker to a space beside its own. Take the action there, and then use one of its two slots.',
- cols:['Conditions','Cost','Benefit'],
- parts:[
-  ['On your space',[
-   ['ship','Bring in a Ship','Each line may have one Ship docked. The port holds '+DIALS.portRoom[3]+' Ships, or '+DIALS.portRoom[2]+' with two players.','','Take its cargo and dock it.'],
-   ['taphouse','Open a taphouse','Your die waits in the town.','Pay the town’s price.','Take your die back, place a taphouse there and take the town’s reward.'],
-   ['building-2','Build on the Wharf','You have an open taphouse on the line of that stack.','Pay the cost on the Build space.','Score its points. A line building also makes every taphouse on its line worth 1 point more.'],
-   ['hammer','Build at home','You have an open taphouse on the line of that stack.','Pay the cost on the home site.','Learn a recipe. The building works each time you visit the Cellar.'],
-   ['crown','Build prestige','You have met its goal. You may raise only one.','Pay for the Wharf or for the home site.','At home, its power is yours and you learn a recipe. On the Wharf, everyone has its power. Whoever has one can reach far cities.'],
-   ['hammer','Build a second time','You have just built.','Pay '+DIALS.againCost+' more grain.','Open another taphouse or raise another building.'],
-   ['cellar','Visit the Cellar','','','Work through your board from left to right.'],
-   ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
-  ['On one of its two slots',[
-   ['building-2','Use the building','','','Gain the grain or buy the hops of the slot, and then use the building, whoever raised it.'],
-   ['package-plus','Load a cask','The beer is ready, and as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
-  ['Your Jopenbier',[
-   ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
-   ['quality-6','Load it','It is ready, at '+BEERS.jopenbier.max+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
-   ['feast','Build over its tile','','','Take the best feast tile left.']]],
-  ['When a Ship leaves',[
-   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there. The die loaded first lands first.'],
-   ['sent-off','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
-  ['At the end',[
-   ['taphouse','Each open taphouse','','','Score '+DIALS.officePts+' point in a near town, '+DIALS.midPts+' in a middle town or '+DIALS.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'],
-   ['star','You lead a line','You were the first with '+DIALS.leadAt+' open taphouses there, or you passed the leader.','','Score '+DIALS.leadPts+' points. The token’s power is yours while you hold it.']]]],
- notes:[
-  'To raise a building, draw the top '+DIALS.buildDraw+' of one stack, raise 1 and put the other at the bottom. A building that a town gives you costs nothing.',
-  'A line building may stand over a basic one on the Wharf. A prestige building may stand over either. Nothing is built over at home.',
-  'Age points go on any dice in your cellar, but none past its ready age. An increase works on any die there, past ready too, up to '+DIALS.topDie+'.',
-  'You have '+DIALS.dice+' dice. A die is busy in your cellar, aboard a Ship or in a town until you open its taphouse.',
-  'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
-  'You must know a town beer before you learn a strong one.',
-  'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the Ship piece reaches the end of its track, finish the round and play one more. More open taphouses break a tie.']};
+// the player aid, for the app and the printed card. A section has a title, an icon and one or more of: steps [lead, rest] · path [icon, name] with a note ·
+// rows [icon, name, line] · table. `box` is the frame of things easily forgotten, and `key` the icons, which only the printed back carries. What a piece prints in words or numbers is left out
+const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
+ front:[
+  {t:'Your Turn',ic:'list-ordered',steps:[
+    ['Move your worker','one space, never across the corner.'],
+    ['Take the action','of that space, if you want to.'],
+    ['Use one slot','of the two beside that space, or neither.']]},
+  {t:'The Cask',ic:'dices',path:[['flask-conical','Brew'],['hourglass','Age'],['check','Ready'],['package-plus','Load'],['land-die','Land'],['store','Open']],
+    note:['You have '+d.dice+' dice.','A die that lands in a town comes home when you open a taphouse there.']},
+  {t:'The Four Spaces',ic:'anchor',rows:[
+    ['flask-conical','Brew','Pay the cost of a beer whose recipe you have. You need a free die and a free cellar space.'],
+    ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players.'],
+    ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to do one more.'],
+    ['cellar','Cellar','Work along your cellar line from left to right. Only the pilot’s step is required. If you have '+d.cellar+' casks, you may also pay for a recipe.']]},
+  {t:'At One of the Two Slots',ic:'use-building',rows:[
+    ['building-2','Goods and building','You may gain the grain, or buy the hops at the hop price. Then you may use the building there, whoever raised it.'],
+    ['package-plus','Or load a cask','Put a ready beer on the Ship there. Set its die on the ring of the next town along, or of one where you have an open taphouse. It must be as old as the row asks. You may also choose no town.']]},
+  {t:'At Build',ic:'hammer',rows:[
+    ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
+    ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. A town’s reward is free. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
+    ['crown','Raise a prestige building','Meet its goal and pay as for any building. You may raise only one. To reach a far city, you need your own at home or any on the Wharf.']]},
+  {t:'When a Ship Leaves',ic:'sail',rows:[
+    ['sail','A full Ship sails at once','Each die aboard moves from its ring into the space it held in the town.'],
+    ['sent-off','The pilot reaches a Ship','No die lands. Take back your dice and gain '+d.failGrain+' grain for each cask you had aboard.']]}],
+ back:[
+  {t:'The Trade Lines',ic:'kontor',table:{cols:['Line','What its leader gains'],rows:Object.keys(LINES).map(l=>['kontor-'+l,LINES[l].nm,LINES[l].power+'.'])},
+    note:['To lead a line,','be the first with '+d.leadAt+' open taphouses there, or have more than its leader. It scores '+st(d.leadPts)+'.']},
+  {t:'Your Jopenbier',ic:'quality-6',rows:[
+    ['flask-conical','Brew it once','You need a strong beer recipe. Choose one of the Jopenbier tiles on show.'],
+    ['package-plus','Load it at '+BEERS.jopenbier.max,'Use the bonus on its tile at once. Then turn the tile over onto your next empty home site, and use the bonus again on each Cellar visit.'],
+    ['feast','Build over its tile','Raise a building on that site and take the best feast tile left.']]},
+  {t:'End and Score',ic:'star',rows:[
+    ['ship-piece','Ship track full','Finish the round and play one more.'],
+    ['taphouse','Open taphouses','Each scores '+st(d.officePts)+' in a near town, '+st(d.midPts)+' in a middle town or '+st(d.farPts)+' in a far city, and '+st(1)+' more for every line building of its line on the Wharf.'],
+    ['building-2','Buildings','They score '+st(d.wharfPts)+' on the Wharf or '+st(d.homePts)+' at home, and '+st(d.linePts)+' more with a line’s shield. Prestige ones score '+st(d.prestigePts)+'.'],
+    ['feast','Feast tile and Jopenbier ★','They score as printed.']],
+    note:['A tie','goes to the most open taphouses, then the most goods.']}],
+ box:['In each town, take the lowest row that has a free space and no die or taphouse of yours.',
+  'Age points stop at ready. An increase can go past it, up to '+d.topDie+'.',
+  'On the Wharf, a line building may cover a basic one, and a prestige building may cover either.',
+  'Learn a town beer before you learn a strong one.'],
+ key:{t:'The Icons',ic:'scroll-text',rows:[
+  ['grain-2','A number','Gain 2, or pay 2 before an arrow.'],
+  ['grain-q','Hop price','1 grain for each docked Ship, '+Math.min(...d.hopPrice)+' to '+Math.max(...d.hopPrice)+'.'],
+  ['goods-1','Goods','Grain or hops.'],
+  ['quality-3','Ready at 3','This beer is ready at age 3.'],
+  ['age-2','Age 2','Spread 2 age points over your dice.'],
+  ['die-plus1','Increase','Increase a die by 1.'],
+  ['gruit','Free Gruit','Brew a Gruit and pay nothing.'],
+  ['serve','Serve','Give up a cask and take its die back.'],
+  ['draw-building','Draw','Take 1. The rest go under the stack.'],
+  ['kontor','Any line','Any of the four lines.']]}};})();
 const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,SLOT_SHOW,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));

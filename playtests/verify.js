@@ -241,6 +241,9 @@ group('the icon glossary');
   const need=(k,ids)=>new Set(ids).forEach(i=>{if(!by[i]||!by[i].on.includes(k))miss.push(I.PAGES[k]+' '+i);}),file=n=>map[n]||'line-'+n;
   need('a',called('play.html',/(?:LU|stp|row)\('([a-z0-9-]+[a-z0-9])'/g).map(file));
   need('p',called('print.html',/LU\('([a-z0-9-]+[a-z0-9])'/g).filter(n=>!['image','download','folder-down'].includes(n)).map(file));
+  {const A=D.AID,of=x=>[x.ic].concat((x.rows||[]).concat(x.path||[],x.table?x.table.rows:[]).map(r=>r[0])),app=A.front.concat(A.back);
+    need('p',[].concat(...app.concat(A.key).map(of)).map(file));need('a',[].concat(...app.map(x=>of(x).slice(1))).map(file));
+    t('the aid says its lines in whole sentences',app.concat(A.key).every(x=>(x.rows||[]).every(r=>/[.]$/.test(r[2])))&&A.box.every(l=>/[.]$/.test(l)));}
   need('r',called('rulebook.html',/art\/icons\/([a-z0-9-]+)\.png/g));
   t('every icon a page calls says so'+(miss.length?': '+miss.join(', '):''),!miss.length);
   const A=require('../actions.js'),said=fs.readFileSync(at('icons.html'),'utf8').match(/SAID=\{(.*?)\}/)[1],acts=A.BASIC.reduce((o,g)=>o.concat(g.of),[]).concat(A.COMPLEX),ids=acts.map(a=>a.id),lost=[],pic=w=>{if(!by[w])lost.push(w);};
