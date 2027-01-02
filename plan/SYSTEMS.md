@@ -55,5 +55,5 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 
 - A slot never loses its good. If the port is full the Cellar moves the pilot until a Ship leaves.
 - All 4 dice can be busy. One comes home when a taphouse opens, when a Ship leaves part full or a cask without a town sails, and when a Market hall serves. A waiting die can always be opened: the grain slots pay any price in time.
-- A cellar can fill with beer that is not ready, or too young for any taphouse you can still open (three Gruit, once every near town is past its first taphouse). Load them only to fill berths, or serve them at a Market hall.
-- The stack runs out, and that ends the game.
+- A cellar can fill with beer that is not ready, or too young for any taphouse you can still open (three Gruit, once every near town is past its first taphouse). Age it until it is ready and load it to fill a berth, or serve it at a Market hall.
+- The Ship stack never runs out: a Ship that leaves part full or empty goes back under it. A game has no limit of rounds.

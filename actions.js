@@ -55,7 +55,7 @@ const COMPLEX=[
  {id:'sail',nm:'A full Ship sails',icon:'sail',sub:'This happens at once when somebody fills the last berth.',steps:[
    ['sail > land-die','For every cask that was bound for a town, {land}. Any other die comes home.'],
    ['sail','The player who filled the Ship keeps it. It counts toward the Long quay and is worth no points. The charter goes back beside the board.'],
-   ['sail > move-ship','The Ship piece moves one space forward on the Ship track. At the last space, you finish the round and play one more.']],by:'Nobody has a choice to make.',
+   ['sail > move-ship','The Ship piece moves one space forward on the Ship track. At the last space, you finish the round and play one more.']],by:'If two dice want the same space in a town, the player who filled the Ship chooses which goes first. Nobody else has a choice to make.',
    more:'The Long quay adds 3 grain for each Ship you fill.'},
  {id:'open',nm:'Open a taphouse',icon:'open-taphouse',sub:'You do this at the Build space, in a town where your die waits.',steps:[
    ['grain-2','You pay the price on the town.'],

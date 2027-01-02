@@ -111,7 +111,7 @@ function hide(s){s.rng=(Math.random()*4294967296)|0;}
 // ---- Monte Carlo tree search ----
 // Each node is a decision; each playout reshuffles the hidden parts, walks the tree by results and move
 // weights, adds one node, plays on by feel for a few rounds, then reads every player's margin.
-const key=m=>m.k+'|'+(m.b||m.t||'')+'|'+(m.s!=null?m.s:'')+'|'+(m.c!=null?m.c:'')+'|'+(m.to!=null?m.to:'')+'|'+(m.at!=null?m.at:'')+'|'+(m.src!=null?m.src:'')+'|'+(m.g||m.j||'')+'|'+(m.side||'')+'|'+(m.l||'');
+const key=m=>m.k+'|'+(m.b||m.t||'')+'|'+(m.s!=null?m.s:'')+'|'+(m.c!=null?m.c:'')+'|'+(m.to!=null?m.to:'')+'|'+(m.at!=null?m.at:'')+'|'+(m.src!=null?m.src:'')+'|'+(m.g||m.j||'')+'|'+(m.side||'')+'|'+(m.l||'')+'|'+(m.p!=null?m.p:'');
 function newTree(s,o){return {s,me:E.actor(s),root:{n:0,kids:new Map()},n:0,o:Object.assign({c:.3,depth:3,scale:5,sharp:1.3},o||{})};}
 function playout(T){
   const x=E.clone(T.s);E.reshuffle(x,(Math.random()*4294967296)|0);
@@ -135,7 +135,7 @@ function playout(T){
   if(x.over){const k=E.ranking(x)[0].id;r=r.map((v,i)=>.5*v+(i===k?.5:0));}
   for(const [nd,kd,pl] of path){if(nd===T.root)nd.n++;kd.v+=r[pl];kd.n++;nd.q=nd.q==null?r[pl]:nd.q+(r[pl]-nd.q)/nd.n;}
   T.n++;}
-function bestOf(T){let b=null;T.root.kids.forEach(k=>{if(!b||k.n>b.n)b=k;});return b?b.m:E.legal(T.s)[0];}
+function bestOf(T){let b=null;const L=new Set(E.legal(T.s).map(key));T.root.kids.forEach((k,kk)=>{if(L.has(kk)&&(!b||k.n>b.n))b=k;});return b?b.m:E.legal(T.s)[0];}
 function search(s,ms,o){const T=newTree(s,o),end=Date.now()+ms,cap=(o&&o.iters)||1e9;do{playout(T);}while(T.n<cap&&Date.now()<end);return {m:bestOf(T),n:T.n};}
 
 // the same tree carried from one decision to the next: `H` holds it, and `step` follows every move that is really made

@@ -13,7 +13,6 @@ for(let g=0;g<N;g++){
   while(!s.over){const t=E.top(s),l=E.legal(s);const m=l.length===1?l[0]:AI.decide(s,s.players[t.p].ai,o);if(m.k==='skip'&&t.k==='act')agg.idle++;if(t.k==='win'){agg.won++;if(m.k==='raise')agg.took++;}
     if(t.k==='move'&&LN.some(x=>s.stacks[x].length&&E.lineCount(s.players[t.p],x))){agg.builds++;const q=s.players[t.p];if(LN.every(x=>{const f=E.faceUp(s,x);return !f||!E.lineCount(q,x)||(!E.wharfSlots(s).length&&q.line.length>=DIALS.siteCost.length);}))agg.jam++;}
     E.apply(s,m);if(s.phase==='play')for(const x of LN)if(!s.stacks[x].length)dry[x]=1;if(++k>9000){agg.stuck++;break;}}
-  if(s.round>=DIALS.maxRound)agg.stuck++;
   for(const e of s.ev){if(e.k==='move')agg.vis[e.to]++,agg.turns++;if(e.k==='sail')agg.full++;if(e.k==='early')agg.early++;if(e.k==='empty')agg.empty++;
     if(e.k==='raise'){if(!TILES[e.t])agg.prest++;else if(e.at==='home')agg.home++;else agg.wharf++;}if(e.k==='brew'&&!e.free)agg.beers[e.b]=(agg.beers[e.b]||0)+1;if(e.k==='feast')agg.feast++;if(e.k==='use')agg.uses[e.t+e.side]=(agg.uses[e.t+e.side]||0)+1;}
   const r=E.ranking(s);agg.games++;agg.rounds+=s.round;if(r[0].id===s.first)agg.first++;

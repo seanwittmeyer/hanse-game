@@ -34,6 +34,7 @@ with each going first ten times, by about 47 points to 29. Two Guildmasters agai
 
 ## The harnesses
 
+- **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine move by move.
 - **`playtests/verify.js`** — the rule battery. Seconds, always.
 - **`playtests/match.js <games> <tier,tier,…>`** — seats against each other, rotated, with what the
   games looked like. `MS=` sets the search's time for every choice, `ITERS=` caps its playouts,

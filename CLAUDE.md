@@ -84,7 +84,7 @@ every surface, never just one side.
    fact. A number changes in `rules-data.js`, and the pages follow; the doc tables, the
    rulebook and the battery restate it, so it is still a multi-file edit. A card face edits in `components.js` only, a board in `boards.js` only.
 4. **Land the whole set in one pass** — the docs, the data and the engine, then the pages.
-5. **Gates:** `node playtests/verify.js` always; `node playtests/match.js 5 trader,trader,trader` if
+5. **Gates:** `node playtests/verify.js` always; `node playtests/referee.js 4` if a rule or the engine changed; `node playtests/match.js 5 trader,trader,trader` if
    the engine changed (every game finishes is the bar); `node playtests/render-check.js` if a page or
    `components.js` or `boards.js` changed; bump the save `KEY` on any rules change, never on
    doc-only work.
@@ -162,6 +162,7 @@ eight places around them · *lines*, *towns*, *far cities*, *taphouses* · *the 
 ## 8 · Testing the engine
 
 - **`node playtests/verify.js`** — the rule battery; seconds; always after a change to the rules.
+- **`node playtests/referee.js [games a player count] [players]`** — a second reading of `RULES.md`, compared with the engine at every decision; after every rules change, with the rule written into it from `RULES.md`.
 - **`node playtests/match.js <games> <tier,tier,…>`** — AI seats against each other on `engine.js`, and
   what the games looked like. Env: `MS=` · `ITERS=` · `SEED=`.
 - **`node playtests/ladder.js <level 1-5 | mix> <games> <shard> <shards>`** — five searching players that value different things (`AUTOMA.md`).

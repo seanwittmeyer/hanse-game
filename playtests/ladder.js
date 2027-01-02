@@ -10,7 +10,7 @@ for(let g=sh;g<N;g+=of){
   const n=2+g%3,k=Math.floor(g/3),seats=Array.from({length:n},(_,i)=>lv==='mix'?mix(n,k)[i]:+lv);
   const s=E.newGame({seed:(lv==='mix'?9:+lv)*10000+g,players:seats.map(l=>({name:'L'+l,ai:'x'}))}),H=seats.map(()=>({})),opt=[];
   let idle=0;const t0=Date.now(),late=[];
-  while(!s.over){const l=E.legal(s);let m=l[0];const t=E.top(s);
+  let k9=0;while(!s.over&&++k9<9000){const l=E.legal(s);let m=l[0];const t=E.top(s);
     if(l.length>1){opt.push(l.length);if((E.D.DIALS.track[n]-s.full)*3<=E.D.DIALS.track[n])late.push(l.length);m=AI.searchOn(H[t.p],s,AI.LADDER[seats[t.p]-1]);}
     if(t.k==='act'&&m.k==='skip')idle++;
     H.forEach(h=>{if(h.T)AI.step(h,m);});E.apply(s,m);}

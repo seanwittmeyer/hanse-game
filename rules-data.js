@@ -43,8 +43,7 @@ const DIALS={
   feast:[9,6,4,2],          // what a building raised over a Jopenbier tile earns, best first
   jopenAge:4,                // the age a Jopenbier must reach to be loaded
   jopenPts:2,                // points from the tile that gives points
-  jopenShow:n=>n+1,          // Jopenbier tiles laid out, bonus side up
-  maxRound:60
+  jopenShow:n=>n+1           // Jopenbier tiles laid out, bonus side up
 };
 const LINES={
   london:{nm:'London',c:'#b39259',towns:['kampen','bruges','london'],show:'hops grain-minus1',power:'Hops cost you 1 grain less, never below 1',icon:'hops'},
@@ -164,7 +163,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['quality-6','Load it','It has reached age '+DIALS.jopenAge+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],
    ['feast','Build over its tile','','','Take the best feast tile left.']]],
   ['When a Ship leaves',[
-   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there.'],
+   ['sail','It is full','','','Each die on a ring moves into its town, in the lowest row that is free to its owner, and waits there. If two want the same space, whoever filled the Ship chooses which goes first.'],
    ['sent-off','The pilot sent it off','','You lose your casks aboard.','Take '+DIALS.failGrain+' grain for each one.']]],
   ['At the end',[
    ['taphouse','Each open taphouse','','','Score '+DIALS.officePts+' point in a near town, '+DIALS.midPts+' in a middle town or '+DIALS.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'],

@@ -149,7 +149,21 @@ group('loading and sailing');
   p.cellar=[{b:'jopenbier',d:3}];t('a Jopenbier waits for age 4',!can(s,{k:'load'}));p.cellar[0].d=4;t('and may go then',can(s,{k:'load'}));for(const b of E.D.BN)if(b!=='jopenbier'){p.cellar=[{b,d:E.D.BEERS[b].max}];t(b+' may go once it is ready',can(s,{k:'load'}));p.cellar[0].d--;t(b+' may not go before',!can(s,{k:'load'}));}
   s=table(3);p=s.players[0];p.recipes=E.LEARN.concat(['gruit','hopped']);p.cellar=[{b:'gruit',d:1}];s.slots[1].ship=ship('riga',2);p.at='harbor';s.q=[{k:'slot',p:0}];go(s,{k:'load',t:'rostock'});t('nor any grain for a missing one as you load',p.grain===3);}
 
+group('two dice for one space');
+{const set=(lower)=>{const s=table(4),[a,b,c,d]=s.players,put=(q,m)=>{q.rows.bruges=m;q.off.bruges=1;q.rows.kampen=1;q.off.kampen=1;};put(c,1);put(d,1);a.off.kampen=b.off.kampen=1;a.rows.kampen=b.rows.kampen=1;if(lower)put(d,2);   // in Bruges the first row has one space left, or two
+    s.slots[1].ship=ship('london',2,[{p:1,b:'keut',d:3,t:'bruges',w:0}]);b.aboard=1;a.cellar=[{b:'bock',d:5}];a.at='harbor';s.q=[{k:'move',p:1},{k:'slot',p:0}];go(s,{k:'load',t:'bruges'});return s;};
+  let s=set();t('whoever filled the Ship chooses who lands first',E.top(s).k==='land'&&E.actor(s)===0&&E.legal(s).map(m=>m.p).sort().join()==='0,1');t('until then both dice are busy',E.dice(s.players[0])===3&&E.dice(s.players[1])===3);
+  const z=E.clone(s);go(s,{k:'land',p:0});t('mine first: I have the lower row',s.players[0].land[0].w===0&&s.players[1].land[0].w===1&&s.players.every(p=>!p.aboard));go(z,{k:'land',p:1});t('or theirs',z.players[1].land[0].w===0&&z.players[0].land[0].w===1&&z.players[1].land[0].d===3);
+  s=set(1);t('room for both: nothing to choose',E.top(s).k==='move'&&s.players[0].land[0].w===0&&s.players[1].land[0].w===0);}
+
+group('the computer players');
+{const A=require('../ai.js');let n=0,bad=0,back=0;for(let g=0;g<160;g++){const s=E.newGame({players:seats(3),seed:g,first:0});while(E.top(s).k==='pick')E.apply(s,E.legal(s)[0]);const top=s.deck[s.deck.length-1].line,z=E.clone(s);E.reshuffle(z,g);if(z.deck[z.deck.length-1].line===top&&z.deck.length===s.deck.length)back++;
+    if(s.slots[0].ship.line!==top)continue;E.apply(s,{k:'move',to:'harbor'});if(E.top(s).k!=='act')continue;n++;const m=A.decide(s,'guildmaster',{ms:4000,iters:120});if(!E.legal(s).some(x=>JSON.stringify(x)===JSON.stringify(m)))bad++;}
+  t('they see the line on the back of the top Ship, as everyone does',back===160);t('they never bring in a second Ship of a line ('+bad+' of '+n+')',n>10&&!bad);}
+
 group('the Jopenbier');
+{const s=table(3),p=rich(s);p.jop='grain';p.line=['weigh'];p.cellar=[{b:'jopenbier',d:4}];s.slots[1].ship=ship('riga',3);p.at='harbor';s.q=[{k:'move',p:0}];go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});if(E.top(s).k==='age')go(s,{k:'skip'});const g=p.grain;go(s,{k:'load',t:null});
+  t('loaded by a home Weigh house, it pays at once, and again when the line reaches its tile',p.grain===g+6&&p.jopAt==='grain');}
 {const set=(j,f)=>{const s=table(3),p=rich(s);p.jop=j;p.cellar=[{b:'jopenbier',d:4},{b:'gose',d:3}];p.line=['granary'];s.slots[1].ship=ship('riga',3);p.at='harbor';if(f)f(s,p);s.q=[{k:'slot',p:0}];return [s,p];};
   let [s,p]=set('grain');let g=p.grain;go(s,{k:'load',c:0,t:'rostock'});t('loading it gives its bonus and turns the tile over',p.grain===g+3&&p.jopAt==='grain'&&p.line.length===1);
   s.q=[{k:'act',p:0}];p.at='cellar';g=p.grain;go(s,{k:'cellar'});t('the buildings first',E.top(s).k==='line');go(s,{k:'use'});t('then the tile pays again',p.grain===g+4&&p.jopAt==='grain');
@@ -184,6 +198,7 @@ group('building effects');
   s=table(3);p=s.players[0];p.grain=5;s.q=[{k:'line',p:0,b:'guild'}];go(s,{k:'use',to:'hops'});t('Guild house at home',p.grain===5&&p.hops===2&&p.recipes.length===2);}
 
 group('end and score');
+{const s=table(2);s.round=75;done(go(s,{k:'move',to:'brew'}));done(go(s,{k:'move',to:'brew'}));t('only the Ship track ends the game, not a number of rounds',!s.over&&s.round===76);}
 for(const ch of [0,1]){const s=table(3),p=s.players[0],r=s.round;s.full=DIALS.track[3]-1;s.slots[1].ship=Object.assign(ship('bergen',2,[{p:0,b:'gruit',d:1,t:null}]),{ch});p.aboard=1;p.cellar=[{b:'hopped',d:2}];
   go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});const m=E.legal(s).find(x=>x.k==='load'&&x.t==='ribe');t((ch?'a charter':'a Ship')+' that sails full fills the track',!!m&&(go(s,m),s.ending&&!s.over&&s.full===DIALS.track[3]&&s.lastRound===r+1));
   for(let i=0;i<200&&!s.over;i++)go(s,E.legal(s).find(x=>x.k==='skip')||E.legal(s)[0]);t('the round is finished and one more played, equal turns',s.over&&s.round===r+1&&s.players[0].turns===2&&s.players.every(x=>x.turns===2));}

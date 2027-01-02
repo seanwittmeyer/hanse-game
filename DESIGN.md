@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.4 “Ready to Load”** — `play.html`, KEY `hanse-v104a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.5 “By the Book”** — `play.html`, KEY `hanse-v105a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.4 “Ready to Load”
+## 6. The current architecture — v10.5 “By the Book”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -129,7 +129,8 @@ in time. When enough Ships have sailed full, the round is finished and one more 
 - **`rules-data.js`** holds every number and printed line. **`engine.js`** is the whole game as plain
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
-- **`playtests/verify.js`** — the rule battery (215 checks, the guided opening among them, whole games of random moves that
+- **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
+- **`playtests/verify.js`** — the rule battery (265 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -244,6 +245,19 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.5 — By the Book (2027-01-02, designer-asked — `KEY hanse-v105a`)
+
+**What was asked.** *"the digital adaptation must be 100% compliant or we have no chance of being able to test the game."* No rule changed. The game was made to follow `RULES.md`.
+
+**What was wrong, and is fixed.** The searching computer players could bring in a second Ship of a line that already had one docked (22 of 88 test positions). Two dice that wanted
+the same space landed in loading order; now whoever filled the Ship chooses, as §5 says. A Jopenbier loaded by a Weigh house at home during a Cellar visit did not pay when the line reached its
+tile. The program ended any game at round 60, which no rule says. The screen showed the next round's number before the turn was over, and the tutorial's last sentence was loose about the end.
+
+**What was made clear in the rules.** A Jopenbier's bonus comes before a Ship that it fills sails. You may draw buildings only if you can pay for one and have a place for the face-up one.
+
+**The new check.** `playtests/referee.js` is a second reading of `RULES.md`, written apart from the engine. It plays whole games and compares the allowed moves, goods, dice, Ships and score at every decision.
+In 72 games with 2, 3 and 4 players the two agree everywhere. **Run it after any rules change**, and write the rule into it from `RULES.md`, never from the engine.
 
 ### v10.4 — Ready to Load (2027-01-02, designer-ruled — `KEY hanse-v104a`)
 
@@ -628,7 +642,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-01).** v10.3 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.5 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

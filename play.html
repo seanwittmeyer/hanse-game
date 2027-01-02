@@ -338,7 +338,7 @@ const E=MBE;
 //==================================================================
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
-const KEY='hanse-v104a';  // bump on any rules change (clears in-progress saves)
+const KEY='hanse-v105a';  // bump on any rules change (clears in-progress saves)
 // ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
 // One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
 // user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
@@ -350,7 +350,7 @@ const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open
 function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
 function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
 function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
-const APP_VERSION='v10.4 “Ready to Load” · '+KEY;
+const APP_VERSION='v10.5 “By the Book” · '+KEY;
 // a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
@@ -860,7 +860,8 @@ function render(){
   refreshMoves();
   renderBar();renderTable();renderHouses();renderAiSpeed();renderChoice();renderCoach();fitAll();
   document.getElementById('log').innerHTML=S.log.slice(0,140).join('');
-  document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+S.round)+(S.ending&&!S.over?(S.round<S.lastRound?' · one more round':' · last round'):'');
+  const rnd=S.round-(UI.hold!=null&&S.turn===S.first?1:0);   // a turn that waits for End Turn still belongs to its own round
+  document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+rnd)+(S.ending&&!S.over?(rnd<S.lastRound?' · one more round':' · last round'):'');
   refreshIcons();
 }
 // the board takes the window's whole width (and pans sideways on a phone); each player board fills its column
@@ -942,6 +943,7 @@ function renderBar(){
       break;
     case 'age':prompt='Age your beer: '+plural(t.n,'age point')+' to spread, up to ready.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip('Done');break;
     case 'other':prompt='Increase another die by 1, past ready if you like.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
+    case 'land':prompt='Two dice want the same space in <b>'+ton(t.t)+'</b>. Whose die lands first?';acts=M.map((m,i)=>{const q=S.players[m.p],d=t.dice.find(x=>x.p===m.p);return btn('<span class="osq" style="background:'+q.color+'"></span> '+q.name+' '+LU('dice-'+d.d),'play('+i+')','go');}).join('');break;
     case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship.';break;
     case 'good':prompt=crest('bergen')+' Take 1 more good.';acts=b(m=>m.g==='grain',wonGoods(1,0))+b(m=>m.g==='hops',wonGoods(0,1));break;
     case 'recipe':prompt='Take a recipe.';
@@ -1021,7 +1023,7 @@ function renderTable(){
   const top=S.deck[S.deck.length-1],
     rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color}))
       .concat(...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d})))));
-  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,ring:t=>[].concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t).map(L=>({c:S.players[L.p].color,die:L.d})):[])),
+  paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,ring:t=>[].concat(...S.slots.map(x=>x.ship?x.ship.load.filter(L=>L.t===t).map(L=>({c:S.players[L.p].color,die:L.d})):[]),...S.q.filter(x=>x.k==='land'&&x.t===t).map(x=>x.dice.map(L=>({c:S.players[L.p].color,die:L.d})))),   // dice still at sea, or about to land
     pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.id),
     slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
