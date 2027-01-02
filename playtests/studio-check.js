@@ -50,6 +50,8 @@ const site = http.createServer((q, r) => {
   ok('the New Game screen says the device is not connected', /not connected/.test(await p.textContent('#setup [data-studio]')));
   await start(); await until('S.round>=2'); await start();
   ok('a game left in round 2 is not kept', await box() === 0);
+  ok('a game left inside the guide is not sent, and one played on from it is', await p.evaluate(() => {
+    const s = l => ({ ...S, round: 4, learn: l }); return !studioWorth(s({ n: 34, set: 1 })) && studioWorth(s({ n: 40, off: 1 })); }));
   await until('S.round>=4'); const left = await p.evaluate(() => S.sessionId); await start();
   ok('a game left in round 4 waits while there is no key', await box() === 1 && sent.length === 0);
   await p.evaluate(() => openStudio()); await p.fill('#stKey', 'nonsense'); await p.click('#stSaveKey');

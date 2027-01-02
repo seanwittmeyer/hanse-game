@@ -37,7 +37,8 @@ function studioBrief(s,more){return {game_id:STUDIO_GAME_ID,external_game_id:s.s
 function studioUnfinished(s){let so='';try{if(s.schema===KEY)so=' The score then: '+s.players.map(p=>studioWords(p.name)+' '+E.score(s,p.id).total).join(', ')+'.';}catch(e){}
   return studioBrief(s,{notes:'This game was sent before it ended, in round '+s.round+'.'+so,game_log_text:studioLines(s).join('\n'),
     rich_log:[{type:'state',state:{...s,log:undefined,rec:undefined,ev:undefined,whys:undefined}}],players:studioSeats(s,false)});}
-const studioWorth=s=>!!(s&&!s.over&&!s.studioLeft&&s.sessionId&&s.round>=STUDIO_ROUNDS&&s.players&&s.players.some(p=>!p.ai));
+// every turn of the guide is scripted, so a game left inside it says nothing
+const studioWorth=s=>!!(s&&!s.over&&!s.studioLeft&&!(s.learn&&!s.learn.off)&&s.sessionId&&s.round>=STUDIO_ROUNDS&&s.players&&s.players.some(p=>!p.ai));
 
 //---- the games that wait ----
 // each is {id, posts}: what to send for one game, in order
