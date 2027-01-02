@@ -153,7 +153,8 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
    carry data and slots, never paragraphs. The app explains a piece only when the
    player asks, one piece at a time: *You need · You pay · You get*, in short whole sentences. It
    never repeats a rule common to all such pieces, and gives no reasons, advice or consequences.
-   A prompt says what to do now and nothing else.
+   A prompt says what to do now and nothing else; when
+   a reward asks for a choice, it names what earned it. **Why?** in the bar says what caused one thing that happened, and only when asked.
 2. **One action, one term.** An action has ONE printed name wherever it appears: the space
    face, a beer's trick, a building's line, the aid, the app. A count rides the name (*Gain 2
    grain · Age 2 · Load 1*); a verb with no count is one of the thing (*Brew · Build*). A new face never prints a second name for a standing action.

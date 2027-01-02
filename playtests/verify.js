@@ -306,6 +306,22 @@ group('the line under the icons of a building');
   for(const k in D.PRESTIGE){const l=D.SAYS[k];if(!l||l.length>38||!l.endsWith('.'))bad.push(k+': '+l);}
   t('every building says what it does in one short line'+(bad.length?' ('+bad.join(' | ')+')':''),!bad.length);}
 
+group('what happened says why');
+{const B=require('../because.js'),bad=[],kinds={};let n=0;
+  const look=(s,ev)=>{for(const e of ev)for(const q of s.players){if(!B.touches(s,e,q.id))continue;const x=B.explain(s,e,q.id);n++;kinds[e.k+(e.why?':'+e.why:'')+(e.p===q.id||e.k==='ending'?'':' of a rival')]=1;
+    if(!x.length||x.length>3||x.some(y=>!/^[A-Z0-9].*[.”]$/.test(y[1])||y[1].length>150||/undefined|NaN|null|  /.test(y[1])))bad.push(e.k+' '+(e.why||'')+' '+JSON.stringify(x));}};
+  for(const np of [2,3,4])for(let g=0;g<30;g++){const s=E.newGame({players:seats(np),seed:400+g}),R={rng:g*19+np};if(g%2)s.players.forEach(p=>{p.grain=p.hops=25;p.recipes=p.recipes.concat(s.row,'bock');for(const x of ['kampen','ribe','rostock','luebeck']){p.off[x]=1;p.rows[x]=1;}});
+    look(s,s.ev);let k=0;while(!s.over&&k++<4000){const l=E.legal(s).filter((m,i,a)=>m.k!=='skip'||a.length<2||E.rnd(R)<.15);s.ev=[];E.apply(s,l[E.rnd(R)*l.length|0]);look(s,s.ev);}}
+  t('everything that touches a player has its reason, '+n+' lines of '+Object.keys(kinds).length+' kinds'+(bad.length?': '+bad.length+' wrong, '+[...new Set(bad)].slice(0,6).join(' | '):''),!bad.length&&n>3000);
+  const miss=['land','back','gain:early','gain:cargo','gain:trade','gain:keut','gain:gose','gain:quay','gain:jopen','gain:bergen','gain:slot','gain','buy','brew','age','up','learn','norecipe','nostack','office','again','lead','lead of a rival','raise','raise of a rival','draw','feast','flip','jopstar','start','ending'].filter(k=>!kinds[k]);
+  t('and every kind came up'+(miss.length?', not '+miss.join(', '):''),!miss.length);
+  // a taphouse in Ribe, its building on the second home site, and the recipe that brings
+  const s=table(3),p=s.players[0],say=k=>B.explain(s,s.log.find(e=>e.k===k&&e.p===0),0).map(x=>x[1]).join(' ');s.log=[];const play=m=>{s.ev=[];go(s,m);s.log.push(...s.ev);};
+  p.line=['racking'];p.land=[{t:'ribe',w:0,d:1}];p.grain=3;s.stacks.bergen=['weigh','guild'];play({k:'move',to:'build'});play({k:'open',t:'ribe'});play({k:'raise',t:'guild',at:'home'});play({k:'learn',b:'broyhan'});
+  t('a free building: the taphouse in Ribe',/^You paid 2 grain to open a taphouse in Ribe, and the reward for that is a building\. The building is free/.test(say('raise')));
+  t('a recipe: the taphouse, then the building on the second site',say('learn')==='You paid 2 grain to open a taphouse in Ribe, and the reward for that is a building. You raised the Guild house on your second home site, and a building there brings a recipe.');
+  const was=JSON.stringify(E.score(s,0)),z=E.clone(s);z.ev=null;t('the causes change nothing in the game',JSON.stringify(E.legal(z))===JSON.stringify(E.legal(s))&&JSON.stringify(E.score(z,0))===was);}
+
 group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn&&E.top(s).k!=='land')rival++;if(!!s.sail!==(E.top(s).k==='land')||s.sail&&l.length<2)inv++;E.apply(s,l[E.rnd(R)*l.length|0]);

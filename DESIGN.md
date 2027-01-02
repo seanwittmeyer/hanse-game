@@ -204,6 +204,14 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 - A recipe's button used to show the cost of the beer, which read as the price of the recipe. The price stands in the pill now, and the cost of a brew is a line below it.
 - `price` in `engine.js` gives the amount. The battery plays 30 games and compares it with what every possible move takes.
 
+### Why did that happen? (2027-01-02, designer-asked — no rules change, same `KEY`)
+
+*"why did i get a recipe? why did i get a building? i'd like the app to have a button to show why something happens to me."* He had opened a taphouse in Ribe, whose reward is a building, and raised it on his second home site, which brings a recipe.
+
+- **Why?** in the bar opens a list of what happened to you, newest first. A click on one line shows its causes, in one to three short sentences. Nothing opens by itself. What rivals and the pilot do to you is in it too.
+- The engine now writes on every log line which line caused it, and `because.js` puts that in words, so a reason can't drift from the rules. The battery plays whole games and fails on any line without one.
+- The designer had taken the rewards to come from the die landing. The log left out what a taphouse costs, and the prompt said *the town gives you a building*. Now the log names the price, the prompt names the taphouse, and the reason for a landing says that it gives nothing yet.
+
 ### Games reach Studio by themselves (2027-01-02, designer-asked — no rules change, same `KEY`)
 After the first game by a person the designer asked that the app "push data automatically to studio". It never had: a
 game went only at the end, by hand, and nothing since v5.3b had arrived. Now `studio.js` sends every finished game that

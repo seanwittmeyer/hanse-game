@@ -230,6 +230,11 @@
   #tip .tt{font-size:1.15rem;font-weight:bold;font-variant:small-caps;line-height:1.2;color:var(--gold2);display:flex;justify-content:space-between;align-items:baseline;gap:14px}
   #tip .tt small{font-size:.82rem;font-weight:normal;font-variant:normal;color:var(--parch);opacity:.75;white-space:nowrap}
   #tip p{margin:6px 0 0}
+  @media(max-width:600px){#bar #whybtn{font-size:.78rem;padding-left:7px;padding-right:7px;margin-left:4px}#barres .chip:nth-child(3) .note{display:none}}
+  #whyscard{max-width:520px}#whyscard .wr{font-size:.8rem;opacity:.7;margin:12px 0 3px}
+  #whyscard .wq{display:block;width:100%;text-align:left;font:inherit;font-weight:normal;color:inherit;background:none;border:0;border-radius:8px;box-shadow:none;padding:7px 10px;margin:0;cursor:pointer;white-space:normal}
+  #whyscard .wq:hover,#whyscard .wq.on{background:rgba(184,134,11,.16)}
+  #whyscard .wx{display:grid;grid-template-columns:30px 1fr;gap:7px 8px;align-items:center;padding:6px 10px 12px 18px;line-height:1.35}
   #helpbtn.on{background:var(--gold2);color:var(--ink)}
   /* LOG board-glyphs (mini 2×2 of the Wharf with the chosen station/line lit) */
   .lg{display:inline-grid;grid-template-columns:7px 7px;gap:1px;vertical-align:middle;position:relative;top:-1px;margin:0 3px}
@@ -254,6 +259,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
     <span class="who" id="wholbl">—</span>
     <span id="barres"></span>
     <div class="menuwrap">
+      <button class="barbtn hidden" id="whybtn" onclick="openWhys()">Why?</button>
       <!-- non-mobile: the two references a seated player reaches for stay OUT of the menu -->
       <span class="barnav">
         <button class="barbtn" id="helpbtn" onclick="toggleHelp()" aria-label="Explain what I point at">?</button>
@@ -308,6 +314,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 
 <div id="over" class="modal hidden"><div class="mcard" id="overcard"></div></div>
 <div id="score" class="modal hidden" onclick="if(event.target===this)closeScore()"><div class="mcard" id="scorecard"></div></div>
+<div id="whys" class="modal hidden" onclick="if(event.target===this)closeWhys()"><div class="mcard" id="whyscard"></div></div>
 <div id="choice" class="modal hidden" onclick="if(event.target===this)shutChoice()"><div class="mcard" id="choicecard"></div></div>
 <div id="aid" class="modal hidden"><div class="mcard" id="aidcard"></div></div>
 <div id="studio" class="modal hidden"><div class="mcard" id="studiocard"></div></div>
@@ -317,6 +324,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="rules-data.js"></script><!-- the facts: every cost, count and printed line -->
 <script src="engine.js"></script><!-- the rules -->
 <script src="why.js"></script><!-- what is not allowed now, and why -->
+<script src="because.js"></script><!-- what happened to a player, and why -->
 <script src="learn.js"></script><!-- the guided opening: its table, its moves and its words -->
 <script src="ai.js"></script><!-- the AI seats -->
 <script src="geom.js"></script><!-- where everything lies on the board, in inches -->
@@ -407,12 +415,12 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'land':return LU('land-die')+' '+P+'’s die lands in <b>'+ton(e.t)+'</b>';
     case 'back':return P+' has no town in reach for a die of '+e.d+' and takes it back';
     case 'again':return P+' pays '+Gi(DIALS.againCost)+' to build a second time';
-    case 'office':return P+' opens a '+LU('market')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'');
+    case 'office':return P+' opens a '+LU('market')+' taphouse in <b>'+ton(e.t)+'</b>'+(e.n>1?' (their '+['','','second','third'][e.n]+')':'')+' for '+wonGoods(...TOWNS[e.t].cost);
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('sent-off')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
     case 'empty':return LU('sent-off')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
     case 'start':return P+' starts with the '+LU('building-2')+' <b>'+tnm(e.t)+'</b> at home';
-    case 'draw':return P+' draws '+plural(e.n,'building')+' from the '+crest(e.line)+' '+LINES[e.line].nm+' stack';
+    case 'draw':return P+' draws '+plural(e.n,'building')+' from the '+crest(e.line)+' '+LINES[e.line].nm+' stack'+(e.free&&e.by&&e.by.k==='office'?', the reward for the taphouse':'');
     case 'nostack':return 'The '+crest(e.line)+' '+LINES[e.line].nm+' stack is empty, so there is no building for '+P;
     case 'pass':{if(e.step!=='act')return '';const at=e.was.players[e.p].at;
       return P+(at==='harbor'?' brings in no Ship, because the port is full':at==='brew'?' can’t brew a beer now':' can’t build anything now');}
@@ -429,9 +437,28 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'over':return '<b>The game is over.</b>';}
   return '';}
 const BIG_NEWS=['sail','land','back','early','office','learn','lead','raise','feast','ending'];
-function drain(){(S.ev||[]).forEach(e=>{const t=evText(e);if(!t)return;studioNote(S,e,t);S.log.unshift('<div>'+t+'</div>');
+function drain(){(S.ev||[]).forEach(e=>{const t=evText(e);if(!t)return;because(e,t);studioNote(S,e,t);S.log.unshift('<div>'+t+'</div>');
     if(BIG_NEWS.includes(e.k))UI.since.push(t);});
   S.ev=[];S.recRound=S.round;if(S.log.length>1200)S.log.length=1200;}
+
+//==================================================================
+// WHY — what happened to each person at the table, with its causes (because.js). It waits behind the Why? button, one thing at a time
+//==================================================================
+const WHYS=40;   // as many as the window goes back for each person
+function because(e,t){const r=S.recRound||S.round;S.players.forEach(p=>{if(p.ai||!MBB.touches(S,e,p.id))return;const x=MBB.explain(S,e,p.id);if(!x.length)return;
+    const all=S.whys=S.whys||[],old=all.find(w=>w.p===p.id);if(old&&old.h===t&&old.r===r)return;   // two casks off one Ship say the same
+    all.unshift({p:p.id,r,h:t,x});const mine=all.filter(w=>w.p===p.id);if(mine.length>WHYS)all.splice(all.indexOf(mine.pop()),1);});}
+let whyOpen=null;
+// the person who asks: whoever is to play, or else the one whose board is open, or the first at the table
+const asker=()=>{const p=cur(),a=S.players[activeTab];return !p.ai?p:a&&!a.ai?a:S.players.find(q=>!q.ai);};
+const whysOf=p=>p?(S.whys||[]).filter(w=>w.p===p.id):[];
+function openWhys(){whyOpen=null;renderWhys();document.getElementById('whys').classList.remove('hidden');}
+function closeWhys(){document.getElementById('whys').classList.add('hidden');}
+function renderWhys(){const p=asker(),L=whysOf(p);let r=null;
+  document.getElementById('whyscard').innerHTML='<button class="modal-x" onclick="closeWhys()" aria-label="Close">×</button><h2>Why did that happen?</h2>'
+    +L.map((w,i)=>{const head=w.r!==r?'<div class="wr">Round '+w.r+'</div>':'',on=whyOpen===i;r=w.r;
+      return head+'<button class="wq'+(on?' on':'')+'" aria-expanded="'+on+'" onclick="whyOpen='+(on?'null':i)+';renderWhys()">'+w.h+'</button>'+(on?'<div class="wx">'+w.x.map(y=>LU(y[0])+'<div>'+y[1]+'</div>').join('')+'</div>':'');}).join('');
+  refreshIcons();}
 
 //==================================================================
 // WHAT A PLAYER MAY DO NOW — the legal moves, and what each piece on the table does when it is clicked
@@ -746,7 +773,7 @@ function diagText(){
   L.push('','--- score'+(S.over?' (final)':' (so far)')+' ---');
   finalRows().rows.forEach(r=>L.push('  '+r.p.name+(r.p.ai?' ('+aiLabel(r.p)+' AI)':'')+' '+safeJson(r.sc)));
   L.push('','--- log (oldest → newest) ---');studioLines(S).forEach(l=>L.push(l));
-  L.push('','--- raw state for repro ---','S = '+safeJson(Object.assign({},S,{log:undefined,rec:undefined})));
+  L.push('','--- raw state for repro ---','S = '+safeJson(Object.assign({},S,{log:undefined,rec:undefined,whys:undefined})));
   return L.join('\n');
 }
 function copyDiag(btn){
@@ -781,6 +808,7 @@ function render(){
   document.getElementById('log').innerHTML=S.log.slice(0,140).join('');
   const rnd=S.round-(UI.hold!=null&&S.turn===S.first?1:0);   // a turn that waits for End Turn still belongs to its own round
   document.getElementById('turnlbl').textContent=(S.phase==='setup'?'Setup':'Round '+rnd)+(S.ending&&!S.over?(rnd<S.lastRound?' · one more round':' · last round'):'');
+  document.getElementById('whybtn').classList.toggle('hidden',!whysOf(asker()).length);
   refreshIcons();
 }
 // the board takes the window's whole width (and pans sideways on a phone); each player board fills its column
@@ -856,7 +884,7 @@ function renderBar(){
     case 'pick':prompt='Keep one building.';acts=t.opts.map(k=>b(m=>m.t===k,LU('building-2')+' '+tnm(k),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost');break;
     case 'take':{const won=t.free;
       if(sel.t){raiseUI();break;}
-      prompt=won?'The town gives you a building from the '+LINES[t.line].nm+' stack for free.':'Raise one of these buildings.';
+      prompt=won?'For opening the taphouse, raise one of these buildings for free.':'Raise one of these buildings.';
       acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(places).join('')+btn('Show the tiles','showChoice()','ghost')+(won?Skip('Raise nothing'):'');break;}
     case 'again':prompt='Open another taphouse or raise a prestige building?';acts=b(m=>m.k==='again',LU('hammer')+' Build again')+Skip('No');break;
     case 'build':buildUI();break;
@@ -883,7 +911,7 @@ function renderBar(){
     case 'other':prompt='Increase another die by 1, past ready if you like.';acts=M.map((m,i)=>m.k==='up'?btn(caskLbl(p.cellar[m.c])+' → '+(p.cellar[m.c].d+1),'play('+i+')','go'):'').join('')+Skip();break;
     case 'dock':prompt='Dock the '+crest(t.ship.line)+' <b>'+LINES[t.ship.line].nm+'</b> Ship.';break;
     case 'good':prompt=crest('bergen')+' Take 1 more good.';acts=b(m=>m.g==='grain',wonGoods(1,0))+b(m=>m.g==='hops',wonGoods(0,1));break;
-    case 'recipe':prompt='Take a recipe.';
+    case 'recipe':prompt=TOWNS[t.t]?'For opening the taphouse, take a recipe.':t.t?'For raising the '+tnm(t.t)+' at home, take a recipe.':'Take a recipe.';
       acts=M.map((m,i)=>learnBtn(m,i)).join('');break;
     case 'buy':{prompt='Buy a recipe?';
       acts=M.map((m,i)=>m.k==='learn'?learnBtn(m,i):'').join('')+Skip('No recipe');break;}
@@ -924,7 +952,7 @@ function renderChoice(){const el=document.getElementById('choice'),t=task();
   const p=S.players[t.p],won=t.free,up=t.k!=='pick',side=(k,s,js,lbl)=>'<div class="side">'+fit(HC.buildingTile(k,s),2.5,1.32,250,js?'stopgo':'',js?' onclick="'+js+'"':'')+'<span class="lbl">'+lbl+'</span></div>';
   const opts=up?[...new Set(S.stacks[t.line].slice(-t.n).reverse())]:t.opts,h=E.costOf(p,true,won),w=E.costOf(p,false,won),none=findI(m=>m.k==='skip'),off=MBW.list(S),no=(k,at)=>{const x=off.find(x=>x.k==='raise'&&x.t===k&&x.at===at);return x?'</span><span class="note">'+x.why:'';};
   document.getElementById('choicecard').innerHTML='<button class="modal-x" onclick="shutChoice()" aria-label="Close">×</button>'
-    +'<h2>'+(up?'Raise a building':p.name+': keep one building')+'</h2>'
+    +'<h2>'+(won?'For your taphouse: raise a building':up?'Raise a building':p.name+': keep one building')+'</h2>'
     +(guide()?'<div class="coachnote">'+learnText(guide().x||'')+'<span class="cg">▸ '+learnText(guide().go)+'</span></div>':'')
     +opts.map(k=>{const keep=go(findI(m=>m.t===k)),at=x=>findI(m=>m.k==='raise'&&m.t===k&&(x?m.at==='home':m.at!=='home'));
       return '<div class="pickrow">'+(up?side(k,'A',at(0)>=0?pickSel({t:k}):null,LU('anchor')+' On the Wharf'+payTag(w)+' ▸ '+wonStar(raisePts(k,0))+no(k,'wharf'))+side(k,'B',go(at(1)),LU('beer')+' At home'+(h?payTag(h)+' ▸ '+wonStar(raisePts(k,1))+(E.learnable(S,p).length?' '+LU('learn'):''):'')+no(k,'home'))

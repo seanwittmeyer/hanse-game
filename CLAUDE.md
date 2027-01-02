@@ -111,7 +111,7 @@ weight; the common good against your own house) · **components** (counts, faces
   review); a plan is never a rules source.
 - `archive/` — everything before v9: the frozen, playable builds v5.8 (`archive/v5/`), v6.5b
   (`archive/v6/`) and v8.2b (`archive/v8/`), and the older records (`archive/records/`). Never edit it.
-- The code: `rules-data.js` (every number and printed line) · `engine.js` (`legal`, `apply`, `score`) · `why.js` (why an action is not possible now; the battery compares it with `legal`) ·
+- The code: `rules-data.js` (every number and printed line) · `engine.js` (`legal`, `apply`, `score`) · `why.js` (why an action is not possible now; the battery compares it with `legal`) · `because.js` (why something happened to a player, from the cause the engine writes on every log line; the battery fails on a line without a reason) ·
   `ai.js` and `ai-worker.js` (the AI players) · `learn.js` (the guided opening: its dealt table, its ten turns and their
   words). They know nothing of the page.
 - The pages: `index.html` (landing) · `rulebook.html` (the printed rulebook, a player-facing

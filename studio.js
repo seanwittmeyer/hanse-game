@@ -20,7 +20,7 @@ const studioWords=h=>String(h).replace(/<[^>]*>/g,'').replace(/&quot;/g,'"').rep
 const studioLines=s=>(s.log||[]).slice().reverse().map(studioWords).filter(Boolean);
 // the record of events: what the engine said, in words too, and the round it happened in
 function studioNote(s,e,text){if(!s.rec)s.rec=studioLines(s).map(x=>({x}));
-  s.rec.push({at:new Date().toISOString(),r:s.recRound||s.round,e,x:studioWords(text)});}
+  const {by,was,...bare}=e;s.rec.push({at:new Date().toISOString(),r:s.recRound||s.round,e:bare,x:studioWords(text)});}
 // a computer's seat carries its level in its name, because Studio's record of a game keeps no other place for it
 const studioName=p=>studioWords(p.name)+(p.ai?' ('+aiLabel(p)+')':'');
 const studioScores=sc=>({'Taphouses':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Feast':sc.feast});
@@ -30,13 +30,13 @@ function studioRecord(s){const {rows,same}=finalRows(),id=i=>'p'+(i+1);
       return {id:id(p.id),name:studioName(p),isAI:!!p.ai,aiModel:p.ai||null,finalScore:r.sc.total,scoreBreakdown:studioScores(r.sc),isWinner:same(r,rows[0])};}),
     events:(s.rec||studioLines(s).map(x=>({x}))).map((v,i)=>{const {k,p,...more}=v.e||{};
       return {eventId:'e'+(i+1),timestamp:v.at||null,turn:v.r||null,playerId:p!=null?id(p):null,action:{type:k||'log',...more},result:{success:true,stateChanges:[v.x]}};}),
-    finalState:{...s,log:undefined,rec:undefined,ev:undefined}};}
+    finalState:{...s,log:undefined,rec:undefined,ev:undefined,whys:undefined}};}
 // the seats and the log, without the record: for an unfinished game, and for what a player writes about a game
 function studioSeats(s,scored){return s.players.map(p=>({name:studioName(p),is_ai:!!p.ai,...(p.ai?{ai_model:p.ai}:{}),scores:scored?studioScores(E.score(s,p.id)):{}}));}
 function studioBrief(s,more){return {game_id:STUDIO_GAME_ID,external_game_id:s.sessionId,app_version:s.schema===KEY?APP_VERSION:s.schema,total_turns:s.round,...more};}
 function studioUnfinished(s){let so='';try{if(s.schema===KEY)so=' The score then: '+s.players.map(p=>studioWords(p.name)+' '+E.score(s,p.id).total).join(', ')+'.';}catch(e){}
   return studioBrief(s,{notes:'This game was sent before it ended, in round '+s.round+'.'+so,game_log_text:studioLines(s).join('\n'),
-    rich_log:[{type:'state',state:{...s,log:undefined,rec:undefined,ev:undefined}}],players:studioSeats(s,false)});}
+    rich_log:[{type:'state',state:{...s,log:undefined,rec:undefined,ev:undefined,whys:undefined}}],players:studioSeats(s,false)});}
 const studioWorth=s=>!!(s&&!s.over&&!s.studioLeft&&s.sessionId&&s.round>=STUDIO_ROUNDS&&s.players&&s.players.some(p=>!p.ai));
 
 //---- the games that wait ----
