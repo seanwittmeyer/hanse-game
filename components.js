@@ -46,7 +46,7 @@ const LINE_LOOK={
   novgorod:{art:'wharf-novgorod.png'}};
 if(F)for(const l in LINE_LOOK)LINE_LOOK[l].c=F.LINES[l].c;
 const lineC=l=>(LINE_LOOK[l]||{}).c||'#6f6253';
-// ---- the painting of each building; a line building has its own, the same house larger and at dusk (art/dusk-<its basic building>.webp) ----
+// ---- the painting of each building as it stands on the wharf. At home every tile shows a room of the brewhouse (art/room-<building>.webp). A line building has its own, the same house larger and at dusk (art/dusk-<its basic building>.webp) ----
 const TILE_LOOK={hopyard:'building-hopyard.png',chandlery:'building-hopex.png',tavern:'building-festkeller.png',weigh:'building-weighhouse.png',pilothouse:'building-missionq.png',shipyard:'building-richberth.png',
   granary:'building-granary.png',exchange:'building-exchange.png',racking:'building-racking.png',kiln:'building-maltkiln.png',cold:'private-coldstore.png',guild:'building-hansediet.png'};
 const PRESTIGE_LOOK={guildhall:'private-guildhall.png',counting:'private-kaufhaus.png',great:'venture-age-l2.png',overseas:'building-ch_bergen.png',quay:'private-shipping.png'};
@@ -88,11 +88,11 @@ const bface=(o,ring)=>'<div class="btile" style="--c:'+o.c+ringOf(ring)+'">'+art
 // a BUILDING, 2.5×1.32in, two sides on one tile: A stands on the wharf for everyone, B joins its owner's cellar line and prints no cost,
 // since the home site does. A line building has the name of its basic one and wears its trade line's colour and crest, which say the line; on the wharf it lifts that line's taphouses; a basic one wears neither.
 function buildingTile(k,side,ring){const t=F.TILES[k],A=side!=='B',w=F.DIALS.wharfCost;
-  return bface({c:t.line?lineC(t.line):'#2e2721',art:t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:(F.TILES[t.base]||t).nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
+  return bface({c:t.line?lineC(t.line):'#2e2721',art:!A?'room-'+(t.base||k)+'.webp':t.base?'dusk-'+t.base+'.webp':TILE_LOOK[k],crest:t.line&&'kontor-'+t.line,nm:(F.TILES[t.base]||t).nm,asks:A&&pay(w,.32),does:A?t.a:t.b||t.a,
     pts:(A?F.DIALS.wharfPts:F.DIALS.homePts)+(t.base?F.DIALS.linePts:0)},ring);}
-// a PRESTIGE BUILDING, 2.5×1.32in, one side: the goal to meet stands where the others print their cost
-function prestigeTile(k,ring){const t=F.PRESTIGE[k];
-  return bface({c:'#4a3a6e',art:PRESTIGE_LOOK[k],crest:'hall',nm:t.nm,goal:1,asks:iconLine(t.goal,.26),does:t.show,pts:F.DIALS.prestigePts},ring);}
+// a PRESTIGE BUILDING, 2.5×1.32in, two sides that differ only in the painting: the goal to meet stands where the others print their cost
+function prestigeTile(k,side,ring){const t=F.PRESTIGE[k];
+  return bface({c:'#4a3a6e',art:side==='B'?'room-'+k+'.webp':PRESTIGE_LOOK[k],crest:'hall',nm:t.nm,goal:1,asks:iconLine(t.goal,.26),does:t.show,pts:F.DIALS.prestigePts},ring);}
 // the GOOD printed on a wharf slot; a building raised there covers it
 function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 

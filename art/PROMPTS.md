@@ -221,7 +221,8 @@ their briefs are retired with them. **building-missionq.png LANDED 2026-08-02:**
 mission chapel on the quay, a lantern over its door, nets and a moored skiff beside.
 
 ### v4.5b — the dice-pass buildings + the Braumeister — ALL LANDED 2026-08-02 (stand-ins retired)
-- **building-racking.png** — a racking hall (interior): two casks side-by-side on a stillage with a siphon hose running between them, beer mid-transfer.
+- **building-racking.png** — a racking house from outside: a broad timber cellar house with an open double door, two casks on a cradle and a ramp.
+- **room-<building>.webp** — the home side: one room of the brewhouse seen from inside, at a slight angle, for each of the 12 basic and 5 prestige buildings. Warm lamplight, the main objects large at the middle right.
 - **building-assay.png** — an assay office (interior): a clerk's bench with a balance scale, a gauging rod and a sample tankard of beer by candlelight.
 - **building-hopex.png** — a hop exchange: an arcaded market stall heaped with sacks of green hop cones, a hanging steelyard scale.
 - **building-tollhouse.png** — a tollhouse on the quay: a striped toll bar over the cartway, a strongbox at the window.

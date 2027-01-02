@@ -19,7 +19,7 @@
 | **The charter** | 1 | 2.5 × 3 in | Two berths, all four crests, no cargo. |
 | **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, belonging to no line. Each side: the name top left, the effect bottom left, the points in a frame bottom right (3★ on the Wharf, 1★ at home). The Wharf side prints its cost top right; at home the site prints it. Plain and dark, with no shield. |
 | **Line buildings** | 12 | 2.5 × 1.32 in, two sides | Three for each line, in its colour and with its shield: one of each basic design, with 1 hop and 1★ more (4★ on the Wharf, 2★ at home). The same layout; on the Wharf side the frame also shows that a taphouse of the line is worth 1★ more. |
-| **Prestige buildings** | 5 | 2.5 × 1.32 in | Guildhall · Counting house · Great cellar · Overseas hall · Long quay. The same layout, with the goal where the others print their cost, and 5★. |
+| **Prestige buildings** | 5 | 2.5 × 1.32 in, two sides | Guildhall · Counting house · Great cellar · Overseas hall · Long quay. The same layout, with the goal where the others print their cost, and 5★. The two sides differ only in the painting. |
 
 ## Cards (cardstock)
 

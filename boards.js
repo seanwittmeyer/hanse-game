@@ -157,7 +157,7 @@ function playerBoard(d,L){
   if(L){
     // the strip of each recipe that shows is what a hand reaches for
     cards.forEach((c,n)=>{put(PB.card,PH-ND+.11+PB.step*n,1.85,PB.step,'','z-index:5','hot',at('beer',c));});
-    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',at('jopenTile',L.jopen));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
+    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',at('jopenTile',L.jopen));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k,'B'):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
     PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc,c.b==='jopenbier'?L.jop:null),'z-index:4;'+Sh,'pc2',at('cask',i));});
     for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4');
     const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4');

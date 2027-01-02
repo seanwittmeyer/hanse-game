@@ -117,7 +117,7 @@ h3{font-variant:small-caps; font-size:1rem; letter-spacing:.03em; margin:1em 0 .
 const D=MBD,K=Object.keys,many=(a,f)=>a.map(f).join('');
 const PIECES=[
   ['the board',BRD.mainBoard()],['player boards',BRD.prints()],
-  ['basic buildings',many(K(D.TILES),k=>HC.buildingTile(k,'A')+HC.buildingTile(k,'B'))],['prestige buildings',many(K(D.PRESTIGE),k=>HC.prestigeTile(k))],
+  ['basic buildings',many(K(D.TILES),k=>HC.buildingTile(k,'A')+HC.buildingTile(k,'B'))],['prestige buildings',many(K(D.PRESTIGE),k=>HC.prestigeTile(k)+HC.prestigeTile(k,'B'))],
   ['beer tiles',many(K(D.BEERS).filter(b=>b!=='jopenbier'),b=>HC.beerTile(b))+many(K(D.JOPEN),j=>HC.beerTile('jopenbier',j))+many(K(D.JOPEN),HC.jopenBack)],['recipe cards',many(K(D.BEERS),HC.recipeCard)],
   ['Ships',many(D.LN,l=>HC.shipTile({line:l,b:3,g:5,h:0})+HC.shipTile({line:l,b:2,g:0,h:2})+HC.shipBack(l))],['the charter',HC.shipTile({line:null,ch:1,b:2})],
   ['line tokens',many(D.LN,HC.lineToken)]];

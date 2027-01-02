@@ -531,7 +531,7 @@ const newShipTip=x=>pop(LINES[x.line].nm+' Ship',x.b+' berths',{get:goods(x.g,x.
 // a bigger look at a piece, in its tooltip
 function bigFace(k){const [t,v,x]=k.split(':');
   switch(t){
-    case 'tile':return PRESTIGE[v]?fit(HC.prestigeTile(v),2.5,1.32,310):fit(HC.buildingTile(v,x||'A'),2.5,1.32,310)+(x?'':fit(HC.buildingTile(v,'B'),2.5,1.32,310));
+    case 'tile':return PRESTIGE[v]?fit(HC.prestigeTile(v,x||'A'),2.5,1.32,310)+(x?'':fit(HC.prestigeTile(v,'B'),2.5,1.32,310)):fit(HC.buildingTile(v,x||'A'),2.5,1.32,310)+(x?'':fit(HC.buildingTile(v,'B'),2.5,1.32,310));
     case 'recipe':return fit(HC.recipeCard(v),1.85,2.55,230);
     case 'dock':return S.slots[v].ship?fit(shipFace(S.slots[v].ship),2.5,3,300):'';
     case 'show':return S.show[v]?fit(HC.shipTile(S.show[v]),2.5,3,280):'';
@@ -1042,7 +1042,7 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const cards=p.recipes.concat(p.jop?[]:['jopenbier']);
   const at=(k,v)=>{const js=mine?hit(k,v):null;
     switch(k){case 'cask':{const c=p.cellar[v];return place(js,caskTip(c),'cask:'+v+':'+i);}
-      case 'homeTile':return place(js,PRESTIGE[v]?prestigeTip(v,1):useTip(v,0),PRESTIGE[v]?'tile:'+v:'tile:'+v+':B');case 'beer':return place(js,recipeTip(v,p),'recipe:'+v);
+      case 'homeTile':return place(js,PRESTIGE[v]?prestigeTip(v,1):useTip(v,0),'tile:'+v+':B');case 'beer':return place(js,recipeTip(v,p),'recipe:'+v);
       case 'jopenTile':return place(null,jopenTip(v,1),'jopen:'+v);}
     return place(js);};
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards,jop:p.jop,jopen:p.jopAt});
