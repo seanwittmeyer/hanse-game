@@ -157,7 +157,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to do one more.'],
     ['cellar','Cellar','Work along your cellar line from left to right. Only the pilot’s step is required. If you have '+d.cellar+' casks, you may also pay for a recipe.']]},
   {t:'At One of the Two Slots',ic:'use-building',rows:[
-    ['building-2','Goods and building','You may gain the grain, or buy the hops at the hop price. Then you may use the building there, whoever raised it.'],
+    ['building-2','Goods and building','You may gain the grain or buy the hops, and then use the building there, whoever raised it.'],
     ['package-plus','Or load a cask','Put a ready beer on the Ship there. Set its die on the ring of the next town along, or of one where you have an open taphouse. It must be as old as the row asks. You may also choose no town.']]},
   {t:'At Build',ic:'hammer',rows:[
     ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
@@ -180,12 +180,12 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     ['feast','Feast tile and Jopenbier ★','They score as printed.']],
     note:['A tie','goes to the most open taphouses, then the most goods.']}],
  box:['In each town, take the lowest row that has a free space and no die or taphouse of yours.',
-  'Age points stop at ready. An increase can go past it, up to '+d.topDie+'.',
+  'Age points stop at ready. An increase can go on to '+d.topDie+'.',
   'On the Wharf, a line building may cover a basic one, and a prestige building may cover either.',
   'Learn a town beer before you learn a strong one.'],
  key:{t:'The Icons',ic:'scroll-text',rows:[
   ['grain-2','A number','Gain 2, or pay 2 before an arrow.'],
-  ['grain-q','Hop price','1 grain for each docked Ship, '+Math.min(...d.hopPrice)+' to '+Math.max(...d.hopPrice)+'.'],
+  ['grain-q','Hop price','1 grain for each docked Ship.'],
   ['goods-1','Goods','Grain or hops.'],
   ['quality-3','Ready at 3','This beer is ready at age 3.'],
   ['age-2','Age 2','Spread 2 age points over your dice.'],

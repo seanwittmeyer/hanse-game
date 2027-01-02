@@ -203,7 +203,7 @@ path in icons, one icon with a bold name and a short line for each action, the t
 
 - The words are new and say today's rules. They still give what an action asks, costs and brings, in whole sentences, and leave out the prices and ages that the board prints.
 - One set of words, `AID` in `rules-data.js`, draws the app and the card. The app leaves out the icon key, since the icon page has it.
-- The card keeps its size. It was fitted in Georgia, the widest of the fonts that can stand in, so nothing runs off in Iowan Old Style.
+- The card keeps its size. Its fit was measured in Iowan Old Style on a Mac, since the stand-in fonts break lines in other places.
 
 ### Ships show their spaces again, and one font (2027-01-02, designer-ruled — no rules change, same `KEY`)
 
