@@ -139,6 +139,8 @@ const BESIDE={brew:['harbor','build'],harbor:['brew','cellar'],build:['brew','ce
 const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
+// what an open slot prints, in icons like the buildings: grain is a gain, hops are bought. The ? is the hop price, which the panel in the corner of the board shows
+const SLOT_SHOW={grain:'grain-'+DIALS.grainSlot,hops:'grain-q > hops-'+DIALS.hopsSlot};
 // how every game opens: who you are, what you build, how you win
 const STORY='Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most points, wins.';
 // the player aid, for the app and the printed card: [icon, action, conditions, cost, benefit]. An empty cell stays empty; what every row shares is said once in `notes`; what a piece prints is left out
@@ -155,7 +157,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['cellar','Visit the Cellar','','','Work through your board from left to right.'],
    ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
-   ['building-2','Use the building','','','Take the goods printed on the slot, and then use the building, whoever raised it.'],
+   ['building-2','Use the building','','','Gain the grain or buy the hops of the slot, and then use the building, whoever raised it.'],
    ['package-plus','Load a cask','The cask is as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
   ['Your Jopenbier',[
    ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
@@ -175,7 +177,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
   'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one.',
   'Keep each Ship that you fill, and put any other Ship that leaves under the stack. When the Ship piece reaches the end of its track, finish the round and play one more. More open taphouses break a tie.']};
-const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,
+const D={STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,BESIDE,SPACE_NM,SLOTS,SLOT_SHOW,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

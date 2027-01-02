@@ -195,6 +195,15 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Hops are bought, and the slot says so (2027-01-02, designer-asked — no rules change, same `KEY`)
+
+From the designer's play of the guided opening: *"the board shows 2-hops on half of the slots but this looks like you gain 2 hops, not that it's an exchange space."*
+
+- A hops slot prints both sides: a grain with a question mark, the gold arrow, 2 hops. The question mark says that the price moves. The hop price panel opens with the
+  same three icons, and below them shows the price now. A grain slot stays a plain 2 grain, since that is a gain.
+- The line is `SLOT_SHOW` in `rules-data.js`, and the board, the panel and the icon page read it. The rulebook's drawing of the Wharf shows icons too.
+- The aid said to *take* the goods of a slot. It now says to gain the grain or buy the hops. In the app, the button for a building on a hops slot names the price.
+
 ### Redrawn icons (2027-01-01, designer-asked — no rules change, same `KEY`)
 
 From the designer's pinned notes. The arrows on the pilot and the Ships start behind the figure and stand clear of it and of the water. The age a beer is ready at has

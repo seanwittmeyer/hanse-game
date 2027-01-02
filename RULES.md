@@ -44,7 +44,7 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 
 ### A slot gives one of these
 
-- **The good printed there**: gain 2 grain, or pay the hop price for 2 hops.
+- **The good printed there**: gain 2 grain, or pay the hop price for 2 hops. A hops slot prints both sides: a grain with a question mark, an arrow, 2 hops.
 - **The good and the building there**, if one stands on the slot: take the good first, and then use the building’s wharf side, free, whoever raised it. You may leave out either one.
 - **A load**: put 1 cask onto the Ship docked there (§4).
 

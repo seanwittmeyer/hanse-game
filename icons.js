@@ -12,7 +12,7 @@ const GROUPS=[
   {nm:'Grain and hops',of:[['grain','Grain','Grain is one of the two goods. You pay it for beer and buildings.','apr'],['hops','Hops','Hops are the other good. You buy them at the hop price, or get them from Ships and buildings.','apr'],
     ['goods','Goods','This stands for grain and hops together.','a']]},
   {nm:'Grain you gain or pay',of:num('grain-',[1,2,3,4,5,6],(s,n)=>[s,'Grain '+n,n>5?'You pay '+n+' grain.':'You gain or pay '+n+' grain.','ar'])},
-  {nm:'A price that varies',of:[['grain-q','Grain ?','You pay grain, and the amount can change. The hop price is paid like this.']]},
+  {nm:'A price that varies',of:[['grain-q','Grain ?','You pay grain, and the amount can change. The hop price is paid like this.','r']]},
   {nm:'Hops you gain or pay',of:num('hops-',[1,2,3],(s,n)=>[s,'Hops '+n,'You gain or pay '+pl(n,'hop')+'.','ar'])},
   {nm:'Goods of your choice',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+', and you choose between grain and hops.'])},
   {nm:'Goods that change another gain or cost',of:[['goods-plus1','Goods +1','You gain 1 good more than you would, grain or hops.'],['grain-plus1','Grain +1','You gain 1 grain more than you would.'],['grain-minus1','Grain −1','You pay 1 grain less than you would.']]}]},

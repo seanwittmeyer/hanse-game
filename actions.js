@@ -19,9 +19,9 @@ const ITEMS=[
 
 const BASIC=[
  {nm:'Grain and hops',of:[
-  {id:'gain-grain',nm:'Gain grain',show:'grain-'+D.grainSlot,get:'You gain the grain shown.',at:'Grain slots, the Granary, the Guild house and some Ships give grain.'},
+  {id:'gain-grain',nm:'Gain grain',show:M.SLOT_SHOW.grain,get:'You gain the grain shown.',at:'Grain slots, the Granary, the Guild house and some Ships give grain.'},
   {id:'gain-hops',nm:'Gain hops',show:'hops-2',get:'You gain the hops shown.',at:'The Hop yard, the Guild house and some Ships give hops.'},
-  {id:'buy-hops',nm:'Buy hops',show:'grain-q > hops-'+D.hopsSlot,pay:'You pay 1 grain for each Ship docked on the Wharf, but never less than '+low+' or more than '+cap+'.',get:'You gain '+D.hopsSlot+' hops.',at:'You do this at a hops slot.'},
+  {id:'buy-hops',nm:'Buy hops',show:M.SLOT_SHOW.hops,pay:'You pay 1 grain for each Ship docked on the Wharf, but never less than '+low+' or more than '+cap+'.',get:'You gain '+D.hopsSlot+' hops.',at:'You do this at a hops slot.'},
   {id:'trade',nm:'Trade goods',show:'grain-2 <> hops-2',pay:'You pay the goods on one side.',get:'You gain the goods on the other side.',at:'The Exchange and the Chandlery do this.'},
   {id:'serve',nm:'Serve a cask',icon:'serve',show:'cask > grain-2 hops-2',pay:'You give up one cask and take its die back.',get:'You gain the goods shown.',at:'The Market hall does this.'}]},
  {nm:'Beer',of:[

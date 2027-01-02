@@ -71,7 +71,7 @@ function mainBoard(L,b){b=b||0;
     if(i===mark)put([by(i+1),Y,bw,Q],ic('ship-piece',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');}}
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
-   cell(.075,.09,.44,.14,ic('hops-'+DIALS.hopsSlot,.36));
+   cell(.075,.09,.44,.14,HC.iconLine(D.SLOT_SHOW.hops,.36));
    [1,2,3].forEach((n,i)=>{const u=[.078,.369,.66][i];cell(u,.71,.263,.19,ic('grain-'+n,.56),L&&L.hop===n?'now':'');
      if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks

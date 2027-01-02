@@ -958,7 +958,7 @@ function renderBar(){
       acts=M.map((m,i)=>{const at='';
         return m.k==='grain'?btn(LU('grain')+' Gain '+(DIALS.grainSlot+(E.leads(S,p,'riga')?1:0))+' grain'+at,'play('+i+')','go')
           :m.k==='hops'?btn(LU('hops')+' Buy '+DIALS.hopsSlot+' hops for '+E.hopPrice(S,p)+' grain'+at,'play('+i+')','go')
-          :m.k==='tile'?btn(LU('building-2')+' '+tnm(S.slots[m.s].tile)+' + '+(SLOTS[m.s].good==='grain'?wonGoods(DIALS.grainSlot,0):LU('hops')),'play('+i+')','go'):'';}).join('')
+          :m.k==='tile'?btn(LU('building-2')+' '+tnm(S.slots[m.s].tile)+(SLOTS[m.s].good==='grain'?' + '+wonGoods(DIALS.grainSlot,0):p.grain>=E.hopPrice(S,p)?' + '+wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)):''),'play('+i+')','go'):'';}).join('')
         +(L?L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('package-plus')+' Load for '+LINES[x.line].nm,pickSel({s}),'primary');}).join(''):'')+Skip('Skip');break;
     case 'line':case 'tileA':{const k=t.b,side=t.k==='line'?'B':'A',pre='<b>'+tnm(k)+'.</b> ';
       prompt=pre+USES[k](side==='A').ask;

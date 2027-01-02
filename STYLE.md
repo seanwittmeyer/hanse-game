@@ -14,7 +14,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | player | you, the person at a seat | | players · no | house |
 | the Wharf | the shared core: 4 spaces ringed by 8 slots | wharf | · yes | |
 | space | one of the 4 action spaces (Brew · Harbor · Build · Cellar); each prints one action | station-* · build | spaces · no | station, cell |
-| slot | one of the 8 places around the Wharf, two beside each space: a printed good, a building, a docked Ship | | slots · no | |
+| slot | one of the 8 places around the Wharf, two beside each space: a printed good to gain or to buy, a building, a docked Ship | | slots · no | |
 | Hamburg | the home port, where the Wharf stands | | · yes | |
 | the trade map | the right half of the board: Hamburg and the four lines | | · no | sea board |
 | line | one of the four trade lines: London · Bergen · Riga · Novgorod | kontor-* | lines · no | lane, route |
@@ -45,7 +45,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | cargo | the goods you take when you bring in a Ship | goods | · no | |
 | the charter | the one Ship that sails any line: 2 berths, no cargo | | · no | wild Ship |
 | the port | all docked Ships together | | · no | harbor (lower case) |
-| the hop price | the number of Ships docked now, at least 1, at most 3 grain | hops | · no | market |
+| the hop price | the number of Ships docked now, at least 1, at most 3 grain | `grain-q` | · no | market |
 | first player marker | the tankard that stays all game with the player who goes first | `first-player` | · no | start token |
 | the pilot | the pawn that walks the slots and sends Ships away; its icon with an arrow means *the pilot steps* | `pilot` · `move-pilot` | · no | timer |
 | the Ship stack | the face-down Ships; one that leaves before it is full goes back under it | | · no | deck |
@@ -123,6 +123,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | a signpost with two boards | use the building in one of the space's two slots, this way or that way (`use-building`). The building alone is only the piece |
 | a trade line's shield on a building | it is a line building: on the Wharf it lifts its line. The reward frame prints only its points |
 | a grain on a cream square | a grain slot |
+| a grain with a question mark, an arrow, 2 hops | buy 2 hops at the hop price: on every hops slot, and at the head of the hop price panel, which shows the price now |
 | a slash · a double arrow on a tile | or · swap, either way |
 | a small player figure | the number of players it is for |
 
