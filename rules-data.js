@@ -185,7 +185,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
   'Learn a town beer before you learn a strong one.'],
  key:{t:'The Icons',ic:'scroll-text',rows:[
   ['grain-2','A number','Gain 2, or pay 2 before an arrow.'],
-  ['grain-q','Hop price','1 grain for each docked Ship.'],
+  ['grain-q','Hop price','1 grain for each docked Ship, at least 1.'],
   ['goods-1','Goods','Grain or hops.'],
   ['quality-3','Ready at 3','This beer is ready at age 3.'],
   ['age-2','Age 2','Spread 2 age points over your dice.'],
