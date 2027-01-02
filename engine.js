@@ -29,7 +29,7 @@ function newGame(opts){
     slots:SLOTS.map(()=>({tile:null,ship:null})),deck:[],show:[],stacks:{},pilot:0,sailed:0,full:0,lastRound:0,charterOut:false,sail:null,
     tokens:{},row:[],recs:{},wait:[],feast:DIALS.feast.slice(),prestige:[],jopen:[],q:[],ev:[],
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
-      at:null,cellar:[],line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,land:[],pub:[],halls:0,filled:0,jop:null,jopAt:null,feast:0,pts:{build:0},turns:0}))};
+      at:DIALS.startSpace,cellar:DIALS.startBeers.map(b=>({b,d:BEERS[b].start})),line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,land:[],pub:[],halls:0,filled:0,jop:null,jopAt:null,feast:0,pts:{build:0},turns:0}))};
   s.deck=ships(s);
   // two starting buildings each come off the shuffled set; the stacks are made once everyone has kept one
   const basic=Object.keys(TILES).filter(k=>!TILES[k].base),all=shuffle(s,basic.concat(basic)),deal=[];

@@ -12,7 +12,7 @@
 const D=(typeof module!=='undefined'&&module.exports)?require('./rules-data.js'):root.MBD;
 const {DIALS,TILES}=D;
 const NAMES=['Greta','Hinrich'];
-const PICKS=[['kiln','tavern'],['cold','weigh']];               // two starting buildings each; the first of each pair is kept
+const PICKS=[['cold','tavern'],['kiln','weigh']];               // two starting buildings each; the first of each pair is kept
 const PORT=['riga',0,2],SHOW=[['bergen',3,0],['london',0,2]],NEXT=[['novgorod',3,0],['riga',3,0]];   // line, grain, hops
 const ROW=['duckstein','gose','broyhan','zerbster'],WAIT=['keut','mumme','bock'];
 const PRES=['overseas','guildhall','great'];
@@ -40,63 +40,63 @@ function after(s){
 const TURNS=[
  {p:0,head:'Setup',steps:[
   {read:'Begin',t:'You are a merchant brewer',x:D.STORY},
-  {m:{k:'keep',t:'kiln'},t:'Greta’s first building',x:'You play both houses. Greta is red and Hinrich is blue.',go:'Click the <b>Malt kiln</b>.'}]},
+  {m:{k:'keep',t:'cold'},t:'Greta’s first building',x:'You play both houses. Greta is red and Hinrich is blue.',go:'Click the <b>Cold cellar</b>.'}]},
  {p:1,head:'Setup',steps:[
-  {m:{k:'keep',t:'cold'},t:'Hinrich’s first building',go:'Click the <b>Cold cellar</b>.'}]},
+  {m:{k:'keep',t:'kiln'},t:'Hinrich’s first building',x:'Both have brewed a Gruit already, and their workers stand on Brew.',go:'Click the <b>Malt kiln</b>.'}]},
  // ---- round 1
  {p:0,steps:[
-  {m:{k:'move',to:'brew'},t:'Move',x:'A turn is a move, an action and a slot.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'The die is the cask and shows its age. A Gruit is ready at once.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'load',s:0},t:'Load the cask',x:'The beer goes aboard with its die on it.',go:'Click the <b>Ship</b>.'}]},
+  {m:{k:'move',to:'cellar'},t:'Move',x:'A turn is a move, an action and a slot.',go:'Click <b>Cellar</b>.'},
+  {m:{k:'cellar'},t:'Run your cellar line',x:'It runs from left to right on your own board.',go:'Click <b>Run the cellar line</b>.'},
+  {m:{k:'up',c:0},t:'Use your Cold cellar',x:'The die is the cask and shows its age. This one can go past ready.',go:'Click the <b>Gruit</b>.'},
+  {m:{k:'load',s:3},t:'Load the cask',x:'A Gruit is ready at 1. It goes aboard with its die on it.',go:'Click the <b>Ship</b>.'}]},
  {p:1,steps:[
-  {m:{k:'move',to:'brew'},t:'Move',x:'Two houses may stand on one space.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'You can load a beer only when it is ready, and a Gruit is ready at 1.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'load',s:0},t:'Load the last berth',x:'A full Ship sails at once. Both dice land in Rostock, the only town in reach.',go:'Click the <b>Ship</b>.'}]},
+  {m:{k:'move',to:'cellar'},t:'Move',x:'Two houses may stand on one space.',go:'Click <b>Cellar</b>.'},
+  {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
+  {m:{k:'use',t:'kiln'},t:'Use your Malt kiln',go:'Click the <b>Malt kiln</b>.'},
+  {m:{k:'load',s:3,c:0},t:'Load the last berth',x:'A full Ship sails at once. Both dice land in Rostock, the only town in reach.',go:'Click the <b>Ship</b>.'}]},
  // ---- round 2
  {p:0,steps:[
   {m:{k:'move',to:'harbor'},t:'Move',x:'You may go to any space but the one you are on.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'Bring in a Ship',x:'You gain its cargo.',go:'Click the <b>Bergen</b> Ship.'},
-  {m:{k:'dock',s:2},t:'Dock it',go:'Click the <b>hops</b> slot beside the Harbor.'},
+  {m:{k:'dock',s:3},t:'Dock it',x:'The pilot walks clockwise, and any Ship it reaches must leave.',go:'Click the glowing slot beside the <b>Cellar</b>.'},
   {m:{k:'grain',s:1},t:'Use a slot',go:'Click the <b>grain</b> beside the Harbor.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'harbor'},t:'Move',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:1},t:'Bring in a Ship',go:'Click the <b>London</b> Ship.'},
-  {m:{k:'dock',s:3},t:'Dock it',go:'Click the glowing slot beside the <b>Cellar</b>.'},
+  {m:{k:'dock',s:7},t:'Dock it',go:'Click the glowing slot beside <b>Brew</b>.'},
   {m:{k:'grain',s:1},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
  // ---- round 3
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'You have four dice, and one is still in Rostock.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'grain',s:0},t:'Use a slot',go:'Click the <b>grain</b> beside Brew.'}]},
+  {m:{k:'load',s:7,c:0},t:'Load the cask',go:'Click the <b>London Ship</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'hopped'},t:'Brew a beer',x:'A Hopped starts at 1 and is ready at 2, so it must age before you load it.',go:'Click <b>Hopped</b>.'},
-  {m:{k:'grain',s:0},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
+  {m:{k:'load',s:7,c:0},t:'Load the last berth',x:'Each owner picks a town for their die. Here only Kampen is in reach.',go:'Click the <b>London Ship</b>.'}]},
  // ---- round 4
  {p:0,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open a taphouse',x:'You pay the town’s price, and your die comes home.',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary',at:6},t:'Take the town’s reward',x:'You draw 2 and take 1. It is free on the Wharf, where everyone may use it.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
-  {m:{k:'tile',s:6},t:'Use a building',x:'The slot still gives its grain, and then the building works too.',go:'Click the <b>Granary</b>.'}]},
+  {m:{k:'raise',t:'granary',at:'home'},t:'Take the town’s reward',x:'You draw 2 and take 1. At home you pay the site: 2 grain and 1 hop.',go:'Click the <b>Granary’s home side</b>.'},
+  {m:{k:'learn',b:'gose'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Gose</b>.'},
+  {m:{k:'grain',s:6},t:'Use a slot',go:'Click the <b>grain</b> beside Build.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open your taphouse',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'At home you pay the price printed on the site: 2 grain and 1 hop.',go:'Click the <b>Granary’s home side</b>.'},
-  {m:{k:'learn',b:'gose'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Gose</b>.'},
-  {m:{k:'tile',s:6},t:'Use a building',x:'Greta raised it, but anyone may use it.',go:'Click the <b>Granary</b> beside Build.'}]},
+  {m:{k:'raise',t:'granary2',at:6},t:'Take the town’s reward',x:'It is free on the Wharf, and its shield lifts every Riga taphouse by 2 points.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
+  {m:{k:'tile',s:6},t:'Use a building',x:'The slot still gives its grain. Anyone may use a building on the Wharf.',go:'Click the <b>Granary</b>.'}]},
  // ---- round 5
  {p:0,steps:[
-  {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
-  {m:{k:'cellar'},t:'Run your cellar line',x:'It runs from left to right on your own board.',go:'Click <b>Run the cellar line</b>.'},
-  {m:{k:'use',t:'kiln'},t:'Use your first building',go:'Click the <b>Malt kiln</b>.'},
-  {m:{k:'load',s:3,c:0},t:'Load a cask',x:'The pilot has moved. Any Ship it reaches must leave.',go:'Click the <b>London Ship</b>.'}]},
+  {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},
+  {m:{k:'brew',b:'gose'},t:'Brew your new beer',go:'Click <b>Gose</b>.'},
+  {m:{k:'grain',s:0},t:'Use a slot',go:'Click the <b>grain</b> beside Brew.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
   {m:{k:'up',c:0},t:'Age your beer',x:'One age point makes the Hopped ready, and none goes past ready.',go:'Click the <b>Hopped</b>.'},
-  {m:{k:'up',c:0},t:'Use your Cold cellar',x:'At home it works in the cellar line, and it can take a die past ready.',go:'Click the <b>Hopped</b>.'},
-  {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Granary on your own board</b>.'},
-  {m:{k:'load',s:3,c:0},t:'Load the last berth',x:'Each owner picks a town for their die. Here only Kampen is in reach.',go:'Click the <b>London Ship</b>.'}]}
+  {m:{k:'use',t:'kiln'},t:'Use your Malt kiln',go:'Click the <b>Malt kiln</b>.'},
+  {m:{k:'load',s:3,c:0},t:'Load a cask',x:'Bergen’s first town is Ribe. The die lands once a second cask is aboard.',go:'Click the <b>Bergen Ship</b>, then the <b>Hopped</b>.'}]}
 ];
 const END={t:"The game is yours",x:"When the Ship piece reaches the end of its track, finish the round and play one more. The most points wins."};
 // one flat list; each step knows its player and its turn

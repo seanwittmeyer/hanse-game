@@ -4,7 +4,7 @@
 (function(root){
 'use strict';
 // the build: its name on the homepage and in the log, and the key its saved games go under. A change to the rules gets a new one
-const VERSION={n:'v10.11',nm:'Pay the Mason',key:'hanse-v1011a',was:'hanse-v1010a'};   // was: the games of this earlier build go on under these rules
+const VERSION={n:'v10.12',nm:'First Barrel',key:'hanse-v1012a',was:'hanse-v1011a'};   // was: the games of this earlier build go on under these rules
 const DIALS={
   // --- each player ---
   dice:4,                    // casks a player can have at once: in the cellar, aboard Ships and waiting in towns
@@ -12,6 +12,8 @@ const DIALS={
   offices:15,                // taphouse pieces
   startGrain:3,startHops:1,
   startRecipes:['gruit','hopped'],
+  startBeers:['gruit'],      // brewed before the game begins: each is a die on its tile in the cellar, at the beer's start age
+  startSpace:'brew',         // where every worker stands as the game begins, so the first move is to one of the other three
   startAge:2,                // the age points every cellar line starts with: spread over dice, none past its beer's ready age (max)
   topDie:6,                  // an increase works on any die in the cellar, ready or not, up to this
   startPick:2,               // building tiles dealt to each player; one is built on the first home site, free
@@ -25,7 +27,7 @@ const DIALS={
   pilotSteps:{2:2,3:1,4:1},
   show:2,                    // Ships face up
   failGrain:2,               // the minor benefit: grain for each cask on a Ship that left part full
-  charterBerths:2,firstShip:0,firstPilot:4,
+  charterBerths:2,firstShip:3,firstPilot:4,
   // --- buildings ---
   siteCost:[[0,0],[2,1],[3,2]],   // grain, hops: the three home sites, left to right; the first holds the starting building
   wharfCost:[3,1],
@@ -134,11 +136,12 @@ const PRESTIGE={
 };
 // berths, grain, hops, copies on each trade line (London · Bergen · Riga · Novgorod): six a line, 24 in all
 const SHIPS=[[2,3,0,[2,2,1,1]],[2,0,2,[1,1,2,2]],[3,5,0,[1,1,2,2]],[3,0,3,[2,2,1,1]]];
-// the four spaces and the eight slots, clockwise from the top left: which space a slot flanks, what it prints
+// the four spaces and the eight slots, clockwise from the top left: which space a slot flanks, what it prints. SLOT_NO is the number on the board: Harbor 1 and 2, Cellar 3 and 4, Build 5 and 6, Brew 7 and 8
 const SPACES=['brew','harbor','build','cellar'];
 const SPACE_NM={brew:'Brew',harbor:'Harbor',build:'Build',cellar:'Cellar'};
 const SLOTS=[{sp:'brew',good:'grain'},{sp:'harbor',good:'grain'},{sp:'harbor',good:'hops'},{sp:'cellar',good:'hops'},
   {sp:'cellar',good:'grain'},{sp:'build',good:'hops'},{sp:'build',good:'grain'},{sp:'brew',good:'hops'}];
+const SLOT_NO=i=>i||8;
 // what an open slot prints, in icons like the buildings: grain is a gain, hops are bought. The ? is the hop price, which the panel in the corner of the board shows
 const SLOT_SHOW={grain:'grain-'+DIALS.grainSlot,hops:'grain-q > hops-'+DIALS.hopsSlot};
 // how every game opens: who you are, what you build, how you win
@@ -196,7 +199,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
   ['serve','Serve','Give up a cask and take its die back.'],
   ['draw-building','Draw','Take 1. The rest go under the stack.'],
   ['kontor','Any line','Any of the four lines.']]}};})();
-const D={VERSION,STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,SLOT_SHOW,
+const D={VERSION,STORY,AID,DIALS,LINES,TOWNS,AGES,SPOTS,BEERS,JOPEN,TILES,SAYS,PRESTIGE,SHIPS,SPACES,SPACE_NM,SLOTS,SLOT_NO,SLOT_SHOW,
   LN:Object.keys(LINES),BN:Object.keys(BEERS),lineOf:{}};
 D.LN.forEach(l=>LINES[l].towns.forEach(t=>{D.lineOf[t]=l;TOWNS[t].line=l;TOWNS[t].i=LINES[l].towns.indexOf(t);}));
 if(typeof module!=='undefined'&&module.exports)module.exports=D;else root.MBD=D;

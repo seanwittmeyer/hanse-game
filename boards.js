@@ -4,7 +4,7 @@
 // board-print.webp for the print kit (300 dpi, .12 in of spare all round). Replace both together and nothing else changes.
 (function(){
 'use strict';
-const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
+const g=GEOM,D=MBD,{DIALS,LINES,TOWNS,AGES,SPOTS,SLOTS,SLOT_NO,SPACE_NM,LN,PRESTIGE}=D,C=HC.lineC,A='art/board/',PAINTING=A+(window.BOARD_PAINTING||'board.webp');
 const cost=(c,s)=>(c[0]?ic('grain-'+c[0],s):'')+(c[1]?ic('hops-'+c[1],s):'');   // what a player pays: the number is on the icon
 const ic=(n,s,st)=>'<img class="ai" alt="" src="art/icons/'+n+'.png" style="width:'+s+'in;height:'+s+'in;'+(st||'')+'">';
 const box=(r,html,cls,st,at)=>'<div class="i '+(cls||'')+(at?at.c:'')+'" style="left:'+r[0].toFixed(3)+'in;top:'+r[1].toFixed(3)+'in;width:'+r[2]+'in;height:'+r[3]+'in;'+(st||'')+'"'+(at?at.a:'')+'>'+html+'</div>';
@@ -57,6 +57,7 @@ function mainBoard(L,b){b=b||0;
     put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
     if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',tag(Gs,'dock'+i));
     put(b,turned(x.tile?PRESTIGE[x.tile]?HC.prestigeTile(x.tile):HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',tag(Gt,'plot'+i));
+    if(!x.tile)put([b[0]+.05,b[1]+.05,.3,.3],SLOT_NO(i),'sn','pointer-events:none');
     const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sent-off',.4,'opacity:.9'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',tag(at('pilot',i),'pl'+i));});
   put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
   // the feast table
@@ -190,7 +191,7 @@ const css=`
 .mb .bx{border-radius:.1in;display:flex;align-items:center;justify-content:center;gap:.08in;color:#f4ead0;font:small-caps bold .2in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-align:center}
 .mb .hk{display:flex;align-items:center;justify-content:center;gap:.05in;color:#2b2018;font:bold .28in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;border-radius:.05in}.mb .hk.now{box-shadow:0 0 0 .04in #d8a72a,0 0 .12in #ffe08a}.mb .hs2{background:#1d120ac0;color:#f3e9d2;border-radius:.05in;font:bold .16in/.23in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-align:center;pointer-events:none}
 .mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}
-.mb .cn{display:flex;align-items:center;justify-content:center}.mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}.mb .tx{color:#fff;font:bold .24in/.4in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
+.mb .sn{display:flex;align-items:center;justify-content:center;z-index:2;color:#fff4d8;font:bold .2in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;background:#1b110ab0;border-radius:50%}.mb .cn{display:flex;align-items:center;justify-content:center}.mb .bay{display:flex;align-items:center;justify-content:center;gap:.05in;color:#fff4d8;font:bold .36in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-shadow:0 .015in .03in #000,0 0 .05in #000c,0 0 .1in #0008}.mb .bay svg{width:.22in;height:.28in;filter:drop-shadow(0 .015in .03in #000)}.mb .tx{color:#fff;font:bold .24in/.4in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-align:center;text-shadow:0 0 3px #000,0 1px 3px #000}
 .fn{position:absolute;left:0;right:0;bottom:.02in;text-align:center;line-height:0}.fn.off{opacity:.6;bottom:.18in}
 .platter{position:relative;width:.86in;height:.86in}.platter>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .02in .03in #000b)}
 .mb .of,.pb4 .of{width:.33in;height:.33in;position:relative;filter:drop-shadow(0 .015in .02in #0009);display:block}.mb .st .die4,.mb .st .of{z-index:1}.pb4 .of{width:.36in;height:.36in}

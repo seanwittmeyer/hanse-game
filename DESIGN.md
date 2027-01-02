@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.11 “Pay the Mason”** — `play.html`, KEY `hanse-v1011a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.12 “First Barrel”** — `play.html`, KEY `hanse-v1012a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.11 “Pay the Mason”
+## 6. The current architecture — v10.12 “First Barrel”
 
 **In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -99,6 +99,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
 **The shape, system by system:**
 
 - **The turn** — one action and one slot, always in that order. A second Build can be bought; the Cellar is where your engine runs.
+- **The start** — everyone has a Gruit in the cellar and a worker on Brew, as if they had just brewed, so the first turn goes to the Harbor or the Cellar.
 - **The move** — any space but the one you are on, so no space can be worked twice in a row.
 - **The puzzle of the dice** — a die is the cask, and there are only 4. One sent abroad is lost to you until you spend a Build and the
   town's price on it. Brew, send and open have to be kept in step: a house that only brews runs out of dice, and one that only builds has nothing to open.
@@ -285,6 +286,25 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.12 — First Barrel (2027-01-02, designer-ruled — `KEY hanse-v1012a`)
+
+**What was asked.** *"I think every player should start with a gruit. the first play is always the same."* Then: *"is there any reason you wouldn't start off at brew?"* And, for what comes next: *"we could also number the slots from 1-8 starting with harbor (1 and 2) and moving around clockwise."*
+
+**What changed.** Every player starts with a Gruit in the cellar, its die at 1, paid for by nobody. All workers start on Brew, so the first move is to one of the other three, and the exception "your first move may be to any space" is gone. The first Ship waits at slot 3, beside the Cellar, where it was beside Brew. The slots carry numbers, 1 to 8 clockwise from Harbor. The starting goods stay at 3 grain and 1 hop.
+
+**What a quick test showed.** Round one of about 60 deals a row, played by search players with little thinking time. Clues only:
+
+| First moves, in % with 2 · 3 · 4 players | Brew | Harbor | Cellar |
+|---|---|---|---|
+| Before | 66 · 90 · 87 | 33 · 6 · 11 | 0 · 2 · 0 |
+| The Gruit alone | 92 · 91 · 91 | 5 · 4 · 5 | 1 · 3 · 2 |
+| The Gruit, workers on Brew, Ship beside Brew | none | 54 · 82 · 67 | 45 · 17 · 32 |
+| The Gruit, workers on Brew, Ship beside the Cellar | none | 55 · 71 · 59 | 44 · 28 · 40 |
+
+The Gruit alone did not open the first turn: a Brew beside the first Ship became better still. Build is nobody's first move, because no die waits abroad yet. Going first brought no clear edge: later seats loaded more often in round one.
+
+**The parts.** Traders had up to 12 Gruit tiles in use at once with 4 players, so the box now holds 12 of them. The print kit waits. The guided opening has a new script: the first round is now played at the Cellar.
 
 ### v10.11 — Pay the Mason (2027-01-02, designer-ruled — `KEY hanse-v1011a`)
 
@@ -790,7 +810,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.11 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.12 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v1011a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v1012a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -16,20 +16,21 @@ By number of players:
 | Prestige buildings on show | 3 | 4 | 5 |
 | Copies of each recipe to learn | 2 | 2 | 3 |
 
-- **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space. Clockwise from the top left they print: 1 Brew, grain · 2 Harbor, grain · 3 Harbor, hops · 4 Cellar, hops · 5 Cellar, grain · 6 Build, hops · 7 Build, grain · 8 Brew, hops.
+- **The Wharf** is a 2×2 of spaces: Brew top left, Harbor top right, Build bottom left, Cellar bottom right. Around it are **8 slots**, two beside each space, each with its number. Clockwise from the one above Harbor they print: 1 Harbor, grain · 2 Harbor, hops · 3 Cellar, hops · 4 Cellar, grain · 5 Build, hops · 6 Build, grain · 7 Brew, hops · 8 Brew, grain.
 - **The board** holds the Wharf on the left and the trade map on the right.
-- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 1; nobody takes its cargo. The rest are the **stack**, face down. Put the **Ship piece** on the space of the **Ship track** that shows your number of players. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 5.
+- **Ships**: shuffle the 24. With 2 players, first remove the Ships with 3 berths. Lay 2 face up. The backs show only the line. Dock the next Ship at slot 3, beside the Cellar; nobody takes its cargo. The rest are the **stack**, face down. Put the **Ship piece** on the space of the **Ship track** that shows your number of players. The stack, the 2 face-up Ships and the **charter** lie at the notches on the left edge. The **pilot** stands at slot 4.
 - **Basic buildings**: shuffle the 24. Keep the 12 line buildings apart. Deal 2 different ones to each player, who keeps 1. It starts **built on the first home site**, home side up, and scores its 1★. Shuffle the others back in. Then make one stack beside each far city: that line's 3 **line buildings**, shuffled, and 3 basic buildings on top of them. Set the top tile of each stack **face up**, wharf side showing. Remove the rest. Nobody holds buildings in hand.
 - **Prestige buildings**: lay out the number above, face up at the notches along the top, from the left; the last notch is for 4 players. Nothing refills them.
 - **Recipes**: shuffle the 7 town and strong beers and lay **4 of them** face up as piles at the notches on the right, with the copies in the table above. The other 3 wait beside the board in a pile, in the order dealt; anyone may see what comes next. **When a pile runs out, the next one waiting takes its place.** If all four are of one kind, all town beers or all strong beers, shuffle the 7 and deal again.
 - **Jopenbier tiles**: shuffle the 6 and lay out one more than the players above the board, **bonus side up**. Put the others in the box. Nothing refills them.
 - **Feast tiles**: 9, 6, 4 and 2★, on the banquet table.
-- **Each player** takes a worker (off the board), 4 dice, 15 taphouses, 3 grain, 1 hop, the Gruit, Hopped and Jopenbier recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
+- **Each player** takes a worker, 4 dice, 15 taphouses, 3 grain, 1 hop, the Gruit, Hopped and Jopenbier recipes, and a player board. The board has 3 cellar spaces and a **cellar line** that starts with **Age 2** and has 3 home sites. The starting building stands on the first.
+- **Everyone has just brewed**: each player puts a **Gruit** in their cellar, with one of their dice on it at 1, and stands their worker on **Brew**. Nobody pays for this Gruit. It is ready, so it can be loaded on the first turn.
 - Choose a first player at random and give them the **first player marker**. It stays with them all game. Play goes clockwise, and a round starts at the marker.
 
 ## 2. A turn
 
-1. **Move** your worker to any of the other three spaces. You may not stay. Rivals there do not matter. Your first move of the game may be to any space.
+1. **Move** your worker to any of the other three spaces. You may not stay. Rivals there do not matter. All workers start on Brew, so the first move of the game is to Harbor, Build or Cellar.
 2. Do that space's **action**, if you can and want to.
 3. Use **one** of that space's two **slots**, or none.
 

@@ -84,7 +84,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
-| 1 | The first move of the game may be to any space | The worker comes on from off the board, and it lets players start apart | All start on one space | `move` in `engine.js` |
+| 1 | The first Ship waits at slot 3, beside the Cellar. **Yours:** everyone starts with a Gruit, and the slots count from Harbor. The workers start on Brew, which your question led to | With the Ship beside the Cellar, loading the shared Ship and bringing in one of your own are two different first turns | At Harbor, one space does both. At Build, it pulled fewer there | `firstShip`, `startSpace`, `startBeers` |
 | 2 | A basic Wharf building pays 3★ at once, a home one 1★ | When home paid more, almost nobody built on the Wharf and lines stayed worthless | 1, 2, 3★ by home site | `wharfPts`, `homePts` |
 | 3 | The key to a far city is a prestige building. It needs no taphouse on a line, only its own goal | It is the hard-won one | Any building at home | `targets` in `engine.js` |
 | 5 | A part-full Ship pays 2 grain a cask; the beer is gone | Minor, as you asked | A small benefit printed on each Ship | `failGrain` |

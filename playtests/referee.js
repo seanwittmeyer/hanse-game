@@ -164,7 +164,10 @@ function after(z,s,m){if(!s.ev.some(e=>e.k==='land'||e.k==='back'||e.k==='load')
   s.players.forEach((q,i)=>same('the space a die lands in',at(z.players[i]),at(q),m.k));same('the Ship at sea',z.sail?[z.sail.line,z.sail.at]:0,s.sail?[s.sail.line,s.sail.at]:0);}
 const seats=(n,ai)=>Array.from({length:n},(_,i)=>({name:'P'+i,ai}));
 const seen={},p0=s=>s.players[E.top(s).p];let games=0,moves=0,unfinished=0;
-for(const np of process.argv[3]?[+process.argv[3]]:[2,3,4])for(let g=0;g<N;g++){const ai=g%3===1?'trader':g%3===2?'apprentice':null,s=E.newGame({players:seats(np),seed:4000+g*7+np}),R={rng:g*991+np};s.ref=s.players.map(()=>0);same('recipes of both kinds',new Set(s.row.map(b=>BEERS[b].step)).size,2);
+for(const np of process.argv[3]?[+process.argv[3]]:[2,3,4])for(let g=0;g<N;g++){const ai=g%3===1?'trader':g%3===2?'apprentice':null,s=E.newGame({players:seats(np),seed:4000+g*7+np}),R={rng:g*991+np};s.ref=s.players.map(()=>0);{const r=fs.readFileSync(path.join(__dirname,'../RULES.md'),'utf8'),q=x=>x.exec(r)||[];const no=i=>'12345678'[(i+7)%8];   // the start, as RULES.md tells it
+    same('the first Ship and the pilot',[q(/next Ship at slot (\d)/)[1],q(/stands at slot (\d)/)[1]],[no(s.slots.findIndex(x=>x.ship)),no(s.pilot)]);
+    same('what everyone starts with',s.players.map(p=>[p.at,p.cellar,p.grain,p.hops]),s.players.map(()=>['brew',[{b:'gruit',d:1}],+q(/taphouses, (\d) grain/)[1],+q(/grain, (\d) hop, the Gruit/)[1]]));}
+  same('recipes of both kinds',new Set(s.row.map(b=>BEERS[b].step)).size,2);
   // one game in four starts late: near towns open, goods and recipes in hand, so that far cities, prestige, strong beers and the Jopenbier come up often
   if(g%4===3)s.players.forEach(p=>{p.grain=p.hops=25;p.recipes=p.recipes.concat(s.row);for(const t of ['kampen','ribe','rostock','luebeck']){p.off[t]=1;p.rows[t]=1;}});let n=0;games++;
   while(!s.over&&n++<5000){const o=E.legal(s),t=E.top(s),rules=[...new Set(allowed(s))].sort(),eng=[...new Set(o.map(m=>name(s,m)))].sort();

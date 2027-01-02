@@ -12,6 +12,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 
 | Change | Check |
 |---|---|
+| **The start**: a Gruit in every cellar, workers on Brew, the first Ship at slot 3, the pilot at slot 4 | the first move, which should be a choice · who gets the berths of the first Ship · free dice and cellar spaces · Gruit tiles enough for all · the starting building, which works on a first Cellar visit · the guided opening |
 | **Costs in grain and hops** (beer, sites, wharf) | goods in slots · Ship cargo · the hop price · Granary, Hop yard, Exchange, Chandlery, Guild house · the Riga and London powers · the town prices · prestige buildings, which pay the same costs · the site costs printed on the player boards |
 | **Town prices and rewards** | the price printed on the town · goods in slots and cargo · which lines give recipes and which give buildings · the building, free on the Wharf and for the site's price at home, and the recipe it may bring there · who opens what first · the guided opening |
 | **The number of dice** | how soon a player runs short · dice waiting abroad · the second Build for 2 grain · free Gruit · the wells on the player board · casks in the cellar |
