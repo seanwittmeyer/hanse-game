@@ -292,6 +292,15 @@ group('the icon glossary');
     (a.steps||[]).forEach(x=>(x[1].match(/\{(\w+)\}/g)||[]).forEach(r=>ids.includes(r.slice(1,-1))&&said.includes(r.slice(1,-1)+':')||lost.push(r)));});
   t('the actions name only icons and actions that exist'+(lost.length?': '+lost:''),!lost.length&&new Set(ids).size===ids.length);}
 
+group('the price on a button is what the move takes');
+{let n=0;const bad=[],seen={};for(const np of [2,3,4])for(let g=0;g<10;g++){const s=E.newGame({players:seats(np),seed:400+g}),R={rng:g*13+np};let k=0;
+    while(!s.over&&k++<4000){const l=E.legal(s);for(const m of l){const pid=E.top(s).p,p=s.players[pid],step=E.top(s).k,c=E.price(s,m)||[0,0],z=E.clone(s);z.ev=[];E.apply(z,m);const q=z.players[pid];
+        // what came in, as the log of the move tells it; whatever else changed was paid
+        let gi=0,hi=0;for(const e of z.ev)if(e.k==='gain'&&e.p===pid){gi+=e.g;hi+=e.h;}if(m.k==='hops')hi+=DIALS.hopsSlot;if(m.k==='use'&&(TILES[m.t].base||m.t)==='exchange'){if(m.to==='hops')hi+=2;else gi+=2;}
+        const paid=[p.grain+gi-q.grain,p.hops+hi-q.hops];n++;if(c[0]||c[1])seen[m.k]=1;if(paid[0]!==c[0]||paid[1]!==c[1])bad.push(step+' '+m.k+' says '+c+', takes '+paid);}
+      E.apply(s,l[E.rnd(R)*l.length|0]);}}
+  t(n+' moves cost what they say ('+Object.keys(seen).join(', ')+')'+(bad.length?': '+[...new Set(bad)].slice(0,6).join(' | '):''),!bad.length&&['brew','open','raise','again','hops','learn','use'].every(x=>seen[x]));}
+
 group('the line under the icons of a building');
 {const bad=[];for(const k in TILES){const b=TILES[k].base||k,x=D.SAYS[b];(x&&x.length===4?x:['']).forEach(l=>{if(!l||l.length>38||!l.endsWith('.'))bad.push(b+': '+l);});}
   for(const k in D.PRESTIGE){const l=D.SAYS[k];if(!l||l.length>38||!l.endsWith('.'))bad.push(k+': '+l);}

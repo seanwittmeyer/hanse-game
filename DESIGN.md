@@ -196,6 +196,14 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Every button says what it costs (2027-01-02, designer-asked — no rules change)
+*"What i want is for the cost to be included in the buttons in the action bar. that way i know when i am paying for something. what is confusing is how much a building costs in various places."*
+
+- A dark pill on a button says *Pay*, with the goods. A pale one says *Free* where such a thing costs goods at other times. No pill, no cost. The same pill stands under the tiles to choose from and on the actions that are not possible now.
+- A building has one button for home and one for the Wharf, each with its own price. Drawing buildings shows both prices first, since a draw has to be followed by a building.
+- A recipe's button used to show the cost of the beer, which read as the price of the recipe. The price stands in the pill now, and the cost of a brew is a line below it.
+- `price` in `engine.js` gives the amount. The battery plays 30 games and compares it with what every possible move takes.
+
 ### Games reach Studio by themselves (2027-01-02, designer-asked — no rules change, same `KEY`)
 After the first game by a person the designer asked that the app "push data automatically to studio". It never had: a
 game went only at the end, by hand, and nothing since v5.3b had arrived. Now `studio.js` sends every finished game that
