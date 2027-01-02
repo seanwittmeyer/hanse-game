@@ -27,8 +27,9 @@ const BASIC=[
  {nm:'Beer',of:[
   {id:'brew',nm:'Brew a beer',icon:'station-brew',show:'grain hops > cask',need:'You have its recipe, an empty cellar space and a die. For the Jopenbier you also need a strong beer recipe.',pay:'You pay the cost on the recipe.',get:'You place the beer’s tile in your cellar and set a die on it, at its starting age. For the Jopenbier, you choose one of its tiles on show.',at:'You do this at the Brew space.'},
   {id:'gruit-free',nm:'Brew a free Gruit',icon:'gruit',show:'gruit',need:'You have an empty cellar space and a die.',get:'You place a Gruit tile in your cellar and set a die on it.',at:'The Malt kiln and the Zerbster do this.'},
-  {id:'age',nm:'Age beer',icon:'station-age',show:'die-plus1',need:'The beer has not reached its highest age.',get:'You spread the age points across your casks, and none goes past ready.',at:'Your cellar line, the Cold cellar and the Broyhan do this.'},
-  {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You decrease the first die by 1.',get:'You increase the second die by 2.',at:'The Racking house does this.'},
+  {id:'age',nm:'Age beer',icon:'station-age',show:'station-age-'+D.startAge,need:'The beer is not ready yet.',get:'You spread the age points across your casks, and none goes past ready.',at:'Only the start of your cellar line does this.'},
+  {id:'increase',nm:'Increase a die',show:'die-plus1 / die-plus2',need:'The die is in your cellar and shows less than '+D.topDie+'.',get:'You increase it by the number shown. It may go past ready.',at:'The Cold cellar, the Broyhan, the Racking house and one Jopenbier tile do this.'},
+  {id:'rack',nm:'Rack beer',show:'die-minus1 die-plus2',need:'You have two casks, and the first is older than 1.',pay:'You decrease the first die by 1.',get:'You increase the second die by 2, past ready too.',at:'The Racking house does this.'},
   {id:'learn',nm:'Learn a recipe',icon:'learn',show:line(D.cellarRecipe)+' > learn',need:'You know a town beer before you take a strong one.',pay:'You pay '+cost(D.cellarRecipe)+' at the Cellar, and nothing anywhere else.',get:'You take one of the recipes on show.',at:'You do this when you visit the Cellar with '+D.cellar+' casks, when you raise a building at home, and when you open a taphouse in Kampen, Lübeck or Danzig.'},
   {id:'feast',nm:'Take a feast tile',icon:'feast',show:'building > feast',need:'Your Jopenbier tile lies on your next home site.',pay:'The tile goes back to the box.',get:'You take the best feast tile left.',at:'This happens when you raise any building on that site.'}]},
  {nm:'Ships and the Wharf',of:[
@@ -87,7 +88,7 @@ const CHECK=[
  {nm:'Actions with no icon of their own',of:[
   [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
  {nm:'Icons that mean two things',of:[
-  [['die-plus1'],'Die +1','It can mean that you increase a die, that a beer starts older, or that a cask counts as older.'],
+  [['die-plus1'],'Die +1','It can mean that you increase a die, past ready too, that a beer starts older, or that a cask counts as older.'],
   [['die-minus1'],'Die −1','On the Racking house you decrease a die. On the Guildhall a town asks for younger beer.'],
   [['ship'],'Ship','It marks the place where a Ship docks, and on the Shipyard it tells you to bring one in.'],
   [['kontor'],'Any line','On the Weigh house it means any docked Ship. On the Shipyard it means the charter.']]},

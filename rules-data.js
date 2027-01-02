@@ -10,7 +10,8 @@ const DIALS={
   offices:15,                // taphouse pieces
   startGrain:3,startHops:1,
   startRecipes:['gruit','hopped'],
-  startAge:2,                // the building every cellar line starts with
+  startAge:2,                // the age points every cellar line starts with: spread over dice, none past its beer's ready age (max)
+  topDie:6,                  // an increase works on any die in the cellar, ready or not, up to this
   startPick:2,               // building tiles dealt to each player; one is built on the first home site, free
   // --- the wharf ---
   grainSlot:2,               // grain taken at a grain slot
@@ -169,6 +170,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
  notes:[
   'To raise a building, draw the top '+DIALS.buildDraw+' of one stack, raise 1 and put the other at the bottom. A building that a town gives you costs nothing.',
   'A line building may stand over a basic one on the Wharf. A prestige building may stand over either. Nothing is built over at home.',
+  'Age points go on any dice in your cellar, but none past its ready age. An increase works on any die there, past ready too, up to '+DIALS.topDie+'.',
   'You have '+DIALS.dice+' dice. A die is busy in your cellar, aboard a Ship or in a town until you open its taphouse.',
   'You may have one taphouse or die in each row of a town. Take the lowest row that is free to you.',
   'You must know a town beer before you learn a strong one.',

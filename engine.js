@@ -148,7 +148,9 @@ function freshShips(s){const can=a=>a.some(x=>lineOpen(s,x.line));if(docked(s)>=
   while(!can(s.show)){s.deck.unshift.apply(s.deck,s.show.splice(0));while(s.show.length<DIALS.show&&s.deck.length)s.show.push(s.deck.pop());}
   say(s,{k:'fresh'});}
 function charterMoves(s){if(s.charterOut||docked(s)>=DIALS.portRoom[s.np])return [];return LN.filter(l=>lineOpen(s,l)).map(l=>({k:'ship',src:l}));}
-function upMoves(p,not){const o=[],seen={};p.cellar.forEach((c,i)=>{if(i===not||c.d>=BEERS[c.b].max||seen[c.b+c.d])return;seen[c.b+c.d]=1;o.push({k:'up',c:i});});return o;}
+// aging stops at the beer's ready age; an increase takes any die up to 6
+const agesTo=c=>BEERS[c.b].max;
+function upMoves(p,aging,not){const o=[],seen={};p.cellar.forEach((c,i)=>{if(i===not||c.d>=(aging?agesTo(c):DIALS.topDie)||seen[c.b+c.d])return;seen[c.b+c.d]=1;o.push({k:'up',c:i});});return o;}
 function tileMoves(s,p,t,side){
   const mk=(x)=>Object.assign({k:'use',t,side},x);
   switch(TILES[t].base||t){
@@ -160,7 +162,7 @@ function tileMoves(s,p,t,side){
     case 'pilothouse':return [mk({})];
     case 'shipyard':return charterMoves(s);
     case 'exchange':{const o=[];if(p.grain>=2)o.push(mk({to:'hops'}));if(p.hops>=2)o.push(mk({to:'grain'}));return o;}
-    case 'racking':{const o=[],seen={};p.cellar.forEach((a,i)=>{if(a.d<2)return;p.cellar.forEach((c,j)=>{const q=a.b+a.d+c.b+c.d;if(i!==j&&c.d<BEERS[c.b].max&&!seen[q]){seen[q]=1;o.push(mk({c:i,to:j}));}});});return o;}
+    case 'racking':{const o=[],seen={};p.cellar.forEach((a,i)=>{if(a.d<2)return;p.cellar.forEach((c,j)=>{const q=a.b+a.d+c.b+c.d;if(i!==j&&c.d<DIALS.topDie&&!seen[q]){seen[q]=1;o.push(mk({c:i,to:j}));}});});return o;}
     case 'kiln':return room(p)?[mk({})]:[];
     case 'cold':return upMoves(p);
   }
@@ -198,8 +200,8 @@ function legal(s){
     case 'jopen':{const o=t.j==='age'?upMoves(p):t.j==='load'?loadMoves(s,p,null):t.j==='gruit'&&room(p)?[{k:'brew',b:'gruit',free:1}]:[];return o.length?o.concat(SKIP):o;}
     case 'also':return (p.grain>=hopPrice(s,p)?[{k:'hops'}]:[]).concat(SKIP);   // the hops of a slot with a building on it
     case 'tileA':{const o=tileMoves(s,p,t.b,'A');return o.length&&!PLAIN.includes(TILES[t.b].base||t.b)?o.concat(SKIP):o;}
-    case 'age':{const o=upMoves(p);return o.length?o.concat(SKIP):o;}
-    case 'other':{const o=upMoves(p,t.c);return o.length?o.concat(SKIP):o;}
+    case 'age':{const o=upMoves(p,true);return o.length?o.concat(SKIP):o;}
+    case 'other':{const o=upMoves(p,false,t.c);return o.length?o.concat(SKIP):o;}
     case 'dock':{const o=[];for(let i=0;i<8;i++)if(!s.slots[i].ship)o.push({k:'dock',s:i});return o;}
     case 'good':return [{k:'good',g:'grain'},{k:'good',g:'hops'}];
     case 'buy':return (p.cellar.length===DIALS.cellar&&pays(p,DIALS.cellarRecipe)?learnable(s,p).map(b=>({k:'learn',b})):[]).concat(SKIP);
@@ -223,7 +225,7 @@ function doBrew(s,p,b,free){const B=BEERS[b];if(!free){p.grain-=B.g;p.hops-=B.h;
   p.cellar.push({b,d:startDie(p,b)});
   say(s,{k:'brew',p:p.id,b,free:!!free});}
 function gain(s,p,g,h,why){p.grain+=g;p.hops+=h;say(s,{k:'gain',p:p.id,g,h,why});}
-function increase(s,p,i,n){const c=p.cellar[i];const a=c.d;c.d=Math.min(BEERS[c.b].max,c.d+n);say(s,{k:'up',p:p.id,b:c.b,a,d:c.d});}
+function increase(s,p,i,n,aging){const c=p.cellar[i],a=c.d;c.d=Math.min(aging?agesTo(c):DIALS.topDie,a+n);say(s,{k:aging?'age':'up',p:p.id,b:c.b,a,d:c.d});}
 function doLoad(s,p,m){
   const h=s.slots[m.s].ship,c=p.cellar.splice(m.c,1)[0];p.aboard++;
   h.load.push({p:p.id,b:c.b,d:c.d,t:m.t||null,w:m.t?nextRow(s,p,m.t):-1});
@@ -299,7 +301,7 @@ function apply(s,m){
       if(p.jopAt)s.q.push({k:'jopen',p:p.id,j:p.jopAt});   // a Jopenbier tile lies on the first empty site, so it comes after the buildings
       for(let i=p.line.length-1;i>=0;i--)if(TILES[p.line[i]])s.q.push({k:'line',p:p.id,b:p.line[i]});
       s.q.push({k:'age',p:p.id,n:DIALS.startAge});break;}
-    case 'up':increase(s,p,m.c,t.k==='jopen'?2:1);if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;
+    case 'up':increase(s,p,m.c,t.k==='jopen'?2:1,t.k==='age');if(t.k==='age'&&t.n>1)s.q.push({k:'age',p:p.id,n:t.n-1});break;
     case 'raise':{
       const c=costOf(p,m.at==='home',t.free);p.grain-=c[0];p.hops-=c[1];if(!t.n)second(s,t);
       if(PRESTIGE[m.t]){s.prestige.splice(s.prestige.indexOf(m.t),1);p.halls++;if(m.at!=='home')for(const q of s.players)q.pub.push(m.t);}

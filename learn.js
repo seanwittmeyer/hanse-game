@@ -98,7 +98,8 @@ const TURNS=[
  {p:1,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
-  {m:{k:'up',c:0},t:'Age your beer',x:'Towns further away ask for older beer.',go:'Click the <b>Hopped</b>.'},
+  {m:{k:'up',c:0},t:'Age your beer',x:'Age points never take a die past ready.',go:'Click the <b>Hopped</b>.'},
+  {m:{k:'up',c:0},t:'Use your Cold cellar',x:'It increases any die by 1, and it can take one past ready.',go:'Click the <b>Hopped</b>.'},
   {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Granary on your own board</b>.'},
   {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
 ];

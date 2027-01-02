@@ -17,12 +17,12 @@ const GROUPS=[
   {nm:'Goods of your choice',of:num('goods-',[1,2,3],(s,n)=>[s,'Goods '+n,'You gain '+pl(n,'good')+', and you choose between grain and hops.'])},
   {nm:'Goods that change another gain or cost',of:[['goods-plus1','Goods +1','You gain 1 good more than you would, grain or hops.'],['grain-plus1','Grain +1','You gain 1 grain more than you would.'],['grain-minus1','Grain −1','You pay 1 grain less than you would.']]}]},
  {nm:'Age and dice',rows:[
-  {nm:'The age on a die',of:num('die-',[1,2,3,4,5,6],(s,n)=>[s,'Die '+n,n<6?'This is a cask of age '+n+', or the age that a town asks for.':'This is a cask of age 6, which only the Jopenbier can reach.','a'])},
-  {nm:'Changing a die',of:[['die-plus1','Die +1','You increase a die by one, or your beer is one older.'],['die-plus2','Die +2','You increase a die by two.'],['die-plus3','Die +3','You increase a die by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
+  {nm:'The age on a die',of:num('die-',[1,2,3,4,5,6],(s,n)=>[s,'Die '+n,n<6?'This is a cask of age '+n+', or the age that a town asks for.':'This is a cask of age 6, the oldest there is.','a'])},
+  {nm:'Changing a die',of:[['die-plus1','Die +1','You increase a die by one, past ready too, or your beer is one older.'],['die-plus2','Die +2','You increase a die by two, past ready too.'],['die-plus3','Die +3','You increase a die by three.'],['die-minus1','Die −1','A town accepts beer that is one younger.']]},
   {nm:'Dice',of:[['quality-die','A die','This is one of your six dice, and it is free to brew with.','a'],['die-q','Any die','This stands for whatever number the die shows.'],['swap-dice','Swap dice','You decrease one die and increase another.']]}]},
  {nm:'Beer and recipes',rows:[
   {nm:'The free beer',of:[['gruit','Free Gruit','You brew a Gruit and pay nothing for it.']]},
-  {nm:'The age a beer can reach',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Ready at '+n,'This beer is fully aged and ready at '+n+'.']:[s,'Ready at 6','This beer is fully aged and ready at 6, so it is the Jopenbier.','ap'])},
+  {nm:'The age at which a beer is ready',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Ready at '+n,'This beer is fully aged and ready at '+n+'.']:[s,'Ready at 6','This beer is fully aged and ready at 6, so it is the Jopenbier.','ap'])},
   {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
  {nm:'Points',rows:[
   {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},

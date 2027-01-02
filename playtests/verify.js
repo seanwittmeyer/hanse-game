@@ -86,8 +86,9 @@ group('prestige goals');
   p.off={ribe:1,kampen:1,rostock:1,luebeck:1};t('Counting house',E.met(p,'counting'));p.recipes.push('mumme');t('Great cellar not by a recipe',!E.met(p,'great'));p.cellar=[{b:'keut',d:2}];t('nor by a younger cask',!E.met(p,'great'));p.cellar=[{b:'keut',d:3}];t('Great cellar: a cask aged 3',E.met(p,'great'));p.filled=3;t('Long quay',E.met(p,'quay'));}
 
 group('cellar and pilot');
-{let s=table(3),p=s.players[0];p.cellar=[{b:'bock',d:3},{b:'hopped',d:1}];p.line=['cold','granary'];go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});go(s,{k:'up',c:1});t('never past the limit',!can(s,{k:'up',c:1}));go(s,{k:'up',c:0});
-  t('left to right',E.top(s).b==='cold');go(s,{k:'up',c:0});t('Cold cellar +1',p.cellar[0].d===5);const g=p.grain;go(s,{k:'use'});t('Granary at home 1',p.grain===g+1);t('then the pilot steps',s.pilot===5);
+{let s=table(3),p=s.players[0];p.cellar=[{b:'bock',d:3},{b:'hopped',d:1}];p.line=['cold','granary'];go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});go(s,{k:'up',c:1});t('aging never goes past ready',!can(s,{k:'up',c:1}));go(s,{k:'up',c:0});
+  t('left to right',E.top(s).b==='cold');go(s,{k:'up',c:0});t('Cold cellar +1',p.cellar[0].d===5);
+  {const z=table(3),q=z.players[0];q.cellar=[{b:'gruit',d:1},{b:'bock',d:6}];q.line=['cold'];go(z,{k:'move',to:'cellar'});go(z,{k:'cellar'});t('a ready beer takes no age points',E.top(z).b==='cold');t('no die past 6',!can(z,{k:'up',c:1}));go(z,{k:'up',c:0});t('an increase goes past ready',q.cellar[0].d===2);}const g=p.grain;go(s,{k:'use'});t('Granary at home 1',p.grain===g+1);t('then the pilot steps',s.pilot===5);
   s=table(2);go(s,{k:'move',to:'cellar'});go(s,{k:'cellar'});done(s);t('2 players: two steps',s.pilot===6);}
 
 group('slots');
@@ -177,6 +178,7 @@ group('building effects');
   is('hopyard',0,2);is('chandlery',-1,2);is('granary',3,0);is('guild',1,1);is('exchange',-2,2,null,{to:'hops'});is('exchange',2,-2,null,{to:'grain'});is('tavern',2,2,(s,p)=>p.cellar=[{b:'gruit',d:1}]);
   let [s,p]=use('kiln');t('Malt kiln',p.cellar[0].b==='gruit'&&p.grain===5);[s,p]=use('pilothouse');t('Pilot house',s.pilot===5);
   [s,p]=use('racking',(s,p)=>p.cellar=[{b:'bock',d:3},{b:'keut',d:1}],{c:0,to:1});t('Racking house',p.cellar[0].d===2&&p.cellar[1].d===3);
+  [s,p]=use('racking',(s,p)=>p.cellar=[{b:'bock',d:3},{b:'hopped',d:2}],{c:0,to:1});t('past ready too',p.cellar[1].d===4);
   [s,p]=use('weigh',(s,p)=>{p.cellar=[{b:'gruit',d:1}];s.slots[6].ship=ship('riga',2);},{t:'rostock'});t('Weigh house: any Ship',s.slots[6].ship.load.length===1);
   [s,p]=use('shipyard',null,{src:'riga'});t('Shipyard',s.charterOut&&E.top(s).k==='dock');
   s=table(3);p=s.players[0];p.grain=5;s.q=[{k:'line',p:0,b:'guild'}];go(s,{k:'use',to:'hops'});t('Guild house at home',p.grain===5&&p.hops===2&&p.recipes.length===2);}
@@ -226,7 +228,7 @@ group('whole games, random moves');
 {let n=0,ended=0,inv=0,rival=0;for(const np of [2,3,4])for(let g=0;g<15;g++){const s=E.newGame({players:seats(np),seed:900+g});s.ev=null;let k=0;const R={rng:g*77+np};
     while(!s.over&&k++<6000){const l=E.legal(s);if(!l.length)break;if(s.phase==='play'&&E.actor(s)!==s.turn)rival++;E.apply(s,l[E.rnd(R)*l.length|0]);
       if(new Set(s.slots.filter(x=>x.ship).map(x=>x.ship.line)).size!==E.docked(s))inv++;if(s.players.some(p=>new Set(p.recipes).size!==p.recipes.length))inv++;
-      for(const p of s.players){let ab=0;s.slots.forEach(x=>x.ship&&x.ship.load.forEach(c=>{if(c.p===p.id)ab++;}));if(ab!==p.aboard||p.cellar.length>3||ab+p.cellar.length>6||p.grain<0||p.hops<0||p.cellar.some(c=>c.d<1||c.d>BEERS[c.b].max))inv++;}
+      for(const p of s.players){let ab=0;s.slots.forEach(x=>x.ship&&x.ship.load.forEach(c=>{if(c.p===p.id)ab++;}));if(ab!==p.aboard||p.cellar.length>3||ab+p.cellar.length>6||p.grain<0||p.hops<0||p.cellar.some(c=>c.d<1||c.d>DIALS.topDie))inv++;}
       if(E.docked(s)>DIALS.portRoom[np])inv++;if(s.row.length!==4||LN.some(l=>s.stacks[l].some(k=>E.isLine(k)&&TILES[k].line!==l)))inv++;for(const t in D.TOWNS)D.SPOTS[D.TOWNS[t].kind].forEach((cap,r)=>{let c=0;s.players.forEach(p=>{if((p.rows[t]||0)>>r&1)c++;});s.slots.forEach(x=>x.ship&&x.ship.load.forEach(l=>{if(l.t===t&&l.w===r)c++;}));if(c>cap)inv++;});
       for(const b of s.row){let c=s.recs[b];s.players.forEach(p=>{if(p.recipes.includes(b))c++;});if(c>DIALS.recipeCopies(np)||c<1)inv++;}}
     n++;if(s.over)ended++;}

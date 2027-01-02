@@ -89,7 +89,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 **Triggers:** *As you brew it* · *As you load it* · *each time*. Banned in player copy: *whenever*.
 
-**Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · Ready · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
+**Retired terms, never printed again:** station · Market · Brewhouse · Commission · the must · post · post tile · segment · Kontor (as a building or door) · the quality count · quality die · personal supply · starter post · the warm Gruit · the Bruges Road · cart · the yard · the hall · shelf · specialist · contract · Public Work · the tide · private building · the Flip · the Flight · the dividend · prize · majority pair · hand · win (a building) · Cog · Hulk · wild Ship · and every term retired before v9 (`archive/v8/STYLE.md` §2).
 
 **Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow on a tile is *swap, either way*.
 

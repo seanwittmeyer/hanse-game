@@ -32,7 +32,7 @@ const ICON_ART={coins:'goods',grain:'grain',hops:'hops',dices:'quality-die',
 const LUX=(n,cls)=>'<i data-lucide="'+n+'"'+(cls?' class="'+cls+'"':' class="ic"')+'></i>';
 const LU=(n,cls)=>ICON_ART[n]?'<img class="ai ic'+(cls?' '+cls:'')+'" src="art/icons/'+ICON_ART[n]+'.png" alt="">':LUX(n,cls);
 const cost=(g,h)=>{let a=[];if(g)a.push('<span class="gc g">'+LU('grain')+g+'</span>');if(h)a.push('<span class="gc h">'+LU('hops')+h+'</span>');return a.join('');};
-const QI='beer', VP='star';  // quality icon (a beer = the age it can reach) · victory-point icon
+const QI='beer', VP='star';  // quality icon (a beer = the age at which it is ready) · victory-point icon
 // every number and printed line comes from rules-data.js; this file only draws it
 const F=(typeof window!=='undefined'&&window.MBD)||(typeof MBD!=='undefined'?MBD:null);
 
@@ -96,7 +96,7 @@ function prestigeTile(k,side,ring){const t=F.PRESTIGE[k];
 // the GOOD printed on a wharf slot; a building raised there covers it
 function goodSeat(good){return '<div class="gseat">'+im(good+'-'+(good==='grain'?F.DIALS.grainSlot:F.DIALS.hopsSlot),1.12)+'</div>';}
 
-// the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age it can reach,
+// the BEER TILE (2.4×1in): the start age prints in the die seat, the numbered cask is the age at which it is ready,
 // the trick sits at the foot. A Jopenbier tile j prints the age it is loaded at and its own bonus
 function beerTile(b,j){const B=F.BEERS[b],show=j?'bonus-load die-'+F.DIALS.jopenAge+' > '+F.JOPEN[j].show:B.show;
   return '<div class="ctile ctB" style="--c:'+BEER_LOOK[b]+'"><div class="ct-art"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div>'
@@ -105,7 +105,7 @@ function beerTile(b,j){const B=F.BEERS[b],show=j?'bonus-load die-'+F.DIALS.jopen
 // the other side of a Jopenbier tile: its bonus, and what a building raised over it earns
 function jopenBack(j){const s=F.JOPEN[j].show;return '<div class="ctile ctB jback" style="--c:#1d120c"><div class="ct-art"><img src="'+ART_DIR+'board/jopen-back.webp" alt=""></div>'
     +'<div class="jb"><div>'+iconLine(s,s.length>10?.48:.6)+'</div><div>'+iconLine('building > feast',.28)+'</div></div></div>';}
-// a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age it can reach, the cost
+// a RECIPE CARD (1.85×2.55in) in its carved frame, black oak and gold for a strong beer: the beer and its trick above; the name, the age at which it is ready, the cost
 // and the start age at the foot, the strip that shows when cards are fanned
 function recipeCard(b){const B=F.BEERS[b];
   return '<div class="rco" style="--c:'+BEER_LOOK[b]+'"><div class="win"><img src="'+ART_DIR+'cask-'+b+'.png" alt=""></div><img class="fr" src="'+ART_DIR+'board/frame-'+(B.step==='strong'?'strong':'recipe')+'.webp" alt="">'

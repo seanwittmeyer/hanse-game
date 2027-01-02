@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.2 “Full Sail”** — `play.html`, KEY `hanse-v102a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.3 “Past Ready”** — `play.html`, KEY `hanse-v103a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.2 “Full Sail”
+## 6. The current architecture — v10.3 “Past Ready”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -224,6 +224,17 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.3 — Past Ready (2027-01-02, designer-ruled — `KEY hanse-v103a`)
+
+**What was ruled.** *"there is a difference between aging and increasing dice. Increase is for any die and can increase past ready. age allows you to spread age points
+across dice up to ready level."*
+
+**The rule.** Only the Age 2 at the start of the cellar line gives age points. The Cold cellar, the Racking house, the Broyhan and the Jopenbier's dice bonus increase a
+die, up to 6. Before this they all stopped at the beer's highest age. So a cheap beer can now reach a far city, if a player spends enough increases on it.
+
+**Compared**, 75 games between Traders before and after, and 9 between Merchants: length and points hardly move. Traders load about one cask in six past its ready
+age, and a few of those go to a far city. **Watch:** whether a cheap beer taken far makes the strong recipes matter less.
 
 ### v10.2 — Full Sail (2027-01-01, designer-ruled — `KEY hanse-v102a`)
 
@@ -584,7 +595,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-01).** v10.2 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-01).** v10.3 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

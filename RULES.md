@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v102a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v103a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -40,7 +40,7 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 - **Brew.** Brew 1 beer. Pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
 - **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the stack (its back shows only the line), or the charter if it is beside the board. **Each line may have only one docked Ship**, so choose one whose line has none. Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line. If neither face-up Ship can dock, first put both under the stack and lay out the next 2, until one can.
 - **Build.** Do one of these: **open a taphouse** where one of your dice waits (§5), **draw 2 buildings and raise 1** (§6), or **raise a prestige building** (§6). Then you may pay **2 grain** to do one of them a second time, the same one or another. There is no third time.
-- **Cellar.** Run your cellar line from left to right. **Age 2** is first: two steps up, on one die or two, never past the age a beer can reach. Then each basic building at home, once. Then the bonus of your Jopenbier tile, if it lies on a home site (§3). Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
+- **Cellar.** Run your cellar line from left to right. **Age 2** is first: 2 age points, on one die or spread over two (§3). Then each basic building at home, once. Then the bonus of your Jopenbier tile, if it lies on a home site (§3). Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
 
 ### A slot gives one of these
 
@@ -54,7 +54,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 
 ## 3. Beer
 
-| Beer | Step | Grain | Hops | Starts | Ages to | Trick |
+| Beer | Step | Grain | Hops | Starts | Ready at | Trick |
 |---|---|---|---|---|---|---|
 | Gruit | house | 1 | 0 | 1 | 1 | |
 | Hopped | house | 1 | 1 | 1 | 2 | |
@@ -67,6 +67,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 | Bock | strong | 2 | 3 | 3 | 5 | |
 | Jopenbier | masterpiece | 3 | 3 | 1 | 6 | As you load it, its own bonus |
 
+- **Aging and increasing are different.** **Age points** are spread over any dice in your cellar, and none goes past its beer's **ready** age. An **increase** works on any one die in your cellar, ready or not, up to 6. Only the Age 2 on your board gives age points. The Broyhan, the Cold cellar, the Racking house and the Jopenbier's dice bonus increase a die.
 - A cask is a die on a beer tile. You have 3 cellar spaces and 4 dice. A die is busy in your cellar, on a Ship or a town’s ring, and in a town until you open its taphouse.
 - **You learn a recipe in three ways.** Each time, choose a face-up one that you do not have and are ready for.
   - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, you get nothing else.
@@ -91,7 +92,7 @@ A tile that nobody built over scores nothing at the end. A Jopenbier served at a
 |---|---|
 | Grain | Gain 3 grain |
 | Hops | Gain 2 hops |
-| Age | Increase one die by 2, never past the age its beer can reach |
+| Dice | Increase one die by 2 |
 | Points | Take 2★ in tokens |
 | Load | Load 1 cask onto any docked Ship |
 | Gruit | Brew a free Gruit |
@@ -180,7 +181,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 | Shipyard | Bergen | Dock the charter for a line with no docked Ship, if there is room | the same |
 | Granary | Riga | Gain 3 grain | Gain 1 grain |
 | Exchange | Riga | Swap 2 grain for 2 hops, or 2 hops for 2 grain | the same |
-| Racking house | Riga | Decrease one die by 1, not below 1, and increase another by 2 | the same |
+| Racking house | Riga | Decrease one die by 1, not below 1, and increase another by 2, past ready too | the same |
 | Malt kiln | Novgorod | Brew a free Gruit | the same |
 | Cold cellar | Novgorod | Increase one die by 1 | the same |
 | Guild house | Novgorod | Gain 1 grain and 1 hop | Gain 1 grain or 1 hop |
@@ -189,7 +190,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 |---|---|---|
 | Guildhall | 4 taphouses on one line | Your second and later taphouses in a town ask for beer 1 younger |
 | Counting house | A taphouse on all 4 lines | 2 hops always cost you 1 grain |
-| Great cellar | A cask aged 3 or more in your cellar | Your beers start 1 older, up to their limit |
+| Great cellar | A cask aged 3 or more in your cellar | Your beers start 1 older, up to their ready age |
 | Overseas hall | A taphouse in a middle town | You may skip the middle town on the way to a far city. You still need the near town |
 | Long quay | 3 Ships filled, the charter not counted | Gain 3 grain each time you fill a Ship |
 

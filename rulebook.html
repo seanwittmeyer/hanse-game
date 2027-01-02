@@ -360,7 +360,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
   <div class="block" style="margin-top:6pt">
     <h2 class="sec"><span class="num">5</span>The Ten Beers</h2>
     <table class="beers">
-      <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ages to</th><th>Trick</th></tr>
+      <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ready at</th><th>Trick</th></tr>
       <tr><td>Gruit</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
       <tr><td>Hopped</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
       <tr><td>Broyhan</td><td>town beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-2.png" alt="2 hops"></td><td class="n">2</td><td class="n">3</td><td>As you brew it, increase another of your dice by 1</td></tr>
@@ -437,8 +437,8 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <p>Do one of these: <b>open a taphouse</b> where one of your dice waits (&sect;9), <b>draw 2 buildings and raise 1</b>, or <b>raise a prestige building</b> (&sect;12).
             Then you may pay <b>2 grain</b> to do one of them <b>a second time</b>. There is no third time.</p>
           <h3 class="sub"><img class="ic b" src="art/icons/station-cellar.png" alt=""> Cellar</h3>
-          <p>Run your <b>cellar line from left to right</b>. <b>Age 2</b> comes first: two steps up, on one die or
-            two. A die never goes past the age its beer can reach. Then each home building once, and your Jopenbier tile (&sect;11) if you have one there.
+          <p>Run your <b>cellar line from left to right</b>. <b>Age 2</b> comes first: spread 2 age points over your dice, none past
+            <b>ready</b>. (An <b>increase</b> works on any die, past ready too, up to 6.) Then each home building once, and your Jopenbier tile (&sect;11) if you have one there.
             Then, if all 3 of your cellar spaces are filled, you may pay 2 grain and 1 hop for a recipe (&sect;5).</p>
           <p>The last step is <b>the pilot, which steps clockwise</b> (&sect;9). You may skip any step but this one.</p>
         </div>
@@ -625,7 +625,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             <tr><th>Building</th><th>Goal</th><th>Power</th></tr>
             <tr><td><b>Guildhall</b></td><td>4 open taphouses on one line</td><td>Your 2nd and later taphouses in a town ask for beer 1 younger</td></tr>
             <tr><td><b>Counting house</b></td><td>An open taphouse on all 4 lines</td><td>2 hops always cost you 1 grain</td></tr>
-            <tr><td><b>Great cellar</b></td><td>A cask aged 3 or more in your cellar</td><td>Your beers start 1 older, up to their limit</td></tr>
+            <tr><td><b>Great cellar</b></td><td>A cask aged 3 or more in your cellar</td><td>Your beers start 1 older, up to ready</td></tr>
             <tr><td><b>Overseas hall</b></td><td>An open taphouse in a middle town</td><td>Skip the middle town on the way to a far city</td></tr>
             <tr><td><b>Long quay</b></td><td>3 Ships filled, without the charter</td><td>Gain 3 grain each time you fill a Ship</td></tr>
           </table>
@@ -637,7 +637,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
             <li>The <b>Shipyard</b> needs room in the port, and the charter beside the board.</li>
             <li>The <b>Pilot house</b> can send a Ship away, like the Cellar.</li>
             <li>The <b>Weigh house</b> loads onto a Ship at any slot.</li>
-            <li>A <b>Racking house</b> never takes a die below 1 or past its limit.</li>
+            <li>A <b>Racking house</b> never takes a die below 1.</li>
             <li>With the <b>Overseas hall</b> you still need the near town.</li>
           </ul>
         </div>
