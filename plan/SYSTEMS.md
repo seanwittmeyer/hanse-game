@@ -35,6 +35,7 @@ Goods (slots, cargo) → **Brew** → **Cellar** ages → **Load** (a slot), whi
 | **A Ship that leaves part full** | dice coming home from the Ship · the Ship goes under the stack and the track stands still · Keut and Gose, which already paid |
 | **One beer a visit to Brew** | trips to Brew · goods · dice and cellar room · how often a cellar is full · game length |
 | **Moving to any space but your own** | going back and forth between two spaces · how often Brew is visited · turns where no other space has a useful action: a full port, nothing to build · where a Ship is docked, since its loader must stand there · the guided opening |
+| **What a player gains, pays or loses, and from what** | `because.js`, which says why it happened · a new event in `engine.js` needs its reason there, and a step put on the pile goes through `then`, so that it keeps its cause |
 | **What a player may do, and when** | `why.js`, which says why each action is not possible · the battery compares it with `legal` |
 | **Two choices a turn** | any effect that adds a decision outside the Cellar · a slot with a building and a Ship, which gives one of them · the good and the building of one slot · bonuses, the only extras: beer tricks, a town's reward, a recipe for building at home, a second Build for 2 grain |
 | **The player aid** | one set of words, `AID` in `rules-data.js`, drawn by `play.html` and `print.html`. It restates any rule about docking, building, loading, leading, Ships leaving and the score |
