@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.13 “Old Neighbors”** — `play.html`, KEY `hanse-v1013a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.14 “Familiar Faces”** — `play.html`, KEY `hanse-v1014a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.13 “Old Neighbors”
+## 6. The current architecture — v10.14 “Familiar Faces”
 
 **In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -286,6 +286,14 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.14 — Familiar Faces (2027-01-02, designer-ruled — `KEY hanse-v1014a`)
+
+**What was asked.** *"I want 3 starting buildings coming from a pool of starting buildings so the placement and the buildings themselves are random."* This answers the comparison that v10.13 was made for: the Wharf opens with buildings, not with a deck of slot tiles.
+
+**What changed.** The 8 starting buildings are now one pool for both uses. Each player keeps one of the two dealt to them, then the ones nobody kept are shuffled and 3 go on the Wharf, where the die says. Before, the Wharf drew from all the basic buildings. The ones still left join the other basic buildings in the stacks. In the guided opening, Greta is now offered the Exchange beside the Cold cellar, because the Market hall is not in the pool.
+
+**What it does.** Over 4,000 deals a player count, two of the three buildings were alike in 12 to 13% of games before, and 76 to 81% of games had at least one of the four kinds that do little early (Market hall, Racking house, Shipyard, Pilot house). Both are now 0. There are still 6,720 ways the Wharf can open: 56 sets of three, each in 120 arrangements. **What it gives up:** those four kinds now come up only in the stacks, and a building kept at home never also opens on the Wharf.
 
 ### v10.13 — Old Neighbors (2027-01-02, designer-asked, to compare with slots that differ every game — `KEY hanse-v1013a`)
 
@@ -829,7 +837,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.13 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.14 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

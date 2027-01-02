@@ -12,7 +12,7 @@
 const D=(typeof module!=='undefined'&&module.exports)?require('./rules-data.js'):root.MBD;
 const {DIALS,TILES}=D;
 const NAMES=['Greta','Hinrich'];
-const PICKS=[['cold','tavern'],['kiln','weigh']];               // two starting buildings each; the first of each pair is kept
+const PICKS=[['cold','exchange'],['kiln','weigh']];               // two starting buildings each; the first of each pair is kept
 const PORT=['riga',0,2],SHOW=[['bergen',3,0],['london',0,2]],NEXT=[['novgorod',3,0],['riga',3,0]];   // line, grain, hops
 const ROW=['duckstein','gose','broyhan','zerbster'],WAIT=['keut','mumme','bock'];
 const PRES=['overseas','guildhall','great'];

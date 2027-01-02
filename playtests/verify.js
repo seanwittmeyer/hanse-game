@@ -29,6 +29,8 @@ for(const n of [2,3,4]){const s=E.newGame({players:seats(n),seed:n});
   t(n+'p different starting buildings, all useful early',new Set(kept).size===n&&kept.every(k=>DIALS.starters.includes(k))&&!kept.some(k=>['tavern','racking','shipyard','pilothouse'].includes(k)));
   {const f=s.ev.filter(e=>e.k==='found'),on=s.slots.map((x,i)=>x.tile?i:-1).filter(i=>i>=0);t(n+'p 3 basic buildings on the Wharf, none beside Brew',on.length===3&&on.every(i=>i>=1&&i<=6&&!E.isLine(s.slots[i].tile))&&s.players.every(p=>p.pts.build===1));
     const was=new Set();t(n+'p each where its die says, or the next clockwise',f.length===3&&f.every(e=>{let i=e.d;while(was.has(i))i=i===6?1:i+1;was.add(i);return i===e.n&&s.slots[i].tile===e.t;}));}
+  t(n+'p the 3 on the Wharf are different starting buildings nobody kept',(w=>new Set(w).size===3&&w.every(k=>DIALS.starters.includes(k)&&!kept.includes(k)))(s.slots.map(x=>x.tile).filter(Boolean)));
+  {const c={};[].concat(kept,s.slots.map(x=>x.tile).filter(Boolean),...LN.map(l=>s.stacks[l])).forEach(k=>c[k]=(c[k]||0)+1);t(n+'p no building there more often than it has tiles',Object.keys(c).every(k=>c[k]<=(E.isLine(k)?1:2)));}
   t(n+'p stacks',LN.every(l=>s.stacks[l].length===3+DIALS.stackDeal&&s.stacks[l].every((k,i)=>E.isLine(k)===i<3&&(i>2||TILES[k].line===l)))&&!s.box.length);}
 {const c={};D.SHIPS.forEach(([b,g,h,k])=>k.forEach((x,i)=>c[LN[i]]=(c[LN[i]]||0)+x));t('six Ships a line',LN.every(l=>c[l]===6));}
 

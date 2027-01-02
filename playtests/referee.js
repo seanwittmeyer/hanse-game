@@ -178,7 +178,7 @@ for(const np of process.argv[3]?[+process.argv[3]]:[2,3,4])for(let g=0;g<N;g++){
     let m=ai&&n%4?A.decide(s,ai):o[E.rnd(R)*o.length|0];
     const kind=t.k==='act'?p0(s).at:t.k;seen[kind]=(seen[kind]||0)+1;const p=s.players[t.p],was=[p.grain,p.hops],b=bill(s,m),x=(m.k==='raise'&&m.at!=='home')?(PRESTIGE[m.t]?5:TILES[m.t].base?4:3):0,w=name(s,m);s.ev=[];const over=m.k==='skip'||m.k==='move';
     const towns=E.clone(s);
-    E.apply(s,m);moves++;if(t.k==='pick'&&s.phase!=='setup'){const on=s.slots.map((x,i)=>x.tile?i:0).filter(Boolean);same('buildings on the Wharf at the start',[on.length,on.every(i=>i<7&&!TILES[s.slots[i].tile].base),!!s.slots[0].tile],[3,true,false]);}after(towns,s,m);s.ref[t.p]+=x;const q=byItself(s,m,s.ev,p);
+    E.apply(s,m);moves++;if(t.k==='pick'&&s.phase!=='setup'){const on=s.slots.map((x,i)=>x.tile?i:0).filter(Boolean);{const w=on.map(i=>TILES[s.slots[i].tile].nm),l=/take one each of the (.*?)\. Shuffle these 8/.exec(fs.readFileSync(path.join(__dirname,'../RULES.md'),'utf8'))[1].split(/, | and /),h=s.players.map(p=>TILES[p.line[0]].nm);same('the Wharf draws different starting buildings nobody kept',[new Set(w).size,w.every(x=>l.includes(x)&&!h.includes(x))],[3,true]);}same('buildings on the Wharf at the start',[on.length,on.every(i=>i<7&&!TILES[s.slots[i].tile].base),!!s.slots[0].tile],[3,true,false]);}after(towns,s,m);s.ref[t.p]+=x;const q=byItself(s,m,s.ev,p);
     // goods a follow-up gave at once, because it held no choice
     s.ev.forEach((e,i)=>{if(e.k==='use'&&e.side==='A'&&(m.k==='tile'||t.k==='also')){const k=TILES[e.t].base||e.t,y={hopyard:[0,2],granary:[3,0],guild:[1,1]}[k];if(y){q[0]+=y[0];q[1]+=y[1];}}});
     same('goods: '+m.k,[was[0]+b[0]+q[0],was[1]+b[1]+q[1]],[p.grain,p.hops],w+' at '+t.k);

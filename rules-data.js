@@ -4,7 +4,7 @@
 (function(root){
 'use strict';
 // the build: its name on the homepage and in the log, and the key its saved games go under. A change to the rules gets a new one
-const VERSION={n:'v10.13',nm:'Old Neighbors',key:'hanse-v1013a',was:'hanse-v1012a'};   // was: the games of this earlier build go on under these rules
+const VERSION={n:'v10.14',nm:'Familiar Faces',key:'hanse-v1014a',was:'hanse-v1013a'};   // was: the games of this earlier build go on under these rules
 const DIALS={
   // --- each player ---
   dice:4,                    // casks a player can have at once: in the cellar, aboard Ships and waiting in towns
@@ -17,8 +17,8 @@ const DIALS={
   startAge:2,                // the age points every cellar line starts with: spread over dice, none past its beer's ready age (max)
   topDie:6,                  // an increase works on any die in the cellar, ready or not, up to this
   startPick:2,               // building tiles dealt to each player, from one of each in starters; one is built on the first home site, free
-  starters:['hopyard','chandlery','weigh','granary','exchange','kiln','cold','guild'],   // the basic buildings that help from the first Cellar visit
-  wharfStart:3,wharfDie:6,   // basic buildings that stand on the Wharf from the start, each at the slot a die shows; a taken slot passes it clockwise, and after this number comes 1
+  starters:['hopyard','chandlery','weigh','granary','exchange','kiln','cold','guild'],   // the pool of starting buildings, one tile of each: the players keep one each, and the Wharf draws from the rest
+  wharfStart:3,wharfDie:6,   // starting buildings drawn from the rest of that pool to stand on the Wharf, each at the slot a die shows; a taken slot passes it clockwise, and after this number comes 1
   // --- the wharf ---
   grainSlot:2,               // grain taken at a grain slot
   hopsSlot:2,                // hops bought at a hops slot
