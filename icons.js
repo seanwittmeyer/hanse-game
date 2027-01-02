@@ -23,7 +23,7 @@ const GROUPS=[
  {nm:'Beer and recipes',rows:[
   {nm:'The free beer',of:[['gruit','Free Gruit','You brew a Gruit and pay nothing for it.']]},
   {nm:'The age at which a beer is ready',of:num('quality-',[1,2,3,4,5,6],(s,n)=>n<6?[s,'Ready at '+n,'This beer is fully aged and ready at '+n+'.']:[s,'Ready at 6','This beer is fully aged and ready at 6, so it is the Jopenbier.','ap'])},
-  {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The cask is ready to ship.']]}]},
+  {nm:'Beer',of:[['cask','Cask','This stands for a cask of beer, or for your cellar.','apr'],['recipe','Recipe','A recipe lets you brew that beer.','ap'],['ready','Ready','The beer has reached its ready age, so you can load it.']]}]},
  {nm:'Points',rows:[
   {nm:'Star',of:[['star','Star','Stars are the points of the game.','ap']]},
   {nm:'Points you gain',of:num('star-',[1,2,3,4,5,6,9],(s,n)=>[s,'Star '+n,'You gain '+pl(n,'point')+'.','r'])},
@@ -35,7 +35,7 @@ const GROUPS=[
   {nm:'The Wharf and its pilot',of:[['wharf','The Wharf','This stands for the Wharf and its slots.','apr'],['pilot','Pilot','The pilot walks around the slots and sends Ships away.','ap'],['move-pilot','Move the pilot','You move the pilot. This is the last step of your cellar line.','ap']]}]},
  {nm:'Ships',rows:[
   {nm:'The Ship track',of:[['ship-piece','Ship piece','This is the wooden piece that counts the full Ships.','ap'],['move-ship','Move the Ship piece','You move the Ship piece one space forward on the Ship track.','ap']]},
-  {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once.','apr'],['sail-3','Three full Ships','You have filled three Ships.'],['sent-off','Ship sent away','The pilot reaches a Ship that is not full, and it leaves. This also marks the pilot’s path.','ap'],['bonus-load','Load','You load one cask onto a Ship.','apr']]}]},
+  {nm:'Ships',of:[['ship','Ship','This is a Ship, or a place where one can dock.','ap'],['sail','Full Ship','A full Ship sails at once.','apr'],['sail-3','Three full Ships','You have filled three Ships.'],['sent-off','Ship sent away','The pilot reaches a Ship that is not full, and it leaves. This also marks the pilot’s path.','ap'],['bonus-load','Load','You load one ready cask onto a Ship.','apr']]}]},
  {nm:'Trade lines and taphouses',rows:[
   {nm:'The four lines',of:[['kontor-london','London','This is the crest of the London line.','apr'],['kontor-bergen','Bergen','This is the crest of the Bergen line.','apr'],['kontor-riga','Riga','This is the crest of the Riga line.','apr'],['kontor-novgorod','Novgorod','This is the crest of the Novgorod line.','apr']]},
   {nm:'Other crests',of:[['kontor','Any line','This stands for any of the four lines, or for a Ship that may sail any of them.','r'],['kontor-bruges','Bruges','This is the crest of Bruges, which is now a middle town and not a line.']]},

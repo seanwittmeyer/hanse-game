@@ -7,6 +7,7 @@
 - Brew only brews. The Cellar sits opposite and only runs your cellar line, which starts with Age 2.
 - Grain and hops pay for buildings as well as beer. Buildings score. There are basic and prestige ones.
 - Aging and increasing are different. Age points are spread over dice, up to ready. An increase works on any die, past ready too.
+- A beer must be ready before it can be loaded. A building at home works only when you run your cellar line.
 - The number of docked Ships sets the hop price.
 - Only a full Ship takes casks to their towns. The die waits there until a Build opens the taphouse, at a price of the town's own, for a reward that depends on the town. No points for landing or for setting sail. Beer on a Ship that leaves part full gives a minor benefit.
 - You choose the town, a closer one or a farther one that you can reach with the beer. A middle town adds 2★ to its taphouse, and a far city more.
@@ -49,6 +50,7 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T9 | Four stacks, one beside each far city: 3 generic basic buildings on top, that line's 3 line buildings beneath. An open taphouse on the line lets you draw there | It keeps your "medium under basic in each stack". To lift a line, you first have to trade on it | One shared stack of basic ones, open to all | `stackDeal` |
 | T10 | A slot gives its good first, and then its building. Hops there still cost the hop price | This is how buildings give goods, for every slot alike, and it speeds up as the Wharf fills | Print goods on each building | `engine.js` |
 | T11 | Prestige on the Wharf gives its power and the key to the far cities to **everyone**, and 5★ to its builder. At home both are yours alone | A reason for each side, as with other buildings | Power for the builder only | `has`, `farKey` in `engine.js` |
+| T17 | A beer must be ready even if it only fills a berth. The Jopenbier is the one exception: it is still loaded from age 4, though it is ready at 6 | One rule for every load. At 6 the Jopenbier came too late to pay out more than once (row 10) | Print 4 as its ready age, or make it wait for 6 | `loadAge`, `jopenAge` |
 | T16 | An increase stops at 6 and works on dice in your cellar, not on one aboard a Ship or in a town. The Great cellar still starts a beer no older than its ready age | 6 is the highest face, and a die abroad has left your hands | Let the Great cellar go past ready | `topDie`, `startDie` in `engine.js` |
 | T12 | The charter counts on the Ship track. A Ship that leaves part full or empty goes under the stack | The stack never runs out, so the end needs no second rule. In 80 searched games none got stuck | A charter that doesn't count | `sailFull`, `sendOff` in `engine.js` |
 | T13 | Whoever fills a Ship keeps it, for the Long quay's goal only. The charter doesn't count | You took the points off setting sail | A small good for the last cask | `engine.js` |

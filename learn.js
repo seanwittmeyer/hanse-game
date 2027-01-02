@@ -46,11 +46,11 @@ const TURNS=[
  // ---- round 1
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'A turn is a move, an action and a slot.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'The die is the cask, and it shows the beer’s age.',go:'Click <b>Gruit</b>.'},
+  {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'The die is the cask and shows its age. A Gruit is ready at once.',go:'Click <b>Gruit</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'Load the cask',x:'You choose the town, and set your die on its ring.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'Two houses may stand on one space.',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'hopped'},t:'Brew a beer',go:'Click <b>Hopped</b>.'},
+  {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'You can load a beer only when it is ready, and a Gruit is ready at 1.',go:'Click <b>Gruit</b>.'},
   {m:{k:'load',s:0,t:'rostock'},t:'Load the last berth',x:'A full Ship sails at once. Its dice go into the town and wait there.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
  // ---- round 2
  {p:0,steps:[
@@ -70,7 +70,7 @@ const TURNS=[
   {m:{k:'grain',s:0},t:'Use a slot',go:'Click the <b>grain</b> beside Brew.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},
-  {m:{k:'brew',b:'hopped'},t:'Brew a beer',go:'Click <b>Hopped</b>.'},
+  {m:{k:'brew',b:'hopped'},t:'Brew a beer',x:'A Hopped starts at 1 and is ready at 2, so it must age before you load it.',go:'Click <b>Hopped</b>.'},
   {m:{k:'grain',s:0},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
  // ---- round 4
  {p:0,steps:[
@@ -98,8 +98,8 @@ const TURNS=[
  {p:1,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
-  {m:{k:'up',c:0},t:'Age your beer',x:'Age points never take a die past ready.',go:'Click the <b>Hopped</b>.'},
-  {m:{k:'up',c:0},t:'Use your Cold cellar',x:'It increases any die by 1, and it can take one past ready.',go:'Click the <b>Hopped</b>.'},
+  {m:{k:'up',c:0},t:'Age your beer',x:'One age point makes the Hopped ready, and none goes past ready.',go:'Click the <b>Hopped</b>.'},
+  {m:{k:'up',c:0},t:'Use your Cold cellar',x:'At home it works in the cellar line, and it can take a die past ready.',go:'Click the <b>Hopped</b>.'},
   {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Granary on your own board</b>.'},
   {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
 ];

@@ -72,7 +72,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **run** | work through your cellar line, left to right | activate |
 | **bring in** | take a Ship at the Harbor and dock it | commission, buy a ship |
 | **dock** | stand a Ship at a slot; one docked Ship a line | place (for Ships) |
-| **load** | put a beer tile on a berth and its die on the ring of the town you choose. Prints **Load 1** | embark |
+| **load** | put a ready beer's tile on a berth and its die on the ring of the town you choose. Prints **Load 1** | embark |
 | **land** | as its Ship sails full, a die goes from the ring into its town and waits there: a die over a town square (`land-die`) | deliver, arrive |
 | **open** | at Build: pay the town's price, take the die back, stand the taphouse up, take the reward: a hand setting a house down (`open-taphouse`) | convert |
 | **build a second time** | pay 2 grain after any Build action to do another | extra action |

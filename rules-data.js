@@ -158,7 +158,7 @@ const AID={turn:'On your turn, move your worker to a space beside its own. Take 
    ['learn','Learn at the Cellar','You have '+DIALS.cellar+' casks.','Pay the cost above the third cask.','Learn a recipe.']]],
   ['On one of its two slots',[
    ['building-2','Use the building','','','Gain the grain or buy the hops of the slot, and then use the building, whoever raised it.'],
-   ['package-plus','Load a cask','The cask is as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
+   ['package-plus','Load a cask','The beer is ready, and as old as the row asks.','','Put its tile on the Ship. Set the die on the ring of the next town on that line, or of a town where you already have a taphouse.']]],
   ['Your Jopenbier',[
    ['beer','Brew it','You have a strong beer recipe. You may brew only one.','','Choose one of the Jopenbier tiles on show.'],
    ['quality-6','Load it','It has reached age '+DIALS.jopenAge+'.','','Use its bonus. Then turn its tile over onto your next empty home site, where the bonus works each time you visit the Cellar.'],

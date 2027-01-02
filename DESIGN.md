@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.3 “Past Ready”** — `play.html`, KEY `hanse-v103a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.4 “Ready to Load”** — `play.html`, KEY `hanse-v104a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,12 +84,12 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.3 “Past Ready”
+## 6. The current architecture — v10.4 “Ready to Load”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
-starts with Age 2 and ends by moving the pilot. A **slot** gives its good and the building on it, or a **load**: a
-beer tile goes onto a shared Ship and its die onto the ring of a town. When the Ship is **full** it sails at
+starts with Age 2 and ends by moving the pilot. A **slot** gives its good and the building on it, or a **load**: a ready
+beer goes onto a shared Ship and its die onto the ring of a town. When the Ship is **full** it sails at
 once and the dice **land**: they move from the rings into their towns, where they wait. At **Build** you **open** a taphouse where a die waits: you pay the
 town's price, the die comes home, and the town gives you a building or a recipe. Or you draw 2 buildings and raise 1, or raise a prestige building. For 2 grain
 you build a second time. A building goes on the **Wharf**, where everyone may use it, or **home**,
@@ -242,6 +242,19 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.4 — Ready to Load (2027-01-02, designer-ruled — `KEY hanse-v104a`)
+
+**What was ruled.** From playing the tutorial: *"hopped must be aged before it can be loaded. the player has cold cellar but it needs to be activated with the cellar action
+first."*
+
+**The rule.** A beer can be loaded only when its die shows its ready age or more, for any town and also to fill a berth. Before this, any beer could go if the town's row took its age,
+and any at all could fill a berth. A town may still ask for more than ready. The Jopenbier keeps its own age, 4, which its tile prints. A building at home already worked
+only in the cellar line, and still does. In the guided opening both houses load a Gruit in round 1, and Hinrich's Hopped is brewed in round 3, aged in round 5 and then loaded.
+
+**Compared**, 120 games between Traders before and after: every game finishes, about one round longer (22, 26 and 27 rounds with 2, 3 and 4 players), and as many Ships sail full. The start
+is as quick as before, because a Gruit is ready at once. Hopped is loaded more often, and the strong beers, ready at 5, less: with 4 players about half as many Bocks. **Watch:** whether a
+strong beer is still worth the wait.
 
 ### v10.3 — Past Ready (2027-01-02, designer-ruled — `KEY hanse-v103a`)
 

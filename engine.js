@@ -130,11 +130,14 @@ const canOpen=(p,t)=>pays(p,TOWNS[t].cost);
 
 // ---- the moves behind each printed action ----
 function brewMoves(s,p){const o=[];if(!room(p))return o;for(const b of BN)if((p.recipes.includes(b)||b==='jopenbier')&&brewable(p,b)){if(b==='jopenbier')for(const j of s.jopen)o.push({k:'brew',b,j});else o.push({k:'brew',b});}return o;}
+// a cask can be loaded only once its beer is ready; a Jopenbier has an age of its own for that
+const loadAge=b=>b==='jopenbier'?DIALS.jopenAge:BEERS[b].max;
+const ready=c=>c.d>=loadAge(c.b);
 function loadMoves(s,p,only){
   const o=[];
   for(let i=0;i<8;i++){if(only!=null&&i!==only)continue;const h=s.slots[i].ship;if(!h||h.load.length>=h.b)continue;
     const tg=targets(s,p,h.line);const seen={};
-    p.cellar.forEach((c,ci)=>{if((c.b==='jopenbier'&&c.d<DIALS.jopenAge)||seen[c.b+c.d])return;seen[c.b+c.d]=1;
+    p.cellar.forEach((c,ci)=>{if(!ready(c)||seen[c.b+c.d])return;seen[c.b+c.d]=1;
       for(const [t,a] of tg)if(beerAge(c.b,c.d)>=a)o.push({k:'load',s:i,c:ci,t});
       o.push({k:'load',s:i,c:ci,t:null});});}
   return o;
@@ -365,6 +368,6 @@ function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,
 const pilotNext=(s,i)=>Math.ceil((((i-s.pilot+8)%8)||8)/DIALS.pilotSteps[s.np]);
 
 const E={D,newGame,ships,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,targets,pieces,met,has,room,leads,
-  brewable,crafts,startDie,beerAge,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,lineOpen,isLine,dice,canOpen,farKey,townPts};
+  brewable,crafts,startDie,beerAge,loadAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,lineOpen,isLine,dice,canOpen,farKey,townPts};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.MBE=E;
 })(typeof self!=='undefined'?self:this);

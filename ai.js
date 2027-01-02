@@ -35,7 +35,7 @@ function value(s,pid,ff,see){
     if(c.b==='jopenbier')v+=S.craft*((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/DIALS.jopenAge))*(f>.15||c.d>=DIALS.jopenAge?1:.25);
     // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
     if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)+(TOWNS[t].kind==='far'?4*(S.plan-1):0)]);}
-    let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a<=now?x*.5:a<=max?x*(.42-.06*(a-now)):0;if(y>w){w=y;bi=i;}}
+    let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max),wait=Math.max(0,E.loadAge(c.b)-c.d);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a>Math.max(now,max)?0:wait?x*(.48-.06*wait):x*.5;if(y>w){w=y;bi=i;}}
     if(bi>=0)tg.splice(bi,1);   // one taphouse, one cask
     if(!w)dead++;else v+=S.casks*(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
@@ -66,7 +66,7 @@ function weight(s,p,m,t){
           if(E.canHome(p)||(p.grain>=DIALS.wharfCost[0]&&p.hops>=DIALS.wharfCost[1]&&E.wharfSlots(s,t).length))can=1;}
         for(const t of s.prestige)if(!E.prestiges(p)&&E.met(p,t)&&E.canHome(p))can=2;
         return can&&p.jopAt&&E.canHome(p)?8:can===2?6:can?3.2:on?.4:.1;}
-      case 'cellar':{let up=0;for(const c of p.cellar)up+=Math.min(2,BEERS[c.b].max-c.d);return Math.min(2,up)*1.2+p.line.length*.8+.1;}}return 1;
+      case 'cellar':{let up=0;for(const c of p.cellar)up+=Math.max(0,Math.min(2,BEERS[c.b].max-c.d));return Math.min(2,up)*1.6+p.line.length*.8+.1;}}return 1;
     case 'brew':{const B=BEERS[m.b];if(m.b==='gruit'&&E.TN.every(t=>TOWNS[t].kind!=='near'||p.off[t]))return .15;return {house:m.b==='gruit'?.6:1.5,town:3.2,strong:4.5,master:f>.35?6:.4}[B.step]*1.2;}
     case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c];let w=(m.t?1.5+officeWorth(s,p,m.t)*1.1:.25)+(c.b==='jopenbier'?5:0);
       if(m.t){let a=c.d;w-=Math.max(0,a-3)*.2*(TOWNS[m.t].kind==='near'?1:0);}
@@ -81,14 +81,14 @@ function weight(s,p,m,t){
     case 'hops':return p.hops<2?2.2:p.hops<4?1:.2;
     case 'tile':return 1.3;
     case 'cellar':return 3;
-    case 'up':{const c=p.cellar[m.c],B=BEERS[c.b];return 1+c.d*.35+(B.max-c.d>0?.4:0)+(c.b==='jopenbier'?2:0);}
+    case 'up':{const c=p.cellar[m.c],B=BEERS[c.b];return 1+c.d*.35+(B.max-c.d>0?.4:0)+(E.loadAge(c.b)-c.d===1?1:0)+(c.b==='jopenbier'?2:0);}
     case 'use':{const k=TILES[m.t].base||m.t;return k==='tavern'?.15:k==='exchange'?(m.to==='hops'?(p.hops<2&&p.grain>3?1.5:.1):(p.grain<1?1:.05)):k==='racking'?(p.cellar[m.c].d>p.cellar[m.to].d?.1:.6):2;}
     case 'learn':return BEERS[m.b].step==='strong'?3:1.5;
     case 'keep':return {granary:1.3,cold:1.3,kiln:1.2,hopyard:1.2}[m.t]||1;
     case 'good':return m.g==='hops'?1.4:1;
   }
   return 1;}
-function lineWish(s,p,l){const tg=E.targets(s,p,l);let b=0;for(const [t,a] of tg)for(const c of p.cellar)if(E.beerAge(c.b,c.d)>=a)b=Math.max(b,officeWorth(s,p,t));return b*.35+(tg.length?.2:0);}
+function lineWish(s,p,l){const tg=E.targets(s,p,l);let b=0;for(const [t,a] of tg)for(const c of p.cellar)if(E.ready(c)&&E.beerAge(c.b,c.d)>=a)b=Math.max(b,officeWorth(s,p,t));return b*.35+(tg.length?.2:0);}
 function rivalGain(s,p,l){let m=0;for(const q of s.players)if(q!==p)m=Math.max(m,E.lineCount(q,l));return m*.5;}
 function pick(s,o,sharp){const t=E.top(s),p=s.players[t.p];let sum=0;const w=o.map(m=>{let x=weight(s,p,m,t);if(sharp!==1)x=Math.pow(x,sharp);sum+=x;return x;});
   let r=Math.random()*sum;for(let i=0;i<o.length;i++){r-=w[i];if(r<=0)return o[i];}return o[o.length-1];}

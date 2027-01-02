@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v103a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v104a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -46,7 +46,7 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 
 - **The good printed there**: gain 2 grain, or pay the hop price for 2 hops. A hops slot prints both sides: a grain with a question mark, an arrow, 2 hops.
 - **The good and the building there**, if one stands on the slot: take the good first, and then use the building’s wharf side, free, whoever raised it. You may leave out either one.
-- **A load**: put 1 cask onto the Ship docked there (§4).
+- **A load**: put 1 ready cask onto the Ship docked there (§4).
 
 A slot with a Ship gives only one of them: the good with its building, or the load.
 
@@ -63,7 +63,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 | Gose | town | 2 | 0 | 1 | 3 | As you load it, gain 1 hop |
 | Duckstein | town | 1 | 1 | 1 | 2 | As you load it, it counts as 1 older |
 | Zerbster | strong | 0 | 3 | 1 | 5 | As you load it, brew a free Gruit |
-| Mumme | strong | 1 | 3 | 1 | 5 | As you load it, you may load 1 more cask onto the same Ship |
+| Mumme | strong | 1 | 3 | 1 | 5 | As you load it, you may load 1 more ready cask onto the same Ship |
 | Bock | strong | 2 | 3 | 3 | 5 | |
 | Jopenbier | masterpiece | 3 | 3 | 1 | 6 | As you load it, its own bonus |
 
@@ -81,7 +81,7 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 Everyone has its recipe from the start, but you can brew it only once you own a strong beer recipe, and only once in the game.
 
 1. **Brew it.** Choose one of the Jopenbier tiles on show, put it beer side up in your cellar and set a die on it.
-2. **Load it** once it has reached **age 4**. It is loaded like any other cask, but its own tile goes home, so fill its berth with any beer tile from the supply.
+2. **Load it** once it has reached **age 4**, before it is ready. It is loaded like any other cask, but its own tile goes home, so fill its berth with any beer tile from the supply.
 3. **Use its bonus at once.** Then turn the tile over onto your **next empty home site**. If you have no empty site, the tile goes to the box.
 4. **While it lies there, use its bonus on every Cellar visit**, after your buildings.
 5. **Raise a building on that site**, basic or prestige, and it covers the tile: put the tile in the box and take the **best feast tile left**. You still pay for the site, and you still learn a recipe.
@@ -94,10 +94,12 @@ A tile that nobody built over scores nothing at the end. A Jopenbier served at a
 | Hops | Gain 2 hops |
 | Dice | Increase one die by 2 |
 | Points | Take 2★ in tokens |
-| Load | Load 1 cask onto any docked Ship |
+| Load | Load 1 ready cask onto any docked Ship |
 | Gruit | Brew a free Gruit |
 
 ## 4. Loading
+
+**A beer must be ready before you can load it**, whatever town it is for, and also if it only fills a berth: its die shows the beer's ready age or more (§3). The Jopenbier is the one exception: you can load it from age 4.
 
 Move the beer tile from your cellar to a free berth. **Choose its town now**: set the die on the **ring** of a town on the Ship’s line. The ring is the round mark on the sea lane beside each town. Or choose no town and only fill the berth; then the die stays on its tile.
 
@@ -176,7 +178,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 | Hop yard | London | Gain 2 hops | Gain 1 hop |
 | Chandlery | London | Pay 1 grain: gain 2 hops | the same |
 | Market hall | London | Serve a cask from your cellar: gain 2 grain and 2 hops | Serve a cask: gain 1 grain and 1 hop |
-| Weigh house | Bergen | Load 1 cask onto any docked Ship | the same |
+| Weigh house | Bergen | Load 1 ready cask onto any docked Ship | the same |
 | Pilot house | Bergen | Move the pilot 1 slot | the same |
 | Shipyard | Bergen | Dock the charter for a line with no docked Ship, if there is room | the same |
 | Granary | Riga | Gain 3 grain | Gain 1 grain |

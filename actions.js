@@ -38,12 +38,12 @@ const BASIC=[
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'Its line has no Ship docked. The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship. If neither face-up Ship can dock, you first put both under the deck and reveal two more.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
   {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
-  {id:'place',nm:'Choose a town',show:'cask > land-die',need:'The cask is as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You set the die on that town’s ring on the sea lane. The space it will take is kept for you.',at:'You do this as you load a cask.'},
+  {id:'place',nm:'Choose a town',show:'cask > land-die',need:'The cask is at least as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You set the die on that town’s ring on the sea lane. The space it will take is kept for you.',at:'You do this as you load a cask.'},
   {id:'land',nm:'A die lands',icon:'land-die',show:'sail > land-die',get:'Your die moves from the ring into the lowest row that is free to you, and waits there. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
 
 const COMPLEX=[
  {id:'load',nm:'Load a cask',icon:'bonus-load',sub:'You do this at a slot with a Ship. The Weigh house lets you load onto any Ship.',steps:[
-   ['cask > ship','You take a beer from your cellar and place it on an empty berth of the Ship.'],
+   ['cask > ship','You take a ready beer from your cellar and place it on an empty berth of the Ship. A beer is ready at the age printed on its tile.'],
    ['cask > land-die','You may {place}.'],
    ['bonus-load > grain-2','Some beers give you something now. It is printed on the beer.'],
    ['sail','If the Ship is full, {sail}.']],by:'You make every choice.'},
