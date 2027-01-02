@@ -259,6 +259,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
         <div class="mdiv"></div>
         <span id="hnavmenu"><!-- the shared site nav (nav.js) --></span>
         <div class="mdiv"></div>
+        <a href="#" onclick="toggleMenu();openStudio();return false">⇪ Send to Studio</a>
         <a href="#" onclick="toggleMenu();newGame();return false">↻ New Game</a>
       </div>
     </div>
@@ -292,6 +293,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
     <div id="pcount" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
     <div id="names"></div>
     <button class="primary" style="margin-top:12px;width:100%" onclick="startGame()">Start Game</button>
+    <p class="note" data-studio style="margin:8px 0 0"></p>
     <p class="note" style="margin:12px 0 0;border-top:1px solid rgba(0,0,0,.15);padding-top:10px">An earlier game (v8.2) is still here: <a href="archive/v8/play.html">play it on this device</a> or at <a href="https://play.pdx.waterworks.studio/hanse?create=1">an online table</a>.</p>
   </div>
 </div>
@@ -312,6 +314,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="geom.js"></script><!-- where everything lies on the board, in inches -->
 <script src="components.js"></script><!-- the shared CARD library: the app renders the SAME card faces the print kit cuts -->
 <script src="boards.js"></script><!-- the board and the player boards, the same as the print kit's -->
+<script src="studio.js"></script><!-- each game on its way to Waterworks Studio -->
 <script src="motion.js"></script><!-- the pieces on their way from one place to the next -->
 <script>
 //==================================================================
@@ -356,19 +359,7 @@ MOVING.bind(()=>S,()=>S.over?-1:cur().id,h=>shipFace(h));
 let S=null,UI=freshUI(),M=[],activeTab=0;
 function freshUI(){return {sel:{},hold:null,since:[]};}
 const KEY=MBD.VERSION.key;  // bump on any rules change (clears in-progress saves)
-// ---- Waterworks Studio — playtest ingest ("Send to Studio") ----
-// One payload per finished game, POSTed to Studio. game_id is HARD-CODED per build (never
-// user-editable); the game's ingest key lives in localStorage under playtest_api_key, pasted
-// once by the playtester — never in the code, the build, a log or a commit.
-const STUDIO_URL='https://v2.waterworks.studio/api/ingest/playtests';
-const STUDIO_GAME_ID='484cd122-1a7b-4e2c-b78d-cad0f34357a0';
-const STUDIO_KEY_LS='playtest_api_key';
-const STUDIO_KEY_STALE=/^pt_/;   // the previous Studio's keys: they do not open this endpoint, so a stored one is replaced
-function studioKey(){let k='';try{k=localStorage.getItem(STUDIO_KEY_LS)||'';}catch(e){}return String(k).trim();}
-function studioKeyUsable(k){return !!k&&!STUDIO_KEY_STALE.test(k);}
-function studioForgetKey(){try{localStorage.removeItem(STUDIO_KEY_LS);}catch(e){}}
 const APP_VERSION=MBD.VERSION.n+' “'+MBD.VERSION.nm+'” · '+KEY;
-// a stable per-session id, minted at game START, so studio retries are idempotent (dedupe)
 function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
   return 'pt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);}
 
@@ -430,9 +421,9 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'over':return '<b>The game is over.</b>';}
   return '';}
 const BIG_NEWS=['sail','land','back','early','office','learn','lead','raise','feast','ending'];
-function drain(){(S.ev||[]).forEach(e=>{const t=evText(e);if(!t)return;S.log.unshift('<div>'+t+'</div>');
+function drain(){(S.ev||[]).forEach(e=>{const t=evText(e);if(!t)return;studioNote(S,e,t);S.log.unshift('<div>'+t+'</div>');
     if(BIG_NEWS.includes(e.k))UI.since.push(t);});
-  S.ev=[];if(S.log.length>1200)S.log.length=1200;}
+  S.ev=[];S.recRound=S.round;if(S.log.length>1200)S.log.length=1200;}
 
 //==================================================================
 // WHAT A PLAYER MAY DO NOW — the legal moves, and what each piece on the table does when it is clicked
@@ -591,7 +582,7 @@ function openSetup(){
   aiCancel();
   const m=document.getElementById('setup');m.classList.remove('hidden');
   let pc='';for(let n=2;n<=4;n++)pc+='<button onclick="pickCount('+n+')" id="pc'+n+'">'+n+' players</button>';
-  document.getElementById('pcount').innerHTML=pc;pickCount(setupN);document.getElementById('story').innerHTML=MBD.STORY;
+  document.getElementById('pcount').innerHTML=pc;pickCount(setupN);document.getElementById('story').innerHTML=MBD.STORY;studioShowStatus();
 }
 let setupN=2;
 const SETUP_DEF=['human','cellarmaster','guildmaster','trader','trader'];
@@ -616,7 +607,7 @@ function startGame(){
   const pl=[];
   for(let i=0;i<setupN;i++){const el=document.getElementById('ai'+i),av=(el&&el.value)||'human';
     pl.push({name:attr(document.getElementById('nm'+i).value.trim().replace(/[<>&]/g,''))||CNAMES[i],color:COLORS[i],ai:av==='human'?null:av});}
-  S=E.newGame({players:pl});S.log=[];learnUrl(false);S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
+  studioLeaving();S=E.newGame({players:pl});S.log=[];S.rec=[];learnUrl(false);S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
   UI=freshUI();undoStack=[];activeTab=Math.max(0,pl.findIndex(p=>!p.ai));
   document.getElementById('setup').classList.add('hidden');document.getElementById('over').classList.add('hidden');
   S.log.unshift('<div>New game, '+setupN+' players'+(pl.some(p=>p.ai)?'. AI seats: '+pl.filter(p=>p.ai).map(p=>p.name+' ('+AI_TIERS[p.ai]+')').join(', '):'')+'. When '+DIALS.track[setupN]+' Ships have sailed full, finish the round and play one more.</div>');
@@ -630,7 +621,7 @@ function startGame(){
 function guide(){const l=S&&S.learn;return l&&!l.off&&!S.over?MBL.STEPS[l.n]||{end:1}:null;}
 function learnUrl(on){try{const u=new URL(location.href);if(on)u.searchParams.set('learn','1');else u.searchParams.delete('learn');if(u.href!==location.href)history.replaceState(null,'',u.href);}catch(e){}}
 function startLearn(){aiCancel();
-  S=MBL.deal(E,COLORS);S.log=[];S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
+  if(S)studioLeaving();S=MBL.deal(E,COLORS);S.log=[];S.rec=[];S.schema=KEY;S.sessionId=newSessionId();S.startedAt=new Date().toISOString();
   UI=freshUI();undoStack=[];activeTab=0;learnUrl(true);
   ['setup','over'].forEach(x=>document.getElementById(x).classList.add('hidden'));
   S.log.unshift('<div>A guided opening, 2 players: the table is dealt and the first ten turns are scripted. When '+DIALS.track[2]+' Ships have sailed full, finish the round and play one more.</div>');
@@ -730,58 +721,14 @@ function gameOver(){
   let h='<h2>Final Standing</h2><table class="scoretable"><tr><th>Player</th><th>Taphouses</th><th>Line tokens</th><th>Buildings</th><th>Prestige</th><th>Feast</th><th>Total</th></tr>';
   rows.forEach(r=>{const s=r.sc;h+='<tr class="'+(same(r,win)?'win':'')+'"><td style="white-space:nowrap;text-align:left"><span class="pawn">'+BRD.worker(r.p.id)+'</span> '+r.p.name+(r.p.ai?' <span class="note">('+aiLabel(r.p)+' AI)</span>':'')+'</td><td>'+N(s.offices+s.lines)+'</td><td>'+N(s.leads)+'</td><td>'+N(s.build)+'</td><td>'+N(s.prestige)+'</td><td>'+N(s.feast)+'</td><td><b>'+s.total+'</b></td></tr>';});
   h+='</table><p class="note">A tie goes to the player with more taphouses, then more grain and hops.</p>'
-    +'<button onclick="hideOver()">⚓ View the final board</button> <button onclick="openStudio()">⇪ Send to Studio'+(S.studioSent?' ✓':'')+'</button> <button class="primary" onclick="newGame()">New Game</button>';
+    +'<button onclick="hideOver()">⚓ View the final board</button> <button onclick="openStudio()">⇪ Add notes for Studio</button> <button class="primary" onclick="newGame()">New Game</button><p class="note" data-studio style="margin:10px 0 0"></p>';
   document.getElementById('overcard').innerHTML=h;document.getElementById('over').classList.remove('hidden');
+  studioShowStatus();studioFinished();
 }
 
 //==================================================================
-// SEND TO STUDIO — Waterworks Studio playtest ingest · COPY LOG + DIAGNOSTICS
+// COPY LOG + DIAGNOSTICS
 //==================================================================
-function openStudio(){
-  if(!S||!S.over)return;
-  const k=studioKey();
-  if(!studioKeyUsable(k))return studioKeyScreen(k?'stale':'missing');
-  studioSendScreen();
-}
-const STUDIO_TA='width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:.85rem;box-sizing:border-box';
-function studioShow(h){document.getElementById('studiocard').innerHTML=h;document.getElementById('studio').classList.remove('hidden');}
-// THE ONE-TIME SCREEN — the playtester pastes the ingest key Studio made for this game's playtests
-function studioKeyScreen(why){
-  const lead=why==='stale'
-    ?'<b>The old Studio’s key no longer works.</b> Studio has moved: paste the <b>new ingest key</b>, made in Studio for this game’s playtests.'
-    :why==='invalid'?'<b>Studio refused the saved key.</b> Paste the ingest key made in Studio for this game’s playtests.'
-    :why==='change'?'Paste a different ingest key.'
-    :'Paste the <b>ingest key</b> once — made in Studio for this game’s playtests. It is saved on this device only.';
-  studioShow('<h2>⇪ Send to Studio</h2>'
-    +'<p class="note">Records this playtest — players, scores and the full log — to <b>Waterworks Studio</b>.</p>'
-    +'<p style="margin:8px 0 4px">'+lead+'</p>'
-    +'<input id="stKey" type="text" value="" placeholder="the ingest key from Studio" autocomplete="off" spellcheck="false" style="'+STUDIO_TA+';font-family:monospace">'
-    +'<div id="stStatus" class="note" style="min-height:1.2em;margin-top:6px"></div>'
-    +'<div style="display:flex;gap:8px;margin-top:10px"><button class="primary" id="stSaveKey" onclick="studioSaveKey()">Save key</button><button onclick="closeStudio()">Close</button></div>');
-  document.getElementById('stKey').focus();
-}
-function studioSaveKey(){
-  const k=String(document.getElementById('stKey').value||'').trim();const st=document.getElementById('stStatus');
-  if(!k){st.innerHTML='<b style="color:var(--red)">Paste the key first.</b>';return;}
-  if(STUDIO_KEY_STALE.test(k)){st.innerHTML='<b style="color:var(--red)">That is the old Studio’s key</b> — it does not work here. Make a new one in Studio for this game’s playtests.';return;}
-  try{localStorage.setItem(STUDIO_KEY_LS,k);}catch(e){}
-  studioSendScreen();
-}
-// THE SEND FORM — the notes ride the payload; the key stays where it was saved
-function studioSendScreen(){
-  studioShow('<h2>⇪ Send to Studio</h2>'
-    +'<p class="note">Records this playtest — players, scores and the full log — to <b>Waterworks Studio</b>.'
-    +(S.studioSent?' <b>This session is already recorded'+(S.studioSent.playtest_number!=null?' (playtest #'+S.studioSent.playtest_number+')':'')+'</b> — sending again is safe (Studio knows it by its session id).':'')+'</p>'
-    +'<p class="note" style="margin:6px 0 2px">Ingest key saved on this device · <a href="#" onclick="studioKeyScreen(\'change\');return false">change it</a></p>'
-    +'<p style="margin:8px 0 4px"><span class="note">Session notes (optional)</span><br><textarea id="stNotes" rows="2" style="'+STUDIO_TA+'"></textarea></p>'
-    +'<p style="margin:8px 0 4px"><span class="note">What was new this session (optional)</span><br><textarea id="stNew" rows="2" style="'+STUDIO_TA+'"></textarea></p>'
-    +'<p style="margin:8px 0 4px"><span class="note">Changes to make (optional)</span><br><textarea id="stTodo" rows="2" style="'+STUDIO_TA+'"></textarea></p>'
-    +'<div id="stStatus" class="note" style="min-height:1.2em;margin-top:6px"></div>'
-    +'<div style="display:flex;gap:8px;margin-top:10px"><button class="primary" id="stSend" onclick="studioSend()">⇪ Send playtest</button><button onclick="closeStudio()">Close</button></div>');
-}
-function closeStudio(){document.getElementById('studio').classList.add('hidden');}
-function studioPlainLog(){return S.log.slice().reverse()
-  .map(l=>l.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim()).filter(x=>x);}
 function safeJson(o){try{return JSON.stringify(o);}catch(e){return '[unserializable: '+(e&&e.message||e)+']';}}
 function diagText(){
   const L=['=== Brew, the merchant brewers of the Hanse — diagnostic ===','build: '+APP_VERSION,'captured: '+new Date().toISOString()];
@@ -790,8 +737,8 @@ function diagText(){
   L.push('to decide: '+(task()?S.players[E.actor(S)].name+' / '+safeJson(E.top(S)):'—')+'  ·  UI '+safeJson(UI.sel)+'  ·  AI speed '+aiSpeed());
   L.push('','--- score'+(S.over?' (final)':' (so far)')+' ---');
   finalRows().rows.forEach(r=>L.push('  '+r.p.name+(r.p.ai?' ('+aiLabel(r.p)+' AI)':'')+' '+safeJson(r.sc)));
-  L.push('','--- log (oldest → newest) ---');studioPlainLog().forEach(l=>L.push(l));
-  L.push('','--- raw state for repro ---','S = '+safeJson(Object.assign({},S,{log:undefined})));
+  L.push('','--- log (oldest → newest) ---');studioLines(S).forEach(l=>L.push(l));
+  L.push('','--- raw state for repro ---','S = '+safeJson(Object.assign({},S,{log:undefined,rec:undefined})));
   return L.join('\n');
 }
 function copyDiag(btn){
@@ -802,77 +749,6 @@ function copyDiag(btn){
   else fail();
 }
 function copyFallback(txt,ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.top='-9999px';document.body.appendChild(ta);ta.focus();ta.select();document.execCommand('copy');document.body.removeChild(ta);ok&&ok();}catch(e){alert('Copy failed — open the console and copy diagText() output.');}}
-function studioPayload(){
-  const {rows,same}=finalRows();const win=rows[0];
-  if(!S.sessionId)S.sessionId=newSessionId();
-  const v=id=>{const el=document.getElementById(id);return el?String(el.value||'').trim():'';};
-  const lines=studioPlainLog();
-  const body={
-    game_id:STUDIO_GAME_ID,
-    external_game_id:S.sessionId,
-    app_version:APP_VERSION,
-    playtest_date:(S.endedAt||new Date().toISOString()).slice(0,10),
-    game_completed_at:S.endedAt||new Date().toISOString(),
-    total_turns:S.round,
-    game_log_text:lines.join('\n'),
-    rich_log:lines.map((t,i)=>({seq:i+1,text:t})),
-    players:rows.map(r=>{const p=r.p,sc=r.sc;
-      // a flat {category: number}; the keys stay stable game to game and sum to the total
-      const seat={name:p.name,is_winner:same(r,win),
-        scores:{'Taphouses':sc.offices,'Line value':sc.lines,'Line tokens':sc.leads,'Buildings':sc.build,'Prestige':sc.prestige,'Feast':sc.feast}};
-      if(p.ai){seat.is_ai=true;seat.ai_model=String(p.ai).toLowerCase();seat.notes=aiLabel(p)+' AI';}
-      return seat;}),
-  };
-  const notes=v('stNotes'),wasNew=v('stNew'),todo=v('stTodo');
-  if(notes)body.notes=notes;
-  if(wasNew)body.changes_in_playtest=wasNew;
-  if(todo)body.changes_to_make=todo;
-  return body;
-}
-function studioPost(key,body){return fetch(STUDIO_URL,{method:'POST',
-  headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
-  body:JSON.stringify(body)});}
-// what Studio said, in the playtester's words — every branch ends with a way to retry
-function studioErrorHtml(res,data){
-  const code=(data&&data.code)||'';const msg=(data&&data.error)?data.error:('HTTP '+res.status);
-  const again=' Press <b>Send</b> to retry — nothing was lost.';
-  const paste=' <button onclick="studioKeyScreen(\'invalid\')">Paste a key</button>';
-  if(res.status===401)return '<b style="color:var(--red)">✗ Studio refused the ingest key</b>'+(code?' ('+attr(code)+')':'')+' — the saved key has been cleared; paste the key made in Studio for this game’s playtests.'+paste;
-  if(res.status===403)return '<b style="color:var(--red)">✗ This key is not for this game’s playtests</b> — '+attr(msg)+'. Make one in Studio for Brewhouses of the Hanse and paste it.'+paste;
-  if(res.status===400)return '<b style="color:var(--red)">✗ Studio refused the payload</b>'+(code?' ('+attr(code)+')':'')+': '+attr(msg)+'.'+again+' If it repeats, copy the diagnostics for the designer.';
-  if(res.status===413)return '<b style="color:var(--red)">✗ The log is over Studio’s 2 MB limit</b>, even without the event log.'+again;
-  if(res.status===429){const ra=res.headers&&res.headers.get&&res.headers.get('Retry-After');return '<b style="color:var(--red)">✗ Studio is refusing this address for now</b> (too many bad keys) — wait'+(ra?' '+attr(ra)+' seconds':'')+', then press <b>Send</b> again. Nothing was lost.';}
-  if(res.status>=500)return '<b style="color:var(--red)">✗ Studio could not record it right now</b> ('+attr(msg)+').'+again;
-  return '<b style="color:var(--red)">✗ '+attr(msg)+'</b>.'+again;
-}
-async function studioSend(){
-  const key=studioKey();
-  if(!studioKeyUsable(key))return studioKeyScreen(key?'stale':'missing');
-  const st=document.getElementById('stStatus');const sendBtn=document.getElementById('stSend');
-  if(sendBtn)sendBtn.disabled=true;
-  st.textContent='Sending…';
-  const body=studioPayload();
-  try{
-    let res=await studioPost(key,body);
-    if(res.status===413&&body.rich_log){   // over the 2 MB limit: the text log carries every line, so send again without the event log
-      st.textContent='The log is over Studio’s 2 MB limit — sending the text log alone…';
-      delete body.rich_log;res=await studioPost(key,body);}
-    let data=null;try{data=await res.json();}catch(e){}
-    if(res.ok&&data&&(data.status==='created'||data.status==='duplicate')){
-      S.studioSent={playtest_id:data.playtest_id||null,playtest_number:(data.playtest_number!=null?data.playtest_number:null),status:data.status};
-      save();
-      st.innerHTML='<b style="color:var(--green)">✓ '+(data.status==='created'
-        ?('Recorded'+(S.studioSent.playtest_number!=null?' as playtest #'+S.studioSent.playtest_number:''))
-        :'Already recorded for this session (duplicate)')+'</b>';
-      render();
-    }else{
-      if(res.status===401)studioForgetKey();
-      st.innerHTML=studioErrorHtml(res,data);
-    }
-  }catch(e){
-    st.innerHTML='<b style="color:var(--red)">✗ Network error</b> ('+attr((e&&e.message)||e)+') — press <b>Send</b> to retry. Nothing was lost.';
-  }finally{if(sendBtn)sendBtn.disabled=false;}
-}
 
 //==================================================================
 // RENDER — the bar, the one board across the whole window, the player boards, the log
@@ -929,7 +805,7 @@ function renderBar(){
     +'<span class="chip" data-tip="You pay '+E.hopPrice(S,p)+' grain for '+DIALS.hopsSlot+' hops now.">'+wonGoods(0,DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
     +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">'+LU('star')+' <b>'+E.score(S,p.id).total+'</b></span>';
   if(S.over){Pr.innerHTML='<b>The game is over.</b> You can look over the final board.';
-    A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
+    A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Add notes for Studio','openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> '+(S.sail?'is choosing a town…':'is taking a turn…');A.innerHTML='';return;}
   let prompt='',acts='';const undo=undoStack.length?btn('↶ Undo','doUndo()','ghost'):'';
   if(UI.hold!=null){Pr.innerHTML='';A.innerHTML=btn('End Turn ▸','endTurn()','primary').replace('<button','<button id="endbtn"')+undo+(guide()?'':(S.missed||[]).map(x=>btnNo(x,p)).join(''));endClock();return;}
@@ -1171,6 +1047,7 @@ function carried(){const was=MBD.VERSION.was,o=was&&load(was);if(!o||o.schema!==
     render();if(S.over)gameOver();else maybeRunAI();
   } else openSetup();
 })();
+studioStart();
 if(window.HNAV){const hm=document.getElementById('hnavmenu');if(hm)hm.innerHTML=HNAV.menuLinks('play');}
 </script>
 </body>

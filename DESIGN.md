@@ -196,6 +196,12 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Games reach Studio by themselves (2027-01-02, designer-asked — no rules change, same `KEY`)
+After the first game by a person the designer asked that the app "push data automatically to studio". It never had: a
+game went only at the end, by hand, and nothing since v5.3b had arrived. Now `studio.js` sends every finished game that
+had a person in it, whole, as it ends. An unfinished one goes when a new game takes its place or a new version leaves it
+behind, with its log and no scores. A game waits on the device until Studio has it. The key is pasted once on a device.
+
 ### The player aid in its old format (2027-01-02, designer-ruled — no rules change, same `KEY`)
 
 *"It needs to go back to the previous format."* The table of conditions, cost and benefit is gone. The aid again has headings with an icon, the turn as numbered steps, the cask's

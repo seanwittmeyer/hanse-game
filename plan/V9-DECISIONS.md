@@ -127,7 +127,8 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | 23 | Four AI players: Apprentice, Trader, Guildmaster, Cellarmaster. The last two are MCTS | Four clear steps are easier to choose between than five |
 | 24 | The MCTS players never peek at the Ship deck or under the stacks | Same information as you |
 | 25 | Undo goes back to the start of your turn, or to the last draw in it. A draw is a hidden Ship, a refill of the face-up Ships, or a building seen for the first time | You ruled that undo stops at a draw |
-| 26 | Send to Studio works, but the score categories are new | v9 scores different things, so averages do not mix with v8.2 |
+| 26 | Every finished game with a person in it goes to Studio by itself. The score categories are new | v9 scores different things, so averages do not mix with v8.2 |
+| 26b | An unfinished game goes when a new game replaces it or a new version leaves it behind, from round 3 on, with its log and no scores | Its log is worth reading, and half a score would pull the averages down |
 | 27 | The Riga Ships still carry the painting of Bruges, and most buildings borrow older paintings | They wait for their own. The briefs are in `art/PROMPTS.md` |
 | 28 | In the app the board fills the width; your own player board sits large below it, your rivals smaller beside it, and the log beside your recipes | You asked for the full width. Click a rival's board to see it large |
 | 29 | The kit prints the board in one piece, 28 × 16 in, with fold lines, and each player board in two layers | It matches the size you chose. The layers make the wells for dice and tiles |
