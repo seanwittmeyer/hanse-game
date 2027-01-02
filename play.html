@@ -71,12 +71,12 @@
   #houses>div{min-width:0}
   #rivals{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 20px}#rivals.two{grid-template-columns:repeat(2,minmax(0,1fr))}#rivals>div{min-width:0}
   .cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px;font-variant:small-caps;font-weight:bold;font-size:1.05rem;line-height:1.3}
-  .cap .who2{color:#fff;border-radius:6px;padding:1px 10px;white-space:nowrap}.cap .chip{font-variant:normal;font-size:.84rem;margin:0}.cap .chip img.ai{width:1.25em;height:1.25em}
+  .cap .who2{color:#fff;border-radius:6px;padding:1px 10px;white-space:nowrap}.cap .chip{font-variant:normal;font-size:.84rem;margin:0}
   #rivals .cap{font-size:.88rem;cursor:pointer;gap:5px}#rivals .cap .chip{font-size:.74rem;padding:0 6px}#rivals .fit{cursor:pointer}
   #mine .cap{font-size:1.2rem}
   /* UNDER THE TABLE — the log and the settings */
   #under{margin-top:18px;display:grid;gap:12px}
-  @media(max-width:860px){#houses{grid-template-columns:1fr;padding:10px 12px 18px}#bar{padding:5px 8px}#bar .who{max-width:38vw;font-size:1.02rem}#bar .acts{gap:5px}#bar .acts button{padding:7px 9px;font-size:.84rem}#bar .logo{display:none}#barres .chip{margin-right:1px;padding:1px 5px;font-size:.78rem}}
+  @media(max-width:860px){#houses{grid-template-columns:1fr;padding:10px 12px 18px}#bar{padding:5px 8px}#bar .who{max-width:38vw;font-size:1.02rem}#bar .acts{gap:5px}#bar .acts button{padding:7px 9px;font-size:.84rem}#bar .logo{display:none}#barres .chip{margin-right:1px;padding:1px 3px 1px 2px;font-size:.72rem}#bar .hamb{padding:5px 8px}#bar .top{gap:5px}}
   #bar .logo{height:34px;width:auto;flex:none;margin-right:2px}
   #bar .acts{min-height:35px}
   /* a wide window: the prompt and its choices share one row, so the board keeps the height */
@@ -117,21 +117,24 @@
   .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
   .tab{padding:5px 12px;border-radius:6px 6px 0 0;cursor:pointer;font-variant:small-caps;font-weight:bold;border:1px solid var(--line);border-bottom:none;background:var(--parch)}
   .tab.active{color:var(--parch)}
-  .actchip{display:inline-flex;align-items:center;gap:2px;font-size:.66rem;border:1px solid var(--line);border-radius:8px;padding:0 5px}
-  .actchip svg,.actchip .ic{width:.95em;height:.95em}
+  .actchip{white-space:nowrap;border-left:1px solid;padding-left:.5em;margin-left:.15em}
   .aboard{position:absolute;left:.05in;width:2.4in;height:1in;z-index:2}
   /* ICONS */
   .ic{width:1.05em;height:1.05em;vertical-align:-0.18em;stroke-width:2}
   img.ai{width:1.05em;height:1.05em;object-fit:contain;vertical-align:-0.18em}
   svg.lucide{width:1.05em;height:1.05em;vertical-align:-0.18em}
   .i-grain{color:#9c7414} .i-hops{color:#5d7d34}
-  .chip{display:inline-flex;align-items:center;gap:3px;background:var(--parch);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1px 8px;font-weight:bold;margin-right:5px}
-  .chip .ic{width:1em;height:1em}
-  .won{white-space:nowrap}.won .ic{width:2em!important;height:2em!important;vertical-align:-.7em;margin:-.35em -.1em}.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .chip{display:inline-block;white-space:nowrap;line-height:2;background:var(--parch);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1px 8px;font-weight:bold;margin-right:5px}
+  .won{white-space:nowrap}.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .tl{font-size:.62rem;font-weight:bold;margin-left:1px}
   .grain{background:var(--grain)}.hops{background:var(--hops)}
+  /* AN ICON IN A LINE OF TEXT — one size for all of them, plain or with a number on the corner; its middle stands on the middle of the capitals, and it never pushes the line apart */
+  :is(#bar,#coach,.coachnote,.cap,#log,.side .lbl,#tip p){--i:1.85em}
+  :is(#bar,#coach,.coachnote,.cap,#log,.side .lbl,#tip p) :is(img.ai,svg.lucide):not(.fit *){width:var(--i);height:var(--i);vertical-align:calc(.93em - var(--i)/2);margin:-.6em 0}
+  .chip .ic{margin-right:.12em!important}.chip .note{margin:0 .3em 0 .1em}
+  @media(max-width:860px){:is(#bar,#coach,.coachnote,.cap,#log,.side .lbl,#tip p){--i:2em}#barres .chip{--i:1.8em}#barres .chip .ic{margin-right:0!important}#barres .chip .note{margin:0}}
   /* LOG */
-  #log{font-size:.78rem;max-height:300px;overflow:auto;line-height:1.4}
+  #log{font-size:.84rem;max-height:300px;overflow:auto;line-height:1.85}
   #log div{padding:2px 0;border-bottom:1px solid rgba(0,0,0,.06)}
   #log .me{color:var(--red)}
   /* MODAL */
@@ -198,7 +201,6 @@
     box-shadow:0 5px 16px rgba(0,0,0,.45);pointer-events:none;opacity:0;display:none}
   #tip.on{display:block;opacity:1}
   #tip b:not(.fit *){color:var(--gold2)}
-  #tip .ic:not(.fit *),#tip svg.lucide:not(.fit *){width:1.5em;height:1.5em;vertical-align:-.4em}   /* the text's own icons; an enlarged piece keeps its printed sizes */
   .iw{display:inline}
   #tip .fit{margin:2px auto 8px}
   #tip .tt{font-size:1.15rem;font-weight:bold;font-variant:small-caps;line-height:1.2;color:var(--gold2);display:flex;justify-content:space-between;align-items:baseline;gap:14px}
@@ -874,9 +876,9 @@ function renderBar(){
   W.textContent=p.name+(p.ai?' · AI':'');W.style.background=p.color;W.style.color='#fff';
   const free=freeDice(p);
   document.getElementById('barres').innerHTML='<span class="chip">'+LU('grain')+'<b>'+p.grain+'</b></span><span class="chip">'+LU('hops')+'<b>'+p.hops+'</b></span>'
-    +'<span class="chip" data-tip="You have '+(free===1?'1 die':free+' dice')+' free to brew with.">'+LU('dices')+' <b>'+free+'</b><span class="note">/'+DIALS.dice+'</span></span>'
+    +'<span class="chip" data-tip="You have '+(free===1?'1 die':free+' dice')+' free to brew with.">'+LU('dices')+'<b>'+free+'</b><span class="note">/'+DIALS.dice+'</span></span>'
     +'<span class="chip" data-tip="You pay '+E.hopPrice(S,p)+' grain for '+DIALS.hopsSlot+' hops now.">'+wonGoods(0,DIALS.hopsSlot)+'<span class="note">for</span>'+Gi(E.hopPrice(S,p))+'</span>'
-    +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">'+LU('star')+' <b>'+E.score(S,p.id).total+'</b></span>';
+    +'<span class="chip" style="cursor:pointer" onclick="openScore('+p.id+')" data-tip="This is your score so far. Click to see where it comes from.">'+LU('star')+'<b>'+E.score(S,p.id).total+'</b></span>';
   if(S.over){Pr.innerHTML='<b>The game is over.</b> You can look over the final board.';
     A.innerHTML=btn(LU('star')+' Final standing','showOver()','primary')+btn('⇪ Send to Studio'+(S.studioSent?' ✓':''),'openStudio()','ghost')+btn('New Game','newGame()','ghost');return;}
   if(aiTurn()){Pr.innerHTML='<span class="ai-spin"></span><b>'+p.name+'</b> is taking a turn…';A.innerHTML='';return;}
@@ -887,7 +889,7 @@ function renderBar(){
   const b=(f,label,cls,tip)=>{const i=typeof f==='number'?f:findI(f);return i<0?'':btn(label,'play('+i+')',cls||'go',tip);};
   const Skip=(w)=>skip>=0?btn(w||'Skip','play('+skip+')','ghost'):'';
   const Back=k=>btn('◂ Back','back('+(k?'\''+k+'\'':'')+')','ghost');
-  const caskLbl=c=>LU('beer')+bn(c.b)+' · age '+c.d;
+  const caskLbl=c=>LU('beer')+' '+bn(c.b)+' · age '+c.d;
   // the load, in up to three picks: the Ship, the cask, the town
   const loadUI=(pre)=>{const h=L.s!=null?S.slots[L.s].ship:null,nm=h?crest(h.line)+' <b>'+LINES[h.line].nm+'</b>':'';
     if(L.s==null){prompt=pre+'Choose a Ship.';acts=L.ss.map(s=>{const x=S.slots[s].ship;return btn(LU('sailboat')+' '+LINES[x.line].nm+' ('+x.load.length+'/'+x.b+')',pickSel({s}),'go');}).join('');}
@@ -924,7 +926,7 @@ function renderBar(){
     case 'act':
       if(p.at==='brew'&&sel.jo){prompt='Choose a Jopenbier tile.';acts=S.jopen.map(j=>b(m=>m.j===j,HC.iconLine(MBD.JOPEN[j].show,.24),'go jopb',jopenTip(j))).join('')+Back('jo');}
       else if(p.at==='brew'){prompt='Brew a beer.';
-        acts=p.recipes.concat(p.jop?[]:['jopenbier']).filter(k=>E.crafts(p,k)).map(k=>{const lbl=LU('beer')+' '+bn(k)+' '+costIcons(BEERS[k].g,BEERS[k].h)+' <span class="actchip" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:inherit">'+LU('dice-'+E.startDie(p,k))+' '+E.startDie(p,k)+'→'+BEERS[k].max+'</span>';
+        acts=p.recipes.concat(p.jop?[]:['jopenbier']).filter(k=>E.crafts(p,k)).map(k=>{const lbl=LU('beer')+' '+bn(k)+' '+costIcons(BEERS[k].g,BEERS[k].h)+' <span class="actchip" style="border-color:rgba(255,255,255,.3)">'+LU('dice-'+E.startDie(p,k))+' '+E.startDie(p,k)+'→'+BEERS[k].max+'</span>';
           return (k==='jopenbier'&&findI(m=>m.j)>=0?btn(lbl,pickSel({jo:1}),'go'):b(m=>m.b===k,lbl))||btnOff(lbl,!E.room(p)?'You have no room. Your cellar holds 3 casks, and each cask needs a free die.':'You need more grain or hops.');}).join('')+Skip('Skip');}
       else if(p.at==='harbor'){
         if(sel.ch){prompt='Choose its line.';acts=LN.map(l=>b(m=>m.src===l,crest(l)+' '+LINES[l].nm)).join('')+Back('ch');}
