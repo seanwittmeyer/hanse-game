@@ -273,9 +273,9 @@ game passes over says so too. `why.js` holds the reasons, and the battery compar
 over without a word. Two taphouses in Ribe brought no building, because the rivals had emptied the Bergen stack by round 5, and nothing said so. With every taphouse on that line, no later visit to Build could raise a building, and so no recipe came from one.
 In round 5 the worker stood at the Harbor with the price of Ribe in hand and two buildings left in the stack, one corner away from Build.
 
-**Open, for the designer.** An emptied stack takes away a town's reward and the only way to build for a player who trades on that line alone. In 60 games between Traders at each
-player count, v10.8 lost the town's building in 22% of openings with 2 players, 48% with 3 and 52% with 4, and nearly every player spent some turns with every line of theirs empty; free movement changes little in it (47% with 3). Proposed, not in the game: *when a line's
-stack is empty, draw from the stack of any other line instead*. In 60 test games with 3 players no reward was lost, and the games stayed 23 rounds long.
+**Ruled: an emptied stack stays empty.** It takes away a town's reward and the only way to build for a player who trades on that line alone. In 60 games between Traders at each
+player count, v10.8 lost the town's building in 22% of openings with 2 players, 48% with 3 and 52% with 4, and nearly every player spent some turns with every line of theirs empty; free movement changes little in it (47% with 3). Drawing from any other
+line's stack instead was tested (60 games with 3 players: no reward lost, still 23 rounds) and turned down by the designer. The stack is a race a player can lose.
 
 ### v10.8 — Ports of Call (2027-01-02, designer-ruled — `KEY hanse-v108a`)
 
