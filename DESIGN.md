@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.12 “First Barrel”** — `play.html`, KEY `hanse-v1012a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.13 “Old Neighbors”** — `play.html`, KEY `hanse-v1013a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -39,8 +39,8 @@
 
 ## 3. Hard constraints (solved thematically, not worked around)
 
-- **No dice-as-randomizers** — fully deterministic; the quality die is a **marker**, never
-  rolled. The managed-uncertainty seat is the *steerable* variance of the face-up Ships and the
+- **No dice-as-randomizers in play** — a die is rolled only at setup, to place the 3 buildings that start on the Wharf. After that the game is fully deterministic; the quality die is a **marker**, never
+  rolled for a result. The managed-uncertainty seat is the *steerable* variance of the face-up Ships and the
   building stacks (Orléans-lite), not randomness.
 - **No hands at all** — nobody holds tiles for later. What you can build lies face up on the board for
   everyone; only the order of the Ship deck and what lies under the top of a building stack is hidden.
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.12 “First Barrel”
+## 6. The current architecture — v10.13 “Old Neighbors”
 
 **In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -99,7 +99,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
 **The shape, system by system:**
 
 - **The turn** — one action and one slot, always in that order. A second Build can be bought; the Cellar is where your engine runs.
-- **The start** — everyone has a Gruit in the cellar and a worker on Brew, as if they had just brewed, so the first turn goes to the Harbor or the Cellar.
+- **The start** — everyone has a Gruit in the cellar and a worker on Brew, as if they had just brewed, so the first turn goes to the Harbor or the Cellar. Each home starts with a different building that works at once, and 3 more stand on the Wharf where a die put them, for everyone.
 - **The move** — any space but the one you are on, so no space can be worked twice in a row.
 - **The puzzle of the dice** — a die is the cask, and there are only 4. One sent abroad is lost to you until you spend a Build and the
   town's price on it. Brew, send and open have to be kept in step: a house that only brews runs out of dice, and one that only builds has nothing to open.
@@ -131,7 +131,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (311 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (321 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -286,6 +286,25 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.13 — Old Neighbors (2027-01-02, designer-asked, to compare with slots that differ every game — `KEY hanse-v1013a`)
+
+**What was asked.** *"maybe we consider the starting buildings for players to make their cellars asymmetric but also useful. i also think the wharf could have some starting buildings as well which add some action economy to the mix, randomly placed."* *"The die is only used for setup with the initial basic buildings, maybe 3 to start. then there are more interesting choices for where to move to take actions."*
+
+**What changed.** Starting buildings at home are dealt from 8 kinds, one tile of each, so no two players start alike. Three basic buildings stand on the Wharf from the start. A die, 1 to 6, places each one, so none stands beside Brew; a taken slot passes it clockwise. Nobody owns them, and they score for nobody.
+
+**Why these eight.** Over six rounds of Trader games, the Market hall and the Racking house at home were never used on a Cellar visit. The Shipyard was used on 29% of visits and the Pilot house on 56%. The other eight were used on 67 to 100%. The four left out still come up in the stacks and on the Wharf.
+
+**What a one-minute test showed.** Clues only, about 30 opening rounds by search players and 10 to 14 whole Trader games a count:
+
+| 2 · 3 · 4 players | None on the Wharf | 3 | 4 |
+|---|---|---|---|
+| First turns that use a building on the Wharf, % | 0 · 0 · 0 | 58 · 37 · 37 | 61 · 56 · 53 |
+| Wharf buildings used in a whole game | 10 · 22 · 37 | 15 · 33 · 48 | not comparable |
+| Basic buildings raised on the Wharf | 3.6 · 3.1 · 3.6 | 3.1 · 2.8 · 3.0 | 2.5 · 2.3 · 2.7 |
+| Slots still open at the end | 2.1 · 1.6 · 0.4 | 0.8 · 0.5 · 0.2 | 1.3 · 0.3 · 0.1 |
+
+Three leaves nearly as much building as before; the fourth costs more of it. The Wharf fills sooner, and line buildings still find a place over basic ones. **Watch:** the gap from first to second grew with 3 players, 5 points to 9, in very few games. Two Trader games, one with no buildings on the Wharf and one with 4, never ended, which is the old trouble of Ships nobody fills.
 
 ### v10.12 — First Barrel (2027-01-02, designer-ruled — `KEY hanse-v1012a`)
 
@@ -810,7 +829,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.12 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.13 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

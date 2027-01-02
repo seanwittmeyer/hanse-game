@@ -17,7 +17,7 @@
 | **Jopenbier tiles** | 6 | 2.4 × 1 in, two sides | Six different bonuses: 3 grain · 2 hops · a die increased by 2 · 2★ · load 1 cask onto any Ship · a free Gruit. Front: the beer, its seat, the age at which it is ready, and the bonus. Back: the bonus, large, and the feast tile that a building over it earns. Lay them out above the board, back side up, one more than the players. |
 | **Ships** | 24 | 2.5 × 3 in | Six a line. Front: line, cargo, and its berths, each a dashed space with its number and a cask; the last one prints a cask & the sail. Back: the line only. A game with 2 players uses only the 12 with 2 berths. 2 berths carry 3 grain or 2 hops; 3 berths carry 5 grain or 3 hops. London and Bergen have two grain and one hop Ship of 2 berths, one grain and two hop Ships of 3. Riga and Novgorod are the other way round. |
 | **The charter** | 1 | 2.5 × 3 in | Two berths, all four crests, no cargo. |
-| **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, belonging to no line. Each side: the name top left, the effect bottom left in icons with one short sentence under them, the points in a frame bottom right (3★ on the Wharf, 1★ at home). The Wharf side prints its cost top right; at home the site prints it. Plain and dark, with no shield. |
+| **Basic buildings** | 24 | 2.5 × 1.32 in, two sides | Twelve designs, two each, belonging to no line. Each side: the name top left, the effect bottom left in icons with one short sentence under them, the points in a frame bottom right (3★ on the Wharf, 1★ at home). The Wharf side prints its cost top right; at home the site prints it. Plain and dark, with no shield. Eight designs can be a player’s starting building: Hop yard, Chandlery, Weigh house, Granary, Exchange, Malt kiln, Cold cellar, Guild house. |
 | **Line buildings** | 12 | 2.5 × 1.32 in, two sides | Three for each line, in its colour and with its shield: one of each basic design, with 1 hop and 1★ more (4★ on the Wharf, 2★ at home). The same layout; the Wharf side also shows, under its cost, the 2 taphouses on its line that it asks of a buyer. Each shield on the Wharf is worth 2★ to every open taphouse on its line. |
 | **Prestige buildings** | 5 | 2.5 × 1.32 in, two sides | Guildhall · Counting house · Great cellar · Overseas hall · Long quay. The same layout, with the goal where the others print their cost, and 5★. The two sides differ only in the painting. |
 
@@ -54,6 +54,6 @@
 
 ## The print kit
 
-*The kit has not been changed for the line buildings, the new tokens, the numbers on the slots, the eight extra Gruit tiles or the smaller number of dice: it waits for the designer's notes on printing and cutting.*
+*The kit has not been changed for the line buildings, the new tokens, the numbers on the slots, the eight extra Gruit tiles, a small mark on one tile of each of the eight starting buildings so that they are quick to find or the smaller number of dice: it waits for the designer's notes on printing and cutting.*
 
 The board prints alone, in one piece. Everything else fills sheets 24 in wide and at most 18 in long, with nothing outside 23 in: two of punchboard printed on one side, one of punchboard printed on both, one of cards, also printed on both. Each two-sided sheet has a mirrored sheet of backs. The art runs 2 mm past every cut, so cut lines lie 4 mm apart.

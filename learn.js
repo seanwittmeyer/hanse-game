@@ -5,7 +5,7 @@
 //   STEPS       what to say and the one move to make; read: nothing to do but read; done: what to say once the turn is over,
 //               with alt, another move worth weighing, or also, one more thing to know
 //               why, at a recipe pick, what each recipe on offer is good for to this player now
-//   after(s)    puts the building stacks in order once setup is over
+//   after(s)    puts the building stacks and the Wharf in order once setup is over
 // In the text [g2] is 2 grain and [h2] is 2 hops, drawn as icons by the page. Numbers come from rules-data.js.
 (function(root){
 'use strict';
@@ -18,6 +18,7 @@ const ROW=['duckstein','gose','broyhan','zerbster'],WAIT=['keut','mumme','bock']
 const PRES=['overseas','guildhall','great'];
 const STACK={london:['chandlery2','tavern2','hopyard2','guild','weigh','hopyard'],bergen:['shipyard2','weigh2','pilothouse2','cold','shipyard','pilothouse'],
   riga:['exchange2','racking2','granary2','exchange','racking','granary'],novgorod:['cold2','guild2','kiln2','tavern','chandlery','kiln']};    // the whole stacks, bottom to top
+const FOUND={1:'hopyard',2:'guild',5:'chandlery'};   // the three buildings that stand on the Wharf from the start, by slot
 
 function deal(E,colors){
   const s=E.newGame({players:NAMES.map((name,i)=>({name,color:colors[i]})),seed:1350,first:0});
@@ -34,6 +35,7 @@ function deal(E,colors){
 function after(s){
   if(s.phase!=='play'||s.learn.set)return;s.learn.set=1;
   for(const l in STACK)s.stacks[l]=STACK[l].slice();
+  s.slots.forEach((x,i)=>x.tile=FOUND[i]||null);s.ev=s.ev.filter(e=>e.k!=='found');
 }
 
 // a step is a title, at most one plain sentence on what the thing is, and what to click; the why is left for the players to find
@@ -59,12 +61,12 @@ const TURNS=[
   {m:{k:'move',to:'harbor'},t:'Move',x:'You may go to any space but the one you are on.',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:0},t:'Bring in a Ship',x:'You gain its cargo.',go:'Click the <b>Bergen</b> Ship.'},
   {m:{k:'dock',s:3},t:'Dock it',x:'The pilot walks clockwise, and any Ship it reaches must leave.',go:'Click the glowing slot beside the <b>Cellar</b>.'},
-  {m:{k:'grain',s:1},t:'Use a slot',go:'Click the <b>grain</b> beside the Harbor.'}]},
+  {m:{k:'tile',s:1},t:'Use a slot',x:'You gain its grain, and then the building there works too.',go:'Click the <b>Hop yard</b> beside the Harbor.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'harbor'},t:'Move',go:'Click <b>Harbor</b>.'},
   {m:{k:'ship',src:1},t:'Bring in a Ship',go:'Click the <b>London</b> Ship.'},
   {m:{k:'dock',s:7},t:'Dock it',go:'Click the glowing slot beside <b>Brew</b>.'},
-  {m:{k:'grain',s:1},t:'Use a slot',go:'Click the <b>grain</b>.'}]},
+  {m:{k:'tile',s:1},t:'Use a slot',x:'Nobody owns this building, and anyone may use it.',go:'Click the <b>Hop yard</b>.'}]},
  // ---- round 3
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},
@@ -85,7 +87,7 @@ const TURNS=[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open your taphouse',go:'Click <b>Rostock</b>.'},
   {m:{k:'raise',t:'granary2',at:6},t:'Take the town’s reward',x:'It is free on the Wharf, and its shield lifts every Riga taphouse by 2 points.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
-  {m:{k:'tile',s:6},t:'Use a building',x:'The slot still gives its grain. Anyone may use a building on the Wharf.',go:'Click the <b>Granary</b>.'}]},
+  {m:{k:'tile',s:6},t:'Use a building',go:'Click the <b>Granary</b>.'}]},
  // ---- round 5
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',go:'Click <b>Brew</b>.'},

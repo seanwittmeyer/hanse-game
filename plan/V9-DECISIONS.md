@@ -77,7 +77,8 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 |---|---|---|---|---|
 | A | The top building of each stack is face up. At Build you draw from a line **where you have an open taphouse** | The choice sits on the board where everyone sees it, and a taphouse leads to a building | Any line, taphouse or not | `raiseMoves` in `engine.js` |
 | B | At Build you draw the top 2 buildings of one stack, raise 1 and put the other at the bottom. **Draw 2, take 1 is your ruling.** Mine: the face-up tile is one of the two, and you must raise one of them | One rule for every draw | Both tiles hidden, so the face-up tile goes | `buildMoves` and `tidy` in `engine.js` |
-| E | Your starting building, one of two, already **stands on your first home site** | Everyone's cellar line differs from the first turn | Everyone starts with Age 2 only | `endTurn` in `engine.js` |
+| E | Your starting building, one of two from **eight kinds that work from the first Cellar visit**, already **stands on your first home site**. The Market hall, Racking house, Shipyard and Pilot house are left out | Everyone's cellar line differs from the first turn | Everyone starts with Age 2 only | `starters` in `rules-data.js` |
+| E2 | **Yours:** 3 basic buildings start on the Wharf, placed by a die. Mine: a taken slot passes it clockwise, two may be the same kind, and a die on slot 3 may put one where the first Ship waits | No extra look-ups at setup | 2 or 4; only different kinds | `wharfStart` |
 | F | The other home sites cost 2 grain 1 hop, then 3 and 2 | The free starting building took the cheap first site | | `siteCost` |
 
 ## Then these: I am least sure of them

@@ -31,10 +31,10 @@ function newGame(opts){
     players:opts.players.map((p,i)=>({id:i,name:p.name,color:p.color,ai:p.ai||null,grain:DIALS.startGrain,hops:DIALS.startHops,
       at:DIALS.startSpace,cellar:DIALS.startBeers.map(b=>({b,d:BEERS[b].start})),line:[],recipes:DIALS.startRecipes.slice(),off:{},rows:{},aboard:0,land:[],pub:[],halls:0,filled:0,jop:null,jopAt:null,feast:0,pts:{build:0},turns:0}))};
   s.deck=ships(s);
-  // two starting buildings each come off the shuffled set; the stacks are made once everyone has kept one
-  const basic=Object.keys(TILES).filter(k=>!TILES[k].base),all=shuffle(s,basic.concat(basic)),deal=[];
+  // two starting buildings each, all of different kinds; the Wharf and the stacks get theirs once everyone has kept one
+  const basic=Object.keys(TILES).filter(k=>!TILES[k].base),all=basic.concat(basic),deal=[],own=shuffle(s,DIALS.starters.slice());
   s.first=s.turn=opts.first==null?rnd(s)*n|0:opts.first;
-  for(let i=0;i<n;i++){const a=[];while(a.length<DIALS.startPick){let j=all.length-1;while(j>0&&a.includes(all[j]))j--;a.push(all.splice(j,1)[0]);}deal.push(a);}
+  for(let i=0;i<n;i++){const a=own.splice(0,DIALS.startPick);a.forEach(k=>all.splice(all.indexOf(k),1));deal.push(a);}
   LN.forEach(l=>s.stacks[l]=[]);s.box=all;
   do{s.wait=shuffle(s,LEARN.slice());s.row=s.wait.splice(0,DIALS.recipeRow);}while(new Set(s.row.map(b=>BEERS[b].step)).size<2);   // all of one kind: deal them again
   s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));
@@ -360,8 +360,9 @@ function settle(s){
   }
 }
 function endTurn(s){
-  if(s.phase==='setup'){   // the basic buildings left are dealt into one stack a trade line, over that line's own buildings, the top one face up
-    {const b=shuffle(s,s.box);for(const l of LN)s.stacks[l]=b.splice(0,DIALS.stackDeal);}
+  if(s.phase==='setup'){   // some basic buildings go on the Wharf, where a die says, and belong to nobody. The ones left are dealt into one stack a trade line, over that line's own buildings, the top one face up
+    {const b=shuffle(s,s.box);for(let i=0;i<DIALS.wharfStart;i++){const t=b.pop(),d=1+(rnd(s)*DIALS.wharfDie|0);let n=d;while(s.slots[n].tile)n=n%DIALS.wharfDie+1;s.slots[n].tile=t;say(s,{k:'found',t,d,n});}
+      for(const l of LN)s.stacks[l]=b.splice(0,DIALS.stackDeal);}
     for(const l of LN)s.stacks[l].unshift.apply(s.stacks[l],shuffle(s,Object.keys(TILES).filter(k=>isLine(k)&&TILES[k].line===l)));
     s.box=[];s.phase='play';s.turn=s.first;say(s,{k:'begin'});}
   else{s.players[s.turn].turns++;s.turn=(s.turn+1)%s.np;

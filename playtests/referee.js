@@ -167,6 +167,8 @@ const seen={},p0=s=>s.players[E.top(s).p];let games=0,moves=0,unfinished=0;
 for(const np of process.argv[3]?[+process.argv[3]]:[2,3,4])for(let g=0;g<N;g++){const ai=g%3===1?'trader':g%3===2?'apprentice':null,s=E.newGame({players:seats(np),seed:4000+g*7+np}),R={rng:g*991+np};s.ref=s.players.map(()=>0);{const r=fs.readFileSync(path.join(__dirname,'../RULES.md'),'utf8'),q=x=>x.exec(r)||[];const no=i=>'12345678'[(i+7)%8];   // the start, as RULES.md tells it
     same('the first Ship and the pilot',[q(/next Ship at slot (\d)/)[1],q(/stands at slot (\d)/)[1]],[no(s.slots.findIndex(x=>x.ship)),no(s.pilot)]);
     same('what everyone starts with',s.players.map(p=>[p.at,p.cellar,p.grain,p.hops]),s.players.map(()=>['brew',[{b:'gruit',d:1}],+q(/taphouses, (\d) grain/)[1],+q(/grain, (\d) hop, the Gruit/)[1]]));}
+  {const r=fs.readFileSync(path.join(__dirname,'../RULES.md'),'utf8'),l=/take one each of the (.*?)\. Shuffle these 8/.exec(r)[1].split(/, | and /).sort();   // the buildings of the start
+    const dealt=s.q.map(t=>t.opts.map(k=>TILES[k].nm)).flat();same('starting buildings, all different kinds',[dealt.length,new Set(dealt).size,dealt.every(x=>l.includes(x))],[2*np,2*np,true]);same('the eight starters',l,DIALS.starters.map(k=>TILES[k].nm).sort());}
   same('recipes of both kinds',new Set(s.row.map(b=>BEERS[b].step)).size,2);
   // one game in four starts late: near towns open, goods and recipes in hand, so that far cities, prestige, strong beers and the Jopenbier come up often
   if(g%4===3)s.players.forEach(p=>{p.grain=p.hops=25;p.recipes=p.recipes.concat(s.row);for(const t of ['kampen','ribe','rostock','luebeck']){p.off[t]=1;p.rows[t]=1;}});let n=0;games++;
@@ -176,7 +178,7 @@ for(const np of process.argv[3]?[+process.argv[3]]:[2,3,4])for(let g=0;g<N;g++){
     let m=ai&&n%4?A.decide(s,ai):o[E.rnd(R)*o.length|0];
     const kind=t.k==='act'?p0(s).at:t.k;seen[kind]=(seen[kind]||0)+1;const p=s.players[t.p],was=[p.grain,p.hops],b=bill(s,m),x=(m.k==='raise'&&m.at!=='home')?(PRESTIGE[m.t]?5:TILES[m.t].base?4:3):0,w=name(s,m);s.ev=[];const over=m.k==='skip'||m.k==='move';
     const towns=E.clone(s);
-    E.apply(s,m);moves++;after(towns,s,m);s.ref[t.p]+=x;const q=byItself(s,m,s.ev,p);
+    E.apply(s,m);moves++;if(t.k==='pick'&&s.phase!=='setup'){const on=s.slots.map((x,i)=>x.tile?i:0).filter(Boolean);same('buildings on the Wharf at the start',[on.length,on.every(i=>i<7&&!TILES[s.slots[i].tile].base),!!s.slots[0].tile],[3,true,false]);}after(towns,s,m);s.ref[t.p]+=x;const q=byItself(s,m,s.ev,p);
     // goods a follow-up gave at once, because it held no choice
     s.ev.forEach((e,i)=>{if(e.k==='use'&&e.side==='A'&&(m.k==='tile'||t.k==='also')){const k=TILES[e.t].base||e.t,y={hopyard:[0,2],granary:[3,0],guild:[1,1]}[k];if(y){q[0]+=y[0];q[1]+=y[1];}}});
     same('goods: '+m.k,[was[0]+b[0]+q[0],was[1]+b[1]+q[1]],[p.grain,p.hops],w+' at '+t.k);

@@ -10,7 +10,7 @@ const seats=n=>Array.from({length:n},(_,i)=>({name:'P'+i}));
 function table(n,o){o=o||{};const s=E.newGame({players:seats(n),seed:o.seed||7,first:0});while(E.top(s).k==='pick')E.apply(s,E.legal(s)[0]);
   s.players.forEach(p=>{p.line=[];p.pts.build=0;p.cellar=[];p.at=null;});   // the starting building, the Gruit and the worker off again, so a test sets its own table
   if(!o.row){s.row=E.LEARN.slice();s.wait=[];s.row.forEach(b=>s.recs[b]=DIALS.recipeCopies(n));}   // every recipe out, unless the test is about the row
-  if(!o.keep)s.slots.forEach(x=>x.ship=null);s.ev=[];return s;}
+  s.slots.forEach(x=>x.tile=null);if(!o.keep)s.slots.forEach(x=>x.ship=null);s.ev=[];return s;}
 const go=(s,m)=>{const l=E.legal(s),k=JSON.stringify,f=l.find(x=>Object.keys(m).every(q=>k(x[q])===k(m[q])));if(!f)throw Error(cur+': no move '+k(m)+' in '+k(l).slice(0,400));return E.apply(s,f);};
 const can=(s,m)=>E.legal(s).some(x=>Object.keys(m).every(q=>JSON.stringify(x[q])===JSON.stringify(m[q])));
 const ship=(line,b,load)=>({line,b,g:0,h:0,ch:0,load:load||[]});
@@ -26,6 +26,9 @@ for(const n of [2,3,4]){const s=E.newGame({players:seats(n),seed:n});
   t(n+'p two different tiles to pick from',s.q.every(q=>q.opts.length===2&&q.opts[0]!==q.opts[1]));
   const kept=[];while(E.top(s).k==='pick'){const i=E.top(s).p,k=E.legal(s)[0].t;kept.push(k);E.apply(s,{k:'keep',t:k});t(n+'p it starts built at home, 1 point',s.players[i].line.join()===k&&s.players[i].pts.build===1&&s.players[i].grain===3);}
   t(n+'p a Gruit in every cellar, the workers on Brew',s.players.every(p=>p.at==='brew'&&JSON.stringify(p.cellar)==='[{"b":"gruit","d":1}]'&&E.dice(p)===3)&&E.legal(s).map(m=>m.to).join()==='harbor,build,cellar');
+  t(n+'p different starting buildings, all useful early',new Set(kept).size===n&&kept.every(k=>DIALS.starters.includes(k))&&!kept.some(k=>['tavern','racking','shipyard','pilothouse'].includes(k)));
+  {const f=s.ev.filter(e=>e.k==='found'),on=s.slots.map((x,i)=>x.tile?i:-1).filter(i=>i>=0);t(n+'p 3 basic buildings on the Wharf, none beside Brew',on.length===3&&on.every(i=>i>=1&&i<=6&&!E.isLine(s.slots[i].tile))&&s.players.every(p=>p.pts.build===1));
+    const was=new Set();t(n+'p each where its die says, or the next clockwise',f.length===3&&f.every(e=>{let i=e.d;while(was.has(i))i=i===6?1:i+1;was.add(i);return i===e.n&&s.slots[i].tile===e.t;}));}
   t(n+'p stacks',LN.every(l=>s.stacks[l].length===3+DIALS.stackDeal&&s.stacks[l].every((k,i)=>E.isLine(k)===i<3&&(i>2||TILES[k].line===l)))&&!s.box.length);}
 {const c={};D.SHIPS.forEach(([b,g,h,k])=>k.forEach((x,i)=>c[LN[i]]=(c[LN[i]]||0)+x));t('six Ships a line',LN.every(l=>c[l]===6));}
 
@@ -237,7 +240,7 @@ group('the guided opening');
     if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);if(ask&&x.m.k!=='learn'){took.push(ask+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);ask='';}});
   t('every step is one legal move'+(broke&&': '+broke),!broke);
   t('a step says one short thing',L.STEPS.every(x=>x.read||(x.x||'').replace(/<[^>]*>/g,'').length<=80));
-  t('the recipes taken can be paid for by the end of the turn: '+took.join(', '),took.join()==='2/0 of 0 4/0');
+  t('the recipes taken can be paid for by the end of the turn: '+took.join(', '),took.join()==='2/0 of 0 4/2');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===7);
   t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.full===2&&a.at==='brew'&&b.at==='cellar'&&!s.slots[7].ship&&s.slots[3].ship.line==='bergen'&&s.slots[3].ship.load.length===1&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&s.slots[6].tile==='granary2'&&a.line.join()==='cold,granary'&&b.line.join()==='kiln'&&a.recipes.join()==='gruit,hopped,gose'&&b.recipes.join()==='gruit,hopped');}

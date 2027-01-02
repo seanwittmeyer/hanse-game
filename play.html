@@ -419,6 +419,7 @@ function evText(e){const P=e.p!=null?'<b style="color:'+S.players[e.p].color+'">
     case 'lead':return P+' takes the lead on '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b>'+(e.from!=null?' from '+S.players[e.from].name:'');
     case 'early':return LU('sent-off')+' The pilot sends the '+crest(e.line)+' <b>'+LINES[e.line].nm+'</b> Ship off with '+e.n+' of '+e.b+' berths filled';
     case 'empty':return LU('sent-off')+' The pilot sends the empty '+crest(e.line)+' '+LINES[e.line].nm+' Ship away';
+    case 'found':return 'The die shows '+e.d+': the '+LU('building-2')+' <b>'+tnm(e.t)+'</b> stands on slot '+e.n;
     case 'start':return P+' starts with the '+LU('building-2')+' <b>'+tnm(e.t)+'</b> at home';
     case 'draw':return P+' draws '+plural(e.n,'building')+' from the '+crest(e.line)+' '+LINES[e.line].nm+' stack'+(e.free&&e.by&&e.by.k==='office'?', the reward for the taphouse':'');
     case 'nostack':return 'The '+crest(e.line)+' '+LINES[e.line].nm+' stack is empty, so there is no building for '+P;

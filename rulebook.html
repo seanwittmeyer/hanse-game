@@ -266,6 +266,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
 .tag{display:inline-block; font-variant:small-caps; font-weight:bold; font-size:7.2pt;
   letter-spacing:.05em; padding:.5pt 4pt; border-radius:.6em; background:var(--ink); color:var(--parch)}
 .tag.opt{background:var(--violet)}
+.beers.snug td{padding-top:1pt;padding-bottom:1pt}table.snug:not(.beers) td{padding-top:0;padding-bottom:0}ol.setup{gap:1.6pt}
 </style>
 </head>
 <body>
@@ -296,7 +297,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
       <div class="block">
         <h2 class="sec"><span class="num">1</span>The Goal</h2>
         <p>Hamburg, about 1350. You are a <b>merchant brewer</b>, and <b>hops</b> have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most points, wins.</p>
-        <p>A building on <b>the Wharf</b> serves everyone, and a line building there also makes every open taphouse on its line score 2 points more. So each time you
+        <p>A building on <b>the Wharf</b> serves everyone, and a line building there makes every open taphouse on its line score 2 points more. So you
         choose: build for everyone, or for your own house.</p>
         <div class="note"><span class="nl">The heart</span>Only a full Ship takes its casks to their towns. You need your rivals&rsquo; casks, and
           they need yours. Then each die waits abroad until you open its taphouse, and you have only 4.</div>
@@ -326,7 +327,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
           <li>The <b>Gruit</b>, <b>Hopped</b> and <b>Jopenbier</b> recipes, <b>3 grain <img class="gd" src="art/icons/grain.png" alt=" grain"></b> and
             <b>1 hop <img class="gd" src="art/icons/hops.png" alt=" hops"></b>.</li>
           <li><b>1 basic building</b> of the 2 you are dealt, already on your first home site.</li>
-          <li><b>A Gruit</b>, already brewed: its tile in your cellar with one of your dice on it, at 1.</li>
+          <li><b>A Gruit</b>, already brewed: in your cellar, with a die on it at 1.</li>
           <li>A worker, which starts on <b>Brew</b>.</li>
         </ul>
       </div>
@@ -334,22 +335,22 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
     <div class="stack">
       <div class="block">
         <h2 class="sec"><span class="num">4</span>Setup</h2>
-        <ol class="steps">
+        <ol class="steps setup">
           <li><span>Unfold <b>the board</b>: the Wharf on the left, the trade lines on the right. Put each <b>line token</b> on its far city. Set out grain, hops, beer tiles, point tokens and the 4 <b>feast tiles</b>. Shuffle the 6 <b>Jopenbier tiles</b> and lay out one more than the players above the board, bonus side up. Box the rest.</span></li>
-          <li><span>Shuffle the 24 <b>Ships</b>. With 2 players, first remove every Ship with 3 berths.
-            Lay 2 face up at the notches on the left, with the <b>charter</b> below them. Dock one more (step 3), and stack the rest <b>face down</b>. Put the <b>Ship piece</b> on the <b>Ship track</b>, at your number of players.</span></li>
-          <li><span>Dock that Ship at <b>slot 3</b>, beside the <b>Cellar</b>. Nobody takes its cargo. Stand the
-            <b>pilot</b> at <b>slot 4</b>.</span></li>
-          <li><span>Shuffle the 24 <b>basic buildings</b>, without the 12 line buildings. Deal 2 to each player. Each keeps 1 and stands it, home side up, on the
-            first home site; shuffle the others back in. Then make one <b>stack for each line</b> beside its far city: that line&rsquo;s 3 <b>line buildings</b>, shuffled, under 3 basic ones. Set
+          <li><span>Shuffle the 24 <b>Ships</b>. With 2 players, first remove those with 3 berths.
+            Dock one at <b>slot 3</b>, beside the <b>Cellar</b>; nobody takes its cargo. Lay 2 face up on the left, the <b>charter</b> below them, and stack the rest <b>face down</b>. Stand the <b>pilot</b> at <b>slot 4</b>, and the <b>Ship piece</b> on the <b>Ship track</b>, at your number of players.</span></li>
+          <li><span>Take one each of the Hop yard, Chandlery, Weigh house, Granary, Exchange, Malt kiln, Cold cellar and Guild house. Deal 2 of these to each player. Each stands 1, home side up, on the
+            first home site. Shuffle the rest with the other <b>basic buildings</b>.</span></li>
+          <li><span>Put <b>3 basic buildings</b> on the Wharf, wharf side up. Roll a die for each: it goes on that slot, or on the next one clockwise without a building (1 follows 6). They belong to nobody.</span></li>
+          <li><span>Make one <b>stack for each line</b> beside its far city: that line&rsquo;s 3 <b>line buildings</b>, shuffled, under 3 basic ones. Set
             its top tile <b>face up</b>. Box the rest.</span></li>
           <li><span>Lay out <b>prestige buildings</b> face up along the top, one more than the players. Nothing refills them.</span></li>
           <li><span>Shuffle the 7 other <b>recipes</b> and lay <b>4</b> face up on the right: one copy of each fewer
-            than the players, but at least 2. If all 4 are town beers, or all strong, deal again. The other 3 wait in a pile, in the order dealt; anyone may look. When a pile runs out, the next takes its place.</span></li>
+            than the players, but at least 2. If all 4 are town beers, or all strong, deal again. The other 3 wait in the order dealt, and replace piles that run out.</span></li>
           <li><span>Choose a first player at random. They keep the <b>first player marker</b> all game. Play goes clockwise.</span></li>
         </ol>
         <h3 class="sub">By number of players</h3>
-        <table>
+        <table class="snug">
           <tr><th>Players</th><th class="n">2</th><th class="n">3</th><th class="n">4</th></tr>
           <tr><td>Full Ships that end the game</td><td class="n">5</td><td class="n">8</td><td class="n">12</td></tr>
           <tr><td>Ships the port can hold</td><td class="n">2</td><td class="n">3</td><td class="n">3</td></tr>
@@ -360,7 +361,7 @@ table.vt2 th,table.vt2 td{padding:1.4pt 3pt}
   </div>
   <div class="block" style="margin-top:6pt">
     <h2 class="sec"><span class="num">5</span>The Ten Beers</h2>
-    <table class="beers">
+    <table class="beers snug">
       <tr><th>Beer</th><th>Kind</th><th>Cost</th><th class="n">Starts</th><th class="n">Ready at</th><th>Trick</th></tr>
       <tr><td>Gruit</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"></td><td class="n">1</td><td class="n">1</td><td>&middot;</td></tr>
       <tr><td>Hopped</td><td>house beer</td><td><img class="gd n" src="art/icons/grain-1.png" alt="1 grain"> <img class="gd n" src="art/icons/hops-1.png" alt="1 hops"></td><td class="n">1</td><td class="n">2</td><td>&middot;</td></tr>
