@@ -17,7 +17,7 @@ const STEPV={house:0,town:1,strong:2,master:3};
 const left=s=>s.ending?(s.round<s.lastRound?.1:0):1-s.full/DIALS.track[s.np];   // how much of the game is still to come
 // what a taphouse in town t is worth to player p
 function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff==null?left(s):ff;
-  let x=E.townPts(t)+v;
+  let x=E.townPts(t)+v+.25*f*DIALS.shieldPts*s.stacks[l].filter(E.isLine).length;   // the line buildings still to come may lift it
   if(!p.off[t]&&T.kind!=='far')x+=1.3*f+.2;                         // a new town: the way on, and its line's buildings
   const n=E.lineCount(p,l),h=s.tokens[l];
   if(h===undefined)x+=n>=2?3:n*.5;else if(h!==p.id){const g=E.lineCount(s.players[h],l)-n;x+=g===0?3:g===1?1:0;}else x+=.4;
@@ -68,7 +68,7 @@ function weight(s,p,m,t){
       case 'brew':{if(!E.room(p))return .05;
         if(p.grain<1)return .08;if(p.cellar.length>1&&p.cellar.every(c=>c.d>=BEERS[c.b].max))return .4;const w=p.cellar.length===0?5:p.cellar.length===1?3:1.4;return w*(p.hops>0?1:.6)*(f<.1?.3:1);}
       case 'harbor':{const n=E.docked(s);if(n>=DIALS.portRoom[s.np])return .5;return (n===0?4:n===1?2.2:1)+(p.grain+p.hops<3?1.5:0);}
-      case 'build':{let op=0;for(const a of p.land)if(E.canOpen(p,a.t))op=Math.max(op,3+officeWorth(s,p,a.t)*.8);if(op)return op+(E.dice(p)<1?4:0)+(p.jopAt?3:0);let can=0,on=0;for(const l of LN){const t=E.faceUp(s,l);if(!t||!E.lineCount(p,l))continue;on=1;
+      case 'build':{let op=0;for(const a of p.land)if(E.canOpen(p,a.t))op=Math.max(op,3+officeWorth(s,p,a.t)*.8);if(op)return op+(E.dice(p)<1?4:0)+(p.jopAt?3:0);let can=0,on=0;for(const l of LN){const t=E.faceUp(s,l);if(!t||E.needs(p,t)||!E.lineCount(p,l))continue;on=1;
           if(E.canHome(p)||(p.grain>=DIALS.wharfCost[0]&&p.hops>=DIALS.wharfCost[1]&&E.wharfSlots(s,t).length))can=1;}
         for(const t of s.prestige)if(!E.prestiges(p)&&E.met(p,t)&&E.canHome(p))can=2;
         return can&&p.jopAt&&E.canHome(p)?8:can===2?6:can?3.2:on?.4:.1;}
@@ -79,10 +79,10 @@ function weight(s,p,m,t){
     case 'land':return m.t?1.5+officeWorth(s,p,m.t)*1.1:1;
     case 'ship':{if(m.src==='deck')return .5;if(typeof m.src==='string')return .3+lineWish(s,p,m.src)*.5;const x=s.show[m.src];return 1+(x.g*.22+x.h*.35)+lineWish(s,p,x.line)-(x.b>2?.3:0);}
     case 'dock':{const d=(m.s-s.pilot+8)%8;const sp=D.SLOTS[m.s].sp;return (d===0?1:.3+d*.16)*(sp===p.at?.6:1);}
-    case 'raise':if(p.jopAt&&m.at==='home')return 5+(s.feast[0]||0);if(PRESTIGE[m.t])return m.at==='home'?6:1.5;{const ov=m.at==='home'?null:s.slots[m.at].tile,gain=l=>l?E.lineCount(p,l)*.9-rivalGain(s,p,l):0;return m.at==='home'?2.6*f+.4:Math.max(.1,1.2+(E.isLine(m.t)?1:0)+gain(TILES[m.t].line)-(ov&&TILES[ov]?gain(TILES[ov].line):0));}
+    case 'raise':if(p.jopAt&&m.at==='home')return 5+(s.feast[0]||0);if(PRESTIGE[m.t])return m.at==='home'?6:1.5;{const ov=m.at==='home'?null:s.slots[m.at].tile,gain=l=>l?lift(s,p,l):0;return m.at==='home'?2.6*f+.4:Math.max(.1,1.2+(E.isLine(m.t)?1:0)+gain(TILES[m.t].line)-(ov&&TILES[ov]?gain(TILES[ov].line):0));}
     case 'open':return 3+officeWorth(s,p,m.t);
     case 'again':return 1.5;
-    case 'draw':return (p.jopAt&&E.canHome(p)?4:0)+Math.max(E.canHome(p)?2.6*f+.4:0,E.wharfSlots(s,E.faceUp(s,m.l)).length?1.2+(E.isLine(E.faceUp(s,m.l))?1+E.lineCount(p,m.l)*.9-rivalGain(s,p,m.l):0):0,.1);
+    case 'draw':return (p.jopAt&&E.canHome(p)?4:0)+Math.max(E.canHome(p)?2.6*f+.4:0,E.wharfSlots(s,E.faceUp(s,m.l)).length?1.2+(E.isLine(E.faceUp(s,m.l))?1+lift(s,p,m.l):0):0,.1);
     case 'grain':return p.grain<3?2:p.grain<6?1:.3;
     case 'hops':return p.hops<2?2.2:p.hops<4?1:.2;
     case 'tile':return 1.3;
@@ -96,6 +96,8 @@ function weight(s,p,m,t){
   }
   return 1;}
 function lineWish(s,p,l){const tg=E.targets(s,p,l);let b=0;for(const [t,a] of tg)for(const c of p.cellar)if(E.ready(c)&&E.beerAge(c.b,c.d)>=a)b=Math.max(b,officeWorth(s,p,t));return b*.35+(tg.length?.2:0);}
+// what one more line building on the Wharf is worth to player p, against the rival it helps most
+const lift=(s,p,l)=>DIALS.shieldPts*(E.lineCount(p,l)*.9-rivalGain(s,p,l));
 function rivalGain(s,p,l){let m=0;for(const q of s.players)if(q!==p)m=Math.max(m,E.lineCount(q,l));return m*.5;}
 function pick(s,o,sharp){const t=E.top(s),p=s.players[t.p];let sum=0;const w=o.map(m=>{let x=weight(s,p,m,t);if(sharp!==1)x=Math.pow(x,sharp);sum+=x;return x;});
   let r=Math.random()*sum;for(let i=0;i<o.length;i++){r-=w[i];if(r<=0)return o[i];}return o[o.length-1];}

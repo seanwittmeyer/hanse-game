@@ -4,7 +4,7 @@
 (function(root){
 'use strict';
 // the build: its name on the homepage and in the log, and the key its saved games go under. A change to the rules gets a new one
-const VERSION={n:'v10.9',nm:'Free to Roam',key:'hanse-v109a',was:'hanse-v108a'};   // was: the games of this earlier build go on under these rules
+const VERSION={n:'v10.10',nm:'Raise the Line',key:'hanse-v1010a'};   // add was:'<key>' to let the games of that earlier build go on under these rules
 const DIALS={
   // --- each player ---
   dice:4,                    // casks a player can have at once: in the cellar, aboard Ships and waiting in towns
@@ -29,15 +29,17 @@ const DIALS={
   // --- buildings ---
   siteCost:[[0,0],[2,1],[3,2]],   // grain, hops: the three home sites, left to right; the first holds the starting building
   wharfCost:[3,1],
-  againCost:2,               // grain, to build a second time on one visit
+  againCost:2,               // grain, to build a second time on one visit: a taphouse or a prestige building, never a draw
   homePts:1,wharfPts:3,prestigePts:5,
   prestigeEach:1,            // prestige buildings a player may own
   stackDeal:3,               // basic buildings dealt to each trade line's stack; its line buildings lie under them
   buildDraw:2,               // buildings drawn from a stack, to take 1
-  lineHops:1,linePts:1,    // what a line building gives beyond the basic one
+  lineHops:1,linePts:1,      // what a line building gives beyond the basic one
+  lineNeed:2,                // open taphouses on its line to buy a line building; the one a town gives asks for none
+  shieldPts:2,               // what each line building on the Wharf adds to every open taphouse on its line
   prestigeDeal:n=>Math.min(5,n+1),
   // --- taphouses ---
-  officePts:1,midPts:3,farPts:5,
+  officePts:0,midPts:2,farPts:4,   // what a taphouse scores by itself
   leadAt:3,leadPts:3,
   recipeRow:4,               // recipes in play at a time, any mix; an empty pile is replaced by the next one waiting
   cellarRecipe:[2,1],        // grain, hops: a recipe, bought on a Cellar visit while every cellar space is filled
@@ -100,7 +102,7 @@ const TILES={
   cold:      {nm:'Cold cellar',line:'novgorod',A:'one die +1',B:'one die +1',a:'die-plus1'},
   guild:     {nm:'Guild house',line:'novgorod',A:'Gain 1 grain and 1 hop',B:'Gain 1 grain or 1 hop',a:'grain-1 hops-1',b:'goods-1'}
 };
-// the line buildings: one of each basic building, with a hop and a point more. Only these belong to a trade line and lift its taphouses; on the wharf one may stand over a basic building
+// the line buildings: one of each basic building, with a hop and a point more. Only these belong to a trade line and lift its taphouses, and only they ask for taphouses there; on the wharf one may stand over a basic building
 for(const k of Object.keys(TILES)){const t=TILES[k],b=x=>x&&x+' hops-'+DIALS.lineHops;
   TILES[k+'2']=Object.assign({},t,{base:k,nm:LINES[t.line].nm+' '+t.nm.toLowerCase(),A:t.A+', and 1 hop',B:t.B+', and 1 hop',a:b(t.a),b:b(t.b)});delete t.line;}
 // the one line printed under each building's icons: [basic on the wharf, basic at home, line on the wharf, line at home]
@@ -154,14 +156,14 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
   {t:'The Four Spaces',ic:'anchor',rows:[
     ['flask-conical','Brew','Pay the cost of a beer whose recipe you have. You need a free die and a free cellar space.'],
     ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players.'],
-    ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to do one more.'],
+    ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to open a taphouse or to raise a prestige building.'],
     ['cellar','Cellar','Work along your cellar line from left to right. Only the pilot’s step is required. If you have '+d.cellar+' casks, you may also pay for a recipe.']]},
   {t:'At One of the Two Slots',ic:'use-building',rows:[
     ['building-2','Goods and building','You may gain the grain or buy the hops, and then use the building there, whoever raised it.'],
     ['package-plus','Or load a cask','Put a ready beer, with its die, on the lowest free berth of the Ship there. You choose its town when the Ship sails.']]},
   {t:'At Build',ic:'hammer',rows:[
     ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
-    ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. A town’s reward is free. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
+    ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. One with a shield asks for '+d.lineNeed+' taphouses on its line. A town’s reward is free and asks for none. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
     ['crown','Raise a prestige building','Meet its goal and pay as for any building. You may raise only one. To reach a far city, you need your own at home or any on the Wharf.']]},
   {t:'When a Ship Leaves',ic:'sail',rows:[
     ['sail','A full Ship sails at once','The dice land in the order they were loaded. You choose the town for your own: the next town along, or one where you have an open taphouse. The die must be as old as the row asks. If no town is possible, take it back.'],
@@ -175,7 +177,7 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     ['feast','Build over its tile','Raise a building on that site and take the best feast tile left.']]},
   {t:'End and Score',ic:'star',rows:[
     ['ship-piece','Ship track full','Finish the round and play one more.'],
-    ['taphouse','Open taphouses','Each scores '+st(d.officePts)+' in a near town, '+st(d.midPts)+' in a middle town or '+st(d.farPts)+' in a far city, and '+st(1)+' more for every line building of its line on the Wharf.'],
+    ['taphouse','Open taphouses','Each scores '+st(d.shieldPts)+' for every line building of its line on the Wharf. It scores '+st(d.midPts)+' more in a middle town, or '+st(d.farPts)+' more in a far city.'],
     ['building-2','Buildings','They score '+st(d.wharfPts)+' on the Wharf or '+st(d.homePts)+' at home, and '+st(d.linePts)+' more with a line’s shield. Prestige ones score '+st(d.prestigePts)+'.'],
     ['feast','Feast tile and Jopenbier ★','They score as printed.']],
     note:['A tie','goes to the most open taphouses, then the most goods.']}],

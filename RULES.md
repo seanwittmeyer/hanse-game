@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v109a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v1010a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -39,7 +39,7 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 
 - **Brew.** Brew 1 beer. Pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
 - **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the stack (its back shows only the line), or the charter if it is beside the board. **Several Ships of the same line may be docked.** Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line.
-- **Build.** Do one of these: **open a taphouse** where one of your dice waits (§5), **draw 2 buildings and raise 1** (§6), or **raise a prestige building** (§6). Then you may pay **2 grain** to do one of them a second time, the same one or another. There is no third time.
+- **Build.** Do one of these: **open a taphouse** where one of your dice waits (§5), **draw 2 buildings and raise 1** (§6), or **raise a prestige building** (§6). Then you may pay **2 grain** to build a second time: **open another taphouse** or **raise a prestige building**. A second Build draws no buildings of its own, but a taphouse opened with it still gives its town’s reward. There is no third time.
 - **Cellar.** Run your cellar line from left to right. **Age 2** is first: 2 age points, on one die or spread over two (§3). Then each basic building at home, once. Then the bonus of your Jopenbier tile, if it lies on a home site by now, even if you loaded it earlier on this visit (§3). Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
 
 ### A slot gives one of these
@@ -171,7 +171,9 @@ The Ship's line names the towns. Each player counts only their own taphouses and
 
 ## 6. Buildings
 
-**Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can pay for a building and have a place for the face-up one. If one is left in the stack, draw that one. Then reveal the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also lifts its line (§8).
+**Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can raise the face-up one: you can pay for it and have a place for it. If one is left in the stack, draw that one. Then reveal the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also makes every open taphouse on its line score more (§8).
+
+**To buy a line building, you need 2 open taphouses on its line.** Its Wharf side shows them under the cost. This holds wherever you raise it, on the Wharf or at home. If a line building lies face up and you have only 1, you can’t draw there; if you draw one with a basic building, you can raise only the basic one. **A building that a town gives you as its reward asks for nothing**, so your first taphouse can bring one.
 
 **Each benefit of a building is optional.** When you use a line building, you may take its effect, its extra hop, or both, the effect first. You can still take the hop when the effect can't be done.
 
@@ -218,13 +220,13 @@ The first player with 3 open taphouses on a line takes its token. Later, a playe
 
 When a Ship sails full and the Ship piece reaches the last space of the Ship track, finish the round, then play **one more full round**. Stop when the turn would come back to the first player marker, so that everyone has had the same number of turns. A Ship that sails after that changes nothing about the end. Ships still docked and dice still waiting in towns pay nothing.
 
-**Line value** is the number of line buildings of that line on the Wharf. It counts for everyone with open taphouses on that line.
+**Line value** is 2★ for each line building of that line on the Wharf. It counts for everyone, once for each open taphouse on that line. A near taphouse scores nothing else.
 
 | | ★ |
 |---|---|
-| Each open taphouse in a near town | 1 + line value |
-| Each open taphouse in a middle town | 3 + line value |
-| An open taphouse in a far city | 5 + line value |
+| Each open taphouse in a near town | line value |
+| Each open taphouse in a middle town | 2 + line value |
+| An open taphouse in a far city | 4 + line value |
 | Each line you lead | 3 |
 | Each building you raised on the Wharf (token) | 3, or 4 for a line building |
 | Each building at home | 1, or 2 for a line building |

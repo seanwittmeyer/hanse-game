@@ -10,8 +10,10 @@
 - A beer must be ready before it can be loaded, the Jopenbier too, at 6: *no one-off edge cases*. A building at home works only when you run your cellar line.
 - The number of docked Ships sets the hop price.
 - Only a full Ship takes casks to their towns. The die waits there until a Build opens the taphouse, at a price of the town's own, for a reward that depends on the town. No points for landing or for setting sail. Beer on a Ship that leaves part full gives a minor benefit.
-- You choose the town, a closer one or a farther one that you can reach with the beer. A middle town adds 2★ to its taphouse, and a far city more.
-- At Build, 2 grain buys a second Build.
+- You choose the town, a closer one or a farther one that you can reach with the beer. A middle town adds 2★ to its taphouse, and a far city 4★.
+- At Build, 2 grain buys a second Build. Since 2027-01-02 it opens a taphouse or raises a prestige building, and draws nothing.
+- **Buildings set what a taphouse is worth** (2027-01-02, by card): a taphouse scores 0, 2 or 4★ by distance, and 2★ for each line building of its line on the Wharf. To buy a line building you need 2 open taphouses on its line.
+- Each stack stays at 3 basic buildings over 3 line buildings, and an empty stack gives nothing. No race for the most taphouses yet: *we will consider that later*.
 - Buildings come in three kinds. Basic ones belong to no line. Medium ones belong to a line, lie under the basic ones, may stand over one, and are what makes a taphouse score more. Prestige ones may stand over anything. Nothing is built over at home. Buildings give goods along with their benefit.
 - Ships that sail full end the game: finish the round and play one more, with 5, 8 or 12 spaces on the track. Leading a line gives a power and 3★. Each line has its own first town.
 - A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn, except the town for your own die as its Ship sails (2027-01-02).
@@ -47,7 +49,8 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T3 | Each town has one price and one reward, printed on it: a building in eight towns, a recipe in Kampen, Lübeck and Danzig | Near is cheap, far is dear, and the lines become different roads | Prices from the die, or richer rewards far away | `cost`, `gift` in `TOWNS` |
 | T4 | The reward building is free: draw 2 of that line's stack, raise 1 on the Wharf or at home, or neither | Paying twice for one thing made opening feel like a bill | At half price, or the top one only | `open` in `engine.js` |
 | T5 | A die that never opened scores nothing | You said maybe 1 point a pip. In the test games it made players open fewer taphouses, at every player count | 1★ a pip | `score` |
-| T6 | A far city's taphouse gives 5★, a near one 1★, a middle one 3★ | Your +2 for the middle, and 2 more for the far | | `farPts`, `midPts` |
+| T6 | A town's building, given for free, asks for no second taphouse, also when it is a line building | Your first taphouse on a line can still bring its first shield. Shown on the page you chose from | It asks for 2, as a bought one does | `needs`, `raiseMoves` in `engine.js` |
+| T6b | The 2 taphouses are asked at home as well as on the Wharf | One rule for the tile, wherever it goes | Only on the Wharf | `needs` in `engine.js` |
 | T7 | I print your medium building as a **line building**, and in text I name its line: *Riga granary*. The tile itself shows only the color and the shield (the designer, 2027-01-01) | The name says what it is for | Any name you like | `rules-data.js`, `STYLE.md` |
 | T8 | A line building does what its basic one does, and gives 1 hop and 1★ more, for the same cost | Better without a new rule to learn. Hops are the scarcer good | New effects of their own | `lineHops`, `linePts` |
 | T9 | Four stacks, one beside each far city: 3 generic basic buildings on top, that line's 3 line buildings beneath. An open taphouse on the line lets you draw there | It keeps your "medium under basic in each stack". To lift a line, you first have to trade on it | One shared stack of basic ones, open to all | `stackDeal` |

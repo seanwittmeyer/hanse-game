@@ -36,7 +36,7 @@ const BASIC=[
   {id:'step',nm:'Move your worker',icon:'move-worker',show:'move-worker',get:'You move to any space but the one you are on.',at:'You start every turn this way.'},
   {id:'use',nm:'Use a building',icon:'use-building',show:'use-building',need:'The building stands in one of the two slots beside your space. You choose one of them.',get:'You do what the building shows. Each benefit is a choice, so you may take the extra hop of a line building alone. It serves every player, whoever raised it.',at:'After the action of your space, you do this or load a cask.'},
   {id:'ship',nm:'Bring in a Ship',icon:'station-harbor',show:'station-harbor > ship',need:'The port holds '+D.portRoom[3]+' Ships, or '+D.portRoom[2]+' with two players.',get:'You choose a face-up Ship, the top Ship of the deck or the charter. You take its cargo and dock it at a slot without a Ship.',at:'You do this at the Harbor. The Shipyard brings in only the charter.'},
-  {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, and when you open a taphouse in any of the other eight towns.'}]},
+  {id:'draw',nm:'Draw buildings',icon:'draw-building',show:'draw-building',need:'You have an open taphouse on that line, and you can pay for a building. If a line building lies on top, you need '+D.lineNeed+' open taphouses there.',get:'You draw the top '+D.buildDraw+' buildings of one stack and take 1. The other goes to the bottom.',at:'You do this at the Build space, but not when you build a second time, and when you open a taphouse in any of the other eight towns.'}]},
  {nm:'Taphouses',of:[
   {id:'place',nm:'Choose a town',show:'cask > land-die',need:'Your die is at least as old as the row asks. The town is the next one along the line, or you already have an open taphouse there. A far city also asks for a prestige building.',get:'You set the die in the lowest row of the town that has a free space and no piece of yours.',at:'You do this when a Ship with your die aboard sails full, also during another player’s turn.'},
   {id:'land',nm:'A die lands',icon:'land-die',show:'sail > land-die',get:'Your die leaves the Ship and waits in the town you chose. You can’t go further along the line until you open the taphouse.',at:'This happens when its Ship sails full.'}]}];
@@ -61,16 +61,17 @@ const COMPLEX=[
    ['quality-die > taphouse','You take your die back and stand a taphouse in its place.'],
    ['taphouse-'+D.leadAt+' > star-'+D.leadPts,'If you are the first with '+D.leadAt+' open taphouses on the line, or now have more than its leader, you take the line’s token.'],
    ['building / learn','You take the town’s reward. It is a recipe, or a building of its line: you {draw}, and {raise} without paying. You may also leave the building.'],
-   ['grain-'+D.againCost+' > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.',
-   more:'At the end of the game, a taphouse scores '+D.officePts+' point in a near town, '+D.midPts+' in a middle town and '+D.farPts+' in a far city, and 1 more for each line building of its line on the Wharf.'},
+   ['grain-'+D.againCost+' > open-taphouse / hall','If this was your first Build, you may pay '+D.againCost+' grain to open another taphouse or to raise a prestige building.']],by:'You make every choice.',
+   more:'At the end of the game, a taphouse scores '+D.shieldPts+' points for each line building of its line on the Wharf. It scores '+D.midPts+' more in a middle town and '+D.farPts+' more in a far city.'},
  {id:'raise',nm:'Raise a building',icon:'build',sub:'You do this at the Build space, or when a town gives you a building.',steps:[
    ['building / hall','You {draw} and take 1, or you choose a prestige building whose goal you have met. You may raise one prestige building in the game. When a town gives you the building, you draw from that town’s line.'],
+   ['building > taphouse-'+D.lineNeed,'To buy a line building, you need '+D.lineNeed+' open taphouses on its line. One that a town gives you asks for none.'],
    ['mark-down','You choose where it goes: a slot on the Wharf, or your next home site. On the Wharf, a line building may stand over a basic one, and a prestige building over either. Nothing is built over at home.'],
    [line(D.wharfCost)+' / '+line(D.siteCost[1])+' / '+line(D.siteCost[2]),'You pay '+cost(D.wharfCost)+' on the Wharf, '+cost(D.siteCost[1])+' on your second home site, or '+cost(D.siteCost[2])+' on your third. A building that a town gives you is free.'],
-   ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. A line building scores '+D.linePts+' more. On the Wharf, a line building also makes every taphouse on its line worth 1 point more, for every player. A basic building belongs to no line.'],
+   ['star-'+D.wharfPts+' / star-'+D.homePts+' / star-'+D.prestigePts,'You score '+D.wharfPts+' points on the Wharf, '+D.homePts+' at home, or '+D.prestigePts+' for a prestige building. A line building scores '+D.linePts+' more. On the Wharf, a line building also makes every taphouse on its line worth '+D.shieldPts+' points more, for every player. A basic building belongs to no line.'],
    ['building > feast','If your Jopenbier tile lay on that site, you {feast}.'],
    ['learn','If you raised it at home, you {learn} for nothing.'],
-   ['grain-'+D.againCost+' > build','You may pay '+D.againCost+' grain to build a second time.']],by:'You make every choice.'},
+   ['grain-'+D.againCost+' > open-taphouse / hall','If this was your first Build, you may pay '+D.againCost+' grain to {open} or to raise a prestige building.']],by:'You make every choice.'},
  {id:'cellar',nm:'Run your cellar line',icon:'station-cellar',sub:'You do this at the Cellar space. You may skip any step except the last.',steps:[
    ['station-age-'+D.startAge,'You {age} by '+D.startAge+' in all.'],
    ['building building building','You use each building at home once, from left to right.'],
@@ -85,7 +86,7 @@ const COMPLEX=[
 
 const CHECK=[
  {nm:'Actions with no icon of their own',of:[
-  [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain.']]},
+  [['build'],'Build a second time','Only the player aid says that it costs '+D.againCost+' grain, and that it draws no buildings.']]},
  {nm:'Icons that mean two things',of:[
   [['die-plus1'],'Die +1','It can mean that you increase a die, past ready too, or that a beer starts older.'],
   [['die-minus1'],'Die −1','On the Racking house you decrease a die. On the Guildhall a town asks for younger beer.'],

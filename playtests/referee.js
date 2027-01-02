@@ -21,6 +21,8 @@ for(const k in TILES)if(!TILES[k].base){const r=line(TILES[k].nm);same('building
 for(const k in PRESTIGE)same('prestige table',line(PRESTIGE[k].nm).length,3,k);
 same('final score',['Each open taphouse in a near town','Each open taphouse in a middle town','An open taphouse in a far city','Each line you lead','Your prestige building'].map(k=>num(line(k)[1])),[DIALS.officePts,DIALS.midPts,DIALS.farPts,DIALS.leadPts,DIALS.prestigePts]);
 
+{const r=/Line value\*\* is (\d)★ for each/.exec(fs.readFileSync(path.join(__dirname,'../RULES.md'),'utf8'));same('line value',r&&+r[1],DIALS.shieldPts);}
+
 // ---- the table as a player sees it ----
 const fullShip=x=>x.load.length>=x.b,ports=s=>s.slots.filter(x=>x.ship).map(x=>x.ship),aboard=(s,p)=>[].concat(...ports(s).map(h=>h.load),s.sail?s.sail.load.slice(s.sail.at):[]).filter(l=>l.p===p.id);
 const freeDice=(s,p)=>4-p.cellar.length-aboard(s,p).length-p.land.length,space=(s,p)=>p.cellar.length<3&&freeDice(s,p)>0;
@@ -49,13 +51,15 @@ const berth=s=>ports(s).length<{2:2,3:3,4:3}[s.np];
 const charter=s=>berth(s)&&!ports(s).some(h=>h.ch)?LN.map(l=>'ship '+l):[];
 const SITE=[[0,0],[2,1],[3,2]],can=(p,g,h)=>p.grain>=g&&p.hops>=h;
 const rank=k=>PRESTIGE[k]?3:TILES[k].base?2:1;
-function raises(s,p,k,won){const o=[],c=SITE[p.line.length];if(c&&(won||can(p,c[0],c[1])))o.push('raise '+k+' home');
+// a line building that is bought asks for 2 open taphouses on its line
+function raises(s,p,k,won){if(!won&&TILES[k]&&TILES[k].base&&onLine(p,TILES[k].line)<2)return [];const o=[],c=SITE[p.line.length];if(c&&(won||can(p,c[0],c[1])))o.push('raise '+k+' home');
   if(won||can(p,3,1))for(const i of ALL8){const on=s.slots[i].tile;if(!on||rank(on)<rank(k))o.push('raise '+k+' '+i);}return o;}
 const onLine=(p,l)=>LINES[l].towns.reduce((n,t)=>n+(p.off[t]||0),0);
 const GOAL={guildhall:(s,p)=>LN.some(l=>onLine(p,l)>=4),counting:(s,p)=>LN.every(l=>onLine(p,l)>0),great:(s,p)=>p.cellar.some(c=>c.d>=3),overseas:(s,p)=>['bruges','danzig','visby'].some(t=>p.off[t]),quay:(s,p)=>p.filled>=3};
 const raisedOne=p=>p.halls>0;
-function build(s,p){const o=[...new Set(p.land.filter(a=>can(p,...TOWNS[a.t].cost)).map(a=>'open '+a.t))];
-  LN.forEach(l=>{const st=s.stacks[l];if(st.length&&onLine(p,l)&&raises(s,p,st[st.length-1]).length)o.push('draw '+l);});
+// again: the Build that 2 grain buys draws no buildings
+function build(s,p,again){const o=[...new Set(p.land.filter(a=>can(p,...TOWNS[a.t].cost)).map(a=>'open '+a.t))];
+  if(!again)LN.forEach(l=>{const st=s.stacks[l];if(st.length&&onLine(p,l)&&raises(s,p,st[st.length-1]).length)o.push('draw '+l);});
   if(!raisedOne(p))s.prestige.forEach(k=>{if(GOAL[k](s,p))o.push(...raises(s,p,k));});return o;}
 const ups=(p,top,not)=>p.cellar.map((c,i)=>i!==not&&c.d<(top||BEERS[c.b].max)?'up '+c.b+c.d:'').filter(Boolean);
 function building(s,p,k,home){switch(TILES[k].base||k){
@@ -96,8 +100,8 @@ function allowed(s){const t=E.top(s),p=s.players[t.p],skip=o=>o.concat('skip');
     case 'recipe':return teach(s,p);
     case 'more':return skip(loads(s,p,[t.s]));
     case 'land':return ashore(s,p,s.sail.line,s.sail.load[t.i].d).map(x=>'land '+x);
-    case 'again':return ['again','skip'];
-    case 'build':return build(s,p);
+    case 'again':{p.grain-=2;const o=build(s,p,true);p.grain+=2;return o.length?['again','skip']:[];}
+    case 'build':return build(s,p,true);
     case 'take':{const o=[].concat(...[...new Set(s.stacks[t.line].slice(-t.n))].map(k=>raises(s,p,k,t.free)));return t.free?skip(o):o;}
     }
   return ['?'+t.k];}
@@ -148,7 +152,7 @@ function sailing(z,ev){let h=z.sail;ev.forEach(e=>{
 
 // ---- what must hold on any table ----
 function table(s){for(const p of s.players){same('four dice',p.cellar.length+aboard(s,p).length+p.land.length+E.dice(p),4);same('dice aboard',aboard(s,p).length,p.aboard);checks++;if(p.cellar.length>3||p.grain<0||p.hops<0||E.dice(p)<0)miss('a player board',J(p));
-    const r=E.score(s,p.id),v=l=>s.slots.filter(x=>x.tile&&TILES[x.tile]&&TILES[x.tile].base&&TILES[x.tile].line===l).length;let x=0;for(const t in TOWNS)x+=(p.off[t]||0)*({near:1,middle:3,far:5}[TOWNS[t].kind]+v(TOWNS[t].line));for(const l of LN)if(s.tokens[l]===p.id)x+=3;
+    const r=E.score(s,p.id),v=l=>s.slots.filter(x=>x.tile&&TILES[x.tile]&&TILES[x.tile].base&&TILES[x.tile].line===l).length;let x=0;for(const t in TOWNS)x+=(p.off[t]||0)*({near:0,middle:2,far:4}[TOWNS[t].kind]+2*v(TOWNS[t].line));for(const l of LN)if(s.tokens[l]===p.id)x+=3;
     p.line.forEach(k=>{x+=PRESTIGE[k]?5:TILES[k].base?2:1;});same('the score',x+(s.ref?s.ref[p.id]:0)+p.feast,r.total);}
     if(!s.over)same('room in the port',ports(s).length<=DIALS.portRoom[s.np],true);
   for(const t in TOWNS)D.SPOTS[TOWNS[t].kind].forEach((c,r)=>{const x=standing(s,t).filter(y=>y.r===r);checks++;if(x.length>c||new Set(x.map(y=>y.p)).size!==x.length)miss('spaces in a town',t+' row '+(r+1));});

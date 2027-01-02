@@ -542,7 +542,7 @@ const jopenTip=(j,home)=>pop('Jopenbier',home?'at home':'choose it when you brew
 const useTip=(k,A)=>pop(tnm(k),A?'on the Wharf':'at home',USES[k](A));
 // a building not yet raised: both of its sides, told apart only when they differ
 const raiseTip=k=>{const a=USES[k](1),b=USES[k](0),same=a.get===b.get;
-  return pop(tnm(k),TILES[k].line?LINES[TILES[k].line].nm+' line':'basic building',same?a:{pay:a.pay,more:a.more,get:a.get.slice(0,-1)+' on the Wharf, or '+b.get.slice(0,-1)+' at home.'});};
+  return pop(tnm(k),TILES[k].line?LINES[TILES[k].line].nm+' line':'basic building',Object.assign({need:TILES[k].line?DIALS.lineNeed+' open taphouses on this line, unless a town gives it to you.':''},same?a:{pay:a.pay,more:a.more,get:a.get.slice(0,-1)+' on the Wharf, or '+b.get.slice(0,-1)+' at home.'}));};
 const prestigeTip=(k,own)=>pop(tnm(k),'prestige building',{need:own?'':GOAL[k],more:POWER[k]+(own===2?' It works for everyone.':'')});
 const recipeTip=(b,p)=>{const B=BEERS[b],q=p||you(),a=E.startDie(q,b);return pop(bn(b),HC.STEP_NM[B.step],{need:E.crafts(q,b)?'':B.step==='strong'?'a town beer recipe first.':'a strong beer recipe first.',pay:goods(B.g,B.h)+'.',
   get:'a cask aged '+a+(a===B.max?', which is ready.':'. It is ready at '+B.max+'.')+(TRICK[b]?' '+TRICK[b]:'')});};
@@ -840,7 +840,7 @@ function renderBar(){
       if(sel.t){raiseUI(won);break;}
       prompt=won?'The town gives you a building from the '+LINES[t.line].nm+' stack for free.':'Raise one of these buildings.';
       acts=[...new Set(M.filter(m=>m.k==='raise').map(m=>m.t))].map(k=>btn(LU('hammer')+' '+tnm(k),pickSel({t:k}),'go',raiseTip(k))).join('')+btn('Show the tiles','showChoice()','ghost')+(won?Skip('Raise nothing'):'');break;}
-    case 'again':prompt='Build a second time?';acts=b(m=>m.k==='again',LU('hammer')+' Build again '+Gi(DIALS.againCost))+Skip('No');break;
+    case 'again':prompt='Open another taphouse or raise a prestige building?';acts=b(m=>m.k==='again',LU('hammer')+' Build again '+Gi(DIALS.againCost))+Skip('No');break;
     case 'build':buildUI();break;
     case 'also':prompt='Buy the slot’s hops too?';acts=b(m=>m.k==='hops',wonGoods(0,DIALS.hopsSlot)+' for '+Gi(E.hopPrice(S,p)))+Skip('No hops');break;
     case 'move':{prompt=LU('move-worker')+' Move your worker.';
@@ -1038,7 +1038,7 @@ function renderAid(){const A=MBD.AID;
 //==================================================================
 // a game begun under the build before this one goes on under these rules
 function carried(){const was=MBD.VERSION.was,o=was&&load(was);if(!o||o.schema!==was||o.over||!o.players)return null;
-  o.schema=KEY;o.log.unshift('<div>This game goes on in '+MBD.VERSION.n+'. A worker may now move to any other space.</div>');return o;}
+  o.schema=KEY;o.log.unshift('<div>This game goes on in '+MBD.VERSION.n+'.</div>');return o;}
 (function boot(){
   const want=new URLSearchParams(location.search).get('learn'),lg=want==='1'?load(LEARN_KEY):null;   // ?learn=new starts the guide, ?learn=1 goes on with it
   if(want&&!(lg&&lg.schema===KEY)){startLearn();return;}

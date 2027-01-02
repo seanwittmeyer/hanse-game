@@ -17,7 +17,7 @@ const PORT=['riga',0,2],SHOW=[['bergen',3,0],['london',0,2]],NEXT=[['novgorod',3
 const ROW=['duckstein','gose','broyhan','zerbster'],WAIT=['keut','mumme','bock'];
 const PRES=['overseas','guildhall','great'];
 const STACK={london:['chandlery2','tavern2','hopyard2','guild','weigh','hopyard'],bergen:['shipyard2','weigh2','pilothouse2','cold','shipyard','pilothouse'],
-  riga:['exchange2','granary2','racking2','exchange','racking','granary'],novgorod:['cold2','guild2','kiln2','tavern','chandlery','kiln']};    // the whole stacks, bottom to top
+  riga:['exchange2','racking2','granary2','exchange','racking','granary'],novgorod:['cold2','guild2','kiln2','tavern','chandlery','kiln']};    // the whole stacks, bottom to top
 
 function deal(E,colors){
   const s=E.newGame({players:NAMES.map((name,i)=>({name,color:colors[i]})),seed:1350,first:0});
@@ -76,24 +76,19 @@ const TURNS=[
  {p:0,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open a taphouse',x:'You pay the town’s price, and your die comes home.',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary',at:6},t:'Take the town’s reward',x:'Rostock gives a building for free. On the Wharf, everyone may use it.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
-  {m:{k:'again'},t:'Build a second time',x:'You may pay 2 grain to build once more.',go:'Click <b>Build again</b>.'},
-  {m:{k:'draw',l:'riga'},t:'Draw 2 buildings',x:'You may draw from any line where your taphouse is open.',go:'Click the <b>stack</b> beside Riga.'},
-  {m:{k:'raise',t:'exchange',at:'home'},t:'Take 1 of them',x:'The other one goes to the bottom of the stack.',go:'Click the <b>Exchange’s home side</b>.'},
-  {m:{k:'learn',b:'duckstein'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Duckstein</b>.'},
+  {m:{k:'raise',t:'granary',at:6},t:'Take the town’s reward',x:'You draw 2 and take 1 for free. On the Wharf, everyone may use it.',go:'Click the <b>Granary’s Wharf side</b>, then the <b>grain</b> slot beside Build.'},
   {m:{k:'tile',s:6},t:'Use a building',x:'The slot still gives its grain, and then the building works too.',go:'Click the <b>Granary</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'build'},t:'Move',go:'Click <b>Build</b>.'},
   {m:{k:'open',t:'rostock'},t:'Open your taphouse',go:'Click <b>Rostock</b>.'},
-  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'On the Wharf, a line building makes its line’s taphouses worth more.',go:'Click the <b>Granary’s home side</b>.'},
-  {m:{k:'learn',b:'gose'},t:'Take a recipe',go:'Click <b>Gose</b>.'},
+  {m:{k:'raise',t:'granary2',at:'home'},t:'Take the town’s reward',x:'On the Wharf, this shield would add 2 points to each taphouse on its line.',go:'Click the <b>Granary’s home side</b>.'},
+  {m:{k:'learn',b:'gose'},t:'Take a recipe',x:'A building raised at home brings a recipe.',go:'Click <b>Gose</b>.'},
   {m:{k:'tile',s:6},t:'Use a building',x:'Greta raised it, but anyone may use it.',go:'Click the <b>Granary</b> beside Build.'}]},
  // ---- round 5
  {p:0,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',x:'It runs from left to right on your own board.',go:'Click <b>Run the cellar line</b>.'},
   {m:{k:'use',t:'kiln'},t:'Use your first building',go:'Click the <b>Malt kiln</b>.'},
-  {m:{k:'use',t:'exchange',to:'hops'},t:'Use your second building',go:'Click <b>2 grain for 2 hops</b>.'},
   {m:{k:'load',s:3,c:0},t:'Load a cask',x:'The pilot has moved. Any Ship it reaches must leave.',go:'Click the <b>London Ship</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},

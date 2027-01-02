@@ -20,8 +20,9 @@ function beer(p,b){return (b==='jopenbier'?craft(p,b)||(p.jop?'You may brew it o
 function cask(p){const c=p.cellar;if(!c.length)return 'You have no cask to load.';if(c.some(E.ready))return '';
   return c.every(x=>x.b===c[0].b)?'Your '+BEERS[c[0].b].nm+' is not ready until '+BEERS[c[0].b].max+'.':'None of your casks is ready yet.';}
 const load=(s,p)=>E.docked(s)?cask(p):'No Ship is docked.';
-// what keeps a building from being raised: no place for it, or the goods for the nearest one
-function raise(s,p,t,at){const o=[at!=='wharf'&&E.costOf(p,true),at!=='home'&&E.wharfSlots(s,t).length&&E.costOf(p,false)].filter(Boolean);
+// what keeps a building from being bought: too few taphouses on its line, no place for it, or the goods for the nearest one
+function raise(s,p,t,at){if(E.needs(p,t))return 'You need '+DIALS.lineNeed+' open taphouses on this line.';
+  const o=[at!=='wharf'&&E.costOf(p,true),at!=='home'&&E.wharfSlots(s,t).length&&E.costOf(p,false)].filter(Boolean);
   if(!o.length)return at==='home'?'Your home sites are full.':at==='wharf'?'No slot has room for it.':'There is no place left for it.';
   const gap=c=>Math.max(0,c[0]-p.grain)+Math.max(0,c[1]-p.hops);return short(p,o.sort((a,b)=>gap(a)-gap(b))[0]);}
 const NEED={guildhall:'You need 4 taphouses on one line.',counting:'You need a taphouse on all 4 lines.',great:'You need a cask aged 3.',overseas:'You need a taphouse in a middle town.',quay:'You have to fill 3 Ships first.'};
@@ -41,11 +42,12 @@ function town(s,p,l,t,d){const ts=LINES[l].towns,i=ts.indexOf(t),T=TOWNS[t],a=E.
   if(T.kind==='far'&&!E.farKey(p))return 'You need a prestige building.';
   return 'No space is left for you.';}
 
-function builds(s,p){const o=[],seen={},off=LN.filter(l=>!E.lineCount(p,l));
+function builds(s,p,second){const o=[],seen={},off=LN.filter(l=>!E.lineCount(p,l));
   for(const a of p.land)if(!seen[a.t]){seen[a.t]=1;const w=short(p,TOWNS[a.t].cost);if(w)o.push({k:'open',t:a.t,why:w});}
   if(!p.land.length)o.push({k:'open',why:'You have no die waiting in a town.'});
-  for(const l of LN)if(!off.includes(l)){const w=draw(s,p,l);if(w)o.push({k:'draw',ls:[l],why:w});}
-  if(off.length)o.push({k:'draw',ls:off,why:off.length===1?'You need an open taphouse on this line.':off.length===LN.length?'You need an open taphouse first.':'You need an open taphouse on these lines.'});
+  if(second)o.push({k:'draw',ls:LN,why:'A second Build draws no buildings.'});
+  else for(const l of LN)if(!off.includes(l)){const w=draw(s,p,l);if(w)o.push({k:'draw',ls:[l],why:w});}
+  if(!second&&off.length)o.push({k:'draw',ls:off,why:off.length===1?'You need an open taphouse on this line.':off.length===LN.length?'You need an open taphouse first.':'You need an open taphouse on these lines.'});
   for(const t of s.prestige){const w=prestige(s,p,t);if(w)o.push({k:'raise',t,why:w});}
   return o;}
 function list(s){
@@ -57,7 +59,7 @@ function list(s){
       else if(p.at==='harbor'){const w=port(s);s.show.forEach((x,i)=>no({k:'ship',src:i},w));if(s.deck.length)no({k:'ship',src:'deck'},w);no({k:'ship',src:'charter'},charter(s));}
       else if(p.at==='build')return builds(s,p);
       break;
-    case 'build':return builds(s,p);
+    case 'build':return builds(s,p,true);
     case 'slot':{let ship=0;
       SLOTS.forEach((sl,i)=>{if(sl.sp!==p.at)return;const x=s.slots[i],buy=sl.good==='hops'?short(p,[E.hopPrice(s,p),0]):'';
         if(x.tile&&TILES[x.tile]){if(buy&&!TILES[x.tile].base)no({k:'tile',s:i},use(s,p,x.tile)&&buy);}else no({k:'hops',s:i},buy);

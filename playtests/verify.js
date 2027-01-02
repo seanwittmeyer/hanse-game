@@ -66,8 +66,13 @@ group('build');
   s=table(3);p=rich(s);S0(s);p.off.kampen=1;go(s,{k:'move',to:'build'});t('draw from the lines with your taphouse',E.legal(s).filter(m=>m.k==='draw').map(m=>m.l).join()==='london'&&!can(s,{k:'raise'}));
   go(s,{k:'draw',l:'london'});t('draw 2, take 1, and one must be taken',can(s,{k:'raise',t:'hopyard'})&&can(s,{k:'raise',t:'tavern'})&&!can(s,{k:'skip'}));
   go(s,{k:'raise',t:'hopyard',at:3});t('wharf 3 grain 1 hop, 3 points',p.grain===17&&p.hops===19&&p.pts.build===3&&s.slots[3].tile==='hopyard');t('the next one is revealed',E.faceUp(s,'london')==='tavern');
-  t('a basic building lifts no line',LN.every(l=>E.lineValue(s,l)===0));s.slots[5].tile='hopyard2';t('a line building lifts its own line by 1',E.lineValue(s,'london')===1&&E.lineValue(s,'riga')===0);s.slots[5].tile=null;t('a basic one needs an empty slot',E.wharfSlots(s,'tavern').length===7);t('a line building may stand over a basic one',E.wharfSlots(s,'tavern2').length===8);s.slots[2].tile='weigh2';t('but not over another',E.wharfSlots(s,'tavern2').length===7);t('a prestige one over anything',E.wharfSlots(s,'quay').length===8);
-  go(s,{k:'again'});t('a second time for 2 grain',p.grain===15&&E.top(s).k==='build');go(s,{k:'draw',l:'london'});go(s,{k:'raise',t:'tavern',at:'home'});go(s,{k:'learn'});t('and no third',E.top(s).k==='slot');
+  t('a basic building lifts no line',LN.every(l=>E.lineValue(s,l)===0));s.slots[5].tile='hopyard2';t('a line building lifts its own line by 2',E.lineValue(s,'london')===2&&E.lineValue(s,'riga')===0);s.slots[5].tile=null;t('a basic one needs an empty slot',E.wharfSlots(s,'tavern').length===7);t('a line building may stand over a basic one',E.wharfSlots(s,'tavern2').length===8);s.slots[2].tile='weigh2';t('but not over another',E.wharfSlots(s,'tavern2').length===7);t('a prestige one over anything',E.wharfSlots(s,'quay').length===8);
+  t('nothing to open and no goal met: no second Build, though the stack has more',E.top(s).k==='slot'&&s.stacks.london.length===1&&p.grain===17);
+  {const s=table(3),p=rich(s);S0(s);p.off.kampen=1;p.land=[{t:'rostock',w:0,d:1}];s.prestige=['quay'];p.filled=3;go(s,{k:'move',to:'build'});go(s,{k:'draw',l:'london'});go(s,{k:'raise',t:'hopyard',at:3});go(s,{k:'again'});t('a second time for 2 grain',p.grain===15&&E.top(s).k==='build');
+    t('it may open a taphouse or raise a prestige building, never draw',can(s,{k:'open',t:'rostock'})&&can(s,{k:'raise',t:'quay'})&&!can(s,{k:'draw'}));go(s,{k:'open',t:'rostock'});t('a town still gives its building',E.top(s).k==='take'&&E.top(s).free===1);go(s,{k:'raise',t:'exchange',at:4});t('and no third',E.top(s).k==='slot');}
+  {const s=table(3),p=rich(s);S0(s);s.stacks.riga=['racking2','granary2'];p.off.rostock=1;s.q=[{k:'slot',p:0},{k:'act',p:0}];p.at='build';t('one taphouse buys no line building',!can(s,{k:'draw'}));p.off.danzig=1;t('two on its line do',can(s,{k:'draw',l:'riga'}));
+    p.off={rostock:1,ribe:1};t('two on different lines do not',!can(s,{k:'draw',l:'riga'}));s.stacks.riga=['granary2','racking'];go(s,{k:'draw',l:'riga'});t('drawn with a basic one, only the basic one can be bought',can(s,{t:'racking',at:3})&&can(s,{t:'racking',at:'home'})&&!can(s,{t:'granary2'}));
+    p.off={};p.land=[{t:'rostock',w:0,d:1}];s.stacks.riga=['racking2','granary2'];s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'open',t:'rostock'});t('a first taphouse may be given one',can(s,{t:'granary2',at:3})&&can(s,{t:'racking2',at:'home'}));}
   s=table(3);p=rich(s);S0(s);p.off.ribe=p.off.rostock=1;s.stacks.riga=['granary','racking','exchange'];go(s,{k:'move',to:'build'});t('a line with no taphouse or no stack gives none',!can(s,{k:'draw',l:'london'})&&!can(s,{k:'draw',l:'novgorod'}));
   {const x=E.clone(s);go(x,{k:'draw',l:'bergen'});t('a stack of one: draw the one',[...new Set(E.legal(x).map(m=>m.t))].join()==='weigh');}
   go(s,{k:'draw',l:'riga'});go(s,{k:'raise',t:'racking',at:3});t('the other goes to the bottom',s.stacks.riga.join()==='exchange,granary');
@@ -118,7 +123,7 @@ group('loading and sailing');
   s.q=[{k:'slot',p:0},{k:'act',p:0}];p.at='build';p.grain=1;t('the price must be paid',!can(s,{k:'open'}));p.grain=2;s.stacks.bergen=['weigh','pilothouse','shipyard'];go(s,{k:'open',t:'ribe'});
   t('open: the price paid, the die back, a taphouse there',p.grain===0&&p.off.ribe===1&&E.dice(p)===4&&!p.land.length&&far()==='ribe:2,bergen:5');
   t('Ribe gives a building, free',E.top(s).k==='take'&&can(s,{t:'shipyard',at:'home'})&&can(s,{t:'pilothouse',at:3})&&can(s,{k:'skip'}));go(s,{k:'raise',t:'pilothouse',at:3});t('free it is, and the other goes to the bottom',p.grain===0&&s.slots[3].tile==='pilothouse'&&p.pts.build===3&&s.stacks.bergen.join()==='shipyard,weigh');
-  s=table(3);p=rich(s);p.land=[{t:'luebeck',w:0,d:1}];p.at='build';s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'open',t:'luebeck'});t('Lübeck gives a recipe for 1 hop',E.top(s).k==='recipe'&&p.hops===19&&p.grain===20);go(s,{k:'learn'});t('then a second build is on offer',E.top(s).k==='again');
+  s=table(3);p=rich(s);p.land=[{t:'luebeck',w:0,d:1},{t:'kampen',w:0,d:1}];p.at='build';s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'open',t:'luebeck'});t('Lübeck gives a recipe for 1 hop',E.top(s).k==='recipe'&&p.hops===19&&p.grain===20);go(s,{k:'learn'});t('then a second build is on offer',E.top(s).k==='again');
   t('every town has a price and a reward',Object.values(TOWNS).every(x=>x.cost[0]+x.cost[1]>0&&/^(building|recipe)$/.test(x.gift)));}
 {const take=(m,st,n,free)=>{const s=table(3),p=s.players[0];p.grain=9;p.hops=3;s.stacks.riga=st;p.at='build';s.q=[{k:'slot',p:0},{k:'take',p:0,line:'riga',n,free}];go(s,m);return s;};
   t('raised after drawing 3',take({k:'raise',t:'granary',at:1},['kiln','racking','exchange','granary'],3).stacks.riga.join()==='racking,exchange,kiln');
@@ -222,8 +227,8 @@ for(const ch of [0,1]){const s=table(3),p=s.players[0],r=s.round;s.full=DIALS.tr
   go(s,{k:'move',to:'harbor'});go(s,{k:'skip'});const m=E.legal(s).find(x=>x.k==='load');t((ch?'a charter':'a Ship')+' that sails full fills the track',!!m&&(go(s,m),s.ending&&!s.over&&s.full===DIALS.track[3]&&s.lastRound===r+1));
   for(let i=0;i<200&&!s.over;i++)go(s,E.legal(s).find(x=>x.k==='skip')||E.legal(s)[0]);t('the round is finished and one more played, equal turns',s.over&&s.round===r+1&&s.players[0].turns===2&&s.players.every(x=>x.turns===2));}
 {
-  const z=table(3),p=z.players[0];p.off={kampen:2,bruges:1,london:1,ribe:1};z.slots[0].tile='hopyard2';z.slots[1].tile='tavern2';z.slots[2].tile='granary';p.land=[{t:'ribe',w:1,d:2}];const r=E.score(z,0);t('taphouses '+r.offices+' and lines '+r.lines+', a waiting die nothing',r.offices===11&&r.lines===8&&r.total===19);
-  z.players[1].off={ribe:19};z.players[1].grain=0;t('ties go to more taphouses',E.ranking(z)[0].id===1);}
+  const z=table(3),p=z.players[0];p.off={kampen:2,bruges:1,london:1,ribe:1};z.slots[0].tile='hopyard2';z.slots[1].tile='tavern2';z.slots[2].tile='granary';p.land=[{t:'ribe',w:1,d:2}];const r=E.score(z,0);t('taphouses '+r.offices+' and lines '+r.lines+', a waiting die nothing',r.offices===6&&r.lines===16&&r.total===22);
+  z.players[1].off={danzig:11};z.players[1].grain=0;t('ties go to more taphouses',E.ranking(z)[0].id===1);}
 
 group('the guided opening');
 {const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='';const took=[];
@@ -231,10 +236,10 @@ group('the guided opening');
     if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);});
   t('every step is one legal move'+(broke&&': '+broke),!broke);
   t('a step says one short thing',L.STEPS.every(x=>x.read||(x.x||'').replace(/<[^>]*>/g,'').length<=80));
-  t('the recipes taken can be paid for: '+took.join(', '),took.join()==='1/1 of 0 1/0,2/0 of 1 2/2');
+  t('the recipes taken can be paid for: '+took.join(', '),took.join()==='2/0 of 1 2/2');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===7);
-  t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='cellar'&&!s.slots[3].ship&&s.slots[2].ship.line==='bergen'&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&a.land[0].w!==undefined&&s.slots[6].tile==='granary'&&a.line.join()==='kiln,exchange'&&b.line.join()==='cold,granary2'&&a.recipes.join()==='gruit,hopped,duckstein'&&b.recipes.join()==='gruit,hopped,gose');}
+  t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='cellar'&&!s.slots[3].ship&&s.slots[2].ship.line==='bergen'&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&a.land[0].w!==undefined&&s.slots[6].tile==='granary'&&a.line.join()==='kiln'&&b.line.join()==='cold,granary2'&&a.recipes.join()==='gruit,hopped'&&b.recipes.join()==='gruit,hopped,gose');}
 
 group('what is not possible says why');
 {const W=require('../why.js'),sig=x=>x.map(String).join(':'),bad=[],kinds={};let n=0,shown=0;

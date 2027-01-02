@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.9 “Free to Roam”** — `play.html`, KEY `hanse-v109a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.10 “Raise the Line”** — `play.html`, KEY `hanse-v1010a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -71,7 +71,7 @@ The target depth and the lessons we steer by:
 
 | Comp | Its soul | What we take |
 |---|---|---|
-| **Lisboa** (Lacerda) | a relentless multi-use squeeze + system interlock | **the interlock**: a cask lands in a town, a Build turns it into a taphouse and pays you a building, and the line building on the Wharf makes that taphouse score |
+| **Lisboa** (Lacerda) | a relentless multi-use squeeze + system interlock | **the interlock**: a cask lands in a town, a Build turns it into a taphouse and pays you a building, and the line building on the Wharf makes that taphouse score. A shop in Lisboa earns nothing until a public building matches it; a near taphouse earns nothing until a shield of its line stands on the Wharf |
 | **Great Western Trail** (Pfister) | a player-built track; tempo; win by several engines | a **shared board players build into**, cellar lines that grow with you, and winning by several engines |
 | **Orléans** (Stockhausen) | steerable variance (bag-building) | **random tiles as small incentives**: what lies on top of the stacks differs every game |
 | **Agricola** (Rosenberg) | one rule → a whole decision economy; scarcity/blocking | scarce **cellar spaces, slots and berths**; the race for the last berth; prestige buildings as asymmetric powers |
@@ -84,7 +84,7 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.9 “Free to Roam”
+## 6. The current architecture — v10.10 “Raise the Line”
 
 **In one breath.** Move your worker to another space, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
@@ -92,8 +92,8 @@ starts with Age 2 and ends by moving the pilot. A **slot** gives its good and th
 beer goes onto a shared Ship with its die on it. When the Ship is **full** it sails at
 once and the dice **land**, the one loaded first going first: each owner picks a town on the line, and the die waits there. At **Build** you **open** a taphouse where a die waits: you pay the
 town's price, the die comes home, and the town gives you a building or a recipe. Or you draw 2 buildings and raise 1, or raise a prestige building. For 2 grain
-you build a second time. A building goes on the **Wharf**, where everyone may use it, or **home**,
-where it joins your cellar line. A **line building** on the Wharf also lifts every open taphouse on its line. The **pilot** sends off Ships that are not full
+you open another taphouse or raise a prestige building. A building goes on the **Wharf**, where everyone may use it, or **home**,
+where it joins your cellar line. A **line building** on the Wharf adds 2★ to every open taphouse on its line, and a near taphouse scores nothing else. The **pilot** sends off Ships that are not full
 in time. When enough Ships have sailed full, the round is finished and one more is played.
 
 **The shape, system by system:**
@@ -104,7 +104,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   town's price on it. Brew, send and open have to be kept in step: a house that only brews runs out of dice, and one that only builds has nothing to open.
 - **The goods** — grain and hops, from slots and cargo. They pay for beer, buildings and taphouses. Hops
   cost as much grain as there are Ships docked. A slot keeps its good under a building, so the game gives more, and asks more, as the Wharf fills.
-- **The choice as the Ship sails** — a near town asks for young beer and a small price, a far one for old beer and a high one. Distance pays points; buildings at home multiply them.
+- **The choice as the Ship sails** — a near town asks for young beer and a small price, a far one for old beer and a high one. Distance pays 0, 2 or 4★; the line buildings on the Wharf pay the rest.
 - **The craft** — house, town, strong, masterpiece. You learn by building at home, by opening a taphouse in Kampen, Lübeck or Danzig, or on a
   Cellar visit with every cellar space filled, for a price.
 - **The masterpiece** — the Jopenbier: choose its tile by the bonus on show, brew it, age it to 6, load it, turn the
@@ -116,7 +116,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
 - **Three kinds of building** — *basic* ones belong to no line and bring goods and effects. *Line* buildings come later, give more, and are the only thing that
   makes taphouses worth more. *Prestige* ones open the far cities: at home for you, on the Wharf for everybody.
 - **The stacks** — one beside each far city, 3 basic buildings over that line's 3 line buildings, the top tile face up. An open taphouse on the line lets you
-  draw there, so to lift a line you first have to trade on it.
+  draw there, and two let you buy a line building, so to lift a line you first have to trade on it. Nobody draws twice in a turn, except through a town's reward.
 - **One board** — the Wharf on the left, the four lines on the right, 711 × 406 mm in six panels.
 - **The clock** — the Ship track: 5, 8 or 12 Ships that sail full, with 2, 3 or 4 players. A Ship sent off early goes under the stack and counts for nothing. So the
   end comes from an act that pays somebody.
@@ -130,7 +130,7 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   data and three functions: `legal`, `apply`, `score`. **`ai.js`** plays it. The page, the AI and the
   harness all drive the same engine.
 - **`playtests/referee.js`** — a second reading of `RULES.md`, compared with the engine at every decision of whole games.
-- **`playtests/verify.js`** — the rule battery (294 checks, the guided opening among them, whole games of random moves that
+- **`playtests/verify.js`** — the rule battery (302 checks, the guided opening among them, whole games of random moves that
   check dice, goods, port and recipes after every move). Seconds. **Always** after a rules change.
 - **`playtests/match.js <games> <tier,tier,…>`** — AI seats against each other, seats rotated, with
   what the games looked like: length, points by source, visits, Ships full and part full, beers,
@@ -260,6 +260,31 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.10 — Raise the Line (2027-01-02, designer-ruled — `KEY hanse-v1010a`)
+
+**What was asked**, after the designer's first game. The building stacks are a race that *"could be unwinnable by a significant number of players based on player order alone"*, yet buildings should stay *"a conscious challenge"*. *"I like the idea of the buildings
+defining scoring values, so our wharf and the build action needs to support this."* *"We need a better way to motivate players to open offices in any given lane."* The model is Lisboa, where a shop scores only through a matching public office.
+
+**What was ruled**, from three drawn options. (1) A taphouse scores 0, 2 or 4★ by distance, where it scored 1, 3 or 5, and **2★ for each line building of its line on the Wharf**, where it was 1. (2) **To buy a line building you need 2 open taphouses on its line.** One that a town
+gives asks for none. (3) **The second Build, for 2 grain, opens a taphouse or raises a prestige building and draws nothing.** The stacks stay at 3 basic over 3 line buildings, and a race for the most taphouses waits.
+
+**Why.** In that first game three turns at Build took all six buildings from the Bergen stack before the designer's first taphouse there opened: two town rewards, two paid second Builds and a turn that drew twice. A second Build no longer draws, and the three line buildings now ask for a second taphouse unless a town gives them.
+
+**What the tests showed.** 48 games a version by searching players with little thinking time, a third each with 2, 3 and 4 players, on the same deals. Clues only:
+
+| | v10.9 | v10.10 | The slot decides | Busy lines pay |
+|---|---|---|---|---|
+| Points from matching line buildings | 22% | 41% | 33% | 23% |
+| Town rewards lost to an empty stack | 48% | 30% | 29% | 25% |
+| Round of the first line building · with 2 players | 8 · 11 | 13 · 20 | 13 · 19 | 14 · 20 |
+| Rounds | 28 | 31 | 30 | 28 |
+| Taphouses on a player's busiest line | 51% | 56% | 54% | 49% |
+| The winner's lead, points | 7 | 11 | 10 | 11 |
+
+**Turned down.** *The slot decides*: a line building on a grain slot lifts near taphouses, on a hops slot the farther ones. *Busy lines pay*: the old score, and 2 grain for each shield as you open. Letting anyone draw from any stack filled the Wharf far too fast in a few games and was stopped.
+
+**In the app**, a game begun under v10.9 does not go on: the same table would score differently. The guided opening lost its paid draw, so Greta now raises one building and not two.
 
 ### v10.9 — Free to Roam (2027-01-02, designer-ruled — `KEY hanse-v109a`)
 
@@ -717,7 +742,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.9 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.10 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. The designer has played the first game by a person, 14 rounds of v10.8 against two computer players; what it showed is in the v10.9 entry of §9. A table of people comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 
@@ -783,7 +808,10 @@ strong beer. (3) *The same as a power* of a prestige building or a line's token:
 - **Do two players still leave Ships empty?** The game no longer hangs on it, but about one Ship in three still goes out empty.
 - **Does the first player win too seldom?** In tests of the new ending they won 13 of 68 two-player games, 5 of 20 with three and 3 of 20 with four.
 - **Do 4 dice pinch in the right way?** Running short should feel like a plan gone one step too far, never like a lost turn.
-- **Is a second Build a real choice?** Searching players buy it about twice a game each.
+- **Is a second Build a real choice?** It now needs a second waiting die or a prestige goal. Before, searching players bought it about twice a game each.
+- **Does everyone crowd onto one line?** Shields pull taphouses together: 56% of a player's stood on one line in the tests, and the winner's lead grew from 7 to 11 points.
+- **Is the first line building too late with two players?** Round 20 in the tests. One taphouse instead of two would be the lever.
+- **Does a face-up line building block a stack?** With one taphouse there you can't draw until you open a second.
 - **Is a Build turn too long?** Open, draw, place, take a recipe, build again, then a slot. Watch the others wait.
 - **Who opens first on a line, and does a free building outrun a paid one?**
 - **Is filling a Ship worth it?** It pays nothing by itself. Do people hold back the last cask?

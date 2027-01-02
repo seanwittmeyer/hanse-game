@@ -25,7 +25,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | waiting die | your die in a town, from the moment its Ship sails full until you open the taphouse there | die-N | waiting dice · no | landed cask |
 | price · reward | what a town asks when you open a taphouse there, and what it gives: a building of its line or a recipe | | · no | fee, bonus |
 | taphouse space | one house-shaped place in a row; a waiting die fills it too | | taphouse spaces · no | slot |
-| line value | the number of line buildings of that line on the Wharf | | · no | multiplier |
+| line value | what each open taphouse on a line scores from the Wharf: 2★ for each line building of that line there | | · no | multiplier |
 | line token | the token of the player who leads a line, 3★ and a power | presence | line tokens · no | majority |
 | player board | 3 cellar spaces and the cellar line, in two layers | | · no | mat |
 | starting building | the basic building standing on your first home site from setup | building | · no | hand |
@@ -50,7 +50,7 @@ v8 registry is `archive/v8/STYLE.md`; older ones are in `archive/records/STYLE-p
 | the Ship stack | the face-down Ships; one that leaves before it is full goes back under it | | · no | deck |
 | the Ship track | the spaces on the jetty, where the **Ship piece** counts the Ships that sail full; its end brings the last round and one more. The cog with an arrow means *move it one space forward* | `ship-piece` · `move-ship` | · no | round track |
 | basic building | a two-sided tile that belongs to no line: wharf side, home side | building | basic buildings · no | Venture, Work |
-| line building | the better twin of a basic building, in one line's colour and with its shield: 1 hop and 1★ more, and on the Wharf it lifts its line. It lies under the basic ones in its stack and may stand over one on the Wharf. It prints the same name as its basic twin; the colour and the shield say the line. Where a text has to tell the two apart, it names the line: *Riga granary* | building | line buildings · no | medium, brick, level 2 |
+| line building | the better twin of a basic building, in one line's colour and with its shield: 1 hop and 1★ more, and on the Wharf it lifts its line. To buy one you need 2 open taphouses on its line, which its Wharf side shows under the cost; a town’s reward asks for none. It lies under the basic ones in its stack and may stand over one on the Wharf. It prints the same name as its basic twin; the colour and the shield say the line. Where a text has to tell the two apart, it names the line: *Riga granary* | building | line buildings · no | medium, brick, level 2 |
 | prestige building | a one-sided tile with a goal and a power, 5★; at home for its owner, on the Wharf for everyone | hall | prestige buildings · no | level 2 |
 | stack | the buildings beside a far city, 3 basic ones over that line's 3 line buildings, the top one **face up** | | stacks · no | hand, deck |
 | feast tile | what a building raised over a Jopenbier tile earns: 9 · 6 · 4 · 2★ | | feast tiles · no | |
@@ -74,7 +74,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **load** | put a ready beer's tile, with its die, on the lowest free berth. Prints **Load 1** | embark |
 | **land** | as its Ship sails full, a die goes from the Ship into a town its owner chooses and waits there: a die over a town square (`land-die`) | deliver, arrive |
 | **open** | at Build: pay the town's price, take the die back, stand the taphouse up, take the reward: a hand setting a house down (`open-taphouse`) | convert |
-| **build a second time** | pay 2 grain after any Build action to do another | extra action |
+| **build a second time** | pay 2 grain after a Build to open another taphouse or raise a prestige building. It draws no buildings | extra action |
 | **sail** | a full Ship goes, and every die aboard lands | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
 | **raise** | put up a building, at Build, or free as a town's reward. The space prints **Build** | construct, win |
@@ -92,7 +92,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 
 **Arrows.** A small gold ▸ is *then*, or *for that you get*: the steps of the cellar line, a cost and what it earns. A double arrow on a tile is *swap, either way*.
 
-**Every building reads the same way.** The name is top left, after its shield if it has one. What it asks is top right: its cost, or a prestige building's goal. What it does is bottom left. What it
+**Every building reads the same way.** The name is top left, after its shield if it has one. What it asks is top right: its cost, with the 2 taphouses of a line building under it, or a prestige building's goal. What it does is bottom left. What it
 earns is bottom right, in a frame. A line building takes its line's colour and shield; a basic one takes neither. The gradient stays light enough to see the painting behind the icons.
 
 **Faces in icons.** A building, beer, Ship or token prints its name and icons, and nothing that a common rule already says. The order is: what sets it off, or what
@@ -103,7 +103,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | Sign | Says |
 |---|---|
 | the kettle · the crane · Harbor's Ship · the sail | as you brew · as you load · as you bring in a Ship · as you fill a Ship |
-| a wooden house | a taphouse: the piece itself |
+| a wooden house | a taphouse: the piece itself. With a number, you need that many on the line |
 | 1 · 2 · 3 in the corner of a Ship's berths | the order in which the berths fill, from the bottom up |
 | a cask & Ship's sail, in the last berth | this cask fills the Ship, and it sails |
 | the market stall | open a taphouse |
@@ -123,7 +123,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | an icon in a line of the app's text | the trimmed copy in `art/ui/` (`art/tools/trim.py` makes it), so the drawing fills its height; its middle on the middle of the capitals, one size with or without a number; it never makes the line, pill or button taller |
 | a mug with a *Gruit* banner | a Gruit that you brew without paying (`gruit`) |
 | a signpost with two boards | use the building in one of the space's two slots, this way or that way (`use-building`). The building alone is only the piece |
-| a trade line's shield on a building | it is a line building: on the Wharf it lifts its line. The reward frame prints only its points |
+| a trade line's shield on a building | it is a line building: on the Wharf it is worth 2★ to every open taphouse on its line. The reward frame prints only the builder's own points |
 | a grain on a cream square | a grain slot |
 | a grain with a question mark, an arrow, 2 hops | buy 2 hops at the hop price: on every hops slot, and at the head of the hop price panel, which shows the price now |
 | a slash · a double arrow on a tile | or · swap, either way |

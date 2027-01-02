@@ -80,7 +80,8 @@ const leads=(s,p,l)=>s.tokens[l]===p.id;
 function hopPrice(s,p){if(has(p,'counting'))return 1;const c=DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,docked(s))];return Math.max(1,c-(leads(s,p,'london')?1:0));}
 function lineCount(p,l){let n=0;for(const t of LINES[l].towns)n+=p.off[t]||0;return n;}
 const pieces=p=>{let n=0;for(const t in p.off)n+=p.off[t];return n;};
-function lineValue(s,l){let n=0;for(const x of s.slots)if(x.tile&&TILES[x.tile]&&TILES[x.tile].line===l)n++;return n;}
+// what every open taphouse on a line scores beyond its town: the line's buildings on the wharf set it
+function lineValue(s,l){let n=0;for(const x of s.slots)if(x.tile&&TILES[x.tile]&&TILES[x.tile].line===l)n++;return n*DIALS.shieldPts;}
 const knows=(p,step)=>p.recipes.some(b=>BEERS[b].step===step);
 // is this player's craft ready for it: a town recipe opens the strong ones, a strong recipe the masterpiece
 const crafts=(p,b)=>{const st=BEERS[b].step;return st==='strong'?knows(p,'town'):st==='master'?knows(p,'strong'):true;};
@@ -122,8 +123,10 @@ const costOf=(p,home,free)=>{const c=home?DIALS.siteCost[p.line.length]:DIALS.wh
 const pays=(p,c)=>!!c&&p.grain>=c[0]&&p.hops>=c[1];
 const canHome=(p,free)=>pays(p,costOf(p,true,free));
 const faceUp=(s,l)=>s.stacks[l][s.stacks[l].length-1];
+// a line building that is bought asks for taphouses on its line; one that a town gives does not
+const needs=(p,t)=>isLine(t)&&lineCount(p,TILES[t].line)<DIALS.lineNeed;
 // the places one building could be raised now
-function raiseMoves(s,p,t,free){const o=[];if(canHome(p,free))o.push({k:'raise',t,at:'home'});
+function raiseMoves(s,p,t,free){const o=[];if(!free&&needs(p,t))return o;if(canHome(p,free))o.push({k:'raise',t,at:'home'});
   if(pays(p,costOf(p,false,free)))for(const i of wharfSlots(s,t))o.push({k:'raise',t,at:i});return o;}
 // the slots building t may stand on: an empty one; a line building also over a basic one, a prestige building over either
 function wharfSlots(s,t){const out=[],r=rank(t);for(let i=0;i<8;i++){const x=s.slots[i].tile;if(!x||rank(x)<r)out.push(i);}return out;}
@@ -169,10 +172,11 @@ function tileMoves(s,p,t,side){
 }
 // a building's benefits are separate: the extra hop of a line building may be taken without its effect. Where the effect only gives goods there is nothing to choose
 function useMoves(s,p,t,side){const o=tileMoves(s,p,t,side);return isLine(t)&&!PLAIN.includes(TILES[t].base)?o.concat({k:'hop'}):o;}
-function buildMoves(s,p){
+// second: the Build that 2 grain buys, which opens a taphouse or raises a prestige building and draws nothing
+function buildMoves(s,p,second){
   const o=[],seen={};
   for(const a of p.land)if(!seen[a.t]&&canOpen(p,a.t)){seen[a.t]=1;o.push({k:'open',t:a.t});}   // a die that waits in a town
-  for(const l of LN)if(s.stacks[l].length&&lineCount(p,l)>0&&raiseMoves(s,p,faceUp(s,l)).length)o.push({k:'draw',l});   // draw from a line you have a taphouse on, if you can pay for what you take
+  if(!second)for(const l of LN)if(s.stacks[l].length&&lineCount(p,l)>0&&raiseMoves(s,p,faceUp(s,l)).length)o.push({k:'draw',l});   // draw from a line you have a taphouse on, if you can pay for what you take
   if(prestiges(p)<DIALS.prestigeEach)s.prestige.forEach(t=>{if(met(p,t))o.push.apply(o,raiseMoves(s,p,t));});
   return o;
 }
@@ -209,8 +213,8 @@ function legal(s){
     case 'recipe':return learnable(s,p).map(b=>({k:'learn',b}));
     case 'land':return landMoves(s,p,t.i);
     case 'more':{const o=s.slots[t.s].ship?loadMoves(s,p,t.s):[];return o.length?o.concat(SKIP):o;}
-    case 'again':{if(p.grain<DIALS.againCost)return [];p.grain-=DIALS.againCost;const o=buildMoves(s,p).length;p.grain+=DIALS.againCost;return o?[{k:'again'},SKIP]:[];}
-    case 'build':return buildMoves(s,p);
+    case 'again':{if(p.grain<DIALS.againCost)return [];p.grain-=DIALS.againCost;const o=buildMoves(s,p,true).length;p.grain+=DIALS.againCost;return o?[{k:'again'},SKIP]:[];}
+    case 'build':return buildMoves(s,p,true);
     case 'take':{const st=s.stacks[t.line],o=[];new Set(st.slice(st.length-t.n).reverse()).forEach(x=>o.push.apply(o,raiseMoves(s,p,x,t.free)));return t.free&&o.length?o.concat(SKIP):o;}
   }
   return [];
@@ -375,7 +379,7 @@ function ranking(s){return s.players.map(p=>({id:p.id,total:score(s,p.id).total,
 // how many Cellar visits until the pilot reaches each slot
 const pilotNext=(s,i)=>Math.ceil((((i-s.pilot+8)%8)||8)/DIALS.pilotSteps[s.np]);
 
-const E={D,newGame,ships,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,targets,pieces,met,has,room,leads,
+const E={D,newGame,ships,clone,reshuffle,legal,apply,actor,top,score,ranking,docked,hopPrice,lineCount,lineValue,needs,targets,pieces,met,has,room,leads,
   brewable,crafts,startDie,beerAge,ready,lying,wharfSlots,tileMoves,LEARN,TN,rnd,canHome,costOf,faceUp,nextRow,prestiges,learnable,pilotNext,isLine,dice,canOpen,farKey,townPts};
 if(typeof module!=='undefined'&&module.exports)module.exports=E;else root.MBE=E;
 })(typeof self!=='undefined'?self:this);
