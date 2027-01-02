@@ -195,6 +195,15 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
 *Newest first. The v8 line is in `archive/v8/DESIGN.md` §9; everything before v8.0 is in
 `archive/records/DESIGN-HISTORY-pre-v8.md`.*
 
+### Ships show their spaces again, and one font (2027-01-02, designer-ruled — no rules change, same `KEY`)
+
+*"Previous ship tiles were easier to read [...] what we have is cleaner but it lost some of the legibility."*
+
+- Each berth on a Ship is a dashed space again, with 1, 2, 3 in its corner from the bottom up, and a cask. The last one shows a cask & the Ship sailing. The header,
+  the soft berths and the cargo stay as they were.
+- v9.8 named Georgia in the style of every building, beer and Ship tile. Until then they took the page's own font, Iowan Old Style, which is narrower. Nobody had asked for the
+  change and no reason was on record. All pieces and boards are back in Iowan Old Style. Titles stay in Pirata One.
+
 ### Hops are bought, and the slot says so (2027-01-02, designer-asked — no rules change, same `KEY`)
 
 From the designer's play of the guided opening: *"the board shows 2-hops on half of the slots but this looks like you gain 2 hops, not that it's an exchange space."*

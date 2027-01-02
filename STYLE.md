@@ -105,6 +105,8 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 |---|---|
 | the kettle · the crane · Harbor's Ship · the sail | as you brew · as you load · as you bring in a Ship · as you fill a Ship |
 | a wooden house | a taphouse: the piece itself |
+| 1 · 2 · 3 in the corner of a Ship's berths | the order in which the berths fill, from the bottom up |
+| a cask & Ship's sail, in the last berth | this cask fills the Ship, and it sails |
 | the market stall | open a taphouse |
 | a tapped cask and a tankard | serve a cask |
 | a book with a quill and a plus | learn a recipe; the plain book is the recipe itself |
@@ -127,7 +129,7 @@ beside the reward frame: 38 characters at most. It adds no rule that the icons l
 | a slash · a double arrow on a tile | or · swap, either way |
 | a small player figure | the number of players it is for |
 
-**Type.** Pirata One is for titles only: beers on recipe cards, towns, the four spaces. Everything else is Georgia.
+**Type.** Pirata One is for titles only: beers on recipe cards, towns, the four spaces. Everything else on a board or a piece is Iowan Old Style, the font of the app and the print kit. Where a computer does not have it, Palatino and then Georgia stand in.
 
 ## §3. Canonical orders (every surface, no exceptions)
 
