@@ -203,6 +203,8 @@ Hard-won across v0.9 → v8, in the words of the builds that taught them; they c
   the soft berths and the cargo stay as they were.
 - v9.8 named Georgia in the style of every building, beer and Ship tile. Until then they took the page's own font, Iowan Old Style, which is narrower. Nobody had asked for the
   change and no reason was on record. All pieces and boards are back in Iowan Old Style. Titles stay in Pirata One.
+- *"Visually center the wharf icons on the 4 main spaces."* The icon of each space stands in the middle of what its ribbon leaves open. At Build, the cost moved from beside the
+  icon to a dark pill under the name, as a building tile prints it. The icons in the slots are 30% smaller.
 
 ### Hops are bought, and the slot says so (2027-01-02, designer-asked — no rules change, same `KEY`)
 
