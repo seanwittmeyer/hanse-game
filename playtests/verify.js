@@ -122,7 +122,7 @@ group('loading and sailing');
   const far=x=>E.targets(s,p,'bergen').map(y=>y.join(':')).join();p.halls=1;p.line=['quay'];t('no going further while the die waits',far()==='');
   s.q=[{k:'slot',p:0},{k:'act',p:0}];p.at='build';p.grain=1;t('the price must be paid',!can(s,{k:'open'}));p.grain=2;s.stacks.bergen=['weigh','pilothouse','shipyard'];go(s,{k:'open',t:'ribe'});
   t('open: the price paid, the die back, a taphouse there',p.grain===0&&p.off.ribe===1&&E.dice(p)===4&&!p.land.length&&far()==='ribe:2,bergen:5');
-  t('Ribe gives a building, free',E.top(s).k==='take'&&can(s,{t:'shipyard',at:'home'})&&can(s,{t:'pilothouse',at:3})&&can(s,{k:'skip'}));go(s,{k:'raise',t:'pilothouse',at:3});t('free it is, and the other goes to the bottom',p.grain===0&&s.slots[3].tile==='pilothouse'&&p.pts.build===3&&s.stacks.bergen.join()==='shipyard,weigh');
+  t('Ribe gives a building, free',E.top(s).k==='take'&&can(s,{t:'pilothouse',at:3})&&can(s,{k:'skip'}));t('but not at home, where the site asks its price',!can(s,{at:'home'}));p.grain=2;p.hops=1;{const c=JSON.parse(JSON.stringify(s)),q=c.players[0];t('with 2 grain and 1 hop it may go home',can(c,{t:'shipyard',at:'home'}));go(c,{k:'raise',t:'shipyard',at:'home'});t('it pays them and earns a recipe',q.grain===0&&q.hops===0&&E.top(c).k==='recipe');}p.grain=p.hops=0;go(s,{k:'raise',t:'pilothouse',at:3});t('free it is, and the other goes to the bottom',p.grain===0&&s.slots[3].tile==='pilothouse'&&p.pts.build===3&&s.stacks.bergen.join()==='shipyard,weigh');
   s=table(3);p=rich(s);p.land=[{t:'luebeck',w:0,d:1},{t:'kampen',w:0,d:1}];p.at='build';s.q=[{k:'slot',p:0},{k:'act',p:0}];go(s,{k:'open',t:'luebeck'});t('Lübeck gives a recipe for 1 hop',E.top(s).k==='recipe'&&p.hops===19&&p.grain===20);go(s,{k:'learn'});t('then a second build is on offer',E.top(s).k==='again');
   t('every town has a price and a reward',Object.values(TOWNS).every(x=>x.cost[0]+x.cost[1]>0&&/^(building|recipe)$/.test(x.gift)));}
 {const take=(m,st,n,free)=>{const s=table(3),p=s.players[0];p.grain=9;p.hops=3;s.stacks.riga=st;p.at='build';s.q=[{k:'slot',p:0},{k:'take',p:0,line:'riga',n,free}];go(s,m);return s;};
@@ -231,12 +231,12 @@ for(const ch of [0,1]){const s=table(3),p=s.players[0],r=s.round;s.full=DIALS.tr
   z.players[1].off={danzig:11};z.players[1].grain=0;t('ties go to more taphouses',E.ranking(z)[0].id===1);}
 
 group('the guided opening');
-{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='';const took=[];
-  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(x.m.k==='learn'){took.push(BEERS[x.m.b].g+'/'+BEERS[x.m.b].h+' of '+E.top(s).p+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);}
-    if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);});
+{const L=require('../learn.js'),s=L.deal(E,['#000','#111']);let broke='',ask='';const took=[];
+  L.STEPS.forEach((x,i)=>{if(x.read||broke)return;const o=E.legal(s).filter(m=>L.fits(m,x.m));if(x.m.k==='learn'){ask=BEERS[x.m.b].g+'/'+BEERS[x.m.b].h+' of '+E.top(s).p;}
+    if(o.length!==1||E.actor(s)!==x.p){broke='step '+i+', '+x.t;return;}E.apply(s,o[0]);L.after(s);if(ask&&x.m.k!=='learn'){took.push(ask+' '+s.players[x.p].grain+'/'+s.players[x.p].hops);ask='';}});
   t('every step is one legal move'+(broke&&': '+broke),!broke);
   t('a step says one short thing',L.STEPS.every(x=>x.read||(x.x||'').replace(/<[^>]*>/g,'').length<=80));
-  t('the recipes taken can be paid for: '+took.join(', '),took.join()==='2/0 of 1 2/2');
+  t('the recipes taken can be paid for by the end of the turn: '+took.join(', '),took.join()==='2/0 of 1 5/1');
   const [a,b]=s.players,n={};s.slots.forEach(x=>{if(x.tile)n[x.tile]=(n[x.tile]||0)+1;});LN.forEach(l=>s.stacks[l].forEach(k=>n[k]=(n[k]||0)+1));a.line.concat(b.line).forEach(k=>n[k]=(n[k]||0)+1);
   t('no building more than twice',Object.keys(n).every(k=>n[k]<=(E.isLine(k)?1:2)));t('the stack is the right height',s.deck.length===7);
   t('it ends as its words say',E.actor(s)===0&&E.top(s).k==='move'&&s.sailed===2&&a.at==='cellar'&&!s.slots[3].ship&&s.slots[2].ship.line==='bergen'&&[a,b].every(p=>p.off.rostock===1&&p.land.length===1&&p.land[0].t==='kampen')&&a.land[0].w!==undefined&&s.slots[6].tile==='granary'&&a.line.join()==='kiln'&&b.line.join()==='cold,granary2'&&a.recipes.join()==='gruit,hopped'&&b.recipes.join()==='gruit,hopped,gose');}
@@ -317,8 +317,8 @@ group('what happened says why');
   t('and every kind came up'+(miss.length?', not '+miss.join(', '):''),!miss.length);
   // a taphouse in Ribe, its building on the second home site, and the recipe that brings
   const s=table(3),p=s.players[0],say=k=>B.explain(s,s.log.find(e=>e.k===k&&e.p===0),0).map(x=>x[1]).join(' ');s.log=[];const play=m=>{s.ev=[];go(s,m);s.log.push(...s.ev);};
-  p.line=['racking'];p.land=[{t:'ribe',w:0,d:1}];p.grain=3;s.stacks.bergen=['weigh','guild'];play({k:'move',to:'build'});play({k:'open',t:'ribe'});play({k:'raise',t:'guild',at:'home'});play({k:'learn',b:'broyhan'});
-  t('a free building: the taphouse in Ribe',/^You paid 2 grain to open a taphouse in Ribe, and the reward for that is a building\. The building is free/.test(say('raise')));
+  p.line=['racking'];p.land=[{t:'ribe',w:0,d:1}];p.grain=5;p.hops=1;s.stacks.bergen=['weigh','guild'];play({k:'move',to:'build'});play({k:'open',t:'ribe'});play({k:'raise',t:'guild',at:'home'});play({k:'learn',b:'broyhan'});
+  t('a town’s building at home: the taphouse in Ribe, and the price of the site',/^You paid 2 grain to open a taphouse in Ribe, and the reward for that is a building\. Your second home site costs 2 grain and 1 hop/.test(say('raise')));
   t('a recipe: the taphouse, then the building on the second site',say('learn')==='You paid 2 grain to open a taphouse in Ribe, and the reward for that is a building. You raised the Guild house on your second home site, and a building there brings a recipe.');
   const was=JSON.stringify(E.score(s,0)),z=E.clone(s);z.ev=null;t('the causes change nothing in the game',JSON.stringify(E.legal(z))===JSON.stringify(E.legal(s))&&JSON.stringify(E.score(z,0))===was);}
 

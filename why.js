@@ -77,7 +77,7 @@ function list(s){
       if(w)no({k:'buy'},w);else s.row.forEach(b=>no({k:'learn',b},teach(s,p,b)));break;}
     case 'recipe':s.row.forEach(b=>no({k:'learn',b},teach(s,p,b)));break;
     case 'take':if(!t.free)new Set(s.stacks[t.line].slice(-t.n)).forEach(x=>{for(const at of ['home','wharf'])no({k:'raise',t:x,at},raise(s,p,x,at));});
-      else new Set(s.stacks[t.line].slice(-t.n)).forEach(x=>{if(!E.costOf(p,true))no({k:'raise',t:x,at:'home'},'Your home sites are full.');if(!E.wharfSlots(s,x).length)no({k:'raise',t:x,at:'wharf'},'No slot has room for it.');});break;
+      else new Set(s.stacks[t.line].slice(-t.n)).forEach(x=>{const c=E.costOf(p,true);no({k:'raise',t:x,at:'home'},c?short(p,c):'Your home sites are full.');if(!E.wharfSlots(s,x).length)no({k:'raise',t:x,at:'wharf'},'No slot has room for it.');});break;
     case 'land':{const l=s.sail.load[t.i];LINES[s.sail.line].towns.forEach(x=>no({k:'land',t:x},town(s,p,s.sail.line,x,l.d)));break;}
   }
   return o;}

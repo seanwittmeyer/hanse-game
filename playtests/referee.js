@@ -51,8 +51,9 @@ const berth=s=>ports(s).length<{2:2,3:3,4:3}[s.np];
 const charter=s=>berth(s)&&!ports(s).some(h=>h.ch)?LN.map(l=>'ship '+l):[];
 const SITE=[[0,0],[2,1],[3,2]],can=(p,g,h)=>p.grain>=g&&p.hops>=h;
 const rank=k=>PRESTIGE[k]?3:TILES[k].base?2:1;
+// a home site always asks its price; a town's building is free on the Wharf
 // a line building that is bought asks for 2 open taphouses on its line
-function raises(s,p,k,won){if(!won&&TILES[k]&&TILES[k].base&&onLine(p,TILES[k].line)<2)return [];const o=[],c=SITE[p.line.length];if(c&&(won||can(p,c[0],c[1])))o.push('raise '+k+' home');
+function raises(s,p,k,won){if(!won&&TILES[k]&&TILES[k].base&&onLine(p,TILES[k].line)<2)return [];const o=[],c=SITE[p.line.length];if(c&&can(p,c[0],c[1]))o.push('raise '+k+' home');
   if(won||can(p,3,1))for(const i of ALL8){const on=s.slots[i].tile;if(!on||rank(on)<rank(k))o.push('raise '+k+' '+i);}return o;}
 const onLine=(p,l)=>LINES[l].towns.reduce((n,t)=>n+(p.off[t]||0),0);
 const GOAL={guildhall:(s,p)=>LN.some(l=>onLine(p,l)>=4),counting:(s,p)=>LN.every(l=>onLine(p,l)>0),great:(s,p)=>p.cellar.some(c=>c.d>=3),overseas:(s,p)=>['bruges','danzig','visby'].some(t=>p.off[t]),quay:(s,p)=>p.filled>=3};
@@ -126,7 +127,7 @@ function bill(s,m){const t=E.top(s),p=s.players[t.p];
     case 'again':return [-2,0];
     case 'open':return TOWNS[m.t].cost.map(x=>-x);
     case 'learn':return t.k==='buy'?[-2,-1]:[0,0];
-    case 'raise':return t.free?[0,0]:(m.at==='home'?SITE[p.line.length]:[3,1]).map(x=>-x);
+    case 'raise':return (m.at==='home'?SITE[p.line.length]:t.free?[0,0]:[3,1]).map(x=>-x);
     case 'ship':{const c=m.src==='deck'?s.deck[s.deck.length-1]:typeof m.src==='number'?s.show[m.src]:{g:0,h:0};return [c.g,c.h];}
     case 'load':{const b=p.cellar[m.c].b;return b==='keut'?[2,0]:b==='gose'?[0,1]:[0,0];}
     case 'use':{const A=m.side==='A';switch(TILES[m.t].base||m.t){case 'hopyard':return [0,A?2:1];case 'granary':return [A?3:1,0];case 'guild':return A?[1,1]:m.to==='grain'?[1,0]:[0,1];case 'chandlery':return [-1,2];

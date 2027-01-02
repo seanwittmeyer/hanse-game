@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v1010a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v1011a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -147,7 +147,7 @@ The Ship's line names the towns. Each player counts only their own taphouses and
 1. Pay the **price on the town**, whatever the die shows.
 2. Take your die back and stand a taphouse in its place.
 3. Check who leads the line (§7).
-4. Take the **town’s reward**. A **recipe** is free (§3). For a **building**, draw the top 2 of that line’s stack and raise 1 on the Wharf or at home **for free**; the other goes to the bottom. You may also raise neither.
+4. Take the **town’s reward**. A **recipe** is free (§3). For a **building**, draw the top 2 of that line’s stack and raise 1: **free on the Wharf**, or at home **for the price printed on your next site** (§6). The other goes to the bottom. You may also raise neither.
 
 | Town | Price | Reward |
 |---|---|---|
@@ -173,7 +173,7 @@ The Ship's line names the towns. Each player counts only their own taphouses and
 
 **Which basic building.** At Build, choose **one line where you have an open taphouse** and **draw the top 2 buildings** of its stack: the face-up one and the next. **Raise 1** and put the other at the bottom. Draw only if you can raise the face-up one: you can pay for it and have a place for it. If one is left in the stack, draw that one. Then reveal the new top tile. A line whose stack is empty has no more buildings. A **basic building** belongs to no line. **Line buildings** lie under the basic ones, so they come later. A line building carries the shield of its line, does and costs the same as the basic building of the same name, and gives 1 hop and 1★ more. On the Wharf it also makes every open taphouse on its line score more (§8).
 
-**To buy a line building, you need 2 open taphouses on its line.** Its Wharf side shows them under the cost. This holds wherever you raise it, on the Wharf or at home. If a line building lies face up and you have only 1, you can’t draw there; if you draw one with a basic building, you can raise only the basic one. **A building that a town gives you as its reward asks for nothing**, so your first taphouse can bring one.
+**To buy a line building, you need 2 open taphouses on its line.** Its Wharf side shows them under the cost. This holds wherever you raise it, on the Wharf or at home. If a line building lies face up and you have only 1, you can’t draw there; if you draw one with a basic building, you can raise only the basic one. **A building that a town gives you as its reward asks for no taphouses**, so your first taphouse can bring one. It is free on the Wharf. At home you pay for its site, as for any building.
 
 **Each benefit of a building is optional.** When you use a line building, you may take its effect, its extra hop, or both, the effect first. You can still take the hop when the effect can't be done.
 

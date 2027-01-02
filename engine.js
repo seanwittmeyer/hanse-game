@@ -122,16 +122,16 @@ function met(p,k){switch(k){
   case 'great':return p.cellar.some(c=>c.d>=3);
   case 'overseas':return TN.some(t=>TOWNS[t].kind==='middle'&&p.off[t]);
   case 'quay':return p.filled>=3;}}
-// what a building costs: at the next home site, or on the wharf; the one a town gives is free
+// what a building costs: at the next home site, or on the wharf. One that a town gives is free on the wharf only
 const FREE=[0,0];
-const costOf=(p,home,free)=>{const c=home?DIALS.siteCost[p.line.length]:DIALS.wharfCost;return c&&(free?FREE:c);};
+const costOf=(p,home,free)=>{const c=home?DIALS.siteCost[p.line.length]:DIALS.wharfCost;return c&&(free&&!home?FREE:c);};
 const pays=(p,c)=>!!c&&p.grain>=c[0]&&p.hops>=c[1];
-const canHome=(p,free)=>pays(p,costOf(p,true,free));
+const canHome=p=>pays(p,costOf(p,true));
 const faceUp=(s,l)=>s.stacks[l][s.stacks[l].length-1];
 // a line building that is bought asks for taphouses on its line; one that a town gives does not
 const needs=(p,t)=>isLine(t)&&lineCount(p,TILES[t].line)<DIALS.lineNeed;
 // the places one building could be raised now
-function raiseMoves(s,p,t,free){const o=[];if(!free&&needs(p,t))return o;if(canHome(p,free))o.push({k:'raise',t,at:'home'});
+function raiseMoves(s,p,t,free){const o=[];if(!free&&needs(p,t))return o;if(canHome(p))o.push({k:'raise',t,at:'home'});
   if(pays(p,costOf(p,false,free)))for(const i of wharfSlots(s,t))o.push({k:'raise',t,at:i});return o;}
 // the slots building t may stand on: an empty one; a line building also over a basic one, a prestige building over either
 function wharfSlots(s,t){const out=[],r=rank(t);for(let i=0;i<8;i++){const x=s.slots[i].tile;if(!x||rank(x)<r)out.push(i);}return out;}
@@ -296,7 +296,7 @@ function useTile(s,p,m){
     case 'kiln':doBrew(s,p,'gruit',true);break;
   }
 }
-// the top buildings of a stack, to raise one: paid for, or free as a town's gift
+// the top buildings of a stack, to raise one: paid for, or as a town's gift, which is free on the wharf
 function drawFrom(s,p,l,free){const n=Math.min(DIALS.buildDraw+(leads(s,p,'novgorod')?1:0),s.stacks[l].length);if(!n){say(s,{k:'nostack',p:p.id,line:l});return;}from(s,{k:'draw',p:p.id,line:l,n,free});if(n>1)say(s,{k:'reveal'});then(s,{k:'take',p:p.id,line:l,n,free});}
 // once you have built, you may pay to build again
 function second(s,t){if(t.k==='act')then(s,{k:'again',p:t.p});}

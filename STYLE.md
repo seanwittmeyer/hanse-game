@@ -77,7 +77,7 @@ The names of the beers, towns, basic buildings and prestige buildings are the on
 | **build a second time** | pay 2 grain after a Build to open another taphouse or raise a prestige building. It draws no buildings | extra action |
 | **sail** | a full Ship goes, and every die aboard lands | depart, deliver |
 | **leave** | the pilot reaches a Ship, which goes without opening anything: a lantern aboard a boat (`sent-off`) | fail, sink |
-| **raise** | put up a building, at Build, or free as a town's reward. The space prints **Build** | construct, win |
+| **raise** | put up a building, at Build or as a town's reward, which is free on the Wharf only. A home site always asks its printed price. The space prints **Build** | construct, win |
 | **draw 2, take 1** | draw the top 2 buildings of a stack, raise one, put the other at the bottom: one bright tile over a faded one (`draw-building`) | cycle, refresh, search |
 | **fill** | load the last berth | complete |
 | **lead** | hold a line's token | dominate |
