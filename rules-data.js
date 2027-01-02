@@ -67,7 +67,7 @@ const BEERS={
   broyhan:  {nm:'Broyhan',step:'town',g:1,h:2,start:2,max:3,on:'brew',tk:'another die +1',show:'station-brew > die-plus1'},
   keut:     {nm:'Keut',step:'town',g:2,h:1,start:1,max:3,on:'load',tk:'Gain 2 grain',show:'bonus-load > grain-2'},
   gose:     {nm:'Gose',step:'town',g:2,h:0,start:1,max:3,on:'load',tk:'Gain 1 hop',show:'bonus-load > hops-1'},
-  duckstein:{nm:'Duckstein',step:'town',g:1,h:1,start:1,max:2,on:'load',tk:'counts 1 older',show:'bonus-load > die-plus1'},
+  duckstein:{nm:'Duckstein',step:'town',g:1,h:1,start:1,max:2,on:'load',tk:'Increase its die by 1',show:'bonus-load > die-plus1'},
   zerbster: {nm:'Zerbster',step:'strong',g:0,h:3,start:1,max:5,on:'load',tk:'Brew a free Gruit',show:'bonus-load > gruit'},
   mumme:    {nm:'Mumme',step:'strong',g:1,h:3,start:1,max:5,on:'load',tk:'Load 1 more here',show:'bonus-load > bonus-load'},
   bock:     {nm:'Bock',step:'strong',g:2,h:3,start:3,max:5},
@@ -153,18 +153,18 @@ const AID=(()=>{const d=DIALS,st=n=>n+'★';return {
     note:['You have '+d.dice+' dice.','A die that lands in a town comes home when you open a taphouse there.']},
   {t:'The Four Spaces',ic:'anchor',rows:[
     ['flask-conical','Brew','Pay the cost of a beer whose recipe you have. You need a free die and a free cellar space.'],
-    ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players. A second Ship of a line gets a disc.'],
+    ['ship','Harbor','Take a Ship with its cargo and dock it at a slot without one. The port holds '+d.portRoom[3]+', or '+d.portRoom[2]+' with two players.'],
     ['hammer','Build','Do one of the three things below. Then you may pay '+d.againCost+' grain to do one more.'],
     ['cellar','Cellar','Work along your cellar line from left to right. Only the pilot’s step is required. If you have '+d.cellar+' casks, you may also pay for a recipe.']]},
   {t:'At One of the Two Slots',ic:'use-building',rows:[
     ['building-2','Goods and building','You may gain the grain or buy the hops, and then use the building there, whoever raised it.'],
-    ['package-plus','Or load a cask','Put a ready beer on the Ship there. Set its die on the ring of the next town along, or of one where you have an open taphouse. It must be as old as the row asks. If the Ship has a disc, stand the die on one of the same color. You may also choose no town.']]},
+    ['package-plus','Or load a cask','Put a ready beer, with its die, on the lowest free berth of the Ship there. You choose its town when the Ship sails.']]},
   {t:'At Build',ic:'hammer',rows:[
     ['store','Open a taphouse','Pay the price of a town where your die waits. Swap it for a taphouse and take the reward.'],
     ['building-2','Raise a building','Draw '+d.buildDraw+' on a line where you have an open taphouse, and pay for 1. A town’s reward is free. On the Wharf, it serves everyone. At home, it works on each Cellar visit and brings you a recipe.'],
     ['crown','Raise a prestige building','Meet its goal and pay as for any building. You may raise only one. To reach a far city, you need your own at home or any on the Wharf.']]},
   {t:'When a Ship Leaves',ic:'sail',rows:[
-    ['sail','A full Ship sails at once','Each die aboard moves from its ring into the space it held in the town.'],
+    ['sail','A full Ship sails at once','The dice land in the order they were loaded. You choose the town for your own: the next town along, or one where you have an open taphouse. The die must be as old as the row asks. If no town is possible, take it back.'],
     ['sent-off','The pilot reaches a Ship','No die lands. Take back your dice and gain '+d.failGrain+' grain for each cask you had aboard.']]}],
  back:[
   {t:'The Trade Lines',ic:'kontor',table:{cols:['Line','What its leader gains'],rows:Object.keys(LINES).map(l=>['kontor-'+l,LINES[l].nm,LINES[l].power+'.'])},

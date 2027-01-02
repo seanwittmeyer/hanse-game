@@ -38,7 +38,6 @@
 | **First player marker** | 1 | 1.47 × 1.73 in, cut to its own outline: a carved oak tankard with foam. It stays with the first player all game |
 | **Wharf tokens** | 8 · 8 · 4 | 3★ for a basic building, 4★ for a line building and 5★ for a prestige one, taken as you raise it on the Wharf |
 | **Jopenbier tokens** | 6 | 2★, for the Jopenbier tile that gives points |
-| **Ship discs** | 4 · 4 | white · black, round, about 0.66 in, so that the rim shows around a die. One goes on a Ship and one under each of its dice on a ring, when two Ships of a line are docked |
 | **Feast tiles** | 4 | 9 · 6 · 4 · 2★, round, 0.86 in, painted platters |
 
 ## To source

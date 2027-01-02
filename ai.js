@@ -22,6 +22,11 @@ function officeWorth(s,p,t,ff){const T=TOWNS[t],l=T.line,v=E.lineValue(s,l),f=ff
   const n=E.lineCount(p,l),h=s.tokens[l];
   if(h===undefined)x+=n>=2?3:n*.5;else if(h!==p.id){const g=E.lineCount(s.players[h],l)-n;x+=g===0?3:g===1?1:0;}else x+=.4;
   x+=.5*f;return x;}
+// the Ships with casks aboard: those in port, and one that is sailing
+function afloat(s){const o=s.sail?[s.sail]:[];for(const x of s.slots)if(x.ship&&x.ship.load.length)o.push(x.ship);return o;}
+// what a die showing d would bring player p from Ship h, after the dice they already have aboard it or another Ship of its line
+function berthWorth(s,p,h,d){let n=0;for(const H of afloat(s))if(H.line===h.line)for(const l of H.load)if(l.p===p.id)n++;
+  const w=E.targets(s,p,h.line).filter(x=>d>=x[1]).map(x=>officeWorth(s,p,x[0])).sort((a,b)=>b-a);return w[n]||0;}
 // a position's worth to one player: the points it has and the ones it is close to
 // `see` scales what a player looks at beyond the points on the table: goods, casks, Ships, craft (recipes, home, the Jopenbier), plan (prestige, far cities)
 const ALL={goods:1,casks:1,ships:1,craft:1,plan:1};
@@ -30,17 +35,18 @@ function value(s,pid,ff,see){
   if(s.over)return v;
   const g=Math.min(p.grain,7),h=Math.min(p.hops,6);
   v+=S.goods*((g*.22+h*.3)*(.25+f)+Math.min(3,Math.max(0,p.grain-7))*.04);
-  let tg=null,dead=0;
+  let dead=0;const tg=[];if(S.casks||S.ships)for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)+(TOWNS[t].kind==='far'?4*(S.plan-1):0),l]);
+  // a cask aboard is worth the best town it could land in now, by the chance that its Ship fills
+  if(S.ships)for(const H of afloat(s)){const need=H.b-H.load.length,pr=need===0?1:need===1?.72:.5;
+    for(let i=H.at||0;i<H.load.length;i++){const l=H.load[i];if(l.p!==pid)continue;let w=0,bi=-1;tg.forEach((x,j)=>{if(x[2]===H.line&&l.d>=x[0]&&x[1]>w){w=x[1];bi=j;}});
+      if(bi>=0)tg.splice(bi,1);v+=S.ships*w*pr+.5;}}
   if(S.casks)for(const c of p.cellar){const B=BEERS[c.b];
     if(c.b==='jopenbier')v+=S.craft*((p.line.length<DIALS.siteCost.length?(s.feast[0]||0)*.7:0)+2)*(.3+.7*Math.min(1,c.d/B.max))*(f>.15||E.ready(c)?1:.25);
     // a cask is worth the best taphouse it can open now, or once it has aged; one that can open none only fills a berth
-    if(!tg){tg=[];for(const l of LN)for(const [t,a] of E.targets(s,p,l))tg.push([a,officeWorth(s,p,t,f)+(TOWNS[t].kind==='far'?4*(S.plan-1):0)]);}
     let w=0;const now=E.beerAge(c.b,c.d),max=E.beerAge(c.b,B.max),wait=Math.max(0,B.max-c.d);let bi=-1;for(let i=0;i<tg.length;i++){const a=tg[i][0],x=tg[i][1],y=a>Math.max(now,max)?0:wait?x*(.48-.06*wait):x*.5;if(y>w){w=y;bi=i;}}
     if(bi>=0)tg.splice(bi,1);   // one taphouse, one cask
     if(!w)dead++;else v+=S.casks*(.25+w+.1*c.d)*(.35+.65*Math.min(1,f*2.5));}
   if(dead)v+=dead===1?.1:-.9*(dead-1)*(p.cellar.length>=DIALS.cellar?1:.4);   // beer that opens nothing clogs the cellar
-  if(S.ships)for(const x of s.slots){const H=x.ship;if(!H||!H.load.length)continue;const need=H.b-H.load.length;const pr=need===0?1:need===1?.72:.5;
-    for(const l of H.load)if(l.p===pid)v+=S.ships*(l.t?officeWorth(s,p,l.t,f)*pr:0)+.5;}
   // a die that waits in a town is worth the taphouse it can become, less when little time is left to open it
   for(const a of p.land)v+=S.ships*Math.max(0,officeWorth(s,p,a.t,f)+1.5)*(f>.15?.72:E.canOpen(p,a.t)?.4:.2);
   for(const b of p.recipes)v+=S.craft*STEPV[BEERS[b].step]*.45*f;
@@ -68,9 +74,9 @@ function weight(s,p,m,t){
         return can&&p.jopAt&&E.canHome(p)?8:can===2?6:can?3.2:on?.4:.1;}
       case 'cellar':{let up=0;for(const c of p.cellar)up+=Math.max(0,Math.min(2,BEERS[c.b].max-c.d));return Math.min(2,up)*1.6+p.line.length*.8+.1;}}return 1;
     case 'brew':{const B=BEERS[m.b];if(m.b==='gruit'&&E.TN.every(t=>TOWNS[t].kind!=='near'||p.off[t]))return .15;return {house:m.b==='gruit'?.6:1.5,town:3.2,strong:4.5,master:f>.35?6:.4}[B.step]*1.2;}
-    case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c];let w=(m.t?1.5+officeWorth(s,p,m.t)*1.1:.25)+(c.b==='jopenbier'?5:0);
-      if(m.t){let a=c.d;w-=Math.max(0,a-3)*.2*(TOWNS[m.t].kind==='near'?1:0);}
-      if(last)w+=m.t?4:1.6;else if(!m.t)w=.08;return Math.max(.05,w);}
+    case 'load':{const h=s.slots[m.s].ship,last=h.load.length===h.b-1,c=p.cellar[m.c],x=berthWorth(s,p,h,E.beerAge(c.b,c.d));if(!x&&!last)return c.b==='jopenbier'?5:.08;
+      return Math.max(.05,(x?1.5+x*1.1-Math.max(0,c.d-3)*.1:.25)+(c.b==='jopenbier'?5:0)+(last?x?4:1.6:0));}
+    case 'land':return m.t?1.5+officeWorth(s,p,m.t)*1.1:1;
     case 'ship':{if(m.src==='deck')return .5;if(typeof m.src==='string')return .3+lineWish(s,p,m.src)*.5;const x=s.show[m.src];return 1+(x.g*.22+x.h*.35)+lineWish(s,p,x.line)-(x.b>2?.3:0);}
     case 'dock':{const d=(m.s-s.pilot+8)%8;const sp=D.SLOTS[m.s].sp;return (d===0?1:.3+d*.16)*(sp===p.at?.6:1);}
     case 'raise':if(p.jopAt&&m.at==='home')return 5+(s.feast[0]||0);if(PRESTIGE[m.t])return m.at==='home'?6:1.5;{const ov=m.at==='home'?null:s.slots[m.at].tile,gain=l=>l?E.lineCount(p,l)*.9-rivalGain(s,p,l):0;return m.at==='home'?2.6*f+.4:Math.max(.1,1.2+(E.isLine(m.t)?1:0)+gain(TILES[m.t].line)-(ov&&TILES[ov]?gain(TILES[ov].line):0));}

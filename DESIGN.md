@@ -19,7 +19,7 @@
 |**Genre**      |Medium euro · a shared action grid (the Wharf) · a private brewery · a network of trade lines |
 |**Weight**     |*Great Western Trail / Distilled*; for players who like Lacerda and want it faster and lighter |
 |**Theme**      |A merchant brewer building a trading house in the Hanseatic League, Hamburg, c. 1350 |
-|**Status**     |**v10.7 “Ship Now”** — `play.html`, KEY `hanse-v107a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
+|**Status**     |**v10.8 “Ports of Call”** — `play.html`, KEY `hanse-v108a`. The shape: §6. The log: §9. The state of play: §10. Many numbers are the co-designer's picks and wait for the designer's review. |
 
 ---
 
@@ -84,13 +84,13 @@ and **the shared Wharf as the price list** (what stands there sets what every ta
 
 ---
 
-## 6. The current architecture — v10.7 “Ship Now”
+## 6. The current architecture — v10.8 “Ports of Call”
 
 **In one breath.** Move your worker to one of the two spaces beside it, do its one action, then use one of
 its two slots. **Brew** sets one of your 4 dice on a beer tile. The **Cellar** runs your line of buildings, which
 starts with Age 2 and ends by moving the pilot. A **slot** gives its good and the building on it, or a **load**: a ready
-beer goes onto a shared Ship and its die onto the ring of a town. When the Ship is **full** it sails at
-once and the dice **land**: they move from the rings into their towns, where they wait. At **Build** you **open** a taphouse where a die waits: you pay the
+beer goes onto a shared Ship with its die on it. When the Ship is **full** it sails at
+once and the dice **land**, the one loaded first going first: each owner picks a town on the line, and the die waits there. At **Build** you **open** a taphouse where a die waits: you pay the
 town's price, the die comes home, and the town gives you a building or a recipe. Or you draw 2 buildings and raise 1, or raise a prestige building. For 2 grain
 you build a second time. A building goes on the **Wharf**, where everyone may use it, or **home**,
 where it joins your cellar line. A **line building** on the Wharf also lifts every open taphouse on its line. The **pilot** sends off Ships that are not full
@@ -104,10 +104,10 @@ in time. When enough Ships have sailed full, the round is finished and one more 
   town's price on it. Brew, send and open have to be kept in step: a house that only brews runs out of dice, and one that only builds has nothing to open.
 - **The goods** — grain and hops, from slots and cargo. They pay for beer, buildings and taphouses. Hops
   cost as much grain as there are Ships docked. A slot keeps its good under a building, so the game gives more, and asks more, as the Wharf fills.
-- **The choice at loading** — a near town asks for young beer and a small price, a far one for old beer and a high one. Distance pays points; buildings at home multiply them.
+- **The choice as the Ship sails** — a near town asks for young beer and a small price, a far one for old beer and a high one. Distance pays points; buildings at home multiply them.
 - **The craft** — house, town, strong, masterpiece. You learn by building at home, by opening a taphouse in Kampen, Lübeck or Danzig, or on a
   Cellar visit with every cellar space filled, for a price.
-- **The masterpiece** — the Jopenbier: choose its tile by the bonus on show, brew it, age it to 4, load it, turn the
+- **The masterpiece** — the Jopenbier: choose its tile by the bonus on show, brew it, age it to 6, load it, turn the
   tile over at home, use it on every Cellar visit, then build over it for a feast tile.
 - **The four lines** — near, middle, far, with rows that ask for older beer. Two lines start with a recipe and two with a building, and each town has its own price,
   so the lines are different roads. Leading a line pays 3★ and a power.
@@ -254,6 +254,24 @@ its own painting, the same trade in a larger house at dusk, so the two kinds are
 home side of every tile shows a room, seen from inside it; a line building shares the room of its basic one, in its line's color, and a prestige tile now has two sides that play the same. The home side prints no cost, because the home site does, and a prestige building prints
 its goal there instead. *"Add one line of text under the icons for each as an aid for players to know what icons mean"*: each side now says its effect in one short sentence, small, under the
 icons. Dice are *increased* and *decreased*, the designer's words, on every surface. Two new icons, picked by the designer: a die dropping into a town square, and a hand setting down a taphouse.
+
+### v10.8 — Ports of Call (2027-01-02, designer-ruled — `KEY hanse-v108a`)
+
+**What was ruled.** *"Why do I choose the town when loading the ship? Seems like a redundant step and that choice isn't saved anywhere in the physical game state."* *"when the ship sails, players should simply place their dice spaces in
+loading order."* *"in real table play, players would resolve the dice at the moment of sail."* And for the screen: *"add a sail mode. the ship becomes a little larger floating over the wharf and in load order, each player choose a destination for
+their die, then when that is complete, the active player continues their turn"*, and *"auto choose if there isn't a choice."*
+
+**What changed.** A cask is loaded with its die on it, and no town is named. As the Ship sails full, the dice land one at a time, the first loaded first, and each owner picks the town. The rings beside the towns hold nothing now,
+the Ship discs of v10.7 are gone, and no die holds a space while it is at sea. So two Ships of one line need nothing to tell them apart, and the one that sails first takes the spaces. It is the one exception to *nobody acts on a rival's turn*.
+
+**The co-designer's picks**, in `plan/V9-DECISIONS.md` T17 and T20 to T23. A die that can land must land. A die with no town in reach comes home for nothing. The berths fill from the bottom up, so that the order shows. A Duckstein's own die
+increases by 1 as it is loaded, where it used to count as 1 older, so the die itself shows it. You choose the town, and the die takes its lowest free row, as before.
+
+**Watch.** Whether the pause in a rival's turn is short enough at the table, whether losing a space to a faster Ship feels like a race or like bad luck, and whether people stop filling berths with cheap casks now that the die is committed. **Clue**, 40 games between
+Traders a count, before and after: as many full Ships (5, 8 and 12 a game), the same points within one or two, and about as many taphouses.
+
+**The limit of one docked Ship a line, looked at again.** Under v10.7's rules, stronger players that search ahead played 62 pairs of games with and without the limit, on the same deals. No clear difference in length, points, or Ships left
+empty. Second Ships of a line were filled by one player alone in about 1 in 10. They thought for about a quarter of the Guildmaster's time, so this is a clue, not a verdict.
 
 ### v10.7 — Ship Now (2027-01-02, designer-asked, a test to review — `KEY hanse-v107a`)
 
@@ -677,7 +695,7 @@ live. The page keeps v8's look: its type, colours, wharf cross, boards, faces an
 
 ## 10. The state of play and the open watches
 
-**Where the build stands (2027-01-02).** v10.7 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
+**Where the build stands (2027-01-02).** v10.8 is in the game, the guided opening, the rulebook, the aid and the icon page, and plays from start to end with 2 to 4
 players. The print kit loads, but waits for the designer's notes on printing. No person has played it yet. The first human table comes before any more tuning, and the choices
 in `plan/V9-DECISIONS.md` are read against it.
 

@@ -1,6 +1,6 @@
 # Brew, the Merchant Brewers of the Hanse: The Rules
 
-*The rules of the live build (`play.html`, KEY `hanse-v107a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
+*The rules of the live build (`play.html`, KEY `hanse-v108a`). This document is the rules and nothing else. The same facts as data: `rules-data.js`.*
 
 **2 to 4 players · c. 1350 · Hamburg.** You are a merchant brewer, and hops have changed your trade: the old gruit beer spoils close to home, but hopped beer keeps, and towns across the sea are asking for it. Send it out on Ships you share with your rivals, and open taphouses from London to Novgorod. In Hamburg, raise the buildings that make those taphouses worth more. When enough Ships have sailed full, the greatest trading house, with the most ★, wins.
 
@@ -38,7 +38,7 @@ Always in that order. That is all a turn holds: the action, then one slot. More 
 ### The four spaces
 
 - **Brew.** Brew 1 beer. Pay its cost and set a free die on its tile in a free cellar space, at the beer's start age. You need its recipe.
-- **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the stack (its back shows only the line), or the charter if it is beside the board. **Several Ships of the same line may be docked.** Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line. If another Ship of its line is docked, **tell the two apart with a Ship disc**: if a docked Ship of that line has no disc, put a white disc on the new one, or a black disc if white is in use too. The disc stays until the Ship leaves.
+- **Harbor.** If the port has room, choose a Ship: either face-up Ship, the top of the stack (its back shows only the line), or the charter if it is beside the board. **Several Ships of the same line may be docked.** Take its cargo. Dock it at any slot without a Ship; a building there does not matter. Refill the face-up Ships. The charter has 2 berths and no cargo, and you name its line.
 - **Build.** Do one of these: **open a taphouse** where one of your dice waits (§5), **draw 2 buildings and raise 1** (§6), or **raise a prestige building** (§6). Then you may pay **2 grain** to do one of them a second time, the same one or another. There is no third time.
 - **Cellar.** Run your cellar line from left to right. **Age 2** is first: 2 age points, on one die or spread over two (§3). Then each basic building at home, once. Then the bonus of your Jopenbier tile, if it lies on a home site by now, even if you loaded it earlier on this visit (§3). Then, if all 3 of your cellar spaces are filled, you may pay for a recipe (§3). The last step is the **pilot**, which steps clockwise (§5). You may skip any step but the pilot.
 
@@ -61,14 +61,14 @@ A slot with a Ship gives only one of them: the good with its building, or the lo
 | Broyhan | town | 1 | 2 | 2 | 3 | As you brew it, increase another of your dice by 1 |
 | Keut | town | 2 | 1 | 1 | 3 | As you load it, gain 2 grain |
 | Gose | town | 2 | 0 | 1 | 3 | As you load it, gain 1 hop |
-| Duckstein | town | 1 | 1 | 1 | 2 | As you load it, it counts as 1 older |
+| Duckstein | town | 1 | 1 | 1 | 2 | As you load it, increase its die by 1 |
 | Zerbster | strong | 0 | 3 | 1 | 5 | As you load it, brew a free Gruit |
 | Mumme | strong | 1 | 3 | 1 | 5 | As you load it, you may load 1 more ready cask onto the same Ship |
 | Bock | strong | 2 | 3 | 3 | 5 | |
 | Jopenbier | masterpiece | 3 | 3 | 1 | 6 | As you load it, its own bonus |
 
-- **Aging and increasing are different.** **Age points** are spread over any dice in your cellar, and none goes past its beer's **ready** age. An **increase** works on any one die in your cellar, ready or not, up to 6. Only the Age 2 on your board gives age points. The Broyhan, the Cold cellar, the Racking house and the Jopenbier's dice bonus increase a die.
-- A cask is a die on a beer tile. You have 3 cellar spaces and 4 dice. A die is busy in your cellar, on a Ship or a town’s ring, and in a town until you open its taphouse.
+- **Aging and increasing are different.** **Age points** are spread over any dice in your cellar, and none goes past its beer's **ready** age. An **increase** works on any one die in your cellar, ready or not, up to 6. Only the Age 2 on your board gives age points. The Broyhan, the Duckstein, the Cold cellar, the Racking house and the Jopenbier's dice bonus increase a die.
+- A cask is a die on a beer tile. You have 3 cellar spaces and 4 dice. A die is busy in your cellar, on a Ship, and in a town until you open its taphouse.
 - **You learn a recipe in three ways.** Each time, choose a face-up one that you do not have and are ready for.
   - **Raise a building on your second or third home site** (§6). The recipe is free. If there is none to take, you get nothing else.
   - **Open a taphouse in Kampen, Lübeck or Danzig** (§5). The recipe is free, on the same terms.
@@ -99,9 +99,13 @@ A tile that nobody built over scores nothing at the end. A Jopenbier served at a
 
 ## 4. Loading
 
-**A beer must be ready before you can load it**, whatever town it is for, and also if it only fills a berth: its die shows the beer's ready age or more (§3).
+**A beer must be ready before you can load it**, whichever Ship it goes on: its die shows the beer's ready age or more (§3).
 
-Move the beer tile from your cellar to a free berth. **Choose its town now**: set the die on the **ring** of a town on the Ship’s line. The ring is the round mark on the sea lane beside each town. If a die is there already, set yours behind it, so that the order of loading stays visible. **If the Ship has a disc, stand the die on a disc of the same color**, so that everyone sees which Ship it sails with. Or choose no town and only fill the berth; then the die stays on its tile.
+Move the beer tile, **with its die on it**, from your cellar to the **lowest free berth**. The berths fill from the bottom up, so that the order of loading stays visible. **You choose no town yet.** That comes when the Ship sails (§5).
+
+### Where a die can land
+
+The Ship's line names the towns. Each player counts only their own taphouses and dice.
 
 | Line | Near town | Middle town | Far city |
 |---|---|---|---|
@@ -110,8 +114,8 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 | Riga | Rostock | Danzig | Riga |
 | Novgorod | Lübeck | Visby | Novgorod |
 
-- You may choose a town where you have an **open taphouse**, or the **next town along**. You need an open taphouse in a town before you go past it, so a nearer town is always yours to choose, and a farther one asks for older beer.
-- If all you have in a town is a die, on its ring or waiting in it, you can’t choose that town again until you open a taphouse there.
+- Your die can land in a town where you have an **open taphouse**, or in the **next town along**. You need an open taphouse in a town before you go past it. A farther town asks for older beer.
+- If all you have in a town is a waiting die, no other die of yours can land there until you open a taphouse.
 - **Every town has rows of spaces, and each row asks an age:**
 
 | | 1st row | 2nd row | 3rd row |
@@ -120,18 +124,21 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 | Middle town | 3 spaces at age 3 | 2 at age 4 | 1 at age 5 |
 | Far city | 2 spaces at age 5 | | |
 
-- You may have **one piece in each row**, a taphouse or a die. Your next one goes in the **lowest row where you have none and a space is free**, so when a row is full, you need an older cask.
-- A **waiting die fills its space**. A **die on the ring** holds the space it will take, and that row. The dice on a ring hold their spaces in the order they were loaded, whichever Ship sails first. If a Ship leaves part full, its dice free their spaces, and the dice behind them take the lowest they can.
-- If a town has no space for you, you can't choose it. Without an open taphouse there you can't go past it either.
+- You may have **one piece in each row**, a taphouse or a die. Your next one goes in the **lowest row where you have none and a space is free**, so when a row is full, you need an older die.
+- A **waiting die fills its space**. A die aboard a Ship holds no space on the map, so a town can fill up before your Ship sails.
+- If a town has no space for you, your die can't land there. Without an open taphouse there you can't go past it either.
 - **A far city** also needs an open taphouse in the town before it, and a prestige building: your own at home, or any that stands on the Wharf. You may have one taphouse in each far city.
 
 ## 5. Sailing, opening, and the pilot
 
-**A full Ship sails at once.** The player who filled the last berth does all of this. **Nobody has a choice to make, and nobody else does anything until their own turn.**
+**A full Ship sails at once.** The turn stops until its dice are ashore. This is the only time you choose something during another player's turn.
 
-1. **The dice land.** Move each of the Ship’s dice from its ring into the space it holds in the town (§4). **The die that was loaded first lands first.** Dice that belong to another Ship stay on the ring and keep their spaces. Each die keeps its number and waits in its town. Give back a die that is still aboard. The beer tiles and the discs go back to the supply.
-2. **The player who filled the Ship keeps it.** It is worth no points; it counts toward the Long quay. A charter goes back beside the board and doesn't count for the quay.
-3. **Move the Ship piece one space forward on the Ship track**, for a charter too. Only a Ship that sails full moves it.
+1. **The dice land, one at a time, the one loaded first going first.** That is from the bottom berth up. The **owner of the die chooses any town on the Ship's line where it can land** (§4) and sets it in the space it takes there. Each die counts the ones that landed before it. The die keeps its number and waits in its town.
+   - If only one town is possible, the die goes there. You can't refuse to land.
+   - If no town is possible, take the die back. You gain nothing for it.
+   - The beer tiles go back to the supply.
+2. **The player who filled the last berth keeps the Ship.** It is worth no points; it counts toward the Long quay. A charter goes back beside the board and doesn't count for the quay.
+3. **Move the Ship piece one space forward on the Ship track**, for a charter too. Only a Ship that sails full moves it. Then the player whose turn it is goes on with it.
 
 **A waiting die is not yet a taphouse.** It scores nothing, it does not count for leading a line, and you can’t go past its town.
 
@@ -158,7 +165,7 @@ Move the beer tile from your cellar to a free berth. **Choose its town now**: se
 
 **When the pilot steps onto a slot with a Ship, that Ship leaves.** Check after every step.
 
-- Whoever moved the pilot gives each owner 2 grain a cask, and that Ship’s dice back, from the rings and the Ship. The beer is gone.
+- Whoever moved the pilot gives each owner 2 grain a cask, and their dice back. The beer is gone.
 - The Ship goes under the stack, a charter beside the board. It doesn't move the Ship piece.
 - A Ship docked where the pilot already stands is safe until the pilot comes round again.
 

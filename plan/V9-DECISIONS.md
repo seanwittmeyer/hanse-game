@@ -14,7 +14,7 @@
 - At Build, 2 grain buys a second Build.
 - Buildings come in three kinds. Basic ones belong to no line. Medium ones belong to a line, lie under the basic ones, may stand over one, and are what makes a taphouse score more. Prestige ones may stand over anything. Nothing is built over at home. Buildings give goods along with their benefit.
 - Ships that sail full end the game: finish the round and play one more, with 5, 8 or 12 spaces on the track. Leading a line gives a power and 3★. Each line has its own first town.
-- A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn.
+- A hard-won building is the key to a far city. Nothing to collect or decide on a rival's turn, except the town for your own die as its Ship sails (2027-01-02).
 - One board, 711 × 406 mm, six panels, in the painted coast look, with the ornate city panels and recipe cards.
 - Up to 4 players. Taphouse spaces taper: 4, 3, 2 in near towns (you set 5, 3, 2 for five players; see 32), 3, 2, 1 in middle ones, 2 in far cities.
 - Four recipes in play each game, any mix, dealt again if all are town beers or all strong.
@@ -42,7 +42,7 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | # | Decision | Why | The other way | Where |
 |---|---|---|---|---|
 | T1 | 4 dice each, not 6 | With 6 nobody ever ran short, and running short is the puzzle | 5, or a 5th die to earn | `dice` |
-| T2 | You name the town as you load: the beer tile goes on the Ship and the die on the town’s ring. When the Ship sails full, the die moves into the town | Your choice of place, made on your own turn. The ring says *still at sea* and the town says *landed*, so nobody has to remember | Keep the die aboard and choose the town at Build: shorter rules, but the die never stands in the town it is for | `engine.js`, `ring` in `boards.js` |
+| T2 | *You decided, 2027-01-02:* nobody names a town at loading. The die stays on its beer on the Ship, and as the Ship sails full the owners choose in loading order. If there is no choice, the game places the die | A choice made at loading wasn't kept by any component | | `landMoves`, `landDie` in `engine.js` |
 | T2b | The Jopenbier’s own tile goes home as you load it, so any beer tile from the supply fills its berth | A berth has to show that it is taken | The die stays in the berth, with no town | `RULES.md` §3 |
 | T3 | Each town has one price and one reward, printed on it: a building in eight towns, a recipe in Kampen, Lübeck and Danzig | Near is cheap, far is dear, and the lines become different roads | Prices from the die, or richer rewards far away | `cost`, `gift` in `TOWNS` |
 | T4 | The reward building is free: draw 2 of that line's stack, raise 1 on the Wharf or at home, or neither | Paying twice for one thing made opening feel like a bill | At half price, or the top one only | `open` in `engine.js` |
@@ -56,9 +56,11 @@ Your comments set the shape. These are the gaps I filled so that it could go liv
 | T16 | An increase stops at 6 and works on dice in your cellar, not on one aboard a Ship or in a town. The Great cellar still starts a beer no older than its ready age | 6 is the highest face, and a die abroad has left your hands | Let the Great cellar go past ready | `topDie`, `startDie` in `engine.js` |
 | T18 | You may draw buildings only if you can pay for one and have a place for the face-up one | Otherwise a draw is a free look at a stack | Let anyone draw and put both back | `RULES.md` §6 |
 | T19 | A Jopenbier's bonus comes before a Ship that it fills sails | It is the order of things on the table: load, bonus, sail | After the Ship has sailed | `RULES.md` §3 |
-| T17 | If a die is already on a town's ring, yours goes behind it | The order of loading has to show on the table, and a beer tile doesn't say whose it is | Put a marker on the berth | `RULES.md` §4 |
-| T20 | Ship discs: when a second Ship of a line docks it gets a white disc, a third a black one, and its dice on a ring stand on discs of that color. 4 white and 4 black | With two Ships of a line docked, nothing else shows which die sails with which | Leave the dice on the Ships; or go back to one docked Ship a line | `freeDisc` in `engine.js` |
-| T21 | The dice on a ring hold their spaces in the order they were loaded, whichever Ship sails first | A later Ship can't push an older die out of a space, and the ring itself shows the order | The dice of the Ship that sails first take the lowest free spaces, so the race is also for the space | `ring` and `closeUp` in `engine.js` |
+| T17 | The berths fill from the bottom up | The order of loading has to show on the table, because the dice land in that order | Any berth, with a number on each | `RULES.md` §4 |
+| T20 | A die that can land somewhere must land. You can't take it home instead | It is what *place their dice in loading order* says, and it makes loading a commitment. Before, you could load a cask only to fill a berth and get the die straight back | Let the owner take the die back | `landMoves` in `engine.js` |
+| T21 | A die with no town in reach comes home, and you gain nothing | The simplest end. A Ship that sails full has paid everyone else, and filling your own Ship with two dice for one new town should not pay | 2 grain, as on a Ship that leaves part full | `landDie` in `engine.js` |
+| T22 | A Duckstein's own die increases by 1 as you load it, instead of *counting as 1 older* | The town is now chosen later, so the extra age has to show on the die. It reaches the same towns as before | Keep the words, and remember the tile as the Ship sails | `beerAge` in `engine.js` |
+| T23 | You choose the town, not the space: a die always takes the lowest row with room | It is the rule the rows already had, and it keeps the choice short | Any open space the die is old enough for | `nextRow` in `engine.js` |
 | T12 | The charter counts on the Ship track. A Ship that leaves part full or empty goes under the stack | The stack never runs out, so the end needs no second rule. In 80 searched games none got stuck | A charter that doesn't count | `sailFull`, `sendOff` in `engine.js` |
 | T13 | Whoever fills a Ship keeps it, for the Long quay's goal only. The charter doesn't count | You took the points off setting sail | A small good for the last cask | `engine.js` |
 | T14 | Novgorod's power: draw 1 more building each time you draw | Its old power was about filling Ships | | `LINES` |
@@ -89,7 +91,7 @@ You asked for no hand to manage. This is my answer, tested over several hundred 
 | # | Decision | Why |
 |---|---|---|
 | G | One piece a row for each player, a taphouse or a die, always in the lowest row with room | It keeps your 2nd and 3rd taphouse asking for older beer, and a full row pushes you up |
-| H | A die on a ring holds the space it will take, until its Ship leaves | You can see on the board what is taken |
+| H | A die aboard a Ship holds no space on the map | Nothing on the board could show it. So a town can fill up while you wait, and the Ship that sails first takes the spaces |
 | I | When a recipe pile runs out, the next recipe waiting takes its place. | The craft never stops |
 | 6 | **Any** building raised on home site 2 or 3 earns a recipe, prestige ones too, paid for or given by a town. The starting building does not | You pay for the site, so the site pays you. One thing to remember, and nothing to look up on the tile |
 | 6b | On a Cellar visit, after your buildings and before the pilot, a full cellar lets you buy a recipe for 2 grain and 1 hop. Any cask counts, and so does every such visit | It keeps Brew to two choices and gives a reason to visit the Cellar. A cellar held full for several visits could buy each time, but the price keeps it rare: 2 to 5% of turns start a visit full |

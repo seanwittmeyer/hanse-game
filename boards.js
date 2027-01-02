@@ -30,7 +30,7 @@ function panel(t){const v=g.towns[t],P=v.panel,n=SPOTS[TOWNS[t].kind],w=!FAR(t)&
 
 // ---- the one board. L is the live table, or nothing for the printed board:
 //   at(kind,value) the class and attributes of a place · pawns(space) the seats there · slot(i) {tile,ship,pilot,wait} · rows(town) what stands in
-//   each row [[{c,die}]]: a taphouse or a die · ring(town) [{c,die,disc}], the dice on its ring, in the order of loading, whose casks are aboard, each on the disc of its Ship if that has one · token(line) · stack(line) {tile,n} · feast, the tiles left · hop, the price now · track, {n,of}: the Ships that sailed full, of how many
+//   each row [[{c,die}]]: a taphouse or a die · token(line) · stack(line) {tile,n} · feast, the tiles left · hop, the price now · track, {n,of}: the Ships that sailed full, of how many
 //   b: the print bleed; the paint then runs that far past the outline and through the notches, and nothing is clipped
 function mainBoard(L,b){b=b||0;
   const at=L&&L.at||none;let H='';const put=(...x)=>{H+=box(...x);};
@@ -87,10 +87,6 @@ function mainBoard(L,b){b=b||0;
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+T.nm+'</div>'+bar+(worth?'<span class="key">'+worth+'</span>':'')
       +(F?'<div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L?nm('tok-'+l):'')+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot'+(F?' fc':''),'--c:'+C(l),at('town',t));}
-  // the dice whose casks are still aboard stand on the ring of their town
-  if(L&&L.ring)for(const t in g.towns){const d=L.ring(t),[x,y]=g.towns[t].port,z=d.some(o=>o.disc)?1.27:1,at=[[[0,0]],[[-.26,0],[.26,0]],[[-.26,.2],[.26,.2],[0,-.3]]][d.length-1]||d.map((o,i)=>[(i%3-1)*.52,((i/3|0)-(Math.ceil(d.length/3)-1)/2)*.52]);
-    d.forEach((o,i)=>o.disc&&put([x+at[i][0]*z-.33,y+at[i][1]*z-.33,.66,.66],shipDisc(o.disc,.66),'','z-index:5;pointer-events:none'));
-    d.forEach((o,i)=>put([x+at[i][0]*z-.235,y+at[i][1]*z-.235,.47,.47],'<div class="die4" style="background:'+o.c+'">'+o.die+'</div>','','z-index:6;pointer-events:none'));}
   put([g.hamburg[0]-.6,g.hamburg[1]-.6,1.2,1.2],'Hamburg','hh');
   // the oak beams: how a Ship, a prestige building and a recipe are gained
   const put2=(x,y,z,h)=>put([x-z/2,y-z/2,z,z],h,'cn','filter:drop-shadow(0 .02in .03in #000a)'),tri=(x,y)=>put([x-.13,y-.075,.26,.15],DOWN),
@@ -105,13 +101,15 @@ function mainBoard(L,b){b=b||0;
   const clip=g.outline.replace(/A[^A-Z]*|[\d.]+/g,m=>m[0]==='A'?'A'+m.slice(1).trim().split(/\s+/).map((v,i)=>i>1&&i<5?v:(v*96).toFixed(1)).join(' '):(m*96).toFixed(1));
   return '<div class="mb"><div class="mbin" style="'+(b?'overflow:visible':'clip-path:path(\''+clip+'\')')+'">'+H+'</div></div>';
 }
-// ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes, and jopen, the Jopenbier tiles above it; each {html,at,n}
+// ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes, and jopen, the Jopenbier tiles above it; each {html,at,n}. sail {html,say,c}: a full Ship on its way, floating over the Wharf while its dice land, what the player has to do and their color
 const STAGE={x:2.36,y:1.14,w:32.02,h:17.24};
 function table(L){
   let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x,k)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',tag(x.at,k));};
   g.shipStacks.forEach((r,i)=>one(r,L.ships[i],'nship'+i));g.prestige.forEach((r,i)=>one(r,L.prestige[i],'npr'+i));g.recipes.forEach((r,i)=>one(r,L.recipes[i],'nrec'+i));g.jopen.forEach((r,i)=>one(r,(L.jopen||[])[i],'njo'+i));
   // a Ship just taken, until it is docked: it waits over the middle of the Wharf
   if(L.held){const s=g.spaces.harbor,c=g.spaces.build;H+=box([(s[0]+c[0]+c[2])/2-1.25+STAGE.x,(s[1]+s[3]+c[1])/2-1.5+STAGE.y,2.5,3],L.held,'pc','z-index:8;pointer-events:none;filter:drop-shadow(0 .12in .14in #000a)',tag(0,'held'));}
+  if(L.sail){const b=g.spaces.brew,c=g.spaces.cellar,w=c[0]+c[2]-b[0],h=c[1]+c[3]-b[1];
+    H+=box([b[0]+STAGE.x,b[1]+STAGE.y,w,h],'<i class="shade"></i><div class="hull">'+L.sail.html+'</div><div class="calls"><span style="background:'+L.sail.c+'">'+L.sail.say+'</span></div>','sailing');}
   return '<div class="mbstage" style="width:'+STAGE.w+'in;height:'+STAGE.h+'in"><div style="position:absolute;left:'+STAGE.x+'in;top:'+STAGE.y+'in;filter:drop-shadow(0 .05in .1in #0007)">'+mainBoard(L)+'</div><div class="mbo">'+H+'</div></div>';}
 function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><span class="fn">'+ic('star-'+n,.5)+'</span></div>';}
 
@@ -170,9 +168,7 @@ function playerBoard(d,L){
       put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4',me(n));});
   }
   return {html:'<div class="pb4" style="width:11in;height:'+(hgt-TOP)+'in"><div style="position:absolute;left:0;top:'+-TOP+'in">'+H+'</div></div>',w:11,h:hgt-TOP,tail:Math.max(0,hgt-PH-.15)};}
-// the disc that tells two Ships of one line apart, on the Ship and under its dice: 1 white, 2 black
-function shipDisc(n,z){return '<i class="sdisc'+(n===2?' black':'')+'" style="width:'+z+'in;height:'+z+'in"></i>';}
-// a beer tile with its die standing on the printed seat, or d=0 for the tile alone, its die on a town's ring; j is which Jopenbier tile
+// a beer tile with its die standing on the printed seat, or d=0 for the tile alone, its die ashore; j is which Jopenbier tile
 function cask(b,d,pc,j){return '<div class="ck4"><div class="ck4in">'+HC.beerTile(b,j)+'</div>'+(d?'<div class="die4" style="position:absolute;left:.18in;top:.265in;background:'+pc+'">'+d+'</div>':'')+'</div>';}
 
 const css=`
@@ -201,7 +197,10 @@ const css=`
 .mb .seat{flex:none;margin-left:auto;width:1.14in;height:.94in;border-radius:.18in;background:#1d120a66;box-shadow:inset 0 .02in .06in #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold .26in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;color:#fff}.mb .seat>span{display:flex;align-items:center;gap:.04in}
 .mb .pc,.mbo .pc{border-radius:.08in}.mb .pc>.btile,.mb .pc>.turn>*,.mbo .pc>*:first-child{box-shadow:0 .04in .1in #0008}.mbo .pc>.rco{box-shadow:0 .03in .08in #0009}
 .pile::before{content:'';position:absolute;inset:.05in -.05in -.05in .05in;border-radius:.08in;background:#cdb98d;box-shadow:0 0 0 1px #7d6a45,0 .04in .08in #0008}.pile>*{position:relative}.mbo .pile>.cnt,.mb .pile>.cnt,.cnt{position:absolute;right:-.12in;bottom:-.14in;z-index:6;background:#2b2018;color:#f3e9d2;border:.02in solid #e8c87a;border-radius:.2in;padding:.02in .1in;font:bold .22in/1.1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif}
-.sdisc{display:block;border-radius:50%;background:#f6f1e6;box-shadow:inset 0 0 0 .02in #cfc4ae,0 .03in .05in #0009}.sdisc.black{background:#211c19;box-shadow:inset 0 0 0 .02in #57493f,0 .03in .05in #0009}
+.sailing{z-index:20}.sailing .shade{position:absolute;inset:-.3in;border-radius:.3in;background:#0c1c24b0}
+.sailing .hull{position:absolute;left:50%;top:0;width:2.5in;height:3in;transform-origin:50% 0;transform:translateX(-50%) scale(1.5);filter:drop-shadow(0 .09in .1in #000c);animation:afloat 3.2s ease-in-out infinite}
+.sailing .calls{position:absolute;left:-.2in;right:-.2in;top:4.66in;text-align:center;font-weight:bold;font-size:.27in;line-height:.4in;color:#fff}.sailing .calls span{display:inline-block;padding:.03in .2in;border-radius:.3in;box-shadow:0 0 0 .02in #fff8}
+@keyframes afloat{50%{transform:translateX(-50%) translateY(-.05in) scale(1.5) rotate(.5deg)}}@media(prefers-reduced-motion:reduce){.sailing .hull{animation:none}}
 .die4{width:.47in;height:.47in;border-radius:.07in;color:#fff;font:bold .3in/.47in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-align:center;box-shadow:inset 0 0 0 .015in #fff5,0 .03in .05in #0008}
 .pb4 .pst{width:.8in;display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.09in;row-gap:.03in;align-items:center;color:#fff;font:bold .19in/1 Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;background:#1d120ab0;border-radius:.12in;padding:.05in .05in}.pb4 .pst span{font-size:.15in;color:#fff4d8;text-align:right;white-space:nowrap}.pb4 .pst svg{width:.11in;height:.13in;margin-left:.02in;vertical-align:-.01in}.pb4 .cost2{display:flex;gap:.06in;align-items:center;color:#fff;font:bold .24in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif;text-shadow:0 0 .05in #000,0 0 .03in #000;transform:translate(-50%,-50%);background:#1d120a99;border-radius:.2in;padding:0 .14in 0 .08in;white-space:nowrap}
 .mb .pile>.cnt.up,.cnt.up{right:auto;bottom:auto;left:1.02in;top:-.13in}
@@ -209,5 +208,5 @@ const css=`
 .ck4{position:relative;width:2.4in;height:1in}.ck4in{position:relative;z-index:0;width:2.4in;height:1in}
 `;
 if(typeof document!=='undefined'){const s=document.createElement('style');s.id='boards-css';s.textContent=css;document.head.appendChild(s);}
-window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,shipDisc,house,feastTile,panel,STAGE,PB,HOUSES,PAINTING};
+window.BRD={MARKS:{player:MAN,then:STEP,move:MOVE(0),down:DOWN,seat},cut,worker,OUTLINE:g.outline,mainBoard,table,playerBoard,layer,prints,cask,house,feastTile,panel,STAGE,PB,HOUSES,PAINTING};
 })();

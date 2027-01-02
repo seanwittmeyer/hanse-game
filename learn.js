@@ -47,11 +47,11 @@ const TURNS=[
  {p:0,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'A turn is a move, an action and a slot.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'The die is the cask and shows its age. A Gruit is ready at once.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'load',s:0,t:'rostock'},t:'Load the cask',x:'You choose the town, and set your die on its ring.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
+  {m:{k:'load',s:0},t:'Load the cask',x:'The beer goes aboard with its die on it.',go:'Click the <b>Ship</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'brew'},t:'Move',x:'Two houses may stand on one space.',go:'Click <b>Brew</b>.'},
   {m:{k:'brew',b:'gruit'},t:'Brew a beer',x:'You can load a beer only when it is ready, and a Gruit is ready at 1.',go:'Click <b>Gruit</b>.'},
-  {m:{k:'load',s:0,t:'rostock'},t:'Load the last berth',x:'A full Ship sails at once. Its dice go into the town and wait there.',go:'Click the <b>Ship</b>, then <b>Rostock</b>.'}]},
+  {m:{k:'load',s:0},t:'Load the last berth',x:'A full Ship sails at once. Both dice land in Rostock, the only town in reach.',go:'Click the <b>Ship</b>.'}]},
  // ---- round 2
  {p:0,steps:[
   {m:{k:'move',to:'harbor'},t:'Move',x:'You move to a space beside your own.',go:'Click <b>Harbor</b>.'},
@@ -94,14 +94,14 @@ const TURNS=[
   {m:{k:'cellar'},t:'Run your cellar line',x:'It runs from left to right on your own board.',go:'Click <b>Run the cellar line</b>.'},
   {m:{k:'use',t:'kiln'},t:'Use your first building',go:'Click the <b>Malt kiln</b>.'},
   {m:{k:'use',t:'exchange',to:'hops'},t:'Use your second building',go:'Click <b>2 grain for 2 hops</b>.'},
-  {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load a cask',x:'The pilot has moved. Any Ship it reaches must leave.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]},
+  {m:{k:'load',s:3,c:0},t:'Load a cask',x:'The pilot has moved. Any Ship it reaches must leave.',go:'Click the <b>London Ship</b>.'}]},
  {p:1,steps:[
   {m:{k:'move',to:'cellar'},t:'Move',go:'Click <b>Cellar</b>.'},
   {m:{k:'cellar'},t:'Run your cellar line',go:'Click <b>Run the cellar line</b>.'},
   {m:{k:'up',c:0},t:'Age your beer',x:'One age point makes the Hopped ready, and none goes past ready.',go:'Click the <b>Hopped</b>.'},
   {m:{k:'up',c:0},t:'Use your Cold cellar',x:'At home it works in the cellar line, and it can take a die past ready.',go:'Click the <b>Hopped</b>.'},
   {m:{k:'use',t:'granary2'},t:'Use your home building',go:'Click the <b>Granary on your own board</b>.'},
-  {m:{k:'load',s:3,c:0,t:'kampen'},t:'Load the last berth',x:'Two more dice land. Now each house has a taphouse to open in Kampen.',go:'Click the <b>London Ship</b>, then <b>Kampen</b>.'}]}
+  {m:{k:'load',s:3,c:0},t:'Load the last berth',x:'Each owner picks a town for their die. Here only Kampen is in reach.',go:'Click the <b>London Ship</b>.'}]}
 ];
 const END={t:"The game is yours",x:"When the Ship piece reaches the end of its track, finish the round and play one more. The most points wins."};
 // one flat list; each step knows its player and its turn
