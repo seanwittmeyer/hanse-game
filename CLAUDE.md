@@ -118,6 +118,7 @@ weight; the common good against your own house) · **components** (counts, faces
   snapshot of `RULES.md`, no version tags) · `print.html` (the print-and-play kit) ·
   `play.html` (the table: setup, render, input, log, Send to Studio; the rules are `engine.js`'s) ·
   `components.js` (card data + face generators + card CSS) · `boards.js` (the board, the player boards, the feast tiles) ·
+  `motion.js` (each piece on its way from one place to the next, and only that: it compares the table before and after a move; `boards.js` names the pieces for it with `data-mv`) ·
   `geom.js` (every position on the board; the painting in `art/board/` was made to it, so moving a town means repainting) · `nav.js` (one nav roster) ·
   `icons.html` (the icon glossary) and `icons.js` (its list: a line for every file in `art/icons/`, and which pages call it) ·
   `actions.js` (the same page's list of items, basic actions and complex actions, their conditions, costs and steps; read it whenever a rule changes).
@@ -167,9 +168,9 @@ eight places around them · *lines*, *towns*, *far cities*, *taphouses* · *the 
   what the games looked like. Env: `MS=` · `ITERS=` · `SEED=`.
 - **`node playtests/ladder.js <level 1-5 | mix> <games> <shard> <shards>`** — five searching players that value different things (`AUTOMA.md`).
 - **`node playtests/render-check.js`** — the pages loaded headless, failing on any page error;
-  **`node playtests/ui-game.js [players]`** — one whole game through the real page. **`node playtests/learn-check.js [shots folder]`** — clicks
+  **`node playtests/ui-game.js [players]`** — one whole game through the real page. **`node playtests/motion-check.js [players]`** — one whole game with every piece moving. **`node playtests/learn-check.js [shots folder]`** — clicks
   through the guided opening, then plays on. A rules change can break its script: the battery says at which step, and its
-  words in `learn.js` need a read whenever a rule or a cost moves. All three need
+  words in `learn.js` need a read whenever a rule or a cost moves. All four need
   `playwright-core` and a Chromium (`playtests/_browser.js` finds them; its header says how).
 - **Light by default:** after an engine change, the battery plus 5–10 matches. The designer calls a full
   validation, and never a corpus before a human table. Bulk runs FAN OUT: shards in parallel.

@@ -15,6 +15,8 @@ const WHO=(w,h)=>MAN.replace('<svg','<svg style="width:'+w+'in;height:'+h+'in;ma
 const worker=i=>'<img class="wkr" alt="" src="'+A+'worker-'+(i+1)+'.webp">';
 const MOVE=t=>'<svg viewBox="0 0 54 34" style="width:.54in;height:.34in;display:block;transform:rotate('+t+'deg)"><path d="M2 17L18 3V12H36V3L52 17L36 31V22H18V31Z" fill="#ffe08a" stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round"/></svg>',DOWN='<svg viewBox="0 0 26 15" width="100%" height="100%"><path d="M1 1H25L13 14Z" fill="#e8c87a" stroke="#1b110a" stroke-width="2"/></svg>';   // a worker may step here, turned t degrees · for that you get
 const none=()=>({c:'',a:''});
+// the name motion.js knows a piece or a place by, beside what it does when it is clicked
+const nm=k=>' data-mv="'+k+'"',tag=(at,k)=>({c:at?at.c:'',a:(at?at.a:'')+nm(k)});
 // a taphouse: a small wooden house in its player's color, plain wood for any other color
 const PAINT=['#7c2128','#274b5c','#4a6b3a','#b8860b'];
 const house=c=>'<img class="of" alt="" src="'+(PAINT.includes(c)?A+'taphouse-'+(PAINT.indexOf(c)+1)+'.webp':'art/icons/taphouse.png')+'">';
@@ -48,27 +50,27 @@ function mainBoard(L,b){b=b||0;
       +['use-building','bonus-load'].map((n,i)=>ic(n,z,'position:absolute;left:'+(w/2-z/2)+'in;top:'+(h*[[.27,.71],[.3,.73]][+low][i]-z/2)+'in')).join(''),'','z-index:3;pointer-events:none;filter:drop-shadow(.02in .035in .04in #000b)');
     if(k==='build')put([r[0]+1.26,r[1]+.76,.94,.4],cost(DIALS.wharfCost,.42),'bp');   // what a building on the Wharf costs, under the name
     const ps=L&&L.pawns?L.pawns(k):[];ps.forEach((c,i)=>{const [px,py]=[[.17,1.6],[.63,1.6],k==='build'?[.95,1.5]:[.98,1.18],k==='build'?[.4,1.2]:[1.5,1.18]][i],w=.66,h=.73;   // beside the name and under the icon; at Build, clear of the cost
-      put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none');});}
+      put([r[0]+(R?2.5-px-w:px),r[1]+(low?2.5-py-h:py),w,h],worker(c),'','z-index:'+(i>1?5:6)+';pointer-events:none',tag(0,'w'+c));});}
   // the eight slots, each with its quay for a Ship and its place for the pilot
   g.slots.forEach((s,i)=>{const x=L&&L.slot?L.slot(i):{},w=.07,a=s.ship,b=s.rect,Gs=at('dock',i),Gt=at('plot',i);
     put([a[0]-w,a[1]-w,a[2]+2*w,a[3]+2*w],x.ship?'':ic('ship',.6,'opacity:.4'),'dk','',x.ship?null:Gs);
     put([b[0]-w,b[1]-w,b[2]+2*w,b[3]+2*w],'','','background:#1b110a80;border-radius:.1in');
-    if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',Gs);
-    put(b,turned(x.tile?PRESTIGE[x.tile]?HC.prestigeTile(x.tile):HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',Gt);
-    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sent-off',.4,'opacity:.9'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',at('pilot',i));});
+    if(x.ship)put(a,turned(x.ship,2.5,3,s.turn),'pc','',tag(Gs,'dock'+i));
+    put(b,turned(x.tile?PRESTIGE[x.tile]?HC.prestigeTile(x.tile):HC.buildingTile(x.tile,'A'):HC.goodSeat(SLOTS[i].good),2.5,1.32,s.turn),x.tile?'pc':'pc0','',tag(Gt,'plot'+i));
+    const p=s.pilot;put([p[0]-.31,p[1]-.31,.62,.62],x.pilot?'<span class="pilot">'+ic('pilot',.5)+'</span>':x.wait?'<b>'+x.wait+'</b>':ic('sent-off',.4,'opacity:.9'),'pl'+(x.wait&&!x.pilot?' w':''),x.pilot?'z-index:7':'',tag(at('pilot',i),'pl'+i));});
   put(g.title,'<img alt="Brew, the merchant brewers of the Hanse" src="art/logo.webp" style="width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .02in .05in #000b)">');
   // the feast table
   const T=g.table;put(T,'<img alt="" src="'+A+'feast-table.webp" style="width:100%;height:100%;display:block;border-radius:.06in">','','filter:drop-shadow(0 .04in .07in #000a)',at('feast'));
   put(T,'','fb','border-width:.13in;border-image:url('+A+'frame-wide.webp) 58 / .13in stretch');
   DIALS.feast.forEach((n,i)=>{const [x,y]=g.feast[i],r=g.feastR,on=L&&L.feast&&L.feast.includes(n);
-    put([x-r,y-r,2*r,2*r],on?feastTile(n):'<span class="fn off">'+ic('star-'+n,.5)+'</span>','','pointer-events:none');});
+    put([x-r,y-r,2*r,2*r],on?feastTile(n):'<span class="fn off">'+ic('star-'+n,.5)+'</span>','','pointer-events:none',tag(0,'feast'+n));});
   // the hop price: three harbours filling up, a price under each
   // the Ship track on the jetty: the first bay says what it counts, each player count starts on its own space, and every game ends on the last
   {const [X,Y,W,Q]=g.track,N=Math.max(...Object.values(DIALS.track)),bw=W/(N+2),by=i=>X+bw*i,mark=L&&L.track?N-L.track.of+Math.min(L.track.n,L.track.of):-1;
    put(g.track,'','','',at('track'));put([by(0),Y,bw,Q],ic('sail',.5)+ic('move-ship',.5),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');
    for(let i=0;i<=N;i++){const who=Object.keys(DIALS.track).find(k=>N-DIALS.track[k]===i),t=i===N?'End':who?who+MAN:'';
     if(t&&i!==mark)put([by(i+1)+.05,Y+.08,bw-.1,.68],t,'bay','pointer-events:none');
-    if(i===mark)put([by(i+1),Y,bw,Q],ic('ship-piece',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)');}}
+    if(i===mark)put([by(i+1),Y,bw,Q],ic('ship-piece',.84),'cn','pointer-events:none;filter:drop-shadow(0 .03in .04in #000c)',tag(0,'track'));}}
   {const [X,Y,W,Q]=g.hopkey,cell=(u,v,w,h,c,cls)=>put([X+u*W,Y+v*Q,w*W,h*Q],c,'hk '+(cls||''),'pointer-events:none');
    put(g.hopkey,'<img alt="" src="'+A+'hop-price.webp" style="width:100%;height:100%;display:block;border-radius:.05in">','','filter:drop-shadow(0 .04in .07in #000a)',at('hop'));
    cell(.075,.09,.44,.14,HC.iconLine(D.SLOT_SHOW.hops,.36));
@@ -76,14 +78,14 @@ function mainBoard(L,b){b=b||0;
      if(n>2)put([X+(u+.263)*W-.58,Y+.655*Q-.23,.58,.25],Object.keys(DIALS.portRoom).filter(p=>DIALS.portRoom[p]>=n).join('–')+WHO(.13,.15),'hs2');});}   // a port that holds fewer never gets here
   // the towns: a row of taphouse spaces for each age it asks
   for(const t in g.towns){const l=D.lineOf[t],k=TOWNS[t].kind,F=FAR(t),R=panel(t),nar=R[2]<2.3,rows=L&&L.rows?L.rows(t):[],n=SPOTS[k];
-    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?o.die?'<div class="die4" style="background:'+o.c+'">'+o.die+'</div>':house(o.c):'')+'</span>';}).join('')+'</div>';
+    const row=(a,i)=>'<div class="row">'+ic('die-'+a,.34)+Array.from({length:n[i]},(_,j)=>{const o=(rows[i]||[])[j];return '<span class="st">'+seat+(o?(o.die?'<div class="die4" style="background:'+o.c+'">'+o.die+'</div>':house(o.c)).replace(/^<\w+/,'$&'+(o.p==null?'':nm('sp-'+t+'-'+i+'-'+o.p))):'')+'</span>';}).join('')+'</div>';
     const tk=F&&L&&L.token?L.token(l):null;
     // under the name, what opening a taphouse here costs and brings; at the corner, what the town itself is worth
     const T=TOWNS[t],bar='<div class="bar">'+cost(T.cost,.5)+STEP+ic(T.gift==='recipe'?'learn':'building',.42)+'</div>',
       worth=F?ic('star-'+DIALS.farPts,.5):k==='middle'?ic('star-plus'+(DIALS.midPts-DIALS.officePts),.44):'';
     put(R,'<div class="win" style="background-image:url('+A+'city-'+t+'.webp)"></div><img class="fr" alt="" src="'+A+'frame-'+(nar?'narrow':'wide')+'.webp"><i class="tint"></i><i class="tint"></i>'
       +'<div class="nm">'+(F?ic('kontor-'+l,.29):'')+T.nm+'</div>'+bar+(worth?'<span class="key">'+worth+'</span>':'')
-      +(F?'<div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
+      +(F?'<div class="pw"><div class="row"><span class="ask">'+ic('die-'+AGES.far[0],.36)+ic('hall',.4)+'</span>'+row(AGES.far[0],0).replace(/^<div class="row"><img[^>]*>|<\/div>$/g,'')+'</div><span class="seat"'+(L?nm('tok-'+l):'')+(L&&L.token?at('token',l).a:'')+(tk?' style="box-shadow:0 0 0 .05in '+tk+',0 0 0 .07in #fff"':'')+'>'+(L&&!tk?HC.lineToken(l):ic('kontor-'+l,.5))+'</span></div>'
         :'<div class="rows">'+AGES[k].map(row).join('')+'</div>'),'ot'+(F?' fc':''),'--c:'+C(l),at('town',t));}
   // the dice whose casks are still aboard stand on the ring of their town
   if(L&&L.ring)for(const t in g.towns){const d=L.ring(t),[x,y]=g.towns[t].port,z=d.some(o=>o.disc)?1.27:1,at=[[[0,0]],[[-.26,0],[.26,0]],[[-.26,.2],[.26,.2],[0,-.3]]][d.length-1]||d.map((o,i)=>[(i%3-1)*.52,((i/3|0)-(Math.ceil(d.length/3)-1)/2)*.52]);
@@ -99,15 +101,17 @@ function mainBoard(L,b){b=b||0;
   put([g.notch.prestige[4][0],.405,2.66,.3],'4'+WHO(.17,.2),'tx','font:small-caps bold .2in/.3in Iowan Old Style,Palatino Linotype,Palatino,Georgia,serif');
   // the building stacks, face up beside their line
   for(const l in g.stacks){const r=g.stacks[l],x=L&&L.stack?L.stack(l):{};put(r,ic('kontor-'+l,.5)+LINES[l].nm,'bx','background:'+C(l));
-    if(x.tile)put([r[0]+g.gap,r[1]+g.gap,2.5,1.32],HC.buildingTile(x.tile,'A')+(x.n>1?'<span class="cnt up">×'+x.n+'</span>':''),'pc'+(x.n>1?' pile':''),'',at('stack',l));}
+    if(x.tile)put([r[0]+g.gap,r[1]+g.gap,2.5,1.32],HC.buildingTile(x.tile,'A')+(x.n>1?'<span class="cnt up">×'+x.n+'</span>':''),'pc'+(x.n>1?' pile':''),'',tag(at('stack',l),'stk-'+l));}
   const clip=g.outline.replace(/A[^A-Z]*|[\d.]+/g,m=>m[0]==='A'?'A'+m.slice(1).trim().split(/\s+/).map((v,i)=>i>1&&i<5?v:(v*96).toFixed(1)).join(' '):(m*96).toFixed(1));
   return '<div class="mb"><div class="mbin" style="'+(b?'overflow:visible':'clip-path:path(\''+clip+'\')')+'">'+H+'</div></div>';
 }
 // ---- what sits in the notches round the board: ships(i) for the four stacks at the left, prestige, recipes, and jopen, the Jopenbier tiles above it; each {html,at,n}
 const STAGE={x:2.36,y:1.14,w:32.02,h:17.24};
 function table(L){
-  let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',x.at);};
-  g.shipStacks.forEach((r,i)=>one(r,L.ships[i]));g.prestige.forEach((r,i)=>one(r,L.prestige[i]));g.recipes.forEach((r,i)=>one(r,L.recipes[i]));g.jopen.forEach((r,i)=>one(r,(L.jopen||[])[i]));
+  let H='';const cnt=n=>n>1?'<span class="cnt">×'+n+'</span>':'',one=(r,x,k)=>{if(x)H+=box([r[0]+STAGE.x,r[1]+STAGE.y,r[2],r[3]],x.html+cnt(x.n),'pc'+(x.n>1?' pile':''),'',tag(x.at,k));};
+  g.shipStacks.forEach((r,i)=>one(r,L.ships[i],'nship'+i));g.prestige.forEach((r,i)=>one(r,L.prestige[i],'npr'+i));g.recipes.forEach((r,i)=>one(r,L.recipes[i],'nrec'+i));g.jopen.forEach((r,i)=>one(r,(L.jopen||[])[i],'njo'+i));
+  // a Ship just taken, until it is docked: it waits over the middle of the Wharf
+  if(L.held){const s=g.spaces.harbor,c=g.spaces.build;H+=box([(s[0]+c[0]+c[2])/2-1.25+STAGE.x,(s[1]+s[3]+c[1])/2-1.5+STAGE.y,2.5,3],L.held,'pc','z-index:8;pointer-events:none;filter:drop-shadow(0 .12in .14in #000a)',tag(0,'held'));}
   return '<div class="mbstage" style="width:'+STAGE.w+'in;height:'+STAGE.h+'in"><div style="position:absolute;left:'+STAGE.x+'in;top:'+STAGE.y+'in;filter:drop-shadow(0 .05in .1in #0007)">'+mainBoard(L)+'</div><div class="mbo">'+H+'</div></div>';}
 function feastTile(n){return '<div class="platter"><img alt="" src="'+A+'feast-'+n+'.webp"><span class="fn">'+ic('star-'+n,.5)+'</span></div>';}
 
@@ -151,19 +155,19 @@ function prints(which){let H='';const p=(x,y,h,st)=>H+='<div class="i" style="le
 // the board with its pieces. d {i,c} the seat and its colour. L: sites[3], casks[3], dice, offices, grain, hops, cards[] and at(kind,value)
 function playerBoard(d,L){
   const pc=d.c,at=L&&L.at||none,Sh='filter:drop-shadow(0 .03in .04in #0009);';let H='';
-  const cards=L&&L.cards||[],hgt=Math.max(PH,PH-ND+.11+PB.step*cards.length)+.15;
+  const me=k=>tag(0,'p'+d.i+k),cards=L&&L.cards||[],hgt=Math.max(PH,PH-ND+.11+PB.step*cards.length)+.15;
   const put=(x,y,w,h,html,st,cls,a)=>H+=box([x,y,w,h],html,cls,st,a);
-  for(let n=cards.length-1;n>=0;n--)put(PB.card,PH-ND+.11+PB.step*(n+1)-2.55,1.85,2.55,HC.recipeCard(cards[n]),'z-index:0;'+Sh,'pc3',null);   // each slides under the one above, its foot showing
+  for(let n=cards.length-1;n>=0;n--)put(PB.card,PH-ND+.11+PB.step*(n+1)-2.55,1.85,2.55,HC.recipeCard(cards[n]),'z-index:0;'+Sh,'pc3',me('rec-'+cards[n]));   // each slides under the one above, its foot showing
   H+='<div class="i" style="left:-.5in;top:-.6in;z-index:1;filter:drop-shadow(0 .05in .07in #0009)">'+layer(d.i,'lo',pc)+'</div><div class="i" style="left:-.5in;top:-.6in;z-index:2;pointer-events:none;filter:drop-shadow(0 .015in 0 #e4d3ac) drop-shadow(0 .05in .05in #000c)">'+layer(d.i,'hi',pc)+'</div>'+prints();
   if(L){
     // the strip of each recipe that shows is what a hand reaches for
     cards.forEach((c,n)=>{put(PB.card,PH-ND+.11+PB.step*n,1.85,PB.step,'','z-index:5','hot',at('beer',c));});
-    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',at('jopenTile',L.jopen));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k,'B'):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',G);});
-    PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc,c.b==='jopenbier'?L.jop:null),'z-index:4;'+Sh,'pc2',at('cask',i));});
-    for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4');
-    const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4');
+    PB.build.forEach(([x,y],i)=>{const k=L.sites[i],G=at(k?'homeTile':'site',k||i);if(!k&&L.jopen&&i===L.sites.length)put(x+.05,y+.16,2.4,1,HC.jopenBack(L.jopen),'z-index:3;'+Sh,'pc2',tag(at('jopenTile',L.jopen),'p'+d.i+'jt'));if(k||G.a)put(x,y,2.5,1.32,k?(PRESTIGE[k]?HC.prestigeTile(k,'B'):HC.buildingTile(k,'B')):'','z-index:4;'+(k?Sh:''),k?'pc2':'hot',tag(G,'p'+d.i+'site'+i));});
+    PB.cask.forEach(([x,y],i)=>{const c=L.casks[i];if(c)put(x,y,2.4,1,cask(c.b,c.d,pc,c.b==='jopenbier'?L.jop:null),'z-index:4;'+Sh,'pc2',tag(at('cask',i),'p'+d.i+'cask'+i));});
+    for(let i=0;i<L.dice;i++)put(PB.dice[i][0]+.04,PB.dice[i][1]+.04,.47,.47,'<div class="die4" style="background:'+pc+'">1</div>','z-index:4','',me('die'+i));
+    const per=6;for(let i=0;i<Math.min(12,L.offices);i++)put(PB.off[0]+.12+(i%per)*.44,PB.off[1]+.02+Math.floor(i/per)*.38,.36,.36,house(pc),'z-index:4','',me('of'+i));
     [[PB.grain,'grain',L.grain],[PB.hops,'hops',L.hops]].forEach(([r,n,v])=>{const w=r[2]-.62,m=Math.min(v,8);for(let i=0;i<m;i++)put(r[0]+.06+(m>1?i*Math.min(.3,(w-.5)/(m-1)):0),r[1]+.12,.56,.56,ic(n,.56),'z-index:4;filter:drop-shadow(0 .02in .02in #000a)');
-      put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4');});
+      put(r[0]+r[2]-.56,r[1]+.17,.48,.46,v,'z-index:5','num4',me(n));});
   }
   return {html:'<div class="pb4" style="width:11in;height:'+(hgt-TOP)+'in"><div style="position:absolute;left:0;top:'+-TOP+'in">'+H+'</div></div>',w:11,h:hgt-TOP,tail:Math.max(0,hgt-PH-.15)};}
 // the disc that tells two Ships of one line apart, on the Ship and under its dice: 1 white, 2 black

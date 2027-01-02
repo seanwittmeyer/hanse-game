@@ -305,6 +305,7 @@ if(/[?&]net=1(?:&|$)/.test(location.search))location.replace('archive/v8/play.ht
 <script src="geom.js"></script><!-- where everything lies on the board, in inches -->
 <script src="components.js"></script><!-- the shared CARD library: the app renders the SAME card faces the print kit cuts -->
 <script src="boards.js"></script><!-- the board and the player boards, the same as the print kit's -->
+<script src="motion.js"></script><!-- the pieces on their way from one place to the next -->
 <script>
 //==================================================================
 // THE GAME — rules-data.js holds the facts, engine.js the rules, ai.js the opponents, components.js the
@@ -339,6 +340,7 @@ function refreshIcons(){if(window.lucide)try{lucide.createIcons();}catch(e){}}
 const SPACE_IC={brew:'flask-conical',harbor:'ship',build:'hammer',cellar:'cellar'};
 const AI_TIERS={apprentice:'Apprentice',trader:'Trader',guildmaster:'Guildmaster',cellarmaster:'Cellarmaster'};
 const E=MBE;
+MOVING.bind(()=>S,()=>S.over?-1:cur().id);
 
 
 //==================================================================
@@ -366,7 +368,7 @@ function newSessionId(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)re
 // ---- UNDO — back to the start of your turn, or to the last move that turned up something hidden; ending the turn makes it final ----
 let undoStack=[];
 function snapshot(){undoStack.push({S:JSON.stringify(S),UI:JSON.stringify(UI),tab:activeTab});}
-function doUndo(){if(!undoStack.length)return;aiCancel();const u=undoStack.pop();S=JSON.parse(u.S);UI=JSON.parse(u.UI);activeTab=u.tab;save();render();}
+function doUndo(){if(!undoStack.length)return;MOVING.stop();aiCancel();const u=undoStack.pop();S=JSON.parse(u.S);UI=JSON.parse(u.UI);activeTab=u.tab;save();render();}
 
 function attr(s){return String(s).replace(/"/g,'&quot;');}
 // what a player gains or pays: one icon with the number on its corner, and the same in words for the copied log
@@ -439,17 +441,17 @@ const pickSel=o=>'choose('+attr(JSON.stringify(o))+')';
 function choose(o){Object.assign(UI.sel,o);render();}
 function back(k){if(k)delete UI.sel[k];else UI.sel={};render();}
 function play(i){const m=M[i];if(!m)return;snapshot();const own=S.turn,setup=S.phase==='setup';
-  UI.sel={};E.apply(S,m);if(S.ev.some(e=>e.k==='reveal'))undoStack=[];if(guide()){MBL.after(S);S.learn.n++;}drain();
+  UI.sel={};const was=MOVING.before();E.apply(S,m);const ev=S.ev;if(S.ev.some(e=>e.k==='reveal'))undoStack=[];if(guide()){MBL.after(S);S.learn.n++;}drain();
   if(!setup&&!S.over&&S.turn!==own){UI.hold=own;endMs=0;}   // the turn is over: hold it until End Turn, or until its clock runs out
   if(setup&&S.phase!=='setup'){undoStack=[];UI.since=[];}
   if(!setup||S.phase!=='setup')activeTab=UI.hold!=null?UI.hold:Math.max(0,E.actor(S));
   save();
-  if(S.over){gameOver();render();return;}
-  render();maybeRunAI();}
+  if(S.over){gameOver();render();MOVING.after(was,m,ev);return;}
+  render();MOVING.after(was,m,ev);maybeRunAI();}
 // End Turn presses itself after ten seconds, and its background fills as they pass. The clock stands still while something
 // is open to read or to choose, and while the page is out of sight (the browser draws no frames then)
 const END_MS=10000;let endMs=0,endAt=0,endRaf=0;
-const endBusy=()=>!!document.querySelector('.modal:not(.hidden),#topmenu:not(.hidden),#tip.on')||!!(S.learn&&!S.learn.off&&S.learn.back!=null);
+const endBusy=()=>MOVING.left()>0||!!document.querySelector('.modal:not(.hidden),#topmenu:not(.hidden),#tip.on')||!!(S.learn&&!S.learn.off&&S.learn.back!=null);
 function endPaint(){const b=document.getElementById('endbtn');if(b)b.style.setProperty('--t',(endMs/END_MS*100).toFixed(2)+'%');}
 function endClock(){endPaint();if(!endRaf){endAt=performance.now();endRaf=requestAnimationFrame(endTick);}}
 function endTick(now){endRaf=0;if(UI.hold==null){endMs=0;return;}
@@ -635,7 +637,7 @@ function renderCoach(){const el=document.getElementById('coach'),g=guide();
   el.innerHTML='<div class="cw"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+lead+'</div><div class="ct"><h3>'+x.t+'</h3>'+learnText(x.x||'')
     +(x.go?'<span class="cg">▸ '+learnText(x.go)+'</span>':'')+'</div>'+(acts?'<div class="cb">'+acts+'</div>':'');
   const at=n+(d?'d':'')+JSON.stringify(UI.sel);if(at===coachAt)return;coachAt=at;   // bring the next glowing piece into view, once a step
-  setTimeout(()=>{if(!guide())return;const s=document.querySelector('#stage .stopgo'),q=s||(document.querySelector('#mine .stopgo')?document.getElementById('mine'):null);if(!q)return;const r=q.getBoundingClientRect(),top=document.getElementById('bar').getBoundingClientRect().bottom;
+  setTimeout(function look(){if(!guide())return;if(MOVING.left()){setTimeout(look,MOVING.left()+40);return;}const s=document.querySelector('#stage .stopgo'),q=s||(document.querySelector('#mine .stopgo')?document.getElementById('mine'):null);if(!q)return;const r=q.getBoundingClientRect(),top=document.getElementById('bar').getBoundingClientRect().bottom;
     if(r.top<top||(s?r.bottom>innerHeight:r.top>top+40)){const y=scrollY+r.top-top-(s?Math.max(12,(innerHeight-top-r.height)/2):12);window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}
     const f=document.getElementById('felt');if(s&&(r.left<0||r.right>innerWidth))f.scrollLeft+=r.left+r.width/2-innerWidth/2;},60);}
 
@@ -662,12 +664,12 @@ function aiThink(done){const s=E.clone(S),tier=S.players[E.actor(S)].ai,w=getWor
 function maybeRunAI(){aiCancel();if(!aiTurn())return;
   const id=aiSeq,t0=Date.now();
   aiThink(m=>{if(id!==aiSeq)return;aiStop=null;
-    aiTimer=setTimeout(()=>{aiTimer=null;if(id===aiSeq&&aiTurn())aiPlay(m);},Math.max(0,AI_DELAYS[aiSpeed()]-(Date.now()-t0)));});}
+    aiTimer=setTimeout(()=>{aiTimer=null;if(id===aiSeq&&aiTurn())aiPlay(m);},Math.max(0,AI_DELAYS[aiSpeed()]-(Date.now()-t0),MOVING.left()));});}
 function aiPlay(m){const p=E.actor(S),setup=S.phase==='setup';activeTab=setup?activeTab:p;
-  E.apply(S,m);drain();
+  const was=MOVING.before(aiSpeed());E.apply(S,m);const ev=S.ev;drain();
   if(!S.over&&!S.players[seat()].ai)activeTab=seat();
-  save();if(S.over){gameOver();render();return;}
-  render();maybeRunAI();}
+  save();if(S.over){gameOver();render();MOVING.after(was,m,ev);return;}
+  render();MOVING.after(was,m,ev);maybeRunAI();}
 function aiSpeedButtons(){const sp=aiSpeed();
   return ['slow','normal','instant'].map(v=>btn((v===sp?'● ':'')+v,'aiSetSpeed(\''+v+'\')',v===sp?'primary':'ghost')).join('');}
 function renderAiSpeed(){
@@ -1039,13 +1041,14 @@ function tableAt(kind,v){
   return {c:'',a:''};}
 function renderTable(){
   const top=S.deck[S.deck.length-1],
-    rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color}))
-      .concat(...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d})))));
+    rows=t=>AGES[TOWNS[t].kind].map((a,r)=>S.players.filter(p=>(p.rows[t]||0)>>r&1).map(p=>({c:p.color,p:p.id}))
+      .concat(...S.players.map(p=>p.land.filter(d=>d.t===t&&d.w===r).map(d=>({c:p.color,die:d.d,p:p.id})))));
   paint(document.getElementById('stage'),BRD.table({at:tableAt,rows,ring:t=>E.ring(S,t).map(l=>({c:S.players[l.p].color,die:l.d,disc:S.slots.find(x=>x.ship&&x.ship.load.includes(l)).ship.disc})),   // dice still at sea
     pawns:k=>S.players.filter(p=>p.at===k).map(p=>p.id),
     slot:i=>{const x=S.slots[i];return {tile:x.tile,ship:x.ship?shipFace(x.ship):'',pilot:S.pilot===i,wait:x.ship&&S.pilot!==i?E.pilotNext(S,i):0};},
     token:l=>S.tokens[l]!=null?S.players[S.tokens[l]].color:null,
     stack:l=>({tile:E.faceUp(S,l),n:S.stacks[l].length}),
+    held:E.top(S)&&E.top(S).k==='dock'?shipFace(Object.assign({load:[]},E.top(S).ship)):'',
     track:{n:S.full,of:DIALS.track[S.np]},feast:S.feast,hop:DIALS.hopPrice[Math.min(DIALS.hopPrice.length-1,E.docked(S))],
     ships:[top?{html:HC.shipBack(top.line),n:S.deck.length,at:place(hit('ship','deck'),pop('Top of the deck',plural(S.deck.length,'Ship')+' left',{more:'The next Ship sails for '+LINES[top.line].nm+'.'}))}:null,
       ...[0,1].map(i=>{const x=S.show[i];return x?{html:HC.shipTile(x),at:place(hit('ship',i),newShipTip(x),'show:'+i)}:null;}),
@@ -1068,11 +1071,11 @@ function houseHtml(p,big){const i=p.id,mine=big&&canClick()&&E.actor(S)===i,sc=E
   const b=BRD.playerBoard({i,c:p.color},{at,sites:p.line,casks:p.cellar,dice:freeDice(p),offices:DIALS.offices-E.pieces(p),grain:p.grain,hops:p.hops,cards,jop:p.jop,jopen:p.jopAt});
   const led=LN.filter(l=>S.tokens[l]===i),chip=(h,t)=>'<span class="chip" data-tip="'+attr(t)+'">'+h+'</span>';
   return '<div'+(big?'':' onclick="look('+i+')"')+'><div class="cap"><span class="who2" style="background:'+p.color+'">'+p.name+'</span>'+(S.first===i&&S.phase!=='setup'?'<span data-tip="This player has the first player marker, so every round starts here.">'+HC.firstTok()+'</span>':'')
-    +chip(LU('star')+'<b>'+sc.total+'</b>',scoreTip(p))
+    +chip(LU('star')+'<b>'+sc.total+'</b>',scoreTip(p)).replace('<span','<span data-mv="p'+i+'star"')
     +chip(LU('taphouse')+'<b>'+E.pieces(p)+'</b>','This player has '+plural(E.pieces(p),'open taphouse')+'.')+(p.aboard?chip(LU('sailboat')+'<b>'+p.aboard+'</b>','This player has '+plural(p.aboard,'cask')+' aboard docked Ships.'):'')
     +(p.land.length?chip(LU('dices')+'<b>'+p.land.length+'</b>','This player has '+(p.land.length===1?'1 die':p.land.length+' dice')+' waiting in towns.'):'')
     +(p.filled?chip(LU('sail')+'<b>'+p.filled+'</b>','This player has filled '+plural(p.filled,'Ship')+'.'):'')
-    +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-tip="'+attr(tokenTip(l))+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
+    +led.map(l=>'<span style="zoom:'+(big?.62:.5)+';flex:none" data-mv="lead-'+l+'" data-tip="'+attr(tokenTip(l))+'">'+HC.lineToken(l)+'</span>').join('')+(p.ai?'<span class="note" style="font-variant:normal;font-weight:normal">'+aiLabel(p)+'</span>':'')+'</div>'
     +'<div class="fit" data-w="'+b.w+'" data-h="'+b.h.toFixed(3)+'" data-tail="'+b.tail.toFixed(3)+'">'+b.html+'</div></div>';}
 function renderHouses(){const me=S.players[activeTab]||S.players[0],o=S.players.filter(p=>p!==me),R=document.getElementById('rivals');
   paint(document.getElementById('mine'),houseHtml(me,true));
